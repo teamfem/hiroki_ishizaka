@@ -92,6 +92,11 @@ p { margin: 0 0 18px; }
 .research-update { margin-top: 22px; padding-left: 15px; border-left: 3px solid var(--teal); color: var(--muted); font-size: 14px; line-height: 1.55; }
 .research-update strong { display: block; color: var(--navy); font-weight: 700; margin-bottom: 5px; }
 .research-update span { display: block; }
+.hero-sidebar { display: grid; gap: 20px; min-width: 0; }
+.education-callout { padding: 24px 28px; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 9px; background: var(--paper); }
+.education-callout h2 { font-size: clamp(23px, 2.5vw, 28px); margin: 9px 0 12px; }
+.education-callout .education-ja { color: var(--navy); font-weight: 650; font-size: 16px; margin: 0 0 12px; }
+.education-callout p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
 .at-a-glance { background: var(--soft); padding: 27px 28px; border: 1px solid var(--line); border-radius: 9px; }
 .at-a-glance h2 { font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 500; margin-bottom: 5px; }
 .glance-intro { color: var(--muted); font-size: 13px; margin: 0 0 15px; }
@@ -191,7 +196,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 30px; color: var(--m
   .more-links { position: static; min-width: 0; border: 0; padding: 0 0 8px 8px; box-shadow: none; }
   .hero-grid { grid-template-columns: 1fr; gap: 30px; }
   .hero { padding: 42px 0; }
-  .at-a-glance { padding: 22px 24px; }
+  .at-a-glance, .education-callout { padding: 22px 24px; }
   .programmes { grid-template-columns: 1fr; gap: 22px; }
   .ai-layout, .about-grid { grid-template-columns: 1fr; gap: 26px; }
   .contact { padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--line); }
@@ -277,6 +282,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 30px; color: var(--m
             <span>The final published version of <a href="#publications">Low-order CR–RT equilibrated-flux certification for semilinear problems on anisotropic meshes</a> is now available in the <em>Journal of Computational and Applied Mathematics</em> (article 118329; <a href="https://doi.org/10.1016/j.cam.2026.118329">DOI: 10.1016/j.cam.2026.118329</a>). <a href="https://authors.elsevier.com/a/1oALb1LkiPlxjK">Free access via Elsevier Share Link</a> is available until 14 January 2027 (no registration required).</span>
           </div>
         </div>
+        <div class="hero-sidebar">
         <aside class="at-a-glance" aria-labelledby="glance-title">
           <h2 id="glance-title">Mathematics for Trustworthy Simulation</h2>
           <p class="glance-intro">Two complementary research programmes:</p>
@@ -291,6 +297,14 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 30px; color: var(--m
           </a>
           <p class="glance-footer">Geometry · Reduction · Certification</p>
         </aside>
+        <aside class="education-callout" aria-labelledby="education-motto">
+          <div class="section-label">Educational philosophy</div>
+          <h2 id="education-motto">Learn Mathematics, Especially in the Age of AI.</h2>
+          <p class="education-ja" lang="ja">AI時代だからこそ、数学を学ぼう。</p>
+          <p>Mathematics teaches us not only how to find answers, but also how to understand and verify them, and how to ask new questions.</p>
+          <a class="text-link" href="suppl/">Education &amp; Learning →</a>
+        </aside>
+        </div>
       </div>
     </section>
 
