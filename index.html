@@ -134,6 +134,19 @@ section { padding: 58px 0; }
 .society-section .ai-copy h3:not(:first-child) { margin-top: 28px; }
 .ai-copy p { max-width: 65ch; color: #455267; }
 .ai-copy .keywords { margin-bottom: 20px; }
+.ai-role {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+.ai-role h3 { margin-bottom: 8px; }
+.ai-role .ai-role-ja { color: var(--navy); font-weight: 600; margin-bottom: 20px; }
+.ai-role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.ai-role-grid p, .ai-role-grid li { color: #455267; }
+.ai-role-grid ul { margin: 0 0 18px; padding-left: 1.3em; }
+.ai-role-grid li + li { margin-top: 6px; }
+.ai-role-grid .ai-role-conclusion { color: var(--navy); font-weight: 650; }
+
 .publication-list { border-top: 1px solid var(--line); }
 .publication-row { padding: 21px 0; border-bottom: 1px solid var(--line); }
 .meta, .date { color: var(--muted); font-size: 12px; line-height: 1.6; margin-bottom: 7px; }
@@ -199,6 +212,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 30px; color: var(--m
   .at-a-glance, .education-callout { padding: 22px 24px; }
   .programmes { grid-template-columns: 1fr; gap: 22px; }
   .ai-layout, .about-grid { grid-template-columns: 1fr; gap: 26px; }
+  .ai-role-grid { grid-template-columns: 1fr; gap: 12px; }
   .contact { padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 600px) {
@@ -373,6 +387,27 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 30px; color: var(--m
           <p class="keywords">AI4Math · Mathematical assurance · Certified scientific computing · Unresolved dynamics · Structure-preserving learning</p>
           <a class="text-link" href="https://teamfem.github.io/hiroki_ishizaka/research/#ai4math">Research direction →</a>
         </div>
+        <article class="ai-role" aria-labelledby="ai-role-title">
+          <h3 id="ai-role-title">The Role of Mathematicians in the Age of AI</h3>
+          <p class="ai-role-ja" lang="ja">AI時代における数学者の役割</p>
+          <div class="ai-role-grid">
+            <div lang="en">
+              <p>As artificial intelligence continues to advance, the role of mathematicians is not merely to develop faster computational methods or more powerful AI systems.</p>
+              <p>I seek to establish new mathematical principles that clarify what can be computed and predicted, what cannot be achieved with the available information, under what conditions computational results can be trusted, and how fundamental limitations can be overcome.</p>
+              <ul>
+                <li><strong>Possibility:</strong> What can be achieved?</li>
+                <li><strong>Limitations:</strong> What cannot be achieved?</li>
+                <li><strong>Certification:</strong> What can be rigorously guaranteed?</li>
+                <li><strong>Recovery:</strong> How can fundamental limitations be overcome?</li>
+              </ul>
+            </div>
+            <div lang="ja">
+              <p>AIが発展する時代だからこそ，数学者には計算の高速化やAIの性能向上にとどまらない役割があると考えています．</p>
+              <p>何が計算・予測可能であり，どこに本質的な限界が存在するのか，何を数学的に保証できるのか，そして，その限界をどのように克服できるのか．こうした問いに答える新しい数学的原理の発見を目指します．</p>
+              <p class="ai-role-conclusion">AIを利用すること自体を目的とするのではなく，AI時代に必要となる新しい数学を生み出す．</p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
