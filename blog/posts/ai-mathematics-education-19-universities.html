@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html class="col1" lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIは数学教育をどう変えるのか――19大学の実証研究から考える | Hiroki Ishizaka</title>
+<meta name="description" content="教員主導のAI教育を19大学で検証したLiらの無作為化比較試験を読み，AIに答えを求めることと自分で理解することの違い，線形代数への応用，数学教育に残る課題を考える．">
+<meta name="keywords" content="数学教育,生成AI,教員主導,無作為化比較試験,線形代数,数値解析,学習,検証,メタ認知">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai-mathematics-education-19-universities.html">
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="stylesheet" href="../../css/blog-post-modern.css">
+<script id="site-structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai-mathematics-education-19-universities.html#article",
+      "url": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai-mathematics-education-19-universities.html",
+      "headline": "AIは数学教育をどう変えるのか――19大学の実証研究から考える",
+      "description": "教員主導のAI教育を19大学で検証したLiらの無作為化比較試験を読み，AIに答えを求めることと自分で理解することの違い，線形代数への応用，数学教育に残る課題を考える．",
+      "author": {
+        "@id": "https://teamfem.github.io/hiroki_ishizaka/#person"
+      },
+      "publisher": {
+        "@id": "https://teamfem.github.io/hiroki_ishizaka/#person"
+      },
+      "isPartOf": {
+        "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/#blog"
+      },
+      "mainEntityOfPage": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai-mathematics-education-19-universities.html",
+      "inLanguage": "ja",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "articleSection": "Mathematics education and AI",
+      "genre": "Education note",
+      "image": "https://teamfem.github.io/hiroki_ishizaka/og-card.png"
+    }
+  ]
+}</script>
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:title" content="AIは数学教育をどう変えるのか――19大学の実証研究から考える | Hiroki Ishizaka">
+<meta property="og:description" content="教員主導のAI教育を19大学で検証したLiらの無作為化比較試験を読み，AIに答えを求めることと自分で理解することの違い，線形代数への応用，数学教育に残る課題を考える．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai-mathematics-education-19-universities.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:modified_time" content="2026-11-29">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIは数学教育をどう変えるのか――19大学の実証研究から考える">
+<meta name="twitter:description" content="教員主導のAI教育を19大学で検証したLiらの無作為化比較試験を読み，AIに答えを求めることと自分で理解することの違い，線形代数への応用，数学教育に残る課題を考える．">
+<meta name="twitter:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+</head>
+<body class="page">
+<header class="site-header" id="top">
+<div class="site-header-in"><div class="site-header-conts"><p class="site-title"><a href="../../">ISHIZAKA Hiroki Website</a></p></div></div>
+<nav class="global-nav"><div class="global-nav-in"><div class="global-nav-panel"><span class="btn-global-nav icon-gn-menu">メニュー</span></div>
+<ul id="menu"><li><a href="../../research/">Research</a></li><li><a href="../../publications/">Publications</a></li><li><a href="../../fem/">Visions</a></li><li><a href="../../suppl/">Education &amp; Learning</a></li><li><a href="../../blog/">Blog</a></li><li><a href="../../geo/">Geometry</a></li><li><a href="../../links/">Links</a></li><li><a href="../../contact/">Contact</a></li></ul>
+</div></nav>
+</header>
+<div class="main-body"><div class="main-body-in">
+<nav class="breadcrumbs"><ol class="breadcrumbs-in"><li class="bcl-first"><a href="../../">ISHIZAKA Hiroki Website TOP</a></li><li><a href="../">Blog</a></li><li class="bcl-last">AIと数学教育の実証研究</li></ol></nav>
+<main><div class="main-conts"><article class="section-wrap"><div class="section-in">
+<h1 class="section-title">AIは数学教育をどう変えるのか――19大学の実証研究から考える</h1>
+<p><b>Education &amp; Learning · AI and mathematics</b><br><time datetime="2026-11-29">29th November 2026</time></p>
+
+<h2>はじめに――AI時代だからこそ，数学を学ぼう</h2>
+<div class="news"><article class="news-item">
+<p>AIが数学の問題に答えてくれるのだから，これからは数学を学ばなくてもよいのではないか．そう考える人もいるかもしれません．私はむしろ逆だと思っています．自分よりも速く答えを出す道具を手にしたとき，その答えが本当に正しいか，何を根拠にそう言えるのかを考える力が必要になるからです．</p>
+<p>2026年11月14日に公開されたJun Liらのプレプリント［1］は，この問題を考える上で興味深い研究です．米国などの19大学が参加した大規模な教育実験で，教員が自分の授業に合わせて設計したAIを導入し，学生自身の学習成果を調べています．私が注目したのは，AIを使うことそのものではなく，<b>教員が何を学んでほしいと考え，そのためにAIをどう使うか</b>という点です．</p>
+</article></div>
+
+<h2>1．19大学で何を調べたのか</h2>
+<div class="news"><article class="news-item">
+<p>研究の対象は，2025年春から2026年春までの3学期にわたる19大学，42名の教員，55クラス（授業と担当教員の組），約7,200名の学生です．統計学，確率論，最適化，機械学習，シミュレーションなど，主として応用STEM分野の授業が対象となっています．</p>
+<p>教員は無作為割付けの前に，AIの利用方法とその教育上の目的を提案します．授業単位で，一方はその学期から提案したAIを導入し，もう一方は導入を次の開講学期まで延期する群に分けられます．研究チームは教員に技術的支援を提供し，各授業の過去の成績も用いた差の差（difference-in-differences）分析によって導入効果を推定しました．対照群で学生の日常的なAI利用を全面的に禁止したという実験ではありません．</p>
+<p>重要なのは，学習の評価にAI利用を認めない監督付きの対面試験を採用したことです．学習成果の分析対象は実験期間中の44クラス・学期（在籍学生4,768名）であり，これに過去の比較データが加わります．AIと一緒に問題を解けるかではなく，AIの支援を受けて学んだ後で，学生が自ら問題を解けるかを調べたわけです．</p>
+</article></div>
+
+<h2>2．AIを導入すると学習成果は向上したのか</h2>
+<div class="news"><article class="news-item">
+<p>論文のFigure 3に示されている主分析の結果を以下に整理します．効果量の単位はクラス内の標準偏差（SD）で，括弧内は95%信頼区間です．</p>
+<table>
+<thead><tr><th scope="col">評価項目</th><th scope="col">学生単位</th><th scope="col">クラス単位</th></tr></thead>
+<tbody>
+<tr><th scope="row">学習成果</th><td><b>+0.32</b><br>（0.06, 0.59）</td><td><b>+0.26</b><br>（0.02, 0.51）</td></tr>
+<tr><th scope="row">授業への参加</th><td>−0.07<br>（−0.35, 0.20）</td><td>−0.05<br>（−0.27, 0.16）</td></tr>
+<tr><th scope="row">満足度</th><td>−0.11<br>（−0.31, 0.10）</td><td>−0.10<br>（−0.29, 0.10）</td></tr>
+</tbody>
+</table>
+<p><b>学習成果は統計的に有意に向上しました</b>（学生単位で p = 0.019，クラス単位で p = 0.038）．0.32 SDは得点が32%向上したという意味ではありません．一方，記録された授業参加度や満足度には有意な変化が認められていません．</p>
+<p>教員が作ったAIを一律に使わせたのでもありません．対話を通じた個別指導や試験対策，難しい概念を説明する練習，対話型シミュレーションなど，授業によって目的も利用方法も異なっています．論文では，学生がまず考え，その理由を説明するように促すソクラテス式問答も紹介されています．</p>
+</article></div>
+
+<h2>3．線形代数の授業なら，どのようにAIを使うか</h2>
+<div class="news"><article class="news-item">
+<p>例えば，行列の正則性を初めて学ぶ学生に，次の行列を考えてもらいます．</p>
+\[
+ A=\begin{pmatrix}1&amp;2\\2&amp;4\end{pmatrix}.
+\]
+<p>AIに逆行列を求めさせれば，逆行列が存在しないという答えはすぐに得られます．しかし，ここで終わってしまうと，行列式を計算する以前に，列ベクトルの線形従属性が何を意味するかを考える機会が失われます．</p>
+<p>私ならAIには，まず「二つの列ベクトルの関係は？」「\(A\boldsymbol{x}=\boldsymbol{0}\) を満たす零ベクトル以外のベクトルを見つけられる？」と尋ねさせます．学生が \(\boldsymbol{x}=(-2,1)^{\top}\) を見つけたら，今度は右下の成分を少し変えてみます．</p>
+\[
+ A_{\varepsilon}=\begin{pmatrix}1&amp;2\\2&amp;4+\varepsilon\end{pmatrix}.
+\]
+<p>\(\det A_{\varepsilon}=\varepsilon\) ですから，\(\varepsilon\neq 0\) であれば逆行列が存在します．では，\(\varepsilon\) が零に近づくとどうなるでしょうか．実際，</p>
+\[
+ A_{\varepsilon}^{-1}(0,1)^{\top}=(-2/\varepsilon,1/\varepsilon)^{\top}.
+\]
+<p>例えば，右辺を \(\boldsymbol{0}\) から \((0,\varepsilon)^{\top}\) に変えると，その変化は \(\varepsilon\) が零に近づくにつれて小さくなる一方，解は \(\boldsymbol{0}\) から \((-2,1)^{\top}\) に変わります．この行列の族では，右辺の小さな摂動が解の無視できない変化を引き起こし得ることが見えてきます．正則であるということと，数値計算で安定に解を得られるということは同じではありません．ここから条件数や摂動の解析にもつながります．</p>
+<p>私はこの「少し条件を変えてみる」過程を大切にしたいと思います．学生が次の問いを自分で考え始めたなら，AIは単なる解答機械ではなく，数学的な理解を深める道具になります．</p>
+</article></div>
+
+<h2>4．教員の役割は小さくなるのか</h2>
+<div class="news"><article class="news-item">
+<p>AIが個別に説明してくれるのであれば，教員の出番は減るのではないかという議論もあります．確かに，計算の練習や繰り返しの説明はAIに任せられることが増えるでしょう．しかし，学生が今どこでつまずいているのか，どのような例や反例を与えるべきか，授業の最後には何を自力でできるようになってほしいのか．こうした判断は，教える側が数学の内容を深く理解していなければできません．</p>
+<p>学生がAIの説明に納得しただけでなく，自分の言葉で説明できるか，別の問題にも使えるかを小テストや対話で確かめる．何が分かり，何がまだ分かっていないのかを学生自身が振り返ることも大事です．教員がすべての答えを持っている必要はありませんが，学生と一緒に問題を考え，誤りを見つけたときに立て直す力は必要です．</p>
+<p>今回の研究で教員の裁量が重視されていることは，このような教育のあり方を考えるきっかけになります．AIを使うことが目的にならないようにしたいと思います．</p>
+</article></div>
+
+<h2>5．この論文から，どこまで言えるのか</h2>
+<div class="news"><article class="news-item">
+<p>この論文は興味深い結果を示していますが，数学の証明能力や研究能力の向上まで実証したわけではありません．主な対象は応用STEMであり，証明中心の数学の授業で同じ効果が得られるかは分かりません．多様なAIの使い方それぞれの効果を区別するだけの統計的検出力もなく，学習の長期的な定着は今後の課題です．</p>
+<p>また，教員設計のAIと汎用AIの優劣を直接比較した実験ではありません．AIを利用できる試験を除外する条件は事前登録されていなかったことにも留意する必要があります．著者は真の学習成果を測るためにこの条件が必要と説明しており，複数の推定方法でも概ね同様の結果が得られたと報告しています．ここではarXivの第1版に基づいて紹介しています．</p>
+<p>数学を学ぶ上で結果の根拠や限界を確かめることが大切であるように，教育に関する研究も，どのような条件の下で何が示されたのかを慎重に読みたいと思います．</p>
+</article></div>
+
+<h2>おわりに――学生が自分自身の問いを見つけるために</h2>
+<div class="news"><article class="news-item">
+<p>AIの能力が高くなったからといって，数学を学ぶ意味がなくなるとは思いません．むしろこれまで容易には取り組めなかった問題に触れられるようになった今，自分で考え，確かめ，新しい問いを立てることの面白さを学生に伝えたいと思っています．</p>
+<p>線形代数から数値解析，有限要素法へ進む過程で，AIとともに計算や反例の探索を行い，必要に応じてLeanによる形式検証も学ぶ．その一方で，なぜその定理が成り立ち，どこまで結果を信頼できるのかは，自分自身の問題として考える．これが私の目指す教育です．</p>
+<p>最終的には，学生が私から与えられた問いに答えるだけではなく，私も思いつかなかった問題を見つけ，私を超えていってほしいと思っています．</p>
+<p><b>AI時代だからこそ、数学を学ぼう。</b></p>
+</article></div>
+
+<h2>参考文献・関連ページ</h2>
+<div class="news"><article class="news-item">
+<ol>
+<li>J. Li et al., <i>Instructor-designed AI improves learning in a randomized trial across 19 universities</i>, arXiv:2611.19099v1, 14 November 2026. <a href="https://arxiv.org/abs/2611.19099v1" target="_blank" rel="noopener noreferrer">論文情報</a> · <a href="https://arxiv.org/pdf/2611.19099v1" target="_blank" rel="noopener noreferrer">PDF</a>（特にpp. 3–8，12–18，Figure 3）．</li>
+<li><a href="./ai-mathematics-education.html">AI時代に数学を学ぶということ――答えを得ることから，問いを立てることへ</a>．</li>
+<li><a href="../../suppl/">Education &amp; Learning</a> — 教育理念と学習地図．</li>
+<li><a href="../#codex-math-education">Codexで作る大学数学教材</a> ／ <a href="../#lean-math-education">Leanで学ぶ線形代数と数値解析（連載予定）</a>．</li>
+</ol>
+</article></div>
+<p><a href="../">← Blog一覧へ戻る</a></p>
+</div></article></div></main>
+</div></div>
+<footer class="site-footer"><div class="copyright"><p><small>© 2026 ISHIZAKA Hiroki Website</small></p></div></footer>
+<p class="page-top"><a href="#top"><img src="../../images/common/page-top_off.png" width="80" height="80" alt="ページの先頭へ"></a></p>
+<script src="../../js/utility.js"></script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
