@@ -23,12 +23,12 @@
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/suppl/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 
   <url>
@@ -589,5 +589,9 @@
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-langlands-lab-2026.html</loc>
     <lastmod>2026-10-29</lastmod>
+  </url>
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai-mathematics-education-19-universities.html</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>
