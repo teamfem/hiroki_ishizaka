@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
@@ -113,6 +113,10 @@ p { margin: 0 0 18px; }
 section { padding: 58px 0; }
 .section-head { display: grid; gap: 10px; margin-bottom: 30px; }
 .section-head p { color: var(--muted); margin: 0; max-width: 70ch; }
+.fem-vision { margin: 0 0 30px; padding: 26px 30px; background: var(--soft); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 7px; }
+.fem-vision h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(26px, 3vw, 34px); margin: 8px 0 8px; }
+.fem-vision .fem-tagline { color: var(--navy); font-weight: 650; margin-bottom: 8px; }
+.fem-vision p { max-width: 85ch; color: #455267; margin-bottom: 13px; }
 .programmes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .programme { display: flex; flex-direction: column; padding: 28px 30px; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 7px; }
 .programme .section-label { margin-bottom: 11px; }
@@ -224,6 +228,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 30px; color: var(--m
   .page-index .wrap { gap: 8px 18px; padding-block: 12px; font-size: 13px; }
   .page-index span { flex-basis: 100%; }
   .programme { padding: 24px 23px; }
+  .fem-vision { padding: 23px; }
   .common-question { padding: 20px 22px; }
   .manuscript-list { grid-template-columns: 1fr; }
   .motto { max-width: 24ch; }
@@ -309,6 +314,10 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 30px; color: var(--m
             <span>未解像ダイナミクスの安定縮約理論</span>
             <span>Unresolved variables, memory and delay.</span>
           </a>
+          <a class="glance-link" href="#fem-2-0">
+            <strong>FEM 2.0</strong>
+            <span>Beyond approximation, towards mathematical reliability.</span>
+          </a>
           <p class="glance-footer">Geometry · Reduction · Certification</p>
         </aside>
         <aside class="education-callout" aria-labelledby="education-motto">
@@ -326,6 +335,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 30px; color: var(--m
       <div class="wrap">
         <span>On this page</span>
         <a href="#research">Research</a>
+        <a href="#fem-2-0">FEM 2.0</a>
         <a href="#ai4math">AI4Math</a>
         <a href="#science-and-society">Science &amp; Society</a>
         <a href="#publications">Publications</a>
@@ -342,6 +352,15 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 30px; color: var(--m
           <p>AIの計算能力が向上するほど「計算できること」と「保証できること」の間にある数学的問題が鮮明になる</p>
           <p>This research vision is developed through two complementary programmes: <strong>Certified finite element analysis</strong> and <strong>Stable reduction of unresolved dynamics</strong>. The first asks when a discretised computation can be trusted; the second asks when a reduced model can be trusted after dynamically relevant information has been eliminated.</p>
         </div>
+        <article class="fem-vision" id="fem-2-0" aria-labelledby="fem-2-0-title">
+          <div class="section-label">A vision for the next generation of numerical analysis</div>
+          <h3 id="fem-2-0-title">FEM 2.0 — A New Beginning</h3>
+          <p class="fem-tagline">Beyond Approximation, Towards Mathematical Reliability</p>
+          <p class="fem-tagline" lang="ja">近似から数学的信頼性へ．有限要素法の新たな始まり．</p>
+          <p>Building on the mathematical foundations of finite element methods, I seek to develop numerical analysis for a world in which geometry, data and dynamics may be incompletely known. The aim is not merely to compute solutions more efficiently, but to understand what can be computed, what can be guaranteed, where the fundamental limits lie, and how those limits can be overcome.</p>
+          <p lang="ja">従来の有限要素法が築いてきた数学的基盤を発展させ，幾何形状やデータ，ダイナミクスが不完全にしか分からない状況での数値解析を追究します．何が計算でき，何が保証でき，どこに本質的な限界があり，その限界をどう克服できるのか．AI時代だからこそ，有限要素法の新しい数学を切り開きたいと考えています．</p>
+          <a class="text-link" href="fem/#fem-2-0">Explore the FEM 2.0 research vision →</a>
+        </article>
         <div class="programmes">
           <article class="programme" id="finite-elements">
             <div class="section-label">Programme I · Finite element analysis</div>
