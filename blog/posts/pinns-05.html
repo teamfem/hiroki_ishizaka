@@ -235,7 +235,7 @@
 <ul>
   <li>このコードが「正しい」とはどういう意味か？</li>
   <li>誤差はどこから来るか？それぞれ何に依存するか？</li>
-  <li>FEM の理論のどの部分が，そのままここに使えるか？</li>
+  <li>FEMの理論のどの部分が，そのままここに使えるか？</li>
 </ul>
 <p>
 数学的解析への入口はここにあります．
@@ -253,8 +253,8 @@
 
 <h3>ネットワーク = 試験関数（trial function）</h3>
 <p>
-コード上の <code>net_u(p, x)</code> は，パラメータ \(\theta = (W_1, b_1, W_2, b_2)\) で決まる
-関数 \(u_\theta : [0,1] \to \mathbb{R}\) です：
+コード上の<code>net_u(p, x)</code>は，パラメータ\(\theta = (W_1, b_1, W_2, b_2)\)で決まる
+関数\(u_\theta : [0,1] \to \mathbb{R}\)です：
 </p>
 <p>
 $$
@@ -263,9 +263,8 @@ u_\theta(x) = W_2^\top \tanh(W_1 x + b_1) + b_2,
 $$
 </p>
 <p>
-これは FEM の近似解 \(u_h = \sum_i c_i \varphi_i\) に対応します．
-ただし，FEM では \(c_i\) への依存性が線形であるのに対し，
-\(\theta\) への依存性は<strong>非線形</strong>です．これが最大の違いです．
+これはFEMの近似解\(u_h = \sum_i c_i \varphi_i\)に対応します．
+ただし，FEMでは\(c_i\)への依存性が線形であるのに対し，\(\theta\)への依存性は<strong>非線形</strong>です．これが最大の違いです．
 </p>
 
 <table style="border-collapse:collapse; width:100%; margin-bottom:1em; font-size:0.95em;">
@@ -273,19 +272,19 @@ $$
     <tr style="background:#f0f0f0;">
       <th style="border:1px solid #ccc; padding:7px 10px;">コード</th>
       <th style="border:1px solid #ccc; padding:7px 10px;">数学的対象</th>
-      <th style="border:1px solid #ccc; padding:7px 10px;">FEM での対応物</th>
+      <th style="border:1px solid #ccc; padding:7px 10px;">FEMでの対応物</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>p = [W1, b1, W2, b2]</code></td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">パラメータ \(\theta \in \mathbb{R}^{3n+1}\)</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">係数ベクトル \(\mathbf{c} = (c_i)\)</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">パラメータ\(\theta \in \mathbb{R}^{3n+1}\)</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">係数ベクトル\(\mathbf{c} = (c_i)\)</td>
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>net_u(p, x)</code></td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">試験関数 \(u_\theta(x) \in C^\infty([0,1])\)</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">近似解 \(u_h = \sum_i c_i \varphi_i \in V_h\)</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">試験関数\(u_\theta(x) \in C^\infty([0,1])\)</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">近似解\(u_h = \sum_i c_i \varphi_i \in V_h\)</td>
     </tr>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>net_up(p, x)</code></td>
@@ -299,18 +298,18 @@ $$
     </tr>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>x_c</code>（残差点）</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">数値積分点 \(\{x_i\}_{i=1}^N \subset (0,1)\)</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">ガウス積分点 \(\hat{x}_q \in \hat{K}\)（参照要素）</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">数値積分点\(\{x_i\}_{i=1}^N \subset (0,1)\)</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">ガウス積分点\(\hat{x}_q \in \hat{K}\)（参照要素）</td>
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>x_q, w_q</code>（ガウス点）</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">ガウス–ルジャンドル点 \((\xi_q, \omega_q)\)</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">FEM の数値積分（全く同じ）</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">ガウス–ルジャンドル点\((\xi_q, \omega_q)\)</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">FEMの数値積分（全く同じ）</td>
     </tr>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>minimize(...)</code></td>
       <td style="border:1px solid #ccc; padding:7px 10px;">\(\hat\theta = \arg\min_\theta \mathcal{L}(\theta)\)</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">連立一次方程式 \(K\mathbf{c} = \mathbf{f}\) を解く</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">連立一次方程式\(K\mathbf{c} = \mathbf{f}\)を解く</td>
     </tr>
   </tbody>
 </table>
@@ -322,7 +321,7 @@ $$
 <div class="news">
 <article class="news-item">
 
-<h3>PINNs の損失：強形式残差の最小 2 乗近似</h3>
+<h3>PINNsの損失：強形式残差の最小2乗近似</h3>
 <p>
 $$
 \mathcal{L}_{\rm PINNs}(\theta)
@@ -332,17 +331,15 @@ $$
 $$
 </p>
 <p>
-「積分を点評価で近似した」という構造です．
-\(\mathcal{L}_{\rm PINNs}(\theta) \to 0\) は
-\(\|-u_\theta'' - f\|_{L^2}^2 \to 0\) の近似的な条件です．
+「積分を点評価で近似した」という構造です．\(\mathcal{L}_{\rm PINNs}(\theta) \to 0\)は\(\|-u_\theta'' - f\|_{L^2}^2 \to 0\)の近似的な条件です．
 </p>
 <p>
-しかし，<strong>損失 \(\approx 0\) は \(\|u - u_\theta\|_{L^2} \approx 0\) を直接意味しない</strong>点に注意が必要です．
+しかし，<strong>損失\(\approx 0\)は\(\|u - u_\theta\|_{L^2} \approx 0\)を直接意味しない</strong>点に注意が必要です．
 これは，離散的な評価点での残差がゼロでも，
-評価点間での挙動が制御されないためです（第3回の \(h_{\max}\) の問題がここに現れます）．
+評価点間での挙動が制御されないためです（第3回の\(h_{\max}\)の問題がここに現れます）．
 </p>
 
-<h3>Deep Ritz の損失：エネルギー汎関数の数値積分</h3>
+<h3>Deep Ritzの損失：エネルギー汎関数の数値積分</h3>
 <p>
 $$
 \mathcal{L}_{\rm DeepRitz}(\theta)
@@ -352,55 +349,52 @@ $$
 $$
 </p>
 <p>
-\(E(u_\theta)\) は Poisson 問題のエネルギー汎関数で，真の解 \(u\) において最小値を取ります：
+\(E(u_\theta)\)はPoisson問題のエネルギー汎関数で，真の解\(u\)において最小値を取ります：
 $$
 E(u) = \min_{v \in H^1_0} E(v) = -\frac{1}{2}\|u\|_{H^1_0}^2.
 $$
-したがって，\(\mathcal{L}_{\rm DeepRitz}(\hat\theta) \approx E(u)\) になれば
-\(u_{\hat\theta} \approx u\) が期待できます．
-これは<strong>最小化の目標が数学的に意味を持っている</strong>という点で PINNs より理論的に健全です．
+したがって，\(\mathcal{L}_{\rm DeepRitz}(\hat\theta) \approx E(u)\)になれば\(u_{\hat\theta} \approx u\)が期待できます．
+これは<strong>最小化の目標が数学的に意味を持っている</strong>という点でPINNsより理論的に健全です．
 </p>
 <p>
-また，<strong>被積分関数の滑らかさ</strong>が PINNs と異なります：
-PINNs の被積分関数は \((-u_\theta''-f)^2\)（2階微分を含む），
-Deep Ritz は \((u_\theta')^2 - fu_\theta\)（1階微分のみ）．
-滑らかな関数の積分の方が，離散点での近似精度が高くなります（Koksma–Hlawka 不等式の \(V(g)\) 項）．
+また，<strong>被積分関数の滑らかさ</strong>がPINNsと異なります：PINNsの被積分関数は\((-u_\theta''-f)^2\)（2階微分を含む），Deep Ritzは\((u_\theta')^2 - fu_\theta\)（1階微分のみ）．
+滑らかな関数の積分の方が，離散点での近似精度が高くなります（Koksma–Hlawka不等式の\(V(g)\)項）．
 </p>
 
-<h3>VPINN の損失：双線形形式の離散化</h3>
+<h3>VPINNの損失：双線形形式の離散化</h3>
 <p>
-弱形式の双線形形式 \(a(u,v) = \int_0^1 u'v'\,dx\) と
-線形形式 \(\ell(v) = \int_0^1 fv\,dx\) を使うと，
-弱形式は「任意の \(v\in H^1_0\) に対して \(a(u,v)=\ell(v)\)」です．
+弱形式の双線形形式\(a(u,v) = \int_0^1 u'v'\,dx\)と
+線形形式\(\ell(v) = \int_0^1 fv\,dx\)を使うと，
+弱形式は「任意の\(v\in H^1_0\)に対して\(a(u,v)=\ell(v)\)」です．
 </p>
 <p>
-VPINN の損失はこれをテスト関数 \(\phi_k\)（Legendre 多項式）でサンプリングし：
+VPINNの損失はこれをテスト関数\(\phi_k\)（Legendre多項式）でサンプリングし：
 $$
 \mathcal{L}_{\rm VPINN}(\theta)
 = \sum_{k=1}^K \bigl(a_N(u_\theta, \phi_k) - \ell_N(\phi_k)\bigr)^2,
 $$
-ここで \(a_N, \ell_N\) はガウス数値積分による近似です．
+ここで\(a_N, \ell_N\)はガウス数値積分による近似です．
 </p>
 <p>
-FEM の Galerkin 方程式 \(a(u_h, \phi_k) = \ell(\phi_k)\) と比べると，
+FEMのGalerkin方程式\(a(u_h, \phi_k) = \ell(\phi_k)\)と比べると，
 違いは2点のみです：
 </p>
 <ul>
-  <li>試験関数空間：FEM は有限次元の多項式空間，VPINN はニューラルネットワーク（非線形空間）</li>
-  <li>最適化手法：FEM は連立一次方程式，VPINN は非線形最小化</li>
+  <li>試験関数空間：FEMは有限次元の多項式空間，VPINNはニューラルネットワーク（非線形空間）</li>
+  <li>最適化手法：FEMは連立一次方程式，VPINNは非線形最小化</li>
 </ul>
 <p>
-テスト関数 \(\phi_k\) と積分点（ガウス点）は<strong>FEM と全く同じものが使えます</strong>．
+テスト関数\(\phi_k\)と積分点（ガウス点）は<strong>FEMと全く同じものが使えます</strong>．
 </p>
 </article>
 </div>
 
 <!-- ─── 3. 誤差の分解 ─── -->
-<h2>誤差の分解：3 つの誤差源</h2>
+<h2>誤差の分解：3つの誤差源</h2>
 <div class="news">
 <article class="news-item">
 <p>
-真の解 \(u\) と計算された近似解 \(u_{\hat\theta}\) の誤差を分解します：
+真の解\(u\)と計算された近似解\(u_{\hat\theta}\)の誤差を分解します：
 </p>
 <p>
 $$
@@ -414,90 +408,85 @@ $$
 $$
 </p>
 
-<h3>① 近似誤差：ネットワークで \(u\) をどこまで近似できるか</h3>
+<h3>① 近似誤差：ネットワークで\(u\)をどこまで近似できるか</h3>
 <p>
-FEM では Céa の補題が：
+FEMではCéaの補題が：
 $$
 \|u - u_h\|_{H^1} \leq C \inf_{v_h \in V_h} \|u - v_h\|_{H^1}
 $$
-を与え，さらに補間誤差評価が右辺を \(Ch|u|_{H^2}\) と評価します．
+を与え，さらに補間誤差評価が右辺を\(Ch|u|_{H^2}\)と評価します．
 </p>
 <p>
-ニューラルネットワークの場合，Barron (1993) の定理が：
-任意の \(f \in H^1\) に対して，\(n\) 個のニューロンを持つ 1 隠れ層ネットワークが
-\(\|f - u_\theta\|_{L^2} \leq C / \sqrt{n}\)
-で近似できることを示します．
-ただしこの評価は FEM の \(O(h^2)\) より遅く，次元の呪いの影響も異なります．
+ニューラルネットワークの場合，Barron (1993)の定理が：
+任意の\(f \in H^1\)に対して，\(n\)個のニューロンを持つ1隠れ層ネットワークが\(\|f - u_\theta\|_{L^2} \leq C / \sqrt{n}\)で近似できることを示します．
+ただしこの評価はFEMの\(O(h^2)\)より遅く，次元の呪いの影響も異なります．
 </p>
 
-<h3>② 最適化誤差：L-BFGS-B は最小値に到達するか</h3>
+<h3>② 最適化誤差：L-BFGS-Bは最小値に到達するか</h3>
 <p>
 これが現在最も理論的に難しい部分です．
-損失関数 \(\mathcal{L}(\theta)\) は \(\theta\) に関して<strong>非凸</strong>であるため，
-L-BFGS-B は局所最小値に収束する可能性があります．
+損失関数\(\mathcal{L}(\theta)\)は\(\theta\)に関して<strong>非凸</strong>であるため，L-BFGS-Bは局所最小値に収束する可能性があります．
 </p>
 <p>
-FEM では，剛性行列 \(K\) が対称正定値であれば連立方程式は一意解を持ちます．
+FEMでは，剛性行列\(K\)が対称正定値であれば連立方程式は一意解を持ちます．
 ニューラルネットワークではこれに対応する保証がなく，
 最適化誤差の定量的な評価は開問題です．
 </p>
 <p>
-実験的には，十分な隠れ層幅 \(n\) と適切な初期化で最適化が収束しやすくなることが観察されていますが，
+実験的には，十分な隠れ層幅\(n\)と適切な初期化で最適化が収束しやすくなることが観察されていますが，
 理論的保証はありません．
 </p>
 
 <h3>③ 幾何誤差：積分点の配置が積分近似精度を決める</h3>
 <p>
-これが第1〜4回で数値的に探索してきた部分です．
-Koksma–Hlawka 不等式：
+これが第1〜4回で数値的に探索してきた部分です．Koksma–Hlawka不等式：
 $$
 \left|\frac{1}{N}\sum_i g(x_i) - \int_0^1 g(x)dx\right| \leq D_N^* \cdot V(g)
 $$
-から，積分点の乖離度 \(D_N^*\) と被積分関数の全変動 \(V(g)\) の積で誤差が抑えられます．
+から，積分点の乖離度\(D_N^*\)と被積分関数の全変動\(V(g)\)の積で誤差が抑えられます．
 </p>
 <p>
 ここで：
 </p>
 <ul>
-  <li>\(D_N^* \leq h_{\max}\) より，最大ギャップが誤差の上界を与える（第3回の実験結果）</li>
-  <li>\(V(g)\) は被積分関数の滑らかさによる：PINNs の \((-u''-f)^2\) より
-      Deep Ritz の \((u')^2/2-fu\) の方が一般に滑らかで \(V(g)\) が小さい</li>
-  <li>VPINN でガウス点を使えば，\(n_q\) 点で次数 \(2n_q-1\) の多項式が厳密に積分され，
+  <li>\(D_N^* \leq h_{\max}\)より，最大ギャップが誤差の上界を与える（第3回の実験結果）</li>
+  <li>\(V(g)\)は被積分関数の滑らかさによる：PINNsの\((-u''-f)^2\)よりDeep Ritzの\((u')^2/2-fu\)の方が一般に滑らかで\(V(g)\)が小さい</li>
+  <li>VPINNでガウス点を使えば，\(n_q\)点で次数\(2n_q-1\)の多項式が厳密に積分され，
       積分誤差は指数的に小さくなる（③がほぼゼロ）</li>
 </ul>
 <p>
-3 つの誤差のうち，<strong>③だけが幾何的量（点の配置）によって完全にコントロール可能</strong>です．
+3つの誤差のうち，<strong>③だけが幾何的量（点の配置）によって完全にコントロール可能</strong>です．
 これが，幾何条件の研究が意味を持つ理由です．
 </p>
 </article>
 </div>
 
 <!-- ─── 4. FEM との本質的な違い ─── -->
-<h2>FEM とのの本質的な違い：線形性 vs 非線形性</h2>
+<h2>FEMとのの本質的な違い：線形性vs非線形性</h2>
 <div class="news">
 <article class="news-item">
 <p>
-FEM と NN ベース手法の最大の違いを1行で言うと：
+FEMとNNベース手法の最大の違いを1行で言うと：
 </p>
 <p style="text-align:center; font-weight:bold; font-size:1.05em; padding:10px; background:#f8f8f8; border-left:4px solid #666;">
-FEM は線形空間で最適化する．NN は非線形空間で最適化する．
+FEMは線形空間で最適化する．NNは非線形空間で最適化する．
 </p>
 <p>
-FEM の近似解 \(u_h = \sum_i c_i \varphi_i\) は係数 \(\mathbf{c}\) に<strong>線形</strong>に依存します．
+FEMの近似解\(u_h = \sum_i c_i \varphi_i\)は係数\(\mathbf{c}\)に<strong>線形</strong>に依存します．
 そのため：
 </p>
 <ul>
-  <li>剛性行列 \(K_{ij} = a(\varphi_i, \varphi_j)\) が一度計算できれば連立一次方程式 \(K\mathbf{c}=\mathbf{f}\) を解くだけ</li>
+  <li>剛性行列\(K_{ij} = a(\varphi_i, \varphi_j)\)が一度計算できれば連立一次方程式\(K\mathbf{c}=\mathbf{f}\)を解くだけ</li>
   <li>最適化誤差はゼロ（一意解が存在）</li>
-  <li>Céa の補題が使える</li>
+  <li>Céaの補題が使える</li>
 </ul>
 <p>
-NN の近似解 \(u_\theta\) はパラメータ \(\theta\) に<strong>非線形</strong>に依存します：
+NNの近似解\(u_\theta\)はパラメータ\(\theta\)に<strong>非線形</strong>に依存します：
 </p>
 <ul>
-  <li>損失関数 \(\mathcal{L}(\theta)\) が非凸 → 局所最小への収束可能性</li>
-  <li>Céa の補題の類似が（まだ）証明されていない</li>
-  <li>しかし，①近似誤差については NN 近似論が整備されつつある</li>
+  <li>損失関数\(\mathcal{L}(\theta)\)が非凸 → 局所最小への収束可能性</li>
+  <li>Céaの補題の類似が（まだ）証明されていない</li>
+  <li>しかし，①近似誤差についてはNN近似論が整備されつつある</li>
 </ul>
 <p>
 この違いから，<strong>今研究が最も必要な部分が②最適化誤差</strong>であることが分かります．
@@ -521,53 +510,53 @@ NN の近似解 \(u_\theta\) はパラメータ \(\theta\) に<strong>非線形<
   <tbody>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>net_u(p, x)</code></td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">試験関数 \(u_\theta \in C^\infty \subset H^1_0\)</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">試験関数\(u_\theta \in C^\infty \subset H^1_0\)</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">普遍近似定理（Cybenko 1989）</td>
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>net_up(p, x)</code></td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">\(u_\theta' \in L^2(0,1)\)，\(H^1\) の元の導関数</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">Sobolev 空間 \(H^1\) の理論</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">\(u_\theta' \in L^2(0,1)\)，\(H^1\)の元の導関数</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">Sobolev空間\(H^1\)の理論</td>
     </tr>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>net_upp(p, x)</code></td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">\(u_\theta'' \in L^2(0,1)\)，\(H^2\) 正則性を必要とする</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">\(u_\theta'' \in L^2(0,1)\)，\(H^2\)正則性を必要とする</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">楕円型方程式の正則性理論</td>
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>loss_pinns</code></td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">\(\|{-u_\theta''-f}\|_{L^2}^2\) の離散近似</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">Koksma–Hlawka 不等式，\(D_N^*\)</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">\(\|{-u_\theta''-f}\|_{L^2}^2\)の離散近似</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">Koksma–Hlawka不等式，\(D_N^*\)</td>
     </tr>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>loss_deepritz</code></td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">エネルギー汎関数 \(E(u_\theta)\) の数値積分</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">変分原理，Lax–Milgram の定理</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">エネルギー汎関数\(E(u_\theta)\)の数値積分</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">変分原理，Lax–Milgramの定理</td>
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>loss_vpinn</code></td>
       <td style="border:1px solid #ccc; padding:7px 10px;">\(\sum_k (a_N(u_\theta,\phi_k)-\ell_N(\phi_k))^2\)</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">Galerkin 法，双線形形式，ガウス積分</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">Galerkin法，双線形形式，ガウス積分</td>
     </tr>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>gauss_points(n_q)</code></td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">次数 \(2n_q-1\) の多項式を厳密積分する点集合</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">Gauss–Legendre 求積法</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">次数\(2n_q-1\)の多項式を厳密積分する点集合</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">Gauss–Legendre求積法</td>
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>minimize(..., "L-BFGS-B")</code></td>
       <td style="border:1px solid #ccc; padding:7px 10px;">\(\hat\theta \approx \arg\min_\theta \mathcal{L}(\theta)\)</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">非線形最適化，準 Newton 法（開問題あり）</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">非線形最適化，準Newton法（開問題あり）</td>
     </tr>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>h_max</code></td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">\(h_{\max} = \max_i \Delta_i\)，乖離度 \(D_N^*\) の上界</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">Koksma–Hlawka，FEM の最大要素径</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">\(h_{\max} = \max_i \Delta_i\)，乖離度\(D_N^*\)の上界</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">Koksma–Hlawka，FEMの最大要素径</td>
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;"><code>eval_L2(p)</code></td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">\(\|u - u_\theta\|_{L^2}\) の離散近似</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">\(L^2\) ノルム，Monte Carlo 誤差評価</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">\(\|u - u_\theta\|_{L^2}\)の離散近似</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">\(L^2\)ノルム，Monte Carlo誤差評価</td>
     </tr>
   </tbody>
 </table>
@@ -582,21 +571,19 @@ NN の近似解 \(u_\theta\) はパラメータ \(\theta\) に<strong>非線形<
 コードの各部分と数学の対応を整理すると，誤差解析の構造が見えます：
 </p>
 <ul>
-  <li><strong>③幾何誤差</strong>は Koksma–Hlawka とガウス積分の理論で評価できる．
-      \(h_{\max}\)（最大ギャップ）が鍵となる量（第1〜3回で数値的に確認）．</li>
-  <li><strong>①近似誤差</strong>は NN 近似論（Barron の定理など）で評価できる．
-      FEM の補間誤差評価とは異なる枠組みが必要．</li>
+  <li><strong>③幾何誤差</strong>はKoksma–Hlawkaとガウス積分の理論で評価できる．\(h_{\max}\)（最大ギャップ）が鍵となる量（第1〜3回で数値的に確認）．</li>
+  <li><strong>①近似誤差</strong>はNN近似論（Barronの定理など）で評価できる．FEMの補間誤差評価とは異なる枠組みが必要．</li>
   <li><strong>②最適化誤差</strong>は現在開問題．非凸損失の大域的最小化への収束保証がない．</li>
 </ul>
 <p>
-FEM 研究から直接持ち込める道具は<strong>③幾何誤差</strong>の部分です．
-次回（第6回）では，FEM のフラットネスパラメーターが
+FEM研究から直接持ち込める道具は<strong>③幾何誤差</strong>の部分です．
+次回（第6回）では，FEMのフラットネスパラメーターが
 この③の分析においてどう登場するかを見ていきます．
 </p>
 <p style="margin-top:2em;">
-← <a href="./pinns-04.html">第4回：PINNs / Deep Ritz / VPINN / WAN を並べて比べる</a><br>
+← <a href="./pinns-04.html">第4回：PINNs / Deep Ritz / VPINN / WANを並べて比べる</a><br>
 → <a href="./pinns-06.html">第6回：私の研究との接続（準備中）</a><br>
-→ <a href="../../blog/">Blog トップへ戻る</a>
+→ <a href="../../blog/">Blogトップへ戻る</a>
 </p>
 </article>
 </div>

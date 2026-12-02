@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,Deep Ritz,neural network,PINNs,energy minimization,Ritz method,quadrature,point placement,collocation,sampling,PyTorch"/>
-<meta name="description" content="Season 3 第1回（通算第25回）として，Poisson問題のRitz energy minimisationを有限要素空間からneural trial manifoldへ置き換え，Deep Ritz法をPyTorchで実装します．連続energyとsampled energyの違い，quadrature pointsの役割，approximation・optimisation・sampling errorを数学的に監査します．"/>
+<meta name="description" content="Season 3第1回（通算第25回）として，Poisson問題のRitz energy minimisationを有限要素空間からneural trial manifoldへ置き換え，Deep Ritz法をPyTorchで実装します．連続energyとsampled energyの違い，quadrature pointsの役割，approximation・optimisation・sampling errorを数学的に監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,21 +77,18 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第1回（通算第25回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第1回（通算第25回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第25回：Deep Ritz法を作る — FEMのenergy minimisationからneural trial spaceへ</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第1回（通算第25回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第1回（通算第25回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――Season 3では「mesh-free」をそのまま信じない</h2>
 <div class="news"><article class="news-item">
 <p>
-Season 1・2では，有限要素法を
-mesh geometry，DoF，trace，Piola transform，stability，consistency，certification
-から組み立てました．
-Season 3では，その視点をDeep Ritz，PINNs，operator learningへ移します．
+Season 1・2では，有限要素法をmesh geometry，DoF，trace，Piola transform，stability，consistency，certificationから組み立てました．Season 3では，その視点をDeep Ritz，PINNs，operator learningへ移します．
 </p>
 <p>
 出発点となる問いは
@@ -106,8 +103,7 @@ Season 3では，その視点をDeep Ritz，PINNs，operator learningへ移し�
 です．
 </p>
 <p>
-結論を先に言えば，消えません．
-elementの代わりに
+結論を先に言えば，消えません．elementの代わりに
 </p>
 \[
 \boxed{
@@ -174,7 +170,7 @@ f(x)v(x)\,dx
 <h2>2．weak solutionはenergy minimiserである</h2>
 <div class="news"><article class="news-item">
 <p>
-\(u\in V\) がPoisson problemのweak solutionなら
+\(u\in V\)がPoisson problemのweak solutionなら
 </p>
 \[
 \int_0^1
@@ -199,15 +195,14 @@ E(v).
 \tag{6}
 \]
 <p>
-これがRitz principleです．
-Deep Ritzは，このvariational principleをneural networkへ移した方法です．
+これがRitz principleです．Deep Ritzは，このvariational principleをneural networkへ移した方法です．
 </p>
 </article></div>
 
 <h2>3．linear Poissonではenergy gapがerrorそのものになる</h2>
 <div class="news"><article class="news-item">
 <p>
-任意の \(v\in V\) に対して
+任意の\(v\in V\)に対して
 </p>
 \[
 \boxed{
@@ -235,8 +230,7 @@ E(v)-E(u)
 <p>
 これはDeep Ritzを監査するうえで非常に強いidentityです．
 ただし後で見るように，
-実際にoptimizerが最小化するのはcontinuous energy \(E\) ではなく
-sampled energy \(E_N\) です．
+実際にoptimizerが最小化するのはcontinuous energy \(E\)ではなくsampled energy \(E_N\)です．
 </p>
 </article></div>
 
@@ -269,18 +263,16 @@ E(v_h).
 \tag{10}
 \]
 <p>
-この最小化はlinear system
-\[
+この最小化はlinear system\[
 K\boldsymbol u=\boldsymbol f
-\]
-へ落ちます．
+\]へ落ちます．
 </p>
 </article></div>
 
 <h2>5．Deep Ritzではlinear spaceをneural trial manifoldに置き換える</h2>
 <div class="news"><article class="news-item">
 <p>
-neural network \(N_\theta(x)\) を使って
+neural network \(N_\theta(x)\)を使って
 </p>
 \[
 \boxed{
@@ -349,27 +341,26 @@ x(1-x)N_\theta(x)
 と置きます．
 </p>
 <p>
-すると任意のparameter \(\theta\) に対し
+すると任意のparameter \(\theta\)に対し
 </p>
 \[
 u_\theta(0)=u_\theta(1)=0.
 \tag{15}
 \]
 <p>
-これによりboundary penalty weightという別の要因を排除し，
-energy discretisationとpoint placementに集中できます．
+これによりboundary penalty weightという別の要因を排除し，energy discretisationとpoint placementに集中できます．
 </p>
 </article></div>
 
 <h2>7．ここでFEMとの大きな違いが一つ現れる</h2>
 <div class="news"><article class="news-item">
 <p>
-\(V_h\) はlinear spaceなので
+\(V_h\)はlinear spaceなので
 \[
 u_h+tv_h\in V_h
 \]
 が成り立ちます．
-一方，neural trial family \(\mathcal V_\Theta\) は一般にlinear spaceではありません．
+一方，neural trial family \(\mathcal V_\Theta\)は一般にlinear spaceではありません．
 </p>
 <p>
 従ってstandard Galerkin orthogonality
@@ -384,26 +375,18 @@ a(u-u_h,v_h)=0
 をそのままneural trial manifoldへ移してはいけません．
 </p>
 <p>
-Deep Ritzの基本構造は
-<b>Galerkin orthogonalityではなくenergy minimisation</b>
-です．
+Deep Ritzの基本構造は<b>Galerkin orthogonalityではなくenergy minimisation</b>です．
 </p>
 </article></div>
 
 <h2>8．実際にはcontinuous energyを計算できない</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (4) はintegralを含みます．
-network trainingでは
-quadrature points
-\[
+式(4)はintegralを含みます．network trainingではquadrature points\[
 x_1,\ldots,x_N
-\]
-とweights
-\[
+\]とweights\[
 w_1,\ldots,w_N
-\]
-を用いて
+\]を用いて
 </p>
 \[
 \boxed{
@@ -428,8 +411,7 @@ f(x_i)u_\theta(x_i)
 <h2>9．Deep Ritzの点配置はquadrature geometryである</h2>
 <div class="news"><article class="news-item">
 <p>
-したがってDeep Ritzにおけるtraining pointsは，
-PINNsのcollocation pointsとは役割が少し違います．
+したがってDeep Ritzにおけるtraining pointsは，PINNsのcollocation pointsとは役割が少し違います．
 </p>
 \[
 \boxed{
@@ -443,9 +425,8 @@ PINNsのcollocation pointsとは役割が少し違います．
 です．
 </p>
 <p>
-point setが悪ければ，
-optimizerは \(E\) ではなく
-歪んだ \(E_N\) を忠実に最小化します．
+point setが悪ければ，optimizerは\(E\)ではなく
+歪んだ\(E_N\)を忠実に最小化します．
 </p>
 </article></div>
 
@@ -495,8 +476,7 @@ E(u_\theta)-E_N(u_\theta)
 <h2>11．Deep Ritz errorには少なくとも三つの層がある</h2>
 <div class="news"><article class="news-item">
 <p>
-理想化すると，
-Deep Ritzの誤差要因は
+理想化すると，Deep Ritzの誤差要因は
 </p>
 \[
 \boxed{
@@ -537,8 +517,7 @@ FEMでもnumerical quadratureを使えばvariational crimeが起きます．
 ことです．
 </p>
 <p>
-違いは，Deep Ritzではintegrand自体がtraining中に
-\(\theta\) とともに変化することです．
+違いは，Deep Ritzではintegrand自体がtraining中に\(\theta\)とともに変化することです．
 つまり固定されたpolynomialだけを積分しているわけではありません．
 </p>
 </article></div>
@@ -604,7 +583,7 @@ E(u^\ast)
 \]
 <p>
 を使い，
-最後に式 (14) のboundary factorを掛けます．
+最後に式(14)のboundary factorを掛けます．
 </p>
 <pre style="overflow-x:auto; padding:12px; border:1px solid #aaa; background:#f7f7f7; color:#111;"><code style="color:#111;">class Net(torch.nn.Module):
     def __init__(self, width=32, depth=3):
@@ -701,8 +680,7 @@ wq = torch.tensor(wq[:, None])
     return torch.sum(wq * density)
 </code></pre>
 <p>
-PINNsと違って二階微分 \(u_\theta''\) は使っていません．
-Poisson energyではfirst derivativeだけです．
+PINNsと違って二階微分\(u_\theta''\)は使っていません．Poisson energyではfirst derivativeだけです．
 </p>
 </article></div>
 
@@ -789,7 +767,7 @@ E(u_\theta)-E(u^\ast)
 \tag{28}
 \]
 <p>
-式 (8) から予測されるenergy errorは
+式(8)から予測されるenergy errorは
 </p>
 \[
 \boxed{
@@ -854,8 +832,7 @@ Deep Ritz trainingではnetwork optimisationという複雑な処理をしてい
 <div class="news"><article class="news-item">
 <p>
 64-point Gauss–Legendreを使った理由は，
-まずsampling errorを十分小さくして
-network representationとoptimisationを観察するためです．
+まずsampling errorを十分小さくしてnetwork representationとoptimisationを観察するためです．
 </p>
 <p>
 しかし実際のDeep Ritzでは
@@ -874,7 +851,7 @@ network representationとoptimisationを観察するためです．
 <h2>23．同じ点数なら同じ情報量とは限らない</h2>
 <div class="news"><article class="news-item">
 <p>
-例えば \(N=32\) を固定しても
+例えば\(N=32\)を固定しても
 </p>
 \[
 \boxed{
@@ -892,9 +869,7 @@ network representationとoptimisationを観察するためです．
 ではsampled energyが違います．
 </p>
 <p>
-「network parameter数」だけをmodel complexityとして見るのではなく，
-<b>where the PDE is observed</b>
-も計算設計の一部です．
+「network parameter数」だけをmodel complexityとして見るのではなく，<b>where the PDE is observed</b>も計算設計の一部です．
 </p>
 </article></div>
 
@@ -919,11 +894,9 @@ E_N
 を作っていると見なせます．
 </p>
 <p>
-continuous energyはLebesgue measure
-\[
+continuous energyはLebesgue measure\[
 dx
-\]
-に対するintegralです．
+\]に対するintegralです．
 </p>
 <p>
 したがってpoint placement problemは
@@ -945,13 +918,11 @@ dx
 <h2>25．点が密なら十分，とは限らない</h2>
 <div class="news"><article class="news-item">
 <p>
-maximum gap
-\[
+maximum gap\[
 h_X
 =
 \max_i(x_{i+1}-x_i)
-\]
-が小さいことは重要なgeometry indicatorです．
+\]が小さいことは重要なgeometry indicatorです．
 しかしhigher dimensionでは
 </p>
 \[
@@ -1038,7 +1009,7 @@ Season 3ではこの三種類の「点」を区別します．
 (1) continuous PDEとenergy functionalがEuler–Lagrange equationで一致するか，<br/>
 (2) Dirichlet boundary conditionをhard constraintかpenaltyか明示しているか，<br/>
 (3) neural trial familyをlinear finite-element spaceと混同していないか，<br/>
-(4) continuous energy \(E\) とsampled energy \(E_N\) を区別しているか，<br/>
+(4) continuous energy \(E\)とsampled energy \(E_N\)を区別しているか，<br/>
 (5) quadrature pointsとweightsを全て記録しているか，<br/>
 (6) automatic differentiationで必要な微分次数が正しいか，<br/>
 (7) representation・optimisation・quadrature errorを区別しているか，<br/>
@@ -1108,14 +1079,13 @@ Season 3ではここを中心に，
 という対応を追います．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 第1回の原則</b><br/>
+<b>Season 3第1回の原則</b><br/>
 Deep Ritzではnetwork architectureだけでなく，
 <b>energyをどの点で観測したか</b>までmethodの一部である．
 </div>
 <p>
 次回はnetwork，optimizer，point数を固定して，
-<b>第26回：Deep Ritzでは点をどこに置くか — quadratureとsampling geometry</b>
-へ進みます．
+<b>第26回：Deep Ritzでは点をどこに置くか — quadratureとsampling geometry</b>へ進みます．
 </p>
 </article></div>
 
@@ -1133,7 +1103,7 @@ Deep Ritzではnetwork architectureだけでなく，
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 2 最終回：</b><a href="./chatgpt-fem-24.html">第24回：AI時代に有限要素法をどう設計・検証するか — 数学構造からmethodを選ぶ</a></p>
+<p><b>Season 2最終回：</b><a href="./chatgpt-fem-24.html">第24回：AI時代に有限要素法をどう設計・検証するか — 数学構造からmethodを選ぶ</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-26.html">第26回：Deep Ritzでは点をどこに置くか — quadratureとsampling geometry</a></p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

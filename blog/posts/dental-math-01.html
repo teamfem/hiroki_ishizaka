@@ -260,7 +260,7 @@
 虫歯の初期進行では，歯垢中で生成された酸がエナメル質へ拡散し，歯のミネラルと反応して脱灰を起こします．古くから，この過程を拡散律速の溶解現象として計算するモデルが提案されています（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4927235/" target="_blank" rel="noopener">Gregory et al., A Mathematical Model for Dental Caries</a>）．また，歯垢内の代謝・化学反応・物質移動とpHを統合したモデルも研究されています（<a href="https://pubmed.ncbi.nlm.nih.gov/22683367/" target="_blank" rel="noopener">Ilie et al., 2012</a>）．
 </p>
 <p>
-概念的には，酸濃度 \(c(x,t)\) とミネラル量 \(m(x,t)\) に対し，
+概念的には，酸濃度\(c(x,t)\)とミネラル量\(m(x,t)\)に対し，
 \[
   \partial_t c-\nabla\cdot\!\left(D(x,m)\nabla c\right)
   =R_c(c,m,\mathrm{pH}),
@@ -271,7 +271,7 @@
 のような反応拡散系を考えます．
 </p>
 <p>
-ここで重要なのが異方性です．エナメル質の微細構造には方向性があり，拡散係数 \(D\) を単なるスカラーではなくテンソルとして扱う必要が生じます．近年の虫歯進行モデルでは，微視的反応拡散から巨視的方程式を導き，異方性拡散とエナメル質の局所的な形状変化を含めた数値計算が検討されています（<a href="https://arxiv.org/abs/2501.07619" target="_blank" rel="noopener">Fábregas and Rubinstein, 2025, preprint</a>）．
+ここで重要なのが異方性です．エナメル質の微細構造には方向性があり，拡散係数\(D\)を単なるスカラーではなくテンソルとして扱う必要が生じます．近年の虫歯進行モデルでは，微視的反応拡散から巨視的方程式を導き，異方性拡散とエナメル質の局所的な形状変化を含めた数値計算が検討されています（<a href="https://arxiv.org/abs/2501.07619" target="_blank" rel="noopener">Fábregas and Rubinstein, 2025, preprint</a>）．
 </p>
 <p>
 この問題は，異方性有限要素法と非常に相性がよい一方で，
@@ -290,7 +290,7 @@
 歯周病は，歯を支える歯肉，歯根膜，歯槽骨などに関わる疾患です．NIDCRは，歯周病が進行すると歯を支える骨にまで影響し，咀嚼時の痛み，歯の動揺，歯の喪失につながり得ると説明しています（<a href="https://www.nidcr.nih.gov/health-info/gum-disease" target="_blank" rel="noopener">NIDCR: Periodontal Disease</a>）．
 </p>
 <p>
-数理的には，炎症物質や細胞の反応拡散，歯槽骨量の変化，歯・歯根膜・骨の力学を連成させることが考えられます．例えば，炎症状態 \(q\)，骨密度 \(b\)，変位 \(u\) に対して，
+数理的には，炎症物質や細胞の反応拡散，歯槽骨量の変化，歯・歯根膜・骨の力学を連成させることが考えられます．例えば，炎症状態\(q\)，骨密度\(b\)，変位\(u\)に対して，
 \[
   \partial_t q-\nabla\cdot(D_q\nabla q)=F(q,b),
 \]
@@ -375,7 +375,7 @@
 虫歯・歯周病の進行は，現在のpHや現在の炎症量だけで決まるとは限りません．糖摂取の履歴，酸性環境が続いた時間，バイオフィルムの成熟，治療後の回復，炎症の蓄積などが将来の状態に影響します．
 </p>
 <p>
-未解像な細菌状態や免疫反応を消去したとき，粗視化変数 \(u(t)\) の方程式に
+未解像な細菌状態や免疫反応を消去したとき，粗視化変数\(u(t)\)の方程式に
 \[
   \partial_t u(t)+A(u(t))
   +\int_0^t K(t-s)B(u(s))\,ds=f(t)
@@ -459,10 +459,7 @@
 数学が直接歯を治療するわけではありません．しかし，疾患の進行機構を整理し，測定から推定できる情報の限界を示し，数値予測に含まれる誤差を明らかにすることはできます．その積み重ねが，歯科シミュレーションを「画像を作る計算」から「根拠と限界を説明できる計算」へ変えると考えています．
 </p>
 <p>
-関連ページ：
-<a href="../../fem/">Research Visions</a>（Vision 10, 13, 14, 17, 18），
-<a href="../../research/">Research</a>，
-<a href="../../publications/">Publications</a>
+関連ページ：<a href="../../fem/">Research Visions</a>（Vision 10, 13, 14, 17, 18），<a href="../../research/">Research</a>，<a href="../../publications/">Publications</a>
 </p>
 </article>
 </div>

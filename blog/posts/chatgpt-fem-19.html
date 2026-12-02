@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,discontinuous Galerkin,DG,SIPG,NIPG,IIPG,WOPSIP,HDG,Nitsche,jump,average,penalty,anisotropic mesh,Python"/>
-<meta name="description" content="Season 2 第7回（通算第19回）として，discontinuous Galerkin法のjump・average・penaltyを実装し，SIPG・NIPG・IIPG・LDG・BR2・WOPSIP・hybrid DGの違いを整理します．さらにsymmetric Nitsche法がclassical interior-penalty DGの特別な場合として得られることを数式で示します．"/>
+<meta name="description" content="Season 2第7回（通算第19回）として，discontinuous Galerkin法のjump・average・penaltyを実装し，SIPG・NIPG・IIPG・LDG・BR2・WOPSIP・hybrid DGの違いを整理します．さらにsymmetric Nitsche法がclassical interior-penalty DGの特別な場合として得られることを数式で示します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,19 +77,18 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 2 第7回（通算第19回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 2第7回（通算第19回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第19回：DG法では何が変わるか — jump・average・penalty</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 2 第7回（通算第19回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 2第7回（通算第19回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――DG法は一つの方法ではない</h2>
 <div class="news"><article class="news-item">
 <p>
-discontinuous Galerkin（DG）法では，
-elementごとのpolynomialを隣接elementと直接同一視しません．
+discontinuous Galerkin（DG）法では，elementごとのpolynomialを隣接elementと直接同一視しません．
 その代わり，element interfaceに
 </p>
 \[
@@ -106,8 +105,7 @@ elementごとのpolynomialを隣接elementと直接同一視しません．
 を置いて，element同士をweakly couplingします．
 </p>
 <p>
-ただし「DG法」という単一のbilinear formがあるわけではありません．
-SIPG，NIPG，IIPG，LDG，BR2，WOPSIP，hybrid DG / HDGなど，
+ただし「DG法」という単一のbilinear formがあるわけではありません．SIPG，NIPG，IIPG，LDG，BR2，WOPSIP，hybrid DG / HDGなど，
 <b>どのnumerical fluxを選び，どのjumpをどう制御するか</b>によって複数のfamilyがあります．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
@@ -120,13 +118,11 @@ SIPG，NIPG，IIPG，LDG，BR2，WOPSIP，hybrid DG / HDGなど，
 <h2>1．DG spaceでは同じvertexにも別々のunknownを持つ</h2>
 <div class="news"><article class="news-item">
 <p>
-Poisson equation
-\[
+Poisson equation\[
 -\Delta u=f
 \qquad\text{in }\Omega
 \tag{2}
-\]
-を考えます．
+\]を考えます．
 </p>
 <p>
 lowest-orderに近い例としてdiscontinuous \(P_1\) spaceを
@@ -165,18 +161,14 @@ continuous P1と違って，隣接triangleが同じvertexを共有していて�
 <h2>2．interior faceに向きを一つ固定する</h2>
 <div class="news"><article class="news-item">
 <p>
-interior face
-\[
+interior face\[
 F=T^+\cap T^-
-\]
-に対し，unit normal
-\[
+\]に対し，unit normal\[
 \boldsymbol n_F
-\]
-を \(T^+\) から \(T^-\) へ向けて一つ固定します．
+\]を\(T^+\)から\(T^-\)へ向けて一つ固定します．
 </p>
 <p>
-scalar function \(v\) のtraceを
+scalar function \(v\)のtraceを
 \[
 v^\pm
 =
@@ -185,8 +177,7 @@ v|_{T^\pm}
 と書きます．
 </p>
 <p>
-DGではface orientationを途中で変えないことが重要です．
-jumpの符号はorientationに依存しますが，
+DGではface orientationを途中で変えないことが重要です．jumpの符号はorientationに依存しますが，
 最終bilinear formは一貫した定義を使えばorientation-independentになります．
 </p>
 </article></div>
@@ -248,8 +239,7 @@ v^-\boldsymbol n^-
 <h2>4．elementwise integration by partsでface termが現れる</h2>
 <div class="news"><article class="news-item">
 <p>
-DG test functionはglobal \(H^1\) functionではないので，
-integration by partsはelementごとに行います．
+DG test functionはglobal \(H^1\) functionではないので，integration by partsはelementごとに行います．
 </p>
 \[
 \sum_{T\in\mathcal T_h}
@@ -263,8 +253,7 @@ integration by partsはelementごとに行います．
 \tag{7}
 \]
 <p>
-interior faceの両側をまとめると，
-exact solutionがcontinuousでnormal fluxもsingle-valuedなら，
+interior faceの両側をまとめると，exact solutionがcontinuousでnormal fluxもsingle-valuedなら，
 </p>
 \[
 \boxed{
@@ -282,19 +271,16 @@ exact solutionがcontinuousでnormal fluxもsingle-valuedなら，
 \tag{8}
 \]
 <p>
-つまりDGでは，continuous FEMで消えていたinterface termを
-numerical fluxとして設計し直す必要があります．
+つまりDGでは，continuous FEMで消えていたinterface termをnumerical fluxとして設計し直す必要があります．
 </p>
 </article></div>
 
 <h2>5．interior-penalty familyを一つの式で書く</h2>
 <div class="news"><article class="news-item">
 <p>
-parameter
-\[
+parameter\[
 \theta\in\{-1,0,1\}
-\]
-を使い，interior-penalty bilinear formを
+\]を使い，interior-penalty bilinear formを
 \[
 \begin{aligned}
 a_h^\theta(u_h,v_h)
@@ -354,8 +340,7 @@ boundary faceでは
 <tr><td style="border:1px solid #777; padding:7px;">IIPG</td><td style="border:1px solid #777; padding:7px;">\(0\)</td><td style="border:1px solid #777; padding:7px;">incomplete．adjoint-consistency termを省く</td></tr>
 </table>
 <p>
-三者の違いは「DGかどうか」ではなく，
-<b>face fluxの設計</b>です．
+三者の違いは「DGかどうか」ではなく，<b>face fluxの設計</b>です．
 </p>
 </article></div>
 
@@ -399,13 +384,11 @@ DG energy normの代表例は
 <h2>8．penaltyはjumpを抑えるがcontinuityを強制しない</h2>
 <div class="news"><article class="news-item">
 <p>
-penalty term
-\[
+penalty term\[
 \eta_F
 ([u_h],[v_h])_F
-\]
-はjumpを小さくしますが，
-有限の \(\eta_F\) では
+\]はjumpを小さくしますが，
+有限の\(\eta_F\)では
 \[
 [u_h]=0
 \]
@@ -415,8 +398,7 @@ penalty term
 従ってDG solutionは有限mesh上では本当にdiscontinuousです．
 </p>
 <p>
-一方，penaltyを極端に大きくするとconditioningが悪化します．
-SIPGでは
+一方，penaltyを極端に大きくするとconditioningが悪化します．SIPGでは
 \[
 \boxed{
 \text{coercivity}
@@ -443,18 +425,17 @@ shape-regular meshでは典型的に
 を使います．
 </p>
 <p>
-ここで \(\gamma\) はdimension，polynomial degree，mesh regularityに応じて
-coercivityを保証する大きさに取ります．
+ここで\(\gamma\)はdimension，polynomial degree，mesh regularityに応じてcoercivityを保証する大きさに取ります．
 </p>
 <p>
-「\(\gamma=10\) ならどんなmeshでも安全」というuniversally fixedな定数ではありません．
+「\(\gamma=10\)ならどんなmeshでも安全」というuniversally fixedな定数ではありません．
 </p>
 </article></div>
 
 <h2>10．anisotropic meshではnormal thicknessを見る</h2>
 <div class="news"><article class="news-item">
 <p>
-thin triangleではface length \(h_F\) とface-normal thicknessが全く異なる場合があります．
+thin triangleではface length \(h_F\)とface-normal thicknessが全く異なる場合があります．
 </p>
 <p>
 boundary faceまたはinterior faceの各側について
@@ -468,7 +449,7 @@ d\,|T|_d
 }
 \tag{14}
 \]
-をface \(F\) に対するnormal thicknessとします．
+をface \(F\)に対するnormal thicknessとします．
 </p>
 <p>
 anisotropic penaltyでは，例えば
@@ -491,15 +472,12 @@ anisotropic penaltyでは，例えば
 <h2>11．Nitsche法はSIPGの特別な場合</h2>
 <div class="news"><article class="news-item">
 <p>
-ここが第18回との重要な接続です．
-DG spaceの中のcontinuous subspace
-\[
+ここが第18回との重要な接続です．DG spaceの中のcontinuous subspace\[
 V_h^c
 =
 V_h^{DG}\cap H^1(\Omega)
 \tag{16}
-\]
-へSIPG formulationを制限します．
+\]へSIPG formulationを制限します．
 </p>
 <p>
 すると全てのinterior facesで
@@ -509,7 +487,7 @@ V_h^{DG}\cap H^1(\Omega)
 [v_h]=0
 \tag{17}
 \]
-なので，式 (9) のinterior-face termsは全部消えます．
+なので，式(9)のinterior-face termsは全部消えます．
 </p>
 <p>
 残るのはboundary face上の
@@ -549,12 +527,10 @@ V_h^{DG}\cap H^1(\Omega)
 <h2>12．nonhomogeneous Dirichlet dataまで含める</h2>
 <div class="news"><article class="news-item">
 <p>
-boundary condition
-\[
+boundary condition\[
 u=g
 \qquad\text{on }\partial\Omega
-\]
-をweakly課すと，SIPG / symmetric Nitscheのboundary right-hand sideは
+\]をweakly課すと，SIPG / symmetric Nitscheのboundary right-hand sideは
 \[
 \boxed{
 -
@@ -569,17 +545,14 @@ u=g
 \]
 </p>
 <p>
-interior jumpがあるかないかだけがDGとNitscheの違いであり，
-boundary calculusは同じinterior-penalty philosophyに属します．
+interior jumpがあるかないかだけがDGとNitscheの違いであり，boundary calculusは同じinterior-penalty philosophyに属します．
 </p>
 </article></div>
 
 <h2>13．DG assemblyではinterior faceが二要素を同時にcoupleする</h2>
 <div class="news"><article class="news-item">
 <p>
-continuous P1ではelement matrixを3×3でassembleしました．
-DG P1ではelement volume termも3×3ですが，
-interior face \(F=T^+\cap T^-\) は
+continuous P1ではelement matrixを3×3でassembleしました．DG P1ではelement volume termも3×3ですが，interior face \(F=T^+\cap T^-\)は
 </p>
 \[
 \boxed{
@@ -673,8 +646,7 @@ b_loc += weight * (
 )
 </code></pre>
 <p>
-第18回のsymmetric Nitsche codeと同じ形です．
-DGではこれにinterior-face loopが追加されると理解できます．
+第18回のsymmetric Nitsche codeと同じ形です．DGではこれにinterior-face loopが追加されると理解できます．
 </p>
 </article></div>
 
@@ -692,8 +664,7 @@ g=u|_{\partial\Omega}
 を使います．
 </p>
 <p>
-このexact solutionは各elementで \(P_1\) かつglobal continuousなので，
-exact quadratureならSIPGは
+このexact solutionは各elementで\(P_1\)かつglobal continuousなので，exact quadratureならSIPGは
 \[
 \boxed{
 u_h=u
@@ -710,8 +681,7 @@ u_h=u
 <tr><td style="border:1px solid #777; padding:7px;">16</td><td style="border:1px solid #777; padding:7px;">1.98e-13</td></tr>
 </table>
 <p>
-このtestはvolume termだけではなく，
-interior jump signsとNitsche-type boundary termsを同時に監査します．
+このtestはvolume termだけではなく，interior jump signsとNitsche-type boundary termsを同時に監査します．
 </p>
 </article></div>
 
@@ -786,8 +756,7 @@ DG solutionでは
 \|[u_h]\|_{L^2(F)}^2
 \tag{26}
 \]
-はenergy normの一部であるだけでなく，
-mesh refinementやdebuggingで
+はenergy normの一部であるだけでなく，mesh refinementやdebuggingで
 「どこでsolutionがつながっていないか」を可視化する量にもなります．
 </p>
 <p>
@@ -816,9 +785,7 @@ DGにはさらに別の設計思想があります．
 <h2>20．WOPSIPはSIPGと何が違うか</h2>
 <div class="news"><article class="news-item">
 <p>
-WOPSIP（weakly over-penalised symmetric interior penalty）では，
-SIPGのようなinterior consistency flux termsをbilinear formに直接入れず，
-face jumpの低次projectionを強く制御します．
+WOPSIP（weakly over-penalised symmetric interior penalty）では，SIPGのようなinterior consistency flux termsをbilinear formに直接入れず，face jumpの低次projectionを強く制御します．
 </p>
 <p>
 schematicallyには
@@ -839,13 +806,11 @@ a_h^{WOP}(v_h,w_h)
 \]
 </p>
 <p>
-この設計はCR methodに近く，
-standard SIPGのようにcoercivityのためのpenalty thresholdを細かく調整する必要がない，
+この設計はCR methodに近く，standard SIPGのようにcoercivityのためのpenalty thresholdを細かく調整する必要がない，
 という利点があります．
 </p>
 <p>
-一方，SIPGのGalerkin consistencyとは構造が異なるため，
-error analysisでは
+一方，SIPGのGalerkin consistencyとは構造が異なるため，error analysisでは
 \[
 \boxed{
 \text{approximation error}
@@ -864,8 +829,7 @@ standard SIPGのconsistency fluxをanisotropic trace inequalityで直接評価�
 強いaspect ratioのためにdirectional approximation structureを損なうことがあります．
 </p>
 <p>
-WOPSIPではCR-like projection structureを利用でき，
-consistency analysisをRT interpolationとの関係へ移すことができます．
+WOPSIPではCR-like projection structureを利用でき，consistency analysisをRT interpolationとの関係へ移すことができます．
 </p>
 <p>
 第15回で扱った
@@ -880,15 +844,12 @@ consistency analysisをRT interpolationとの関係へ移すことができま�
 <h2>22．hybridisationすると何が変わるか</h2>
 <div class="news"><article class="news-item">
 <p>
-hybrid DG / HDGではface上にsingle-valued unknown
-\[
+hybrid DG / HDGではface上にsingle-valued unknown\[
 \lambda_h
-\]
-を導入します．
+\]を導入します．
 </p>
 <p>
-element unknown \(u_h|_T\) は各element内で局所的に解き，
-global systemは主にskeleton unknown \(\lambda_h\) に対して組みます．
+element unknown \(u_h|_T\)は各element内で局所的に解き，global systemは主にskeleton unknown \(\lambda_h\)に対して組みます．
 </p>
 <p>
 概念的には
@@ -903,8 +864,7 @@ global systemは主にskeleton unknown \(\lambda_h\) に対して組みます．
 という構造です．
 </p>
 <p>
-HWOPSIPはWOPSIPにこのhybrid ideaを取り込んだ設計であり，
-anisotropic Poisson problemでも利用できます．
+HWOPSIPはWOPSIPにこのhybrid ideaを取り込んだ設計であり，anisotropic Poisson problemでも利用できます．
 </p>
 </article></div>
 
@@ -912,16 +872,12 @@ anisotropic Poisson problemでも利用できます．
 <div class="news"><article class="news-item">
 <p>
 hybridisationの目的は，
-単に新しいunknownを増やすことではありません．
-element unknownをlocalに閉じ込め，
-<b>global couplingをmesh skeleton上のunknownへ集約する</b>ことです．
+単に新しいunknownを増やすことではありません．element unknownをlocalに閉じ込め，<b>global couplingをmesh skeleton上のunknownへ集約する</b>ことです．
 </p>
 
 <h3>メリット1：static condensationでglobal systemをskeletonへ縮約できる</h3>
 <p>
-element unknownを \(\boldsymbol u_T\)，
-skeleton unknownを \(\boldsymbol\lambda\) とすると，
-local systemはschematicallyに
+element unknownを\(\boldsymbol u_T\)，skeleton unknownを\(\boldsymbol\lambda\)とすると，local systemはschematicallyに
 \[
 \begin{pmatrix}
 A_T & C_T^{\top}\\
@@ -940,8 +896,7 @@ C_T & D_T
 と書けます．
 </p>
 <p>
-\(A_T\) をelementごとにlocalにinvertすれば，
-\(\boldsymbol u_T\) を消去して
+\(A_T\)をelementごとにlocalにinvertすれば，\(\boldsymbol u_T\)を消去して
 \[
 \boxed{
 S_T
@@ -954,14 +909,13 @@ C_TA_T^{-1}C_T^{\top}
 というlocal Schur complementをskeletonへassembleできます．
 </p>
 <p>
-global solveでは主として \(\lambda_h\) だけを解き，
-最後に各elementで \(\boldsymbol u_T\) をrecoverします．
+global solveでは主として\(\lambda_h\)だけを解き，
+最後に各elementで\(\boldsymbol u_T\)をrecoverします．
 </p>
 
 <h3>メリット2：element local solveを並列化しやすい</h3>
 <p>
-\(A_T^{-1}\) を使うlocal eliminationとsolution recoveryは
-elementごとに独立です．
+\(A_T^{-1}\)を使うlocal eliminationとsolution recoveryはelementごとに独立です．
 したがって
 </p>
 \[
@@ -973,39 +927,29 @@ elementごとに独立です．
 \]
 <p>
 という構造を持ちます．
-高次要素では，full DG unknownをglobalに全部coupleするより
-skeleton systemへ縮約する利点が大きくなる場合があります．
+高次要素では，full DG unknownをglobalに全部coupleするよりskeleton systemへ縮約する利点が大きくなる場合があります．
 </p>
 
 <h3>メリット3：single-valued trace / fluxをglobal unknownとして持てる</h3>
 <p>
-face上の \(\lambda_h\) はsingle-valuedなので，
-element間のcommunicationをskeleton variableへ明示的に集約できます．
+face上の\(\lambda_h\)はsingle-valuedなので，element間のcommunicationをskeleton variableへ明示的に集約できます．
 </p>
 <p>
-この構造は
-domain decomposition，
-local conservation，
-flux reconstruction，
-interface coupling
-とも相性がよいです．
+この構造はdomain decomposition，local conservation，flux reconstruction，interface couplingとも相性がよいです．
 </p>
 
 <h3>メリット4：local post-processingを設計しやすい</h3>
 <p>
-一部のHDG familyでは，
-computed fluxやtraceを使ったelementwise post-processingによって
+一部のHDG familyでは，computed fluxやtraceを使ったelementwise post-processingによって
 より高次のsolution approximationを得られる場合があります．
 </p>
 <p>
-ただしこれは<b>hybridisationしただけで自動的に得られる性質ではありません</b>．
-superconvergenceにはscheme，polynomial degrees，regularityなど追加条件が必要です．
+ただしこれは<b>hybridisationしただけで自動的に得られる性質ではありません</b>．superconvergenceにはscheme，polynomial degrees，regularityなど追加条件が必要です．
 </p>
 
 <h3>デメリット1：実装は明らかに複雑になる</h3>
 <p>
-通常のDGではglobal matrixへ直接assembleすればよいところを，
-hybrid methodでは
+通常のDGではglobal matrixへ直接assembleすればよいところを，hybrid methodでは
 </p>
 \[
 \text{local matrix}
@@ -1022,15 +966,13 @@ hybrid methodでは
 という複数段階に分ける必要があります．
 </p>
 <p>
-local-to-global face numbering，orientation，
-trace polynomial space，
-boundary trace treatmentまで正しく管理しなければなりません．
+local-to-global face numbering，orientation，trace polynomial space，boundary trace treatmentまで正しく管理しなければなりません．
 </p>
 
 <h3>デメリット2：unknown数が必ず減るわけではない</h3>
 <p>
 hybridisationするとfull DGのelement unknownはglobal systemから消せます．
-しかし新しくface unknown \(\lambda_h\) を導入するため，
+しかし新しくface unknown \(\lambda_h\)を導入するため，
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>重要な注意</b><br/>
@@ -1038,21 +980,17 @@ hybridisationするとfull DGのelement unknownはglobal systemから消せま�
 とは言えない．
 </div>
 <p>
-standard DGと比べてglobal coupled dimensionが小さくなるかは，
-dimension，polynomial degree，mesh topology，trace degreeによって変わります．
+standard DGと比べてglobal coupled dimensionが小さくなるかは，dimension，polynomial degree，mesh topology，trace degreeによって変わります．
 特に低次法では，conforming FEMよりunknownが多くなることも普通です．
 </p>
 
 <h3>デメリット3：local eliminationにも計算・memory costがある</h3>
 <p>
-各elementで \(A_T\) のfactorisationやinverse actionが必要です．
-高次3次元ではlocal block自体が大きくなるため，
-static condensationが無料というわけではありません．
+各elementで\(A_T\)のfactorisationやinverse actionが必要です．
+高次3次元ではlocal block自体が大きくなるため，static condensationが無料というわけではありません．
 </p>
 <p>
-同じlocal matrix structureを再利用できる場合には有利ですが，
-variable coefficient，nonlinear problem，moving meshでは
-local factorisationを繰り返すcostも考える必要があります．
+同じlocal matrix structureを再利用できる場合には有利ですが，variable coefficient，nonlinear problem，moving meshではlocal factorisationを繰り返すcostも考える必要があります．
 </p>
 
 <h3>デメリット4：Schur complement用solver / preconditionerが必要になる</h3>
@@ -1062,8 +1000,7 @@ local factorisationを繰り返すcostも考える必要があります．
 </p>
 <p>
 methodによってはSPDになりますが，
-一般のHDG・mixed・convection-dominated problemでは
-nonsymmetric / indefinite structureもあり得ます．
+一般のHDG・mixed・convection-dominated problemではnonsymmetric / indefinite structureもあり得ます．
 したがって
 </p>
 \[
@@ -1083,13 +1020,11 @@ HDGでは
 \[
 \tau_F
 \]
-のようなstabilisation parameterや，
-element polynomial degreeとtrace polynomial degreeの組合せを選びます．
+のようなstabilisation parameterや，element polynomial degreeとtrace polynomial degreeの組合せを選びます．
 </p>
 <p>
 これらはaccuracy，stability，conditioning，local conservationに影響するため，
-「hybrid化すれば何でも安定」というわけではありません．
-anisotropic meshではface-normal geometryも引き続き監査が必要です．
+「hybrid化すれば何でも安定」というわけではありません．anisotropic meshではface-normal geometryも引き続き監査が必要です．
 </p>
 
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
@@ -1144,8 +1079,7 @@ standard DGの方が扱いやすいことがあります．<br/>
 <tr><td style="border:1px solid #777; padding:7px;">DG</td><td style="border:1px solid #777; padding:7px;">continuityを要求しない</td><td style="border:1px solid #777; padding:7px;">numerical flux / penalty</td></tr>
 </table>
 <p>
-WOPSIPがCR-likeと呼ばれる理由は，
-faceの低次momentを中心にcouplingする点にあります．
+WOPSIPがCR-likeと呼ばれる理由は，faceの低次momentを中心にcouplingする点にあります．
 </p>
 </article></div>
 
@@ -1196,7 +1130,7 @@ h_F
 (8) continuous subspaceへ制限するとinterior termsが消えNitsche methodになるか，<br/>
 (9) penalty scaleがmesh geometryとpolynomial degreeに適合しているか，<br/>
 (10) affine patch testを通るか，<br/>
-(11) \(L^2\) とbroken \(H^1\) errorが期待orderで収束するか，<br/>
+(11) \(L^2\)とbroken \(H^1\) errorが期待orderで収束するか，<br/>
 (12) anisotropic meshではnormal thicknessとtrace estimateを監査しているか，<br/>
 (13) WOPSIPをSIPGと同じbilinear formだと誤認していないか，<br/>
 (14) hybrid DGではskeleton unknownとelement unknownを区別しているか，<br/>
@@ -1233,14 +1167,10 @@ DG法で最も大きく変わるのは，
 です．
 </p>
 <p>
-さらにDGは一種類ではなく，
-SIPG，NIPG，IIPG，LDG，BR2，WOPSIP，hybrid DGなど，
-<b>fluxとstabilisationの設計そのものがmethodの違い</b>になります．
+さらにDGは一種類ではなく，SIPG，NIPG，IIPG，LDG，BR2，WOPSIP，hybrid DGなど，<b>fluxとstabilisationの設計そのものがmethodの違い</b>になります．
 </p>
 <p>
-そして第18回のNitsche法は，
-continuous interior spaceへSIPGを制限することで
-interior jump termsが消え，boundary termsだけが残るため，
+そして第18回のNitsche法は，continuous interior spaceへSIPGを制限することでinterior jump termsが消え，boundary termsだけが残るため，
 </p>
 \[
 \boxed{
@@ -1254,13 +1184,12 @@ interior jump termsが消え，boundary termsだけが残るため，
 と理解できます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 2 第7回の原則</b><br/>
+<b>Season 2第7回の原則</b><br/>
 DGでは
 <b>「element basis」より「faceで何を保存し，何をpenaliseするか」を先に決める</b>．
 </div>
 <p>
-次回はさらにcontinuity requirementを変え，
-<b>Morley要素で4階問題をどう離散化するか</b>へ進みます．
+次回はさらにcontinuity requirementを変え，<b>Morley要素で4階問題をどう離散化するか</b>へ進みます．
 </p>
 </article></div>
 
@@ -1280,7 +1209,7 @@ DGでは
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 2 前回：</b><a href="./chatgpt-fem-18.html">第18回：Nitsche法とは何か — Dirichlet境界条件を弱く課す</a></p>
+<p><b>Season 2前回：</b><a href="./chatgpt-fem-18.html">第18回：Nitsche法とは何か — Dirichlet境界条件を弱く課す</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-20.html">第20回：Morley要素を実装する — 4階問題と非適合有限要素法</a></p>
 <p><a href="../#chatgpt-fem-season2">Season 2一覧へ戻る</a></p>
 </div>

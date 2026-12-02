@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,Morley element,biharmonic,fourth-order elliptic,plate bending,nonconforming,Babuska paradox,Babuška paradox,regularity,anisotropic mesh,Python"/>
-<meta name="description" content="Season 2 第8回（通算第20回）として，Morley要素を用いて4階楕円問題を実装します．vertex valueとedge normal-derivative mean，broken Hessian，orientation，誤差のapproximation/consistency分解，解の滑らかさ，Babuška paradoxとの関係まで数学的に監査します．"/>
+<meta name="description" content="Season 2第8回（通算第20回）として，Morley要素を用いて4階楕円問題を実装します．vertex valueとedge normal-derivative mean，broken Hessian，orientation，誤差のapproximation/consistency分解，解の滑らかさ，Babuška paradoxとの関係まで数学的に監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,39 +77,35 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 2 第8回（通算第20回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 2第8回（通算第20回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第20回：Morley要素を実装する — 4階問題と非適合有限要素法</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 2 第8回（通算第20回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 2第8回（通算第20回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <div style="padding:10px 12px; margin:12px 0 18px; border:1px solid #999999; background:#fafafa;">
 <b>更新履歴</b>
 <ul style="margin:8px 0 0 1.4em; padding:0;">
 <li><time datetime="2026-08-30">2026年8月30日</time>：初版公開．</li>
-<li><time datetime="2026-08-31">2026年8月31日</time>：数学監査を実施．clamped biharmonic problem の正則性仮定，Morley local normal orientation，Strang型誤差評価，geometryを含むerror budgetの記述を修正．さらにRannacher (1979) を踏まえ，squareで \(H^4\) regularityがあってもMorley \(P_2\) のbroken \(H^2\)-rateは一次で飽和すること，quadratic elementと \(L^2\)–\(H^4\) dualityの注意，およびcurved simply supported plateでboundary conditionをpolygonのboundary verticesのみに課すRannacher型の境界緩和空間を追記．</li>
+<li><time datetime="2026-08-31">2026年8月31日</time>：数学監査を実施．clamped biharmonic problemの正則性仮定，Morley local normal orientation，Strang型誤差評価，geometryを含むerror budgetの記述を修正．さらにRannacher (1979)を踏まえ，squareで\(H^4\) regularityがあってもMorley \(P_2\)のbroken \(H^2\)-rateは一次で飽和すること，quadratic elementと\(L^2\)–\(H^4\) dualityの注意，およびcurved simply supported plateでboundary conditionをpolygonのboundary verticesのみに課すRannacher型の境界緩和空間を追記．</li>
 </ul>
 </div>
 
 <h2>はじめに――4階問題では「二階微分を近似する」</h2>
 <div class="news"><article class="news-item">
 <p>
-Poisson問題ではenergyにgradientが現れました．
-biharmonic型の4階問題では，今度はHessian
-\[
+Poisson問題ではenergyにgradientが現れました．biharmonic型の4階問題では，今度はHessian\[
 D^2u
-\]
-がenergyの中心になります．
+\]がenergyの中心になります．
 </p>
 <p>
 conforming Galerkin法をそのまま作ろうとすると，
 \[
 V_h\subset H^2(\Omega)
 \]
-が必要になり，piecewise polynomialの一階微分までelement間で整合させる
-\(C^1\)-type elementが必要になります．
+が必要になり，piecewise polynomialの一階微分までelement間で整合させる\(C^1\)-type elementが必要になります．
 </p>
 <p>
 Morley要素はこの難しさを避け，
@@ -130,7 +126,7 @@ Morley要素はこの難しさを避け，
 <h2>1．model problemはclamped biharmonic equation</h2>
 <div class="news"><article class="news-item">
 <p>
-まずpolygonal domain \(\Omega\subset\mathbb R^2\) 上で
+まずpolygonal domain \(\Omega\subset\mathbb R^2\)上で
 \[
 \Delta^2u=f
 \qquad\text{in }\Omega,
@@ -184,8 +180,7 @@ weak solutionが
 \[
 u\in H_0^2(\Omega)
 \]
-に存在することと，
-finite-element error estimateに必要な
+に存在することと，finite-element error estimateに必要な
 \[
 u\in H^3(\Omega)
 \quad\text{や}\quad
@@ -194,7 +189,7 @@ u\in H^4(\Omega)
 を持つことは別問題です．
 </p>
 <p>
-Morley \(P_2\) のbroken \(H^2\)-errorで一次収束
+Morley \(P_2\)のbroken \(H^2\)-errorで一次収束
 \[
 |u-u_h|_{2,h}=O(h)
 \]
@@ -208,8 +203,7 @@ u\in H^3(\Omega)
 程度のregularityが必要です．
 </p>
 <p>
-clamped biharmonic problemでは，polygonの最大内角を \(\omega_{\max}\) とすると，
-Blum–Rannacherのregularity theoryから，少なくとも
+clamped biharmonic problemでは，polygonの最大内角を\(\omega_{\max}\)とすると，Blum–Rannacherのregularity theoryから，少なくとも
 \[
 \omega_{\max}&lt;\pi,
 \qquad
@@ -220,8 +214,7 @@ f\in H^{-1}(\Omega)
 u\in H^3(\Omega)
 \]
 が得られます．
-従ってconvex polygonでは \(H^3\)-regularityが期待できますが，
-\(H^4\) はconvexityだけから自動的に従うわけではありません．
+従ってconvex polygonでは\(H^3\)-regularityが期待できますが，\(H^4\)はconvexityだけから自動的に従うわけではありません．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>4階問題の収束率を見る前に確認すること</b><br/>
@@ -239,8 +232,7 @@ u\in H^3(\Omega)
 
 <h3>2.1　角特異性の局所モデル――\(r^\lambda\Phi(\theta)\)</h3>
 <p>
-polygonのcorner近傍をopening angle \(\omega\) のwedge
-\[
+polygonのcorner近傍をopening angle \(\omega\)のwedge\[
 \mathcal S_\omega
 =
 \left\{
@@ -248,10 +240,7 @@ polygonのcorner近傍をopening angle \(\omega\) のwedge
 0&lt;r&lt;r_0,\ 
 0&lt;\theta&lt;\omega
 \right\}
-\]
-でmodel化します．
-Kondrat'ev–Grisvard–Dauge型のcorner theoryでは，
-elliptic boundary-value problemの解は局所的に
+\]でmodel化します．Kondrat'ev–Grisvard–Dauge型のcorner theoryでは，elliptic boundary-value problemの解は局所的に
 \[
 u
 =
@@ -263,16 +252,12 @@ r^{\lambda_j}
 +
 u_{\mathrm{reg}}
 \]
-というsingular modesとregular partに分解されます．
-\(\lambda_j\) はMellin transformにより得られる
-<b>operator pencilのspectral values</b>です．
+というsingular modesとregular partに分解されます．\(\lambda_j\)はMellin transformにより得られる<b>operator pencilのspectral values</b>です．
 </p>
 <p>
-二次元でgenuine singular mode
-\[
+二次元でgenuine singular mode\[
 u_s=r^\lambda\Phi(\theta)
-\]
-を考えると，
+\]を考えると，
 \[
 D^m u_s
 \sim
@@ -286,11 +271,9 @@ r\,dr
 &lt;
 \infty
 \]
-となる条件は
-\[
+となる条件は\[
 m&lt;1+\operatorname{Re}\lambda.
-\]
-fractional Sobolev scaleまで含めると，non-polynomial singular modeに対する基本thresholdは
+\]fractional Sobolev scaleまで含めると，non-polynomial singular modeに対する基本thresholdは
 \[
 \boxed{
 s
@@ -300,15 +283,14 @@ s
 \]
 </p>
 <p>
-ただしこれは<b>実際にsingular coefficientが非零であるmode</b>に対するthresholdです．
-\(\lambda\) が整数でも，そのmodeが単なるpolynomialならregularity barrierにはなりません．
+ただしこれは<b>実際にsingular coefficientが非零であるmode</b>に対するthresholdです．\(\lambda\)が整数でも，そのmodeが単なるpolynomialならregularity barrierにはなりません．
 またrepeated root / resonanceでは
 \[
 r^\lambda(\log r)^k
 \]
 が現れ，endpoint regularityはさらに慎重に扱う必要があります．
 したがって
-<b>「形式的に最小の \(\lambda\) を見つけて \(H^{1+\lambda-\varepsilon}\) と結論する」だけでは不十分</b>
+<b>「形式的に最小の\(\lambda\)を見つけて\(H^{1+\lambda-\varepsilon}\)と結論する」だけでは不十分</b>
 です．
 </p>
 
@@ -335,11 +317,9 @@ k=1,2,\ldots
 }
 \]
 となります．
-特にre-entrant corner
-\[
+特にre-entrant corner\[
 \omega&gt;\pi
-\]
-では
+\]では
 \[
 \lambda_1
 =
@@ -352,9 +332,7 @@ k=1,2,\ldots
 
 <h3>2.3　Morleyのrateは「余分に何階smoothか」で決まる</h3>
 <p>
-Morley methodではenergyがHessianなので，
-\(H^2\) より何階分regularityが上にあるかが直接rateへ入ります．
-standardなquasi-uniform settingで
+Morley methodではenergyがHessianなので，\(H^2\)より何階分regularityが上にあるかが直接rateへ入ります．standardなquasi-uniform settingで
 \[
 u\in H^{2+\alpha}(\Omega),
 \qquad
@@ -373,16 +351,14 @@ h^\alpha
 \[
 \alpha=1
 \]
-すなわち \(H^3\)-regularityがあると一次rateへ到達しますが，
-corner singularityによって
+すなわち\(H^3\)-regularityがあると一次rateへ到達しますが，corner singularityによって
 \[
 0&lt;\alpha&lt;1
 \]
-ならquasi-uniform mesh上ではその \(\alpha\) がrateの天井になります．
+ならquasi-uniform mesh上ではその\(\alpha\)がrateの天井になります．
 </p>
 <p>
-このときgraded meshや\(hp\)-FEMを使う理由は，
-<b>corner singularityにDoFを集中させて，global regularity不足を局所mesh designで補う</b>
+このときgraded meshや\(hp\)-FEMを使う理由は，<b>corner singularityにDoFを集中させて，global regularity不足を局所mesh designで補う</b>
 ことにあります．
 具体的なgrading exponentはoperator，boundary condition，polynomial degree，target normに依存するため，
 単一の公式を全問題へ流用してはいけません．
@@ -406,7 +382,7 @@ r^{\lambda-4}
 \right)
 \Phi.
 \]
-従ってgeneric \(\lambda\) では
+従ってgeneric \(\lambda\)では
 \[
 \Phi(\theta)
 =
@@ -420,39 +396,32 @@ D\cos((\lambda-2)\theta).
 \]
 </p>
 <p>
-しかしclamped，
-simply supported，
-free boundaryでは課す四本のboundary conditionsが異なり，
-<b>corner spectrumも異なります</b>．
+しかしclamped，simply supported，free boundaryでは課す四本のboundary conditionsが異なり，<b>corner spectrumも異なります</b>．
 さらに
 \[
 \lambda=0,\ 1,\ 2
 \]
-などでは上のgeneric basis自体がdegenerateするので，
-generalised solutionsやlogarithmic termsを含めて別扱いが必要です．
+などでは上のgeneric basis自体がdegenerateするので，generalised solutionsやlogarithmic termsを含めて別扱いが必要です．
 </p>
 <div style="padding:12px; margin:14px 0; border:2px solid #a66; background:#fffaf7;">
 <b>重要な数学的注意</b><br/>
 right-angle clamped problemについて，
-genericな4×4 determinantへ形式的に \(\lambda=2\) を代入し，
+genericな4×4 determinantへ形式的に\(\lambda=2\)を代入し，
 ただちに
-「\(\lambda_{\min}=2\)，従って \(H^{3-\varepsilon}\)」
+「\(\lambda_{\min}=2\)，従って\(H^{3-\varepsilon}\)」
 と結論してはいけません．
-\(\lambda=2\) はgeneric separated basisのdegenerate valueであり，
+\(\lambda=2\)はgeneric separated basisのdegenerate valueであり，
 proper operator pencil / generalised singular modesで判定する必要があります．
 </div>
 
-<h3>2.5　では，いつ \(H^4\) まで上がるのか</h3>
+<h3>2.5　では，いつ\(H^4\)まで上がるのか</h3>
 <p>
-ここはMorley error analysisを読むうえで非常に重要です．
-clamped biharmonic problem
-\[
+ここはMorley error analysisを読むうえで非常に重要です．clamped biharmonic problem\[
 \Delta^2u=f,
 \qquad
 u=\partial_nu=0
-\]
-に対し，smooth boundaryならstandard elliptic regularityにより，
-十分smoothなdomainと \(f\in L^2(\Omega)\) の下で
+\]に対し，smooth boundaryならstandard elliptic regularityにより，
+十分smoothなdomainと\(f\in L^2(\Omega)\)の下で
 \[
 \boxed{
 u\in H^4(\Omega),
@@ -465,9 +434,7 @@ C
 \]
 </p>
 <p>
-polygonではcorner spectrumがregularityを制限します．
-Blum–Rannacherのsharp regularity analysisから，
-bounded polygonの最大内角 \(\omega_{\max}\) が
+polygonではcorner spectrumがregularityを制限します．Blum–Rannacherのsharp regularity analysisから，bounded polygonの最大内角\(\omega_{\max}\)が
 \[
 \boxed{
 \omega_{\max}
@@ -526,8 +493,7 @@ u\in H^4(\Omega).
 }
 \]
 なので，
-任意の \(f\in L^2(\Omega)\) に対するclamped biharmonic problemについて
-\(H^4\)-regularityが保証される範囲に入ります．
+任意の\(f\in L^2(\Omega)\)に対するclamped biharmonic problemについて\(H^4\)-regularityが保証される範囲に入ります．
 </p>
 
 <h3>2.6　「convex」と「\(H^4\)」の間には一段ある</h3>
@@ -551,7 +517,7 @@ u\in H^4(\Omega).
 <p>
 第一行と第二行ではright-hand sideのregularityが異なります．
 特に第二行のangle thresholdは，
-<b>任意の \(f\in L^2(\Omega)\) に対して \(H^4\) をuniformに保証する十分条件</b>
+<b>任意の\(f\in L^2(\Omega)\)に対して\(H^4\)をuniformに保証する十分条件</b>
 として読むべきです．
 \[
 126.283696\ldots^\circ
@@ -561,9 +527,7 @@ u\in H^4(\Omega).
 180^\circ
 \]
 だからといって，
-個々のsolutionが必ず \(H^4\) から外れるという意味ではありません．
-singular coefficientが0になるspecial dataでは，
-solutionがangle-based generic guaranteeよりsmoothになることがあります．
+個々のsolutionが必ず\(H^4\)から外れるという意味ではありません．singular coefficientが0になるspecial dataでは，solutionがangle-based generic guaranteeよりsmoothになることがあります．
 </p>
 
 <h3>2.7　domain-wide regularity theoremとmanufactured solutionを区別する</h3>
@@ -579,7 +543,7 @@ x^2(1-x)^2y^2(1-y)^2
 f=\Delta^2u
 \]
 を作っています．
-この \(u\) はpolynomialなので非常にsmoothです．
+この\(u\)はpolynomialなので非常にsmoothです．
 </p>
 <p>
 これは
@@ -596,15 +560,12 @@ f=\Delta^2u
 }
 \]
 <p>
-を区別する必要があることを示しています．
-squareでは前者としても \(H^4\) が保証されますが，
-manufactured polynomialはさらにsmoothです．
+を区別する必要があることを示しています．squareでは前者としても\(H^4\)が保証されますが，manufactured polynomialはさらにsmoothです．
 </p>
 
-<h3>2.8　\(H^4\) があってもMorleyのenergy rateが二次になるわけではない</h3>
+<h3>2.8　\(H^4\)があってもMorleyのenergy rateが二次になるわけではない</h3>
 <p>
-ここはregularityとfinite-element approximation orderを混同しやすい点です．
-squareでは \(f\in L^2(\Omega)\) に対して
+ここはregularityとfinite-element approximation orderを混同しやすい点です．squareでは\(f\in L^2(\Omega)\)に対して
 \[
 u\in H^4(\Omega)
 \]
@@ -628,16 +589,14 @@ D^2v_h|_T\in P_0(T)^{2\times2}
 Ch\,|u|_{H^3(\Omega)}.
 }
 \]
-従って，たとえ \(u\in H^4(\Omega)\) であっても
-\[
+従って，たとえ\(u\in H^4(\Omega)\)であっても\[
 \boxed{
 u\in H^4(\Omega)
 \;\not\Longrightarrow\;
 |u-u_h|_{2,h}=O(h^2)
 \quad\text{for Morley }P_2.
 }
-\]
-smooth solutionに対する基本的なenergy rateは依然として
+\]smooth solutionに対する基本的なenergy rateは依然として
 \[
 |u-u_h|_{2,h}=O(h)
 \]
@@ -646,38 +605,32 @@ smooth solutionに対する基本的なenergy rateは依然として
 
 <p>
 一般に「solutionがどこまでsmoothか」と「そのsmoothnessをelementが何次まで利用できるか」は別です．
-概念的には，degree \(k\) の十分良いplate approximationで
+概念的には，degree \(k\)の十分良いplate approximationで
 \[
 |u-u_h|_{H^2}
 \lesssim
 h^{\min\{k-1,\,s-2\}}
 |u|_{H^s}
 \]
-というscaleを考えると，
-Morleyでは \(k=2\) なので
+というscaleを考えると，Morleyでは\(k=2\)なので
 \[
 \min\{k-1,s-2\}
 =
 \min\{1,s-2\}
 \le1.
 \]
-つまり \(H^4\) までsmoothでもenergy normでは一次より上へ行きません．
-\(H^4\) regularityをenergy convergenceの二次rateとして使いたければ，
-higher-order nonconforming method，\(C^0\) interior penalty methodの高次要素，
-あるいは \(C^1\)-conforming higher-order elementなど，
+つまり\(H^4\)までsmoothでもenergy normでは一次より上へ行きません．\(H^4\) regularityをenergy convergenceの二次rateとして使いたければ，higher-order nonconforming method，\(C^0\) interior penalty methodの高次要素，
+あるいは\(C^1\)-conforming higher-order elementなど，
 より高いapproximation powerを持つmethodが必要です．
 </p>
 
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
-<b>Rannacher (1979) をここでどう読むか</b>
+<b>Rannacher (1979)をここでどう読むか</b>
 <p>
 Rannacherの同年の詳しい論文
 “On nonconforming and mixed finite element methods for plate bending problems: The linear case”
 は，clamped fourth-order modelに対するquadratic Morley elementを詳しく解析しています．
-そこではconvex polygonに対する \(H^3\)-type regularityを用いたMorley解析が展開される一方，
-weaker normの解析について，
-quadratic finite elementsでは
-\(L^2\)–\(H^4\) dualityを単純な形では完全には利用できないことが明示されています．
+そこではconvex polygonに対する\(H^3\)-type regularityを用いたMorley解析が展開される一方，weaker normの解析について，quadratic finite elementsでは\(L^2\)–\(H^4\) dualityを単純な形では完全には利用できないことが明示されています．
 </p>
 <p>
 したがって
@@ -688,12 +641,10 @@ quadratic finite elementsでは
 \text{automatically higher energy rate}
 }
 \]
-であり，
-\(H^4\) はdual estimates，\(L^2\)-error，pointwise estimates，
-higher-order methodsなどで別の形で効いてくる，と理解するのが安全です．
+であり，\(H^4\)はdual estimates，\(L^2\)-error，pointwise estimates，higher-order methodsなどで別の形で効いてくる，と理解するのが安全です．
 </p>
 <p>
-なお，Zbl 0421.73072 の短報
+なお，Zbl 0421.73072の短報
 “Finite Element Approximation of Simply Supported Plates and the Babuška Paradox”
 はsimply supported plateのgeometry / boundary-limit問題を扱う文献です．
 今回のclamped Morleyのregularity・dualityの直接の参照には，
@@ -703,9 +654,9 @@ higher-order methodsなどで別の形で効いてくる，と理解するのが
 
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>regularity auditの要点</b><br/>
-Morley \(P_2\) のenergy-rate \(O(h)\) には \(H^3\) で足りることが多い．<br/>
-squareで \(H^4\) regularityがあっても，Morley \(P_2\) のbroken \(H^2\)-rateは一次で飽和する．<br/>
-一方で \(H^4\) はdual estimates，weaker norms，higher-order methods，post-processing，
+Morley \(P_2\)のenergy-rate \(O(h)\)には\(H^3\)で足りることが多い．<br/>
+squareで\(H^4\) regularityがあっても，Morley \(P_2\)のbroken \(H^2\)-rateは一次で飽和する．<br/>
+一方で\(H^4\)はdual estimates，weaker norms，higher-order methods，post-processing，
 consistencyの高次評価を考えるときに効いてくる．
 </div>
 </article></div>
@@ -725,11 +676,8 @@ O(h^2)
 <p>
 \(L^2\)-estimateにはdual fourth-order problemのregularityが入ります．
 ただし前節で述べたように，quadratic Morleyでは
-「dual solutionが \(H^4\) だから標準的なdualityだけでそのregularityを全部使える」
-とは限りません．
-Rannacher (1979) は，quadratic finite elementsでは
-\(L^2\)–\(H^4\) dualityを単純には完全利用できない点を明示し，
-Morleyのweaker-norm estimateにはより慎重な解析を用いています．
+「dual solutionが\(H^4\)だから標準的なdualityだけでそのregularityを全部使える」
+とは限りません．Rannacher (1979)は，quadratic finite elementsでは\(L^2\)–\(H^4\) dualityを単純には完全利用できない点を明示し，Morleyのweaker-norm estimateにはより慎重な解析を用いています．
 したがってcorner singularityを持つdomainで
 </p>
 \[
@@ -745,11 +693,9 @@ P_2\text{だから }L^2\text{ は必ず }O(h^2)
 <h2>4．Morley elementのlocal space</h2>
 <div class="news"><article class="news-item">
 <p>
-triangle
-\[
+triangle\[
 T=\operatorname{conv}\{p_0,p_1,p_2\}
-\]
-上で
+\]上で
 \[
 \boxed{
 P_T=P_2(T)
@@ -781,8 +727,7 @@ i=0,1,2.
 \]
 </p>
 <p>
-残りの三つは，頂点 \(p_i\) の反対edge \(E_i\) 上の
-normal derivative mean
+残りの三つは，頂点\(p_i\)の反対edge \(E_i\)上のnormal derivative mean
 \[
 \boxed{
 m_{3+i}(v)
@@ -798,14 +743,14 @@ i=0,1,2.
 \]
 </p>
 <p>
-ここで \(n_i\) はelement \(T\) から見たoutward unit normalです．
+ここで\(n_i\)はelement \(T\)から見たoutward unit normalです．
 </p>
 </article></div>
 
 <h2>6．normal derivativeはmidpoint valueと一致するのか</h2>
 <div class="news"><article class="news-item">
 <p>
-\(v_h\in P_2(T)\) なら
+\(v_h\in P_2(T)\)なら
 \[
 \nabla v_h\in P_1(T)^2.
 \]
@@ -830,26 +775,21 @@ i=0,1,2.
 が成立します．
 </p>
 <p>
-ただし実装・写像・高次元への拡張を考えると，
-<b>DoFはnormal-derivative meanとして定義しておく</b>方が構造が明確です．
+ただし実装・写像・高次元への拡張を考えると，<b>DoFはnormal-derivative meanとして定義しておく</b>方が構造が明確です．
 </p>
 </article></div>
 
 <h2>7．Babuška paradoxとの関係――同じ4階板問題だが境界条件は別</h2>
 <div class="news"><article class="news-item">
 <p>
-4階問題を扱うとき，別の記事で扱った
-<a href="./paradoxes-pitfalls-01.html">Babuška paradox</a>
-を無視できません．
+4階問題を扱うとき，別の記事で扱った<a href="./paradoxes-pitfalls-01.html">Babuška paradox</a>を無視できません．
 </p>
 <p>
-ただし，今回のclamped problem
-\[
+ただし，今回のclamped problem\[
 u=0,
 \qquad
 \partial_nu=0
-\]
-と，Babuška paradoxで問題になるsimply supported plateは
+\]と，Babuška paradoxで問題になるsimply supported plateは
 <b>同じboundary conditionではありません</b>．
 </p>
 <p>
@@ -857,9 +797,7 @@ simply supported plateではenergy spaceは概略
 \[
 H^2(\Omega)\cap H_0^1(\Omega)
 \]
-であり，smooth curved boundaryでは自然境界条件にboundary curvatureが現れます．
-polygonal domain approximationがそのboundary operatorを変えてしまうと，
-meshを細かくしても別のlimit problemへ収束し得ます．
+であり，smooth curved boundaryでは自然境界条件にboundary curvatureが現れます．polygonal domain approximationがそのboundary operatorを変えてしまうと，meshを細かくしても別のlimit problemへ収束し得ます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>MorleyとBabuška paradoxを結ぶ視点</b><br/>
@@ -877,22 +815,18 @@ meshを細かくしても別のlimit problemへ収束し得ます．
 </p>
 </div>
 <p>
-従って「Morley要素ならBabuška paradoxが自動的に消える」と考えてはいけません．
-nonconforming methodとdomain approximationの極限は別途監査する必要があります．
+従って「Morley要素ならBabuška paradoxが自動的に消える」と考えてはいけません．nonconforming methodとdomain approximationの極限は別途監査する必要があります．
 </p>
 
 <h3>7.1　物理的simple supportと簡略Navierを区別する</h3>
 <p>
-Kirchhoff–Love isotropic plateのsimple supportは，
-schematically
-\[
+Kirchhoff–Love isotropic plateのsimple supportは，schematically\[
 \boxed{
 u=0,
 \qquad
 M_{nn}=0
 }
-\]
-で与えられます．
+\]で与えられます．
 曲げモーメントはstraight Cartesian frameでは
 \[
 M_{nn}
@@ -916,20 +850,13 @@ u=0,
 \Delta u=0
 }
 \]
-はsimplified Navier conditionです．
-straight boundary segment上では，
-十分smoothで \(u=0\) がedge全体に成立するとき，
-tangential second derivativeとの関係により両者が対応する設定があります．
-しかしcurved boundaryでは，
-\(u|_{\partial\Omega}=0\) をtangential directionへ二回微分したとき
-boundary curvatureとnormal derivativeが結合します．
-そのためphysical moment conditionと
-\(\Delta u=0\) を一般のcurved boundaryで同一視してはいけません．
+はsimplified Navier conditionです．straight boundary segment上では，
+十分smoothで\(u=0\)がedge全体に成立するとき，tangential second derivativeとの関係により両者が対応する設定があります．
+しかしcurved boundaryでは，\(u|_{\partial\Omega}=0\)をtangential directionへ二回微分したときboundary curvatureとnormal derivativeが結合します．
+そのためphysical moment conditionと\(\Delta u=0\)を一般のcurved boundaryで同一視してはいけません．
 </p>
 <p>
-Babuška paradoxの核心もここにあります．
-polygonal approximationではgeometryだけでなく，
-<b>natural boundary operatorがどのようなlimitを持つか</b>
+Babuška paradoxの核心もここにあります．polygonal approximationではgeometryだけでなく，<b>natural boundary operatorがどのようなlimitを持つか</b>
 まで追わなければなりません．
 したがって
 「polygon化すると必ずclampedになる」
@@ -950,10 +877,7 @@ polygonal approximationではgeometryだけでなく，
 
 <h3>7.2　Rannacherの回避法――境界条件をpolygonの頂点だけに課す</h3>
 <p>
-ここでRannacher (1979) の
-<i>Finite Element Approximation of Simply Supported Plates and the Babuška Paradox</i>
-が重要になります．
-smooth curved domain \(\Omega\) を内接するpolygonal domain \(\Omega_h\) で近似するとき，
+ここでRannacher (1979)の<i>Finite Element Approximation of Simply Supported Plates and the Babuška Paradox</i>が重要になります．smooth curved domain \(\Omega\)を内接するpolygonal domain \(\Omega_h\)で近似するとき，
 単純に
 \[
 V_h\subset H^2(\Omega_h)\cap H_0^1(\Omega_h)
@@ -970,8 +894,7 @@ Rannacherの考え方は，
 <b>境界条件をpolygonal boundary全体に強く課さず，
 真の曲境界と一致するpolygonのcorner / boundary verticesにだけ課す</b>
 ことです．
-現代的には，連続レベルのrelaxed admissible spaceをschematically
-\[
+現代的には，連続レベルのrelaxed admissible spaceをschematically\[
 \boxed{
 \widetilde V_h
 =
@@ -982,8 +905,7 @@ v=0
 \partial\Omega_h\cap\partial\Omega
 \right\}
 }
-\]
-と書けます．
+\]と書けます．
 内接polygonでは
 \[
 \partial\Omega_h\cap\partial\Omega
@@ -1001,10 +923,8 @@ v_h(z)=0
 </p>
 <p>
 重要なのは，これは
-<b>境界条件を弱めて別の問題を解くためではなく，
-restriction / nodal interpolationとcompatibleなdiscrete admissible spaceを作り，
-元のcurved-domain problemへ正しく収束させるためのnonconformity</b>
-だという点です．
+<b>境界条件を弱めて別の問題を解くためではなく，restriction / nodal interpolationとcompatibleなdiscrete admissible spaceを作り，
+元のcurved-domain problemへ正しく収束させるためのnonconformity</b>だという点です．
 真の解
 \[
 u\in H^2(\Omega)\cap H_0^1(\Omega)
@@ -1014,7 +934,7 @@ u\in H^2(\Omega)\cap H_0^1(\Omega)
 u|_{\Omega_h}
 \]
 はpolygonal edge全体では一般にzeroではありません．
-しかしboundary vertex \(z\in\partial\Omega_h\cap\partial\Omega\) では
+しかしboundary vertex \(z\in\partial\Omega_h\cap\partial\Omega\)では
 \[
 u(z)=0.
 \]
@@ -1022,7 +942,7 @@ u(z)=0.
 真の解のrestrictionやそのinterpolantと整合します．
 </p>
 
-<h3>7.3　高次 \(H^2\)-conforming elementでもfull boundary conditionなら失敗し得る</h3>
+<h3>7.3　高次\(H^2\)-conforming elementでもfull boundary conditionなら失敗し得る</h3>
 <p>
 この点は「高次要素を使えばBabuška paradoxが消える」という誤解を防ぐために重要です．
 例えばArgyris elementでは
@@ -1034,7 +954,7 @@ v_h\in C^1(\Omega_h):
 v_h|_T\in P_5(T)
 \right\}
 \]
-という高次 \(H^2\)-conforming spaceを使えます．
+という高次\(H^2\)-conforming spaceを使えます．
 しかし
 \[
 V_{h,\mathrm{full}}^{\mathrm{Arg}}
@@ -1043,8 +963,7 @@ S_h^{5,1}
 \cap
 H_0^1(\Omega_h)
 \]
-としてpolygonal boundary全体に \(v_h=0\) を課すと，
-curved boundaryを持つ場合には正しいvariational limitへの収束が保証されません．
+としてpolygonal boundary全体に\(v_h=0\)を課すと，curved boundaryを持つ場合には正しいvariational limitへの収束が保証されません．
 </p>
 <p>
 一方，boundary conditionをverticesだけに減らした
@@ -1073,7 +992,7 @@ v_h(z)=0
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>Rannacherから読み取る原則</b><br/>
-高いpolynomial degreeや \(H^4\)-regularityがあっても，
+高いpolynomial degreeや\(H^4\)-regularityがあっても，
 boundary conditionを誤ったgeometry上でfullに実現すれば，
 正しいlimit problemへ収束するとは限らない．<br/>
 曲領域のsimply supported plateでは，
@@ -1087,14 +1006,13 @@ Morley elementの
 \[
 V_h^M\not\subset H^2(\Omega_h)
 \]
-というnonconformityと，
-Rannacher型の
+というnonconformityと，Rannacher型の
 \[
 v_h=0
 \quad\text{only at boundary vertices}
 \]
 というboundary-condition nonconformityは，同じものではありません．
-前者はelement間の \(H^2\)-conformityを緩和する設計であり，
+前者はelement間の\(H^2\)-conformityを緩和する設計であり，
 後者はcurved-domain limitとcompatibleにするためboundary conditionのrealisationを緩和する設計です．
 </p>
 <p>
@@ -1116,16 +1034,13 @@ v_h=0
 <h2>8．reference basisをそのままscalar pullbackしてはいけない</h2>
 <div class="news"><article class="news-item">
 <p>
-Morley elementではnormal derivativeがDoFに入るため，
-P1やCRのようにreference polynomialを単純compositionするだけでは
-physical DoFの変換を見失いやすくなります．
+Morley elementではnormal derivativeがDoFに入るため，P1やCRのようにreference polynomialを単純compositionするだけではphysical DoFの変換を見失いやすくなります．
 </p>
 <p>
 特にanisotropic triangleではnormal vectorの変換とedge scaleが関係します．
 </p>
 <p>
-今回の実装では事故を避けるため，
-<b>physical triangle上で6×6 DoF matrixを直接作り，local basisを生成</b>します．
+今回の実装では事故を避けるため，<b>physical triangle上で6×6 DoF matrixを直接作り，local basisを生成</b>します．
 </p>
 </article></div>
 
@@ -1142,14 +1057,12 @@ polynomial basisを
 とします．
 </p>
 <p>
-DoF matrix
-\[
+DoF matrix\[
 D_{ij}
 =
 m_i(\boldsymbol m_j)
 \tag{13}
-\]
-を作り，
+\]を作り，
 \[
 \boxed{
 C=D^{-1}
@@ -1323,10 +1236,10 @@ volume stiffness integralにはquadratureさえ必要ありません．
 <h2>13．Morley interpolationにはHessian平均のidentityがある</h2>
 <div class="news"><article class="news-item">
 <p>
-local Morley interpolation \(I_T^Mu\) は六つのDoFを再現するように定義します．
+local Morley interpolation \(I_T^Mu\)は六つのDoFを再現するように定義します．
 </p>
 <p>
-このとき十分regularな \(u\) に対し，
+このとき十分regularな\(u\)に対し，
 各Hessian componentについて
 \[
 \boxed{
@@ -1353,22 +1266,18 @@ D^2I_T^Mu
 \]
 </p>
 <p>
-第13回のCR interpolation
-\[
+第13回のCR interpolation\[
 \nabla I_T^{CR}u
 =
 \Pi_T^0\nabla u
-\]
-の，一階上のanalogueと見ることができます．
+\]の，一階上のanalogueと見ることができます．
 </p>
 </article></div>
 
 <h2>14．global Morley spaceはどこまでcontinuousか</h2>
 <div class="news"><article class="news-item">
 <p>
-global Morley spaceでは，
-interior vertexでfunction valueをsingle-valuedにし，
-interior edge \(E\) で
+global Morley spaceでは，interior vertexでfunction valueをsingle-valuedにし，interior edge \(E\)で
 \[
 \boxed{
 \int_E
@@ -1383,7 +1292,7 @@ ds
 \]
 </p>
 <p>
-しかしedge上で \(v_h\) 自体がpointwise continuousとは限りません．
+しかしedge上で\(v_h\)自体がpointwise continuousとは限りません．
 従って一般に
 \[
 \boxed{
@@ -1437,13 +1346,11 @@ Morley approximationではこのbroken \(H^2\)-energyが基本量です．
 <h2>16．clamped boundary DoF</h2>
 <div class="news"><article class="news-item">
 <p>
-homogeneous clamped condition
-\[
+homogeneous clamped condition\[
 u=0,
 \qquad
 \partial_nu=0
-\]
-はMorley spaceでは
+\]はMorley spaceでは
 </p>
 \[
 \boxed{
@@ -1471,8 +1378,7 @@ boundary edge上のfunction trace全体を0にするわけではありません�
 <div class="news"><article class="news-item">
 <p>
 normal derivative DoFはnormalを反転すると符号が変わります．
-各global edge \(E\) にnormal \(n_E\) を一つ固定し，
-element outward normal \(n_{T,E}\) に対して
+各global edge \(E\)にnormal \(n_E\)を一つ固定し，element outward normal \(n_{T,E}\)に対して
 \[
 \boxed{
 s_{T,E}
@@ -1485,15 +1391,13 @@ n_{T,E}\cdot n_E
 とします．
 </p>
 <p>
-global edge DoF
-\[
+global edge DoF\[
 G_E
 =
 \frac1{|E|}
 \int_E
 \nabla v_h\cdot n_E\,ds
-\]
-に対し，local outward-normal DoFは
+\]に対し，local outward-normal DoFは
 \[
 \boxed{
 G_{T,E}^{\mathrm{local}}
@@ -1529,8 +1433,7 @@ element-local DoF vectorを
 \[
 (u_0,u_1,u_2,g_0,g_1,g_2)^{\top}
 \]
-とすると，vertex partにはsignは不要ですが，
-edge derivative partには式 (25) のsignが入ります．
+とすると，vertex partにはsignは不要ですが，edge derivative partには式(25)のsignが入ります．
 </p>
 <pre style="overflow-x:auto; padding:12px; border:1px solid #aaa; background:#f7f7f7; color:#111;"><code style="color:#111;">global_ids = np.r_[
     triangle_vertices,
@@ -1555,9 +1458,8 @@ for i, I in enumerate(global_ids):
 <h2>19．usual Morley method</h2>
 <div class="news"><article class="news-item">
 <p>
-\(f\in L^2(\Omega)\) とし，
-homogeneous Morley spaceを \(V_{h0}^M\) とします．
-求める \(u_h\in V_{h0}^M\) は
+\(f\in L^2(\Omega)\)とし，homogeneous Morley spaceを\(V_{h0}^M\)とします．
+求める\(u_h\in V_{h0}^M\)は
 \[
 \boxed{
 a_h(u_h,v_h)
@@ -1570,16 +1472,14 @@ a_h(u_h,v_h)
 \]
 </p>
 <p>
-なお \(V_h^M\not\subset H_0^1(\Omega)\) なので，
-dataが単に
+なお\(V_h^M\not\subset H_0^1(\Omega)\)なので，dataが単に
 \[
 f\in H^{-1}(\Omega)
 \]
-しかない場合，通常のdual pairingを \(v_h\) に直接作用させることはできません．
+しかない場合，通常のdual pairingを\(v_h\)に直接作用させることはできません．
 </p>
 <p>
-4階問題ではsolution regularityだけでなく，
-<b>right-hand sideをdiscrete test functionへどう作用させるか</b>も確認する必要があります．
+4階問題ではsolution regularityだけでなく，<b>right-hand sideをdiscrete test functionへどう作用させるか</b>も確認する必要があります．
 </p>
 </article></div>
 
@@ -1622,11 +1522,11 @@ C
 \tag{30}
 \]
 <p>
-式 (30) は三つの量の厳密な加法的等式を意味するものではありません．
+式(30)は三つの量の厳密な加法的等式を意味するものではありません．
 </p>
 </article></div>
 
-<h2>21．interpolation errorには \(H^3\)-regularityが現れる</h2>
+<h2>21．interpolation errorには\(H^3\)-regularityが現れる</h2>
 <div class="news"><article class="news-item">
 <p>
 regular meshなら
@@ -1656,25 +1556,21 @@ h_i
 \]
 </p>
 <p>
-従って \(u\) がglobal \(H^3\) でない場合，
-uniform \(O(h)\) convergenceをそのまま期待する根拠は失われます．
+従って\(u\)がglobal \(H^3\)でない場合，uniform \(O(h)\) convergenceをそのまま期待する根拠は失われます．
 </p>
 </article></div>
 
 <h2>22．consistency errorはtraceだけで評価しない</h2>
 <div class="news"><article class="news-item">
 <p>
-Morley consistency errorではelement boundaryに
-gradientやHessianに由来するface termsが現れます．
+Morley consistency errorではelement boundaryにgradientやHessianに由来するface termsが現れます．
 </p>
 <p>
 isotropic meshではstandard trace estimateで処理できますが，
 強いanisotropyではscalingが悪化し得ます．
 </p>
 <p>
-そのためCRの場合と同様に，
-lowest-order RT interpolationとdiscrete integration by partsを利用して
-consistency termをbulk approximation errorへ移す方法が有効です．
+そのためCRの場合と同様に，lowest-order RT interpolationとdiscrete integration by partsを利用してconsistency termをbulk approximation errorへ移す方法が有効です．
 </p>
 <p>
 つまりSeason 2で見てきた
@@ -1711,13 +1607,11 @@ anisotropic Morley analysisでは，
 を同時に追います．
 </p>
 <p>
-semi-regular mesh conditionの下では，
-shape regularityを要求せずに
-式 (32) のdirectional scaleを保ったerror estimateを導ける設定があります．
+semi-regular mesh conditionの下では，shape regularityを要求せずに
+式(32)のdirectional scaleを保ったerror estimateを導ける設定があります．
 </p>
 <p>
-ただし3次元では2次元と全く同じanisotropic consistency argumentが使えるとは限らず，
-RT interpolation側の幾何条件も別途必要になります．
+ただし3次元では2次元と全く同じanisotropic consistency argumentが使えるとは限らず，RT interpolation側の幾何条件も別途必要になります．
 </p>
 </article></div>
 
@@ -1756,9 +1650,7 @@ f=\Delta^2u
 をsymbolically生成しました．
 </p>
 <p>
-local basisは式 (12)–(15) の6×6 physical-element construction，
-stiffnessはconstant Hessianからexactに計算し，
-loadとerror integralには高次quadratureを使っています．
+local basisは式(12)–(15)の6×6 physical-element construction，stiffnessはconstant Hessianからexactに計算し，loadとerror integralには高次quadratureを使っています．
 </p>
 </article></div>
 
@@ -1802,8 +1694,7 @@ O(h^2).
 <h2>26．regularityが足りないとき何が起こるか</h2>
 <div class="news"><article class="news-item">
 <p>
-re-entrant cornerを持つdomainやsingular loadでは，
-exact solutionが
+re-entrant cornerを持つdomainやsingular loadでは，exact solutionが
 \[
 H^3(\Omega)
 \]
@@ -1881,14 +1772,12 @@ H^3(\Omega)
 <h2>28．Babuška paradoxを「geometry–boundary consistency benchmark」として使う</h2>
 <div class="news"><article class="news-item">
 <p>
-Babuška paradoxは，単なる古典的な反例として読むだけではありません．
-4階plate problemの数値法が
+Babuška paradoxは，単なる古典的な反例として読むだけではありません．4階plate problemの数値法が
 <b>どの連続問題を近似しているか</b>
 を検証するbenchmarkとして使えます．
 </p>
 <p>
-特にcurved domainをpolygonal meshで近似するときは，
-finite-element discretisation errorだけでなく，
+特にcurved domainをpolygonal meshで近似するときは，finite-element discretisation errorだけでなく，
 共通のnormと適切なlifting / comparison operatorを定めた上で，schematically
 </p>
 \[
@@ -1912,7 +1801,7 @@ finite-element discretisation errorだけでなく，
 \]
 <p>
 というerror budgetを意識する必要があります．
-式 (38) は普遍的な厳密等式ではなく，
+式(38)は普遍的な厳密等式ではなく，
 個々のmethodと比較枠組みに応じて各項を定義して評価するためのschematicな整理です．
 </p>
 <p>
@@ -1921,13 +1810,11 @@ finite-element discretisation errorだけでなく，
 u_h-u_{h/2}
 \longrightarrow0
 \]
-だけを確認しても，
-geometryとboundary operatorの極限が誤っていれば，
+だけを確認しても，geometryとboundary operatorの極限が誤っていれば，
 数値列は<b>誤った連続問題へきれいに収束</b>する可能性があります．
 </p>
 <p>
-そこでplate problemでは，
-polygonal geometry，isoparametric geometry，exact-curved geometryを比較し，
+そこでplate problemでは，polygonal geometry，isoparametric geometry，exact-curved geometryを比較し，
 </p>
 \[
 \boxed{
@@ -1941,19 +1828,16 @@ polygonal geometry，isoparametric geometry，exact-curved geometryを比較し�
 を確認することが重要です．
 </p>
 <p>
-例えば
-<a href="./paradoxes-pitfalls-01.html">Babuška paradoxの記事</a>
+例えば<a href="./paradoxes-pitfalls-01.html">Babuška paradoxの記事</a>
 で扱ったように，
-中心変位だけでなくboundary bending moment，curvature term，energyなども比較すると，
-geometry errorとboundary-realisation errorを区別しやすくなります．
+中心変位だけでなくboundary bending moment，curvature term，energyなども比較すると，geometry errorとboundary-realisation errorを区別しやすくなります．
 </p>
 </article></div>
 
 <h2>29．curved MorleyではHessian変換とnormal-derivative DoFが新しい問題になる</h2>
 <div class="news"><article class="news-item">
 <p>
-straight-sided affine triangleでは，
-Morley basisをphysical element上で直接作る方法が安全でした．
+straight-sided affine triangleでは，Morley basisをphysical element上で直接作る方法が安全でした．
 しかしcurved elementへ進むと，
 「reference Morley basisを写せばよい」では済みません．
 </p>
@@ -1962,8 +1846,7 @@ Morley basisをphysical element上で直接作る方法が安全でした．
 \[
 F_K:\widehat K\longrightarrow K
 \]
-に対してscalar function \(v\) をpull backすると，
-Hessianにはschematically
+に対してscalar function \(v\)をpull backすると，Hessianにはschematically
 </p>
 \[
 \boxed{
@@ -1987,21 +1870,16 @@ affine mapでは
 \[
 D^2F_K=0
 \]
-なので第二項は消えますが，
-curved mapではこの項が残ります．
+なので第二項は消えますが，curved mapではこの項が残ります．
 したがって二階問題で使ったgradient transformationを
 そのまま4階問題へ持ち込むことはできません．
 </p>
 <p>
-さらにMorley elementではedge normal derivative
-\[
+さらにMorley elementではedge normal derivative\[
 \frac1{|E|}
 \int_E
 \nabla v\cdot n\,ds
-\]
-がDoFです．
-curved edgeではnormal \(n\) 自体がedge上で変化するため，
-straight-edgeの「midpoint normal derivative」と同じ扱いはできません．
+\]がDoFです．curved edgeではnormal \(n\)自体がedge上で変化するため，straight-edgeの「midpoint normal derivative」と同じ扱いはできません．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>curved Morleyで同時に監査するもの</b><br/>
@@ -2017,17 +1895,12 @@ straight-edgeの「midpoint normal derivative」と同じ扱いはできませ�
 </div>
 <p>
 この視点では，Babuška paradoxは
-「Morley要素が正しいか」だけを問う問題ではなく，
-<b>finite-element space・geometry mapping・boundary operatorを一体として設計できているか</b>
+「Morley要素が正しいか」だけを問う問題ではなく，<b>finite-element space・geometry mapping・boundary operatorを一体として設計できているか</b>
 を問う問題になります．
 </p>
 <p>
-関連して，
-<a href="./exact-curved-fem-01.html">Exact-curved FEMの入口</a>
-では，affine coreとcurved correctionを分離して
-geometry errorを追う考え方を扱っています．
-4階問題ではそのcurved correctionに
-\(D^2F_K\) が入るため，二階問題より一段難しくなります．
+関連して，<a href="./exact-curved-fem-01.html">Exact-curved FEMの入口</a>
+では，affine coreとcurved correctionを分離してgeometry errorを追う考え方を扱っています．4階問題ではそのcurved correctionに\(D^2F_K\)が入るため，二階問題より一段難しくなります．
 </p>
 </article></div>
 
@@ -2036,18 +1909,18 @@ geometry errorを追う考え方を扱っています．
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 この2次元Morley finite-element codeを数学的に監査してください．<br/>
-(1) local polynomial spaceが \(P_2(T)\) か，<br/>
+(1) local polynomial spaceが\(P_2(T)\)か，<br/>
 (2) DoFが3 vertex values + 3 edge mean normal derivativesか，<br/>
 (3) six DoFsがunisolventでKronecker propertyを満たすか，<br/>
 (4) reference scalar pullbackだけでnormal-derivative DoFを処理していないか，<br/>
 (5) local outward normalがtriangleの頂点順序に依存せず，global edge normal orientationとsignも管理しているか，<br/>
 (6) clamped boundaryでboundary vertex valuesとboundary normal-derivative meansをzeroにしているか，<br/>
 (7) stiffness matrixがbroken Hessian inner productから作られているか，<br/>
-(8) \(D^2I_T^Mu=\Pi_T^0D^2u\) を確認できるか，<br/>
+(8) \(D^2I_T^Mu=\Pi_T^0D^2u\)を確認できるか，<br/>
 (9) Morley errorをapproximation + consistencyに分けているか，<br/>
-(10) \(O(h)\) broken \(H^2\) rateを主張する前に \(H^3\)-regularityを確認しているか，<br/>
-(11) clamped polygonで \(H^4\) を使う場合，最大内角 \(126.283696\ldots^\circ\) のangle criterionなどregularity theoremの仮定を確認しているか，<br/>
-(12) squareでは \(90^\circ&lt;126.283696\ldots^\circ\) なので \(f\in L^2\) から \(H^4\) が保証されることを認識しているか，<br/>
+(10) \(O(h)\) broken \(H^2\) rateを主張する前に\(H^3\)-regularityを確認しているか，<br/>
+(11) clamped polygonで\(H^4\)を使う場合，最大内角\(126.283696\ldots^\circ\)のangle criterionなどregularity theoremの仮定を確認しているか，<br/>
+(12) squareでは\(90^\circ&lt;126.283696\ldots^\circ\)なので\(f\in L^2\)から\(H^4\)が保証されることを認識しているか，<br/>
 (13) domain-wide regularity guaranteeとmanufactured solution固有のsmoothnessを区別しているか，<br/>
 (14) \(L^2\) rateにdual regularityが必要なことを認識しているか，<br/>
 (15) anisotropic meshではdirectional interpolationとconsistencyを別々に監査しているか，<br/>
@@ -2055,7 +1928,7 @@ geometry errorを追う考え方を扱っています．
 (17) curved-domain plate problemではgeometry・boundary operator・discretisationを同時に確認しているか，<br/>
 (18) Babuška paradox型testでは単なるmesh-to-mesh convergenceではなくcorrect variational limitを確認しているか，<br/>
 (19) total errorをdiscretisation・geometry・boundary-realisation・quadratureに分けて考えているか，<br/>
-(20) curved MorleyではHessian mappingに (D^2F_K) termが現れることを考慮しているか，<br/>
+(20) curved MorleyではHessian mappingに(D^2F_K) termが現れることを考慮しているか，<br/>
 (21) curved edgeのnormal derivative momentをstraight-edge midpoint formulaで置き換えていないか<br/>
 を順に確認してください．
 </div>
@@ -2093,9 +1966,7 @@ error analysisでは
 その精度はsolution regularityに強く依存します．
 </p>
 <p>
-さらにplate problemでは，
-mesh refinementだけを見ていても十分ではありません．
-Babuška paradoxが示すように，
+さらにplate problemでは，mesh refinementだけを見ていても十分ではありません．Babuška paradoxが示すように，
 </p>
 \[
 \boxed{
@@ -2113,14 +1984,12 @@ Babuška paradoxが示すように，
 を分けて監査する必要があります．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 2 第8回の原則</b><br/>
+<b>Season 2第8回の原則</b><br/>
 4階問題では
 <b>「どの二階微分を近似しているか」だけでなく，「解がどれだけ滑らかか」「どの境界問題へ収束しているか」まで確認する</b>．
 </div>
 <p>
-次回はedge tangent momentを自由度とする
-<b>Nédélec要素</b>へ進み，
-\(H(\operatorname{curl})\) conformityとcovariant Piola transformを実装します．
+次回はedge tangent momentを自由度とする<b>Nédélec要素</b>へ進み，\(H(\operatorname{curl})\) conformityとcovariant Piola transformを実装します．
 </p>
 </article></div>
 
@@ -2146,7 +2015,7 @@ Babuška paradoxが示すように，
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 2 前回：</b><a href="./chatgpt-fem-19.html">第19回：DG法では何が変わるか — jump・average・penalty</a></p>
+<p><b>Season 2前回：</b><a href="./chatgpt-fem-19.html">第19回：DG法では何が変わるか — jump・average・penalty</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-21.html">第21回：Nédélec要素を実装する — edge moment・curl・covariant Piola</a></p>
 <p><a href="../#chatgpt-fem-season2">Season 2一覧へ戻る</a></p>
 </div>

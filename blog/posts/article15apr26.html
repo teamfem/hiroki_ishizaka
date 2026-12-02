@@ -223,10 +223,10 @@
 <div class="news">
 <article class="news-item">
 <p>
-有限要素法の数値計算を学ぶとき，最初の題材としてPoisson方程式はとても扱いやすいです．関数空間を作り，線形偏微分方程式を解くという基本の流れを身に付けることが出来ます．また，Google Colab では <a href="https://fem-on-colab.github.io/" target="_blank">FEM on Colab</a> が FEniCSxの導入方法を案内しており，Colab上で比較的素直に実験を始めることができます．このページでは，Google Colabで実際にノートブックを作成し，FEniCSxを導入し，Poisson方程式を解き，絶対誤差・相対誤差・log-logプロットまで確認する過程をまとめます．
+有限要素法の数値計算を学ぶとき，最初の題材としてPoisson方程式はとても扱いやすいです．関数空間を作り，線形偏微分方程式を解くという基本の流れを身に付けることが出来ます．また，Google Colabでは<a href="https://fem-on-colab.github.io/" target="_blank">FEM on Colab</a>がFEniCSxの導入方法を案内しており，Colab上で比較的素直に実験を始めることができます．このページでは，Google Colabで実際にノートブックを作成し，FEniCSxを導入し，Poisson方程式を解き，絶対誤差・相対誤差・log-logプロットまで確認する過程をまとめます．
 </p>
 <p>
-今回の目標は 5 つです．
+今回の目標は5つです．
 </p>
 <p>
 1．Google ColabでFEniCSxを動かす手順を，実際の操作の流れとして確認すること．<br>
@@ -263,7 +263,7 @@ f=2\pi^2 u
 <div class="news">
 <article class="news-item">
 <p>
-まずは Google Colab をブラウザで開きます．新しいノートブックを作成し，タイトルをたとえば <code>fenicsx_poisson_error_demo.ipynb</code> のように付けます．
+まずはGoogle Colabをブラウザで開きます．新しいノートブックを作成し，タイトルをたとえば<code>fenicsx_poisson_error_demo.ipynb</code>のように付けます．
 </p>
 <p>
 Google Colabでは，特別な設定をしなくても標準のCPUランタイムで実行できます．このページの例ではGPUは不要です．セルを上から順に実行していけば動くようにしてあります．初回だけ導入セルの実行に少し時間がかかることがありますが，その後は普段のPythonノートブックと同じ感覚で進められます．
@@ -275,7 +275,7 @@ Google Colabでは，特別な設定をしなくても標準のCPUランタイ�
 <div class="news">
 <article class="news-item">
 <p>
-最初のセルは，ColabにFEniCSx が入っているかを確認し，入っていなければ導入するためのものです．</p>
+最初のセルは，ColabにFEniCSxが入っているかを確認し，入っていなければ導入するためのものです．</p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code># すでに dolfinx が入っているかを試します
 try:
@@ -291,16 +291,16 @@ import dolfinx
 print(&quot;dolfinx is ready.&quot;)</code></pre>
 </div>
 <p>
-このセルを実行して最後に <code>dolfinx is ready.</code> と出れば，準備完了です．ここは数学的な本体ではなく，あくまで環境構築の部分です．
+このセルを実行して最後に<code>dolfinx is ready.</code>と出れば，準備完了です．ここは数学的な本体ではなく，あくまで環境構築の部分です．
 </p>
 </article>
 </div>
 
-<h3>セル 2：Poisson方程式を解いて誤差を測る</h3>
+<h3>セル2：Poisson方程式を解いて誤差を測る</h3>
 <div class="news">
 <article class="news-item">
 <p>
-次が本体セルです．MPIはFEniCSxの設計上必要ですが，今回は <code>COMM</code> に押し込めて，有限要素法の本体が見える形にしています．また，現行のDOLFINxでは <code>LinearProblem</code> に <code>petsc_options_prefix</code> を与える必要があるので，その点も反映しています．また，次の2点を取り入れています．第一に，対角線を交互に入れて，左上と右下の角に生じる「死んだ要素」を避けています．第二に，誤差評価では補間関数ではなく厳密解そのもののUFL表現を使い，真の\(H^1\)誤差を測っています．
+次が本体セルです．MPIはFEniCSxの設計上必要ですが，今回は<code>COMM</code>に押し込めて，有限要素法の本体が見える形にしています．また，現行のDOLFINxでは<code>LinearProblem</code>に<code>petsc_options_prefix</code>を与える必要があるので，その点も反映しています．また，次の2点を取り入れています．第一に，対角線を交互に入れて，左上と右下の角に生じる「死んだ要素」を避けています．第二に，誤差評価では補間関数ではなく厳密解そのもののUFL表現を使い，真の\(H^1\)誤差を測っています．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code># NumPy を使います
@@ -530,56 +530,56 @@ plt.show()</code></pre>
 以下では，本体セルを上から順に解説します．かなり長いです．
 </p>
 <ol class="line-explain">
-<li><code>import numpy as np</code><br>数値計算用ライブラリ NumPy を読み込みます．</li>
-<li><code>import matplotlib.pyplot as plt</code><br>グラフ描画用の Matplotlib を読み込みます．</li>
-<li><code>import ufl</code><br>弱形式や厳密解の式を記述するために UFL を読み込みます．</li>
-<li><code>from mpi4py import MPI</code><br>FEniCSx が communicator を必要とするので MPI を読み込みます．今回は 1 プロセス用です．</li>
+<li><code>import numpy as np</code><br>数値計算用ライブラリNumPyを読み込みます．</li>
+<li><code>import matplotlib.pyplot as plt</code><br>グラフ描画用のMatplotlibを読み込みます．</li>
+<li><code>import ufl</code><br>弱形式や厳密解の式を記述するためにUFLを読み込みます．</li>
+<li><code>from mpi4py import MPI</code><br>FEniCSxがcommunicatorを必要とするのでMPIを読み込みます．今回は1プロセス用です．</li>
 <li><code>from dolfinx import mesh, fem</code><br>メッシュ生成，有限要素空間，有限要素関数のための機能を読み込みます．</li>
 <li><code>from dolfinx.fem.petsc import LinearProblem</code><br>線形変分問題をまとめて解くクラスを読み込みます．</li>
-<li><code>COMM = MPI.COMM_WORLD</code><br>MPI の詳細を前面に出しすぎないため，communicator を <code>COMM</code> にまとめています．</li>
-<li><code>def exact_solution(x):</code><br>境界値の補間に使う Python 関数を定義します．</li>
-<li><code>return np.sin(np.pi * x[0]) * np.sin(np.pi * x[1])</code><br>厳密解 \(u(x,y)=\sin(\pi x)\sin(\pi y)\) を返します．</li>
-<li><code>def solve_and_measure(N):</code><br>格子分割数 \(N\) を受け取り，その格子で解いて誤差を返す関数です．</li>
-<li><code>domain = mesh.create_unit_square(..., diagonal=mesh.DiagonalType.left_right)</code><br>ここが前版からの重要な修正です．対角線を交互に入れることで，角の 3 頂点すべてが Dirichlet 境界上にある三角形を避けます．</li>
-<li><code>V = fem.functionspace(domain, (&quot;Lagrange&quot;, 1))</code><br>1 次 Lagrange 要素空間 \(V_h\) を定義します．</li>
-<li><code>x = ufl.SpatialCoordinate(domain)</code><br>空間座標を UFL の記号として用意します．</li>
-<li><code>u_exact_expr = ...</code><br>厳密解を UFL の式として定義します．誤差評価ではこちらを使うのが重要です．</li>
-<li><code>f = 2 * np.pi**2 * ...</code><br>右辺 \(f=-\Delta u\) を厳密解から作っています．</li>
-<li><code>u_D = fem.Function(V)</code><br>Dirichlet 境界条件を入れるための有限要素関数を作ります．</li>
+<li><code>COMM = MPI.COMM_WORLD</code><br>MPIの詳細を前面に出しすぎないため，communicatorを<code>COMM</code>にまとめています．</li>
+<li><code>def exact_solution(x):</code><br>境界値の補間に使うPython関数を定義します．</li>
+<li><code>return np.sin(np.pi * x[0]) * np.sin(np.pi * x[1])</code><br>厳密解\(u(x,y)=\sin(\pi x)\sin(\pi y)\)を返します．</li>
+<li><code>def solve_and_measure(N):</code><br>格子分割数\(N\)を受け取り，その格子で解いて誤差を返す関数です．</li>
+<li><code>domain = mesh.create_unit_square(..., diagonal=mesh.DiagonalType.left_right)</code><br>ここが前版からの重要な修正です．対角線を交互に入れることで，角の3頂点すべてがDirichlet境界上にある三角形を避けます．</li>
+<li><code>V = fem.functionspace(domain, (&quot;Lagrange&quot;, 1))</code><br>1次Lagrange要素空間\(V_h\)を定義します．</li>
+<li><code>x = ufl.SpatialCoordinate(domain)</code><br>空間座標をUFLの記号として用意します．</li>
+<li><code>u_exact_expr = ...</code><br>厳密解をUFLの式として定義します．誤差評価ではこちらを使うのが重要です．</li>
+<li><code>f = 2 * np.pi**2 * ...</code><br>右辺\(f=-\Delta u\)を厳密解から作っています．</li>
+<li><code>u_D = fem.Function(V)</code><br>Dirichlet境界条件を入れるための有限要素関数を作ります．</li>
 <li><code>u_D.interpolate(exact_solution)</code><br>厳密解を節点に補間し，境界値として使います．</li>
-<li><code>fdim = domain.topology.dim - 1</code><br>2 次元領域なので，境界 facet は 1 次元です．</li>
+<li><code>fdim = domain.topology.dim - 1</code><br>2次元領域なので，境界facetは1次元です．</li>
 <li><code>boundary_facets = mesh.locate_entities_boundary(...)</code><br>全境界を取り出します．</li>
 <li><code>boundary_dofs = fem.locate_dofs_topological(...)</code><br>境界に載っている自由度番号を取り出します．</li>
-<li><code>bc = fem.dirichletbc(u_D, boundary_dofs)</code><br>Dirichlet 条件 \(u=u_D\) を作ります．</li>
-<li><code>u = ufl.TrialFunction(V)</code><br>未知関数 \(u_h\) に対応する記号です．</li>
-<li><code>v = ufl.TestFunction(V)</code><br>試験関数 \(v\) を定義します．</li>
-<li><code>a = ufl.inner(ufl.grad(u), ufl.grad(v)) * ufl.dx</code><br>双線形形式 \(a(u,v)=\int_\Omega 
+<li><code>bc = fem.dirichletbc(u_D, boundary_dofs)</code><br>Dirichlet条件\(u=u_D\)を作ります．</li>
+<li><code>u = ufl.TrialFunction(V)</code><br>未知関数\(u_h\)に対応する記号です．</li>
+<li><code>v = ufl.TestFunction(V)</code><br>試験関数\(v\)を定義します．</li>
+<li><code>a = ufl.inner(ufl.grad(u), ufl.grad(v)) * ufl.dx</code><br>双線形形式\(a(u,v)=\int_\Omega 
 \nabla u\cdot
-\nabla v\,dx\) を定義します．</li>
-<li><code>L = f * v * ufl.dx</code><br>線形形式 \(L(v)=\int_\Omega fv\,dx\) を定義します．</li>
+\nabla v\,dx\)を定義します．</li>
+<li><code>L = f * v * ufl.dx</code><br>線形形式\(L(v)=\int_\Omega fv\,dx\)を定義します．</li>
 <li><code>problem = LinearProblem(...)</code><br>線形変分問題を組み立てる準備です．</li>
-<li><code>petsc_options_prefix=f&quot;poisson_&#123;N&#125;_&quot;</code><br>現行 DOLFINx では prefix を必須で与えます．格子ごとに一意になるように \(N\) を入れています．</li>
-<li><code>&quot;ksp_type&quot;: &quot;preonly&quot;</code><br>Krylov 反復を行わず，前処理側の解法をそのまま使います．</li>
-<li><code>&quot;pc_type&quot;: &quot;lu&quot;</code><br>見通しを優先し，LU による直接法を使います．</li>
+<li><code>petsc_options_prefix=f&quot;poisson_&#123;N&#125;_&quot;</code><br>現行DOLFINxではprefixを必須で与えます．格子ごとに一意になるように\(N\)を入れています．</li>
+<li><code>&quot;ksp_type&quot;: &quot;preonly&quot;</code><br>Krylov反復を行わず，前処理側の解法をそのまま使います．</li>
+<li><code>&quot;pc_type&quot;: &quot;lu&quot;</code><br>見通しを優先し，LUによる直接法を使います．</li>
 <li><code>&quot;ksp_error_if_not_converged&quot;: True</code><br>ソルバが収束しなかったときにその場で気づけるようにします．</li>
-<li><code>u_h = problem.solve()</code><br>離散方程式を解いて数値解 \(u_h\) を得ます．</li>
-<li><code>abs_L2 = ... (u_h - u_exact_expr) ...</code><br>ここも前版からの重要な修正です．補間関数ではなく，厳密解そのものとの \(L^2\) 差を測っています．</li>
-<li><code>abs_H1 = ... grad(u_h - u_exact_expr) ...</code><br>こちらが本稿の中心です．以前のように補間関数との差を取ると supercloseness を見てしまうので，真の \(H^1\) 誤差を測る形に直しています．</li>
-<li><code>norm_L2 = ... u_exact_expr ** 2 ...</code><br>相対 \(L^2\) 誤差の分母となる厳密解の \(L^2\) ノルムです．</li>
-<li><code>seminorm_H1 = ... grad(u_exact_expr) ...</code><br>相対 \(H^1\) 半ノルム誤差の分母を計算しています．</li>
-<li><code>rel_L2 = abs_L2 / norm_L2</code><br>絶対 \(L^2\) 誤差を厳密解の大きさで割って，相対誤差を作ります．</li>
-<li><code>rel_H1 = abs_H1 / seminorm_H1</code><br>同様に，相対 \(H^1\) 半ノルム誤差を作ります．</li>
-<li><code>h = 1.0 / N</code><br>一様格子なので，代表的メッシュ幅を \(h=1/N\) とみなします．</li>
+<li><code>u_h = problem.solve()</code><br>離散方程式を解いて数値解\(u_h\)を得ます．</li>
+<li><code>abs_L2 = ... (u_h - u_exact_expr) ...</code><br>ここも前版からの重要な修正です．補間関数ではなく，厳密解そのものとの\(L^2\)差を測っています．</li>
+<li><code>abs_H1 = ... grad(u_h - u_exact_expr) ...</code><br>こちらが本稿の中心です．以前のように補間関数との差を取るとsuperclosenessを見てしまうので，真の\(H^1\)誤差を測る形に直しています．</li>
+<li><code>norm_L2 = ... u_exact_expr ** 2 ...</code><br>相対\(L^2\)誤差の分母となる厳密解の\(L^2\)ノルムです．</li>
+<li><code>seminorm_H1 = ... grad(u_exact_expr) ...</code><br>相対\(H^1\)半ノルム誤差の分母を計算しています．</li>
+<li><code>rel_L2 = abs_L2 / norm_L2</code><br>絶対\(L^2\)誤差を厳密解の大きさで割って，相対誤差を作ります．</li>
+<li><code>rel_H1 = abs_H1 / seminorm_H1</code><br>同様に，相対\(H^1\)半ノルム誤差を作ります．</li>
+<li><code>h = 1.0 / N</code><br>一様格子なので，代表的メッシュ幅を\(h=1/N\)とみなします．</li>
 <li><code>return h, abs_L2, rel_L2, abs_H1, rel_H1</code><br>後で表やグラフに使う値をまとめて返します．</li>
 <li><code>Ns = [8, 16, 32, 64, 128]</code><br>粗い格子から細かい格子までの分割数を並べます．</li>
 <li><code>hs = [], abs_L2s = [], ...</code><br>メッシュ幅と誤差列を保存する空リストを用意します．</li>
 <li><code>for N in Ns:</code><br>各格子で解いて誤差を集めます．</li>
-<li><code>hs.append(h)</code> など<br>各格子で得られた値を順番に保存します．</li>
-<li><code>hs = np.array(hs)</code> など<br>後で計算しやすいように NumPy 配列へ変換します．</li>
+<li><code>hs.append(h)</code>など<br>各格子で得られた値を順番に保存します．</li>
+<li><code>hs = np.array(hs)</code>など<br>後で計算しやすいようにNumPy配列へ変換します．</li>
 <li><code>def rates(errors, hs):</code><br>実験的収束率を計算する関数を定義します．</li>
-<li><code>return np.log(errors[1:] / errors[:-1]) / np.log(hs[1:] / hs[:-1])</code><br>連続する 2 点の log の差から収束率を求めます．</li>
-<li><code>print(&quot;L2 absolute rates  =&quot;, ...)</code><br>\(L^2\) の収束率を表示します．</li>
-<li><code>print(&quot;H1 absolute rates  =&quot;, ...)</code><br>\(H^1\) の収束率を表示します．ここが 1 に近ければ標準的理論と整合的です．</li>
+<li><code>return np.log(errors[1:] / errors[:-1]) / np.log(hs[1:] / hs[:-1])</code><br>連続する2点のlogの差から収束率を求めます．</li>
+<li><code>print(&quot;L2 absolute rates  =&quot;, ...)</code><br>\(L^2\)の収束率を表示します．</li>
+<li><code>print(&quot;H1 absolute rates  =&quot;, ...)</code><br>\(H^1\)の収束率を表示します．ここが1に近ければ標準的理論と整合的です．</li>
 <li><code>plt.loglog(...)</code><br>両軸を対数目盛にしたグラフを描きます．</li>
 <li><code>plt.grid(True, which=&quot;both&quot;)</code><br>対数目盛でも読みやすいように補助線を付けます．</li>
 <li><code>plt.show()</code><br>最後に図を表示します．</li>
@@ -587,14 +587,14 @@ plt.show()</code></pre>
 </article>
 </div>
 
-<h3>セル 3：2次元メッシュ図と3次元近似解の可視化</h3>
+<h3>セル3：2次元メッシュ図と3次元近似解の可視化</h3>
 <div class="news">
 <article class="news-item">
 <p>
 誤差や収束率だけでなく，実際にどのような三角形分割で計算しているか，また数値解がどのような形をしているかも見せると理解が深まります．そこで，最後に可視化専用のセルを追加します．このセルはセル2のあとに実行してください．
 </p>
 <p>
-以下のコードでは，まず表示用の分割数 <code>N_vis</code> を選び，そのメッシュ上でPoisson問題を解き直します．そのうえで，2次元のメッシュ図，2次元の等高線図，3次元の近似解曲面図を順に表示します．
+以下のコードでは，まず表示用の分割数<code>N_vis</code>を選び，そのメッシュ上でPoisson問題を解き直します．そのうえで，2次元のメッシュ図，2次元の等高線図，3次元の近似解曲面図を順に表示します．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code># 3D 描画を使うために読み込みます
@@ -736,9 +736,7 @@ u_h(x,y)\approx \sin(\pi x)\sin(\pi y)
 一方向にそろえた対角線で単位正方形を三角形分割すると，左上と右下の角に，3頂点すべてが境界上にある三角形が生じます．P1要素かつ同次Dirichlet条件のもとでは，そのような三角形上で有限要素関数は恒等的に0になります．したがって，その要素はメッシュとしては存在していても，近似空間の観点では実質的に「死んだ要素」です．
 </p>
 <p>
-最初の例としては，この人工的な偏りを避けた方が自然です．そこで本稿では，
-<code>diagonal=mesh.DiagonalType.left_right</code>
-を使って，対角線を交互に入れるメッシュにしています．
+最初の例としては，この人工的な偏りを避けた方が自然です．そこで本稿では，<code>diagonal=mesh.DiagonalType.left_right</code>を使って，対角線を交互に入れるメッシュにしています．
 </p>
 </article>
 </div>
@@ -772,16 +770,14 @@ u_h(x,y)\approx \sin(\pi x)\sin(\pi y)
 </article>
 </div>
 
-<h3>\(H^1\) が \(h^2\) に見えるときがあるのか</h3>
+<h3>\(H^1\)が\(h^2\)に見えるときがあるのか</h3>
 <div class="news">
 <article class="news-item">
 <p>
-厳密解を同じP1空間に補間した関数との \(H^1\) 差を測る場合です．しかしそれは，真の誤差 \(|u-u_h|_{H^1}\) ではなく，
-\(|u_h-I_hu|_{H^1}\)
-を見ていることになります．
+厳密解を同じP1空間に補間した関数との\(H^1\)差を測る場合です．しかしそれは，真の誤差\(|u-u_h|_{H^1}\)ではなく，\(|u_h-I_hu|_{H^1}\)を見ていることになります．
 </p>
 <p>
-構造化されたきれいな格子では，数値解 \(u_h\) と補間解 \(I_hu\) が真の誤差よりも1次高く近づくことがあり，これを supercloseness と呼びます．したがって，見かけ上 \(H^1\) 半ノルムで \(h^2\) が出ても，それを「P1 要素が真の \(H^1\) 誤差で 2 次収束した」と読んではいけません．
+構造化されたきれいな格子では，数値解\(u_h\)と補間解\(I_hu\)が真の誤差よりも1次高く近づくことがあり，これをsuperclosenessと呼びます．したがって，見かけ上\(H^1\)半ノルムで\(h^2\)が出ても，それを「P1要素が真の\(H^1\)誤差で2次収束した」と読んではいけません．
 </p>
 <p>
 この点を避けるために，本稿では誤差評価に<code>u_exact_expr = ufl.sin(...)</code>を使い，厳密解そのものに対する差を積分する形としました．
@@ -797,17 +793,17 @@ log-logプロットを使う理由は，誤差の減り方を「目で見てす�
 \[
 E(h) \approx C h^r
 \]
-のようなべき乗則で減ります．しかし，通常の線形目盛では，この関係から収束次数 \(r\) を読み取るのはあまり容易ではありません．とくに，メッシュを細かくするにつれて誤差が急激に小さくなると，点が下側に詰まって見えやすく，どの程度きれいに \(h\) の何乗で減っているかが判断しにくくなります．
+のようなべき乗則で減ります．しかし，通常の線形目盛では，この関係から収束次数\(r\)を読み取るのはあまり容易ではありません．とくに，メッシュを細かくするにつれて誤差が急激に小さくなると，点が下側に詰まって見えやすく，どの程度きれいに\(h\)の何乗で減っているかが判断しにくくなります．
 </p>
 <p>
 そこで両軸を対数目盛にすると，このべき乗則が直線に変わります．実際，両辺の対数を取ると
 \[
 \log E(h) = \log C + r\log h
 \]
-となります．つまり，横軸を \(\log h\)，縦軸を \(\log E(h)\) にして両方を対数目盛にすると，点は直線に並びます．そして，その傾きが収束次数 \(r\) です．このため，log-log プロットは「有限要素法が期待どおりの次数で収束しているか」を一目で確かめるための道具としてとても便利です．
+となります．つまり，横軸を\(\log h\)，縦軸を\(\log E(h)\)にして両方を対数目盛にすると，点は直線に並びます．そして，その傾きが収束次数\(r\)です．このため，log-logプロットは「有限要素法が期待どおりの次数で収束しているか」を一目で確かめるための道具としてとても便利です．
 </p>
 <p>
-1次Lagrange要素で滑らかな Poisson問題を解く場合には，理論上，
+1次Lagrange要素で滑らかなPoisson問題を解く場合には，理論上，
 \[
 |u-u_h|_{H^1} = O(h), \quad \|u-u_h\|_{L^2} = O(h^2)
 \]

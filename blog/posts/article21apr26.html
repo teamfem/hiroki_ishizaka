@@ -223,9 +223,9 @@
 <div class="news">
 <article class="news-item">
 <p>
-有限要素法の数値計算を学ぶとき，最初の題材として Poisson 方程式はとても扱いやすいです．関数空間を作り，線形偏微分方程式を解くという基本の流れを身に付けることが出来ます．このページでは，Google Colab で実際にノートブックを作成し，FreeFEM を導入し，Poisson 方程式を解き，絶対誤差・相対誤差・log-log プロットまで確認する過程をまとめます．
+有限要素法の数値計算を学ぶとき，最初の題材としてPoisson方程式はとても扱いやすいです．関数空間を作り，線形偏微分方程式を解くという基本の流れを身に付けることが出来ます．このページでは，Google Colabで実際にノートブックを作成し，FreeFEMを導入し，Poisson方程式を解き，絶対誤差・相対誤差・log-logプロットまで確認する過程をまとめます．
 </p>
-<p>対象とする Poisson 問題は</p>
+<p>対象とするPoisson問題は</p>
 <div class="math-block">\[
 -\Delta u = f \quad \text{in } \Omega := (0,1)^2,
 \qquad
@@ -249,18 +249,18 @@ f=2\pi^2u
 </article>
 </div>
 
-<h2>Google Colab での実行手順</h2>
+<h2>Google Colabでの実行手順</h2>
 <div class="news">
 <article class="news-item">
-<p>まずは Google Colab をブラウザで開きます．新しいノートブックを作成し，タイトルをたとえば <code>freefem_poisson_error_demo.ipynb</code> のように付けます．</p>
-<p>今回の例では GPU は不要です．標準の CPU ランタイムで十分です．セルを上から順に実行していけば動くようにしてあります．</p>
+<p>まずはGoogle Colabをブラウザで開きます．新しいノートブックを作成し，タイトルをたとえば<code>freefem_poisson_error_demo.ipynb</code>のように付けます．</p>
+<p>今回の例ではGPUは不要です．標準のCPUランタイムで十分です．セルを上から順に実行していけば動くようにしてあります．</p>
 </article>
 </div>
 
-<h3>セル 1：FreeFEM の導入</h3>
+<h3>セル1：FreeFEMの導入</h3>
 <div class="news">
 <article class="news-item">
-<p>最初のセルは，Colab 上に FreeFEM を導入し，最後に <code>FreeFem++ -v</code> で動作確認をするものです．</p>
+<p>最初のセルは，Colab上にFreeFEMを導入し，最後に<code>FreeFem++ -v</code>で動作確認をするものです．</p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>%%bash
 set -e
@@ -290,28 +290,28 @@ which FreeFem++-nw || true
 ls -l /usr/local/bin/FreeFem* || true</code></pre>
 </div>
 <p>
-このセルの役割は環境構築だけです．もしこの段階で止まるなら，依存ライブラリや Ubuntu の版の問題です．逆に，ここが通れば，次は FreeFEM 本体が実際に動くかどうかを小さな例で確かめればよいことになります．
+このセルの役割は環境構築だけです．もしこの段階で止まるなら，依存ライブラリやUbuntuの版の問題です．逆に，ここが通れば，次はFreeFEM本体が実際に動くかどうかを小さな例で確かめればよいことになります．
 </p>
 </article>
 </div>
 
-<h3>Google Colab で FreeFEM を使うときの注意</h3>
+<h3>Google ColabでFreeFEMを使うときの注意</h3>
 <div class="news">
 <article class="news-item">
-<p>Google Colab は手軽に計算実験を始められる反面，通常のローカル環境とは少し違う注意が必要です．特に FreeFEM を使う場合は，最初から「一時的な実行環境である」ことを前提にノートブックを組んでおくと，途中で動かなくなったときの原因を切り分けやすくなります．</p>
-<p>第一に，Colab ではセッションごとに環境が初期化されることがあります．そのため，FreeFEM のインストールセルは毎回上から実行する前提で用意しておく方が安全です．また，環境構築と動作確認を別セルに分けておくと，どこで問題が起きたのかを追いやすくなります．</p>
-<p>第二に，Colab は headless 環境なので，FreeFEM の実行には <code>FreeFem++-nw</code> を使うのが基本です．通常の GUI 前提の実行ではなく，no-window 版で計算を回す形にしておくと安定しやすくなります．</p>
-<p>第三に，Colab の Ubuntu バージョンは固定とは限りません．そのため，インストール時には <code>/etc/os-release</code> を読んでランタイムの版を確認し，対応する <code>.deb</code> パッケージを選ぶ形にしておくのが安全です．実際に 22.04 と 24.04 で URL を切り替える形にしておくと，環境変化に対応しやすくなります．</p>
-<p>第四に，各セルはできるだけ自立させておく方が扱いやすいです．たとえば <code>mkdir -p freefem_demo</code> のような作業用フォルダー作成を，必要なセルごとに入れておくと，あとからセル単体で再実行しても壊れにくくなります．Colab では，ノートブック全体を最初から順に流すとは限らないからです．</p>
-<p>第五に，可視化は FreeFEM だけで完結させようとするより，FreeFEM 側で数値データを書き出し，Python 側で図を描く方が見通しがよいです．たとえば FreeFEM で <code>.txt</code> にサンプル値を書き出し，Colab の Python セルで NumPy と Matplotlib を用いて等高線図や曲面図を描く流れにすると，headless 環境でも扱いやすくなります．</p>
-<p>要するに，Google Colab 上で FreeFEM を使うときは，「毎回環境を作り直す前提で，<code>FreeFem++-nw</code> を使い，Ubuntu 版を確認し，セルを自立させ，出力はファイル保存して Python で図示する」という方針にしておくのが実用的です．関連する補足は，<a href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/article20apr26_3.html">Google Colab で FreeFEM を使うときの別記事</a> にも整理しています．</p>
+<p>Google Colabは手軽に計算実験を始められる反面，通常のローカル環境とは少し違う注意が必要です．特にFreeFEMを使う場合は，最初から「一時的な実行環境である」ことを前提にノートブックを組んでおくと，途中で動かなくなったときの原因を切り分けやすくなります．</p>
+<p>第一に，Colabではセッションごとに環境が初期化されることがあります．そのため，FreeFEMのインストールセルは毎回上から実行する前提で用意しておく方が安全です．また，環境構築と動作確認を別セルに分けておくと，どこで問題が起きたのかを追いやすくなります．</p>
+<p>第二に，Colabはheadless環境なので，FreeFEMの実行には<code>FreeFem++-nw</code>を使うのが基本です．通常のGUI前提の実行ではなく，no-window版で計算を回す形にしておくと安定しやすくなります．</p>
+<p>第三に，ColabのUbuntuバージョンは固定とは限りません．そのため，インストール時には<code>/etc/os-release</code>を読んでランタイムの版を確認し，対応する<code>.deb</code>パッケージを選ぶ形にしておくのが安全です．実際に22.04と24.04でURLを切り替える形にしておくと，環境変化に対応しやすくなります．</p>
+<p>第四に，各セルはできるだけ自立させておく方が扱いやすいです．たとえば<code>mkdir -p freefem_demo</code>のような作業用フォルダー作成を，必要なセルごとに入れておくと，あとからセル単体で再実行しても壊れにくくなります．Colabでは，ノートブック全体を最初から順に流すとは限らないからです．</p>
+<p>第五に，可視化はFreeFEMだけで完結させようとするより，FreeFEM側で数値データを書き出し，Python側で図を描く方が見通しがよいです．たとえばFreeFEMで<code>.txt</code>にサンプル値を書き出し，ColabのPythonセルでNumPyとMatplotlibを用いて等高線図や曲面図を描く流れにすると，headless環境でも扱いやすくなります．</p>
+<p>要するに，Google Colab上でFreeFEMを使うときは，「毎回環境を作り直す前提で，<code>FreeFem++-nw</code>を使い，Ubuntu版を確認し，セルを自立させ，出力はファイル保存してPythonで図示する」という方針にしておくのが実用的です．関連する補足は，<a href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/article20apr26_3.html">Google ColabでFreeFEMを使うときの別記事</a> にも整理しています．</p>
 </article>
 </div>
 
-<h3>セル 2：Poisson 方程式を解いて誤差を測る</h3>
+<h3>セル2：Poisson方程式を解いて誤差を測る</h3>
 <div class="news">
 <article class="news-item">
-<p>次が本体セルです．FreeFEM では，変分問題を <code>problem</code> で書き，<code>int2d</code> によって積分を書き下ろせます．ここでは，鈴木厚「FreeFEM入門 - 非線形弾性体ソルバーを例に」の5ページにある誤差評価の方針に合わせて，厳密解とその偏微分を <code>func</code> で与え，<code>(u_h-sol)^2</code> と <code>(dx(u_h)-solx)^2+(dy(u_h)-soly)^2</code> を直接積分して誤差を測ります．このセルでは，粗い格子から細かい格子まで順番に解き，誤差を <code>errors.csv</code> に書き出します．さらに，可視化用の解を <code>uh_vis.vtu</code> として保存します．</p>
+<p>次が本体セルです．FreeFEMでは，変分問題を<code>problem</code>で書き，<code>int2d</code>によって積分を書き下ろせます．ここでは，鈴木厚「FreeFEM入門 - 非線形弾性体ソルバーを例に」の5ページにある誤差評価の方針に合わせて，厳密解とその偏微分を<code>func</code>で与え，<code>(u_h-sol)^2</code>と<code>(dx(u_h)-solx)^2+(dy(u_h)-soly)^2</code>を直接積分して誤差を測ります．このセルでは，粗い格子から細かい格子まで順番に解き，誤差を<code>errors.csv</code>に書き出します．さらに，可視化用の解を<code>uh_vis.vtu</code>として保存します．</p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code class="language-bash">%%bash
 cat &gt; poisson_error_demo.edp &lt;&lt;'EOF'
@@ -397,31 +397,31 @@ FreeFem++-nw poisson_error_demo.edp
 </div>
 <p>このセルの要点は次の通りです．</p>
 <ol>
-<li><code>func sol</code>, <code>func solx</code>, <code>func soly</code> により，厳密解とその偏微分を有限要素空間に補間せずに与えます．</li>
-<li><code>square(N,N)</code> により単位正方形の三角形分割を作ります．</li>
-<li><code>fespace Vh(Th,P1)</code> により 1 次 Lagrange 有限要素空間を定義します．</li>
-<li><code>problem Poisson(uh,v,...)</code> により，</li>
+<li><code>func sol</code>, <code>func solx</code>, <code>func soly</code>により，厳密解とその偏微分を有限要素空間に補間せずに与えます．</li>
+<li><code>square(N,N)</code>により単位正方形の三角形分割を作ります．</li>
+<li><code>fespace Vh(Th,P1)</code>により1次Lagrange有限要素空間を定義します．</li>
+<li><code>problem Poisson(uh,v,...)</code>により，</li>
 </ol>
 <div class="math-block">\[
 \int_\Omega \nabla u_h\cdot\nabla v\,dx = \int_\Omega f v\,dx
 \]</div>
 <p>をそのまま書きます．<br>
-4 辺すべてには <code>on(1,2,3,4,uh=0)</code> により同次 Dirichlet 条件を入れます．<br>
-誤差評価では，<code>int2d(Th, qforder=10)</code> を用いて <span class="math-inline">\(L^2\)</span> 誤差，<span class="math-inline">\(H^1\)</span> 半ノルム誤差，さらに参考として <span class="math-inline">\(H^1\)</span> ノルム誤差も計算します．ここで <code>h = \sqrt{2}/N</code> としているのは，正方形を対角線で切った各三角形の代表長さを念頭に置いているためです．</p>
-<p>ここでは <span class="math-inline">\(H^1\)</span> 誤差を測るときに，有限要素空間への補間との比較ではなく，厳密解の勾配</p>
+4辺すべてには<code>on(1,2,3,4,uh=0)</code>により同次Dirichlet条件を入れます．<br>
+誤差評価では，<code>int2d(Th, qforder=10)</code>を用いて<span class="math-inline">\(L^2\)</span>誤差，<span class="math-inline">\(H^1\)</span>半ノルム誤差，さらに参考として<span class="math-inline">\(H^1\)</span>ノルム誤差も計算します．ここで<code>h = \sqrt{2}/N</code>としているのは，正方形を対角線で切った各三角形の代表長さを念頭に置いているためです．</p>
+<p>ここでは<span class="math-inline">\(H^1\)</span>誤差を測るときに，有限要素空間への補間との比較ではなく，厳密解の勾配</p>
 <div class="math-block">\[
 \partial_x u = \pi\cos(\pi x)\sin(\pi y),
 \quad
 \partial_y u = \pi\sin(\pi x)\cos(\pi y)
 \]</div>
-<p>を直接使っています．したがって，測っているのは真の <span class="math-inline">\(|u-u_h|_{H^1}\)</span> 半ノルム誤差です．この書き方は，鈴木厚の講義資料 5 ページの流れに沿っています．</p>
+<p>を直接使っています．したがって，測っているのは真の<span class="math-inline">\(|u-u_h|_{H^1}\)</span>半ノルム誤差です．この書き方は，鈴木厚の講義資料5ページの流れに沿っています．</p>
 </article>
 </div>
 
-<h3>セル 3：収束率と log-log プロット</h3>
+<h3>セル3：収束率とlog-logプロット</h3>
 <div class="news">
 <article class="news-item">
-<p>次に，FreeFEM が書き出した <code>errors.csv</code> を Python で読み込み，実験的収束率と log-log プロットを作ります．元の記事と同じく，絶対誤差と相対誤差を並べて見ます．</p>
+<p>次に，FreeFEMが書き出した<code>errors.csv</code>をPythonで読み込み，実験的収束率とlog-logプロットを作ります．元の記事と同じく，絶対誤差と相対誤差を並べて見ます．</p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code class="language-python">import numpy as np
 import matplotlib.pyplot as plt
@@ -464,20 +464,20 @@ plt.grid(True, which=&quot;both&quot;)
 plt.legend()
 plt.show()</code></pre>
 </div>
-<p>このセルを実行すると，<span class="math-inline">\(L^2\)</span> 誤差の収束率と <span class="math-inline">\(H^1\)</span> 半ノルム誤差の収束率が表示されます．ここでは <code>errors.csv</code> の列名を <code>absH1semi</code>, <code>relH1semi</code> として，半ノルム誤差を明示しています．滑らかな厳密解に対する P1 要素なので，理論的には</p>
+<p>このセルを実行すると，<span class="math-inline">\(L^2\)</span>誤差の収束率と<span class="math-inline">\(H^1\)</span>半ノルム誤差の収束率が表示されます．ここでは<code>errors.csv</code>の列名を<code>absH1semi</code>, <code>relH1semi</code>として，半ノルム誤差を明示しています．滑らかな厳密解に対するP1要素なので，理論的には</p>
 <div class="math-block">\[
 |u-u_h|_{H^1}=O(h),
 \quad
 \|u-u_h\|_{L^2}=O(h^2)
 \]</div>
-<p>が期待されます．したがって，出力が H1 で 1 に近く，L2 で 2 に近ければ，標準的理論と整合的に動いていると読めます．</p>
+<p>が期待されます．したがって，出力がH1で1に近く，L2で2に近ければ，標準的理論と整合的に動いていると読めます．</p>
 </article>
 </div>
 
-<h3>セル 4：2次元メッシュ図と3次元近似解の可視化</h3>
+<h3>セル4：2次元メッシュ図と3次元近似解の可視化</h3>
 <div class="news">
 <article class="news-item">
-<p>FreeFEM には <code>plot</code> による可視化がありますが，Colab では GUI を直接扱いにくいので，ここでは <code>savevtk</code> で出力した <code>uh_vis.vtu</code> を Python 側で読み込んで表示します．</p>
+<p>FreeFEMには<code>plot</code>による可視化がありますが，ColabではGUIを直接扱いにくいので，ここでは<code>savevtk</code>で出力した<code>uh_vis.vtu</code>をPython側で読み込んで表示します．</p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code class="language-python">import meshio
 import numpy as np
@@ -540,8 +540,8 @@ u_h(x,y)\approx \sin(\pi x)\sin(\pi y)
 <h2>メッシュの切り方について</h2>
 <div class="news">
 <article class="news-item">
-<p>FreeFEM の <code>square</code> コマンドでは，標準の三角形分割を簡単に作れます．また，ドキュメントには <code>flags=i</code> を変えることで複数の三角形分割パターンを試す例もあります．したがって，導入段階ではまず標準の <code>square(N,N)</code> を使い，その後に対角線の入れ方の違いを比較する，という流れが自然です．</p>
-<p>今回のページでは，まず Poisson 方程式，誤差評価，収束率という有限要素法の本体に集中するため，もっとも素直な <code>square(N,N)</code> を採用しました．</p>
+<p>FreeFEMの<code>square</code>コマンドでは，標準の三角形分割を簡単に作れます．また，ドキュメントには<code>flags=i</code>を変えることで複数の三角形分割パターンを試す例もあります．したがって，導入段階ではまず標準の<code>square(N,N)</code>を使い，その後に対角線の入れ方の違いを比較する，という流れが自然です．</p>
+<p>今回のページでは，まずPoisson方程式，誤差評価，収束率という有限要素法の本体に集中するため，もっとも素直な<code>square(N,N)</code>を採用しました．</p>
 </article>
 </div>
 
@@ -566,10 +566,10 @@ u_h(x,y)\approx \sin(\pi x)\sin(\pi y)
 </article>
 </div>
 
-<h2>log-log プロットは何を見せているのか</h2>
+<h2>log-logプロットは何を見せているのか</h2>
 <div class="news">
 <article class="news-item">
-<p>log-log プロットを使う理由は，誤差の減り方を「目で見てすぐ分かる形」に直したいからです．有限要素法では，誤差はしばしば</p>
+<p>log-logプロットを使う理由は，誤差の減り方を「目で見てすぐ分かる形」に直したいからです．有限要素法では，誤差はしばしば</p>
 <div class="math-block">\[
 E(h) \approx C h^r
 \]</div>
@@ -577,7 +577,7 @@ E(h) \approx C h^r
 <div class="math-block">\[
 \log E(h)=\log C + r\log h
 \]</div>
-<p>となるので，両軸を対数目盛にすると，点は直線に並びます．そして，その傾きが収束次数 <span class="math-inline">\(r\)</span> です．このため，log-log プロットは「有限要素法が期待どおりの次数で収束しているか」を一目で確かめるための道具としてとても便利です．</p>
+<p>となるので，両軸を対数目盛にすると，点は直線に並びます．そして，その傾きが収束次数<span class="math-inline">\(r\)</span>です．このため，log-logプロットは「有限要素法が期待どおりの次数で収束しているか」を一目で確かめるための道具としてとても便利です．</p>
 </article>
 </div>
 
@@ -585,14 +585,14 @@ E(h) \approx C h^r
 <div class="news">
 <article class="news-item">
 <ul>
-<li>鈴木厚，<em>RIKEN HPC サマースクール 2023 - Society 5.0 に向けて - FreeFEM 入門 - 非線形弾性体ソルバーを例に</em>，2023年9月7日．特に 5 ページ「誤差評価を確認する FreeFEM スクリプト」，8 ページ「func と有限要素データの違い」を参考にしました．</li>
+<li>鈴木厚，<em>RIKEN HPCサマースクール2023 - Society 5.0に向けて - FreeFEM入門 - 非線形弾性体ソルバーを例に</em>，2023年9月7日．特に5ページ「誤差評価を確認するFreeFEMスクリプト」，8ページ「funcと有限要素データの違い」を参考にしました．</li>
 <li>FreeFEM documentation: Installation guide</li>
 <li>FreeFEM documentation: Download</li>
 <li>FreeFEM documentation: Getting started / Poisson</li>
 <li>FreeFEM documentation: Visualization</li>
 <li>FreeFEM documentation: savevtk</li>
 <li>Matplotlib documentation: <code>pyplot.loglog</code></li>
-<li>Hiroki Ishizaka, <em>Google Colab で FreeFEM を使うときの注意に関する記事</em>, 2026年4月20日．Colab 上でのセッション初期化，<code>FreeFem++-nw</code> の使用，Ubuntu 版確認，セルの自立性，Python 側での可視化という実務上の注意点を参照しました．</li>
+<li>Hiroki Ishizaka, <em>Google ColabでFreeFEMを使うときの注意に関する記事</em>, 2026年4月20日．Colab上でのセッション初期化，<code>FreeFem++-nw</code>の使用，Ubuntu版確認，セルの自立性，Python側での可視化という実務上の注意点を参照しました．</li>
 </ul>
 </article>
 </div>

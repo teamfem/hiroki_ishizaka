@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,PINNs,mixed formulation,flux,local conservation,H(div),Raviart Thomas,equilibrated flux,neural PDE,first order system,conservation law,PyTorch"/>
-<meta name="description" content="Season 3 第9回（通算第33回）として，Poisson問題をfluxとstateのfirst-order systemへ書き換え，ニューラルPDEへ保存則を入れます．constitutive residual，equilibrium residual，cellwise flux balance，H(div) conformity，Raviart–Thomas equilibrated reconstruction，certificationまで実装・監査します．"/>
+<meta name="description" content="Season 3第9回（通算第33回）として，Poisson問題をfluxとstateのfirst-order systemへ書き換え，ニューラルPDEへ保存則を入れます．constitutive residual，equilibrium residual，cellwise flux balance，H(div) conformity，Raviart–Thomas equilibrated reconstruction，certificationまで実装・監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,22 +77,20 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第9回（通算第33回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第9回（通算第33回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第33回：保存則をニューラルPDEへ入れる — mixed formulationとflux</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第9回（通算第33回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第9回（通算第33回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――solutionだけを学ぶと，fluxはあとから微分するしかない</h2>
 <div class="news"><article class="news-item">
 <p>
-第27–32回では，主にstate
-\[
+第27–32回では，主にstate\[
 u_\theta
-\]
-のstrong residualを点で観測してきました．
+\]のstrong residualを点で観測してきました．
 </p>
 <p>
 しかしdiffusion problemでは，
@@ -133,7 +131,7 @@ u_\theta
 <h2>1．Poisson型問題とfluxの符号を固定する</h2>
 <div class="news"><article class="news-item">
 <p>
-bounded domain \(\Omega\subset\mathbb R^d\) で
+bounded domain \(\Omega\subset\mathbb R^d\)で
 </p>
 \[
 \boxed{
@@ -148,8 +146,7 @@ u=g
 \tag{2}
 \]
 <p>
-を考えます．
-\(A(x)\) はsymmetric uniformly positive definiteとします．
+を考えます．\(A(x)\)はsymmetric uniformly positive definiteとします．
 </p>
 <p>
 本記事ではphysical fluxを
@@ -175,7 +172,7 @@ A\nabla u
 \tag{4}
 \]
 <p>
-文献によっては \(-A\nabla u\) をfluxと呼ぶので，
+文献によっては\(-A\nabla u\)をfluxと呼ぶので，
 符号は最初に固定します．
 </p>
 </article></div>
@@ -183,7 +180,7 @@ A\nabla u
 <h2>2．second-order PDEをfirst-order systemへ分解する</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (2) は
+式(2)は
 </p>
 \[
 \boxed{
@@ -344,15 +341,14 @@ soft boundary conditionならさらに
 \lambda_{\partial}\mathcal L_{\partial}
 \]
 を加えます．
-今回はstateにhard Dirichlet conditionを入れて，
-flux structureへ集中します．
+今回はstateにhard Dirichlet conditionを入れて，flux structureへ集中します．
 </p>
 </article></div>
 
 <h2>7．二つのresidualは両方必要である</h2>
 <div class="news"><article class="news-item">
 <p>
-\(\mathcal L_{\rm c}\) だけ小さくても
+\(\mathcal L_{\rm c}\)だけ小さくても
 </p>
 \[
 \boldsymbol q_\theta
@@ -363,7 +359,7 @@ A\nabla u_\theta
 というだけで，PDEを解いているとは限りません．
 </p>
 <p>
-逆に \(\mathcal L_{\rm e}\) だけ小さくても
+逆に\(\mathcal L_{\rm e}\)だけ小さくても
 </p>
 \[
 \nabla\cdot\boldsymbol q_\theta
@@ -371,7 +367,7 @@ A\nabla u_\theta
 -f
 \]
 <p>
-というconservative fluxとstate \(u_\theta\) が無関係でも構いません．
+というconservative fluxとstate \(u_\theta\)が無関係でも構いません．
 </p>
 <p>
 従って
@@ -438,7 +434,7 @@ primal strong-form PINNでは
 -\nabla\cdot(A\nabla u_\theta)
 \]
 <p>
-を直接計算するため，\(u_\theta\) のsecond derivativesが必要です．
+を直接計算するため，\(u_\theta\)のsecond derivativesが必要です．
 </p>
 <p>
 mixed systemでは
@@ -471,8 +467,7 @@ u_\theta:\text{ first derivatives},
 <h2>10．ただし「mixed」と呼ぶものを区別する</h2>
 <div class="news"><article class="news-item">
 <p>
-ここまでの式 (5)–(12) は
-<b>strong first-order neural system</b>です．
+ここまでの式(5)–(12)は<b>strong first-order neural system</b>です．
 </p>
 <p>
 classical mixed variational formulationでは
@@ -492,19 +487,16 @@ L^2(\Omega)
 を自然な空間として使います．
 </p>
 <p>
-strong constitutive residual
-\[
+strong constitutive residual\[
 \boldsymbol q-A\nabla u
-\]
-を使うneural formulationでは \(u\) にgradientを要求するので，
-classical mixed methodよりstrongなstate regularityを使っています．
+\]を使うneural formulationでは\(u\)にgradientを要求するので，classical mixed methodよりstrongなstate regularityを使っています．
 </p>
 </article></div>
 
 <h2>11．classical mixed variational formulation</h2>
 <div class="news"><article class="news-item">
 <p>
-\(\boldsymbol q=A\nabla u\) の符号でintegration by partsすると
+\(\boldsymbol q=A\nabla u\)の符号でintegration by partsすると
 </p>
 \[
 \boxed{
@@ -536,27 +528,23 @@ for all
 \tag{18}
 \]
 <p>
-for all
-\[
+for all\[
 w\in L^2(\Omega)
-\]
-となります．
+\]となります．
 </p>
 <p>
-zero Dirichletなら式 (17) の右辺はzeroです．
+zero Dirichletなら式(17)の右辺はzeroです．
 </p>
 </article></div>
 
 <h2>12．weak mixed residualをnetworkで評価することもできる</h2>
 <div class="news"><article class="news-item">
 <p>
-test functions
-\[
+test functions\[
 \boldsymbol v_j,
 \quad
 w_k
-\]
-を有限個選び，
+\]を有限個選び，
 </p>
 \[
 \boxed{
@@ -594,8 +582,7 @@ R^{(2)}_k
 <h2>13．保存則はintegral identityとして見る</h2>
 <div class="news"><article class="news-item">
 <p>
-任意のcontrol volume \(K\subset\Omega\) に対し，
-exact fluxは
+任意のcontrol volume \(K\subset\Omega\)に対し，exact fluxは
 </p>
 \[
 \int_K
@@ -645,7 +632,7 @@ B_K(\theta)
 \[
 B_K=0
 \]
-ならcell \(K\) のnet outgoing fluxとsourceがbalanceしています．
+ならcell \(K\)のnet outgoing fluxとsourceがbalanceしています．
 </p>
 </article></div>
 
@@ -656,7 +643,7 @@ B_K=0
 \[
 r_{\rm e}=0
 \]
-なら全 \(K\) で
+なら全\(K\)で
 \[
 B_K=0
 \]
@@ -720,11 +707,9 @@ local conservation defectと
 <h2>17．balance lossを追加する</h2>
 <div class="news"><article class="news-item">
 <p>
-audit partition
-\[
+audit partition\[
 \mathcal T_{\rm audit}
-\]
-を作り，
+\]を作り，
 </p>
 \[
 \boxed{
@@ -786,14 +771,12 @@ audit partition
 </p>
 </article></div>
 
-<h2>19．global smooth flux networkなら \(H(\operatorname{div})\) conformityは自然に満たしやすい</h2>
+<h2>19．global smooth flux networkなら\(H(\operatorname{div})\) conformityは自然に満たしやすい</h2>
 <div class="news"><article class="news-item">
 <p>
-一つのsmooth global network
-\[
+一つのsmooth global network\[
 \boldsymbol q_\theta:\Omega\to\mathbb R^d
-\]
-を使えば，
+\]を使えば，
 通常
 </p>
 \[
@@ -808,20 +791,16 @@ H(\operatorname{div};\Omega)
 を満たすだけのregularityを持ちます．
 </p>
 <p>
-artificial cell interfaceを横切っても同じglobal functionなので，
-normal fluxはsingle-valuedです．
+artificial cell interfaceを横切っても同じglobal functionなので，normal fluxはsingle-valuedです．
 </p>
 </article></div>
 
 <h2>20．local networksを使うならnormal-flux jumpが現れる</h2>
 <div class="news"><article class="news-item">
 <p>
-domain decompositionでcellごとに別network
-\[
+domain decompositionでcellごとに別network\[
 \boldsymbol q_\theta|_K
-\]
-を持つと，
-interior face \(F=K^+\cap K^-\) で
+\]を持つと，interior face \(F=K^+\cap K^-\)で
 </p>
 \[
 \boxed{
@@ -1097,18 +1076,16 @@ E_{\rm div}
     return loss, loss_const, loss_equil
 </code></pre>
 <p>
-variable \(A\) では
-\[
+variable \(A\)では\[
 A^{-1}
-\]
-weighted constitutive lossへ置き換えます．
+\]weighted constitutive lossへ置き換えます．
 </p>
 </article></div>
 
 <h2>27．finite samplingではmixed systemでも見落としは残る</h2>
 <div class="news"><article class="news-item">
 <p>
-collocation pointsを含まないopen set \(D\subset\Omega\) を取り，
+collocation pointsを含まないopen set \(D\subset\Omega\)を取り，
 </p>
 \[
 \psi\in C_c^\infty(D)
@@ -1133,7 +1110,7 @@ u^\ast+\psi,
 とすればconstitutive residualはeverywhere zeroです．
 </p>
 <p>
-さらにtraining pointsは \(\psi\) のsupport外なので
+さらにtraining pointsは\(\psi\)のsupport外なので
 </p>
 \[
 \boxed{
@@ -1145,23 +1122,20 @@ r_{\rm e}(x_i)=0
 も成立します．
 </p>
 <p>
-従ってmixed formulationにしても
-<b>finite observation problemそのものは消えません</b>．
+従ってmixed formulationにしても<b>finite observation problemそのものは消えません</b>．
 </p>
 </article></div>
 
 <h2>28．local balance auditはfinite samplingの穴を別方向から見る</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (38) のperturbationがあるcell \(K\) に対し，
-independent face / volume quadratureで
+式(38)のperturbationがあるcell \(K\)に対し，independent face / volume quadratureで
 </p>
 \[
 B_K
 \]
 <p>
-を測れば，
-training pointsでは見えなかったequilibrium defectを検出できる場合があります．
+を測れば，training pointsでは見えなかったequilibrium defectを検出できる場合があります．
 </p>
 <p>
 従って
@@ -1219,8 +1193,7 @@ r_{\rm e}
 <h2>30．Raviart–Thomas reconstructionでfluxを構造化する</h2>
 <div class="news"><article class="news-item">
 <p>
-neural fluxをそのまま使う代わりに，
-audit mesh \(\mathcal T_h\) 上で
+neural fluxをそのまま使う代わりに，audit mesh \(\mathcal T_h\)上で
 </p>
 \[
 \boxed{
@@ -1308,7 +1281,7 @@ A^{-1/2}
 <h2>32．reconstructed fluxはcellwise conservationをexactに満たす</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (44) とdivergence theoremから
+式(44)とdivergence theoremから
 </p>
 \[
 \int_{\partial K}
@@ -1357,11 +1330,9 @@ exact conservationを持つのは
 というpostprocessed / reconstructed fluxです．
 </p>
 <p>
-raw neural output
-\[
+raw neural output\[
 \boldsymbol q_\theta
-\]
-がexactly conservativeだと主張してはいけません．
+\]がexactly conservativeだと主張してはいけません．
 </p>
 <p>
 両者の差
@@ -1385,8 +1356,7 @@ A^{-1/2}
 <h2>34．equilibrated fluxはcertificationへ接続できる</h2>
 <div class="news"><article class="news-item">
 <p>
-もしconforming state \(u_\theta\in H_0^1(\Omega)\) と，
-exactly equilibrated flux
+もしconforming state \(u_\theta\in H_0^1(\Omega)\)と，exactly equilibrated flux
 </p>
 \[
 \nabla\cdot\boldsymbol\sigma=-f
@@ -1411,8 +1381,7 @@ A^{-1/2}
 を得られます．
 </p>
 <p>
-RT\(_0\) で非piecewise-constant \(f\) を投影して使う場合は，
-data oscillationを別に扱う必要があります．
+RT\(_0\)で非piecewise-constant \(f\)を投影して使う場合は，data oscillationを別に扱う必要があります．
 </p>
 </article></div>
 
@@ -1461,10 +1430,7 @@ b_K=|B_K|
 を分けて持てます．
 </p>
 <p>
-次のsampling pointsを
-<b>constitutive defect</b>から増やすのか，
-<b>equilibrium defect</b>から増やすのか，
-<b>balance defect</b>から増やすのかを選べます．
+次のsampling pointsを<b>constitutive defect</b>から増やすのか，<b>equilibrium defect</b>から増やすのか，<b>balance defect</b>から増やすのかを選べます．
 </p>
 </article></div>
 
@@ -1490,12 +1456,9 @@ b_K=|B_K|
 第32回のDörfler-like markingへ渡せます．
 </p>
 <p>
-ただしweights
-\[
+ただしweights\[
 \alpha_{\rm c},\alpha_{\rm e},\alpha_{\rm b}
-\]
-はmethod design parameterであり，
-guaranteed estimatorの係数ではありません．
+\]はmethod design parameterであり，guaranteed estimatorの係数ではありません．
 </p>
 </article></div>
 
@@ -1519,16 +1482,16 @@ guaranteed estimatorの係数ではありません．
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 このmixed neural PDE implementationを数学的に監査してください．<br/>
-(1) flux convention \(\boldsymbol q=A\nabla u\) と \(\nabla\cdot\boldsymbol q=-f\) の符号が一貫しているか，<br/>
+(1) flux convention \(\boldsymbol q=A\nabla u\)と\(\nabla\cdot\boldsymbol q=-f\)の符号が一貫しているか，<br/>
 (2) constitutive residualとequilibrium residualを別々に定義しているか，<br/>
 (3) strong first-order neural systemとclassical mixed variational formulationを区別しているか，<br/>
-(4) flux outputが必要な \(H(\operatorname{div})\) regularityを持つか，またpiecewise networkならnormal jumpを監査しているか，<br/>
+(4) flux outputが必要な\(H(\operatorname{div})\) regularityを持つか，またpiecewise networkならnormal jumpを監査しているか，<br/>
 (5) pointwise divergence residualとcellwise conservationを同一視していないか，<br/>
 (6) cell balanceだけでcell内residual normを置き換えていないか，<br/>
 (7) state error，flux error，divergence defectを別々に報告しているか，<br/>
 (8) finite collocationによるbetween-point failureを残しているか，<br/>
 (9) RT reconstructionを使う場合，raw neural fluxとequilibrated fluxを区別しているか，<br/>
-(10) \(f\) のcell mean projectionとdata oscillationの扱いを明示しているか，<br/>
+(10) \(f\)のcell mean projectionとdata oscillationの扱いを明示しているか，<br/>
 (11) guaranteed error boundを使う場合，exact equilibrationまたはoscillation correctionを確認しているか，<br/>
 (12) adaptive samplingではconstitutive・equilibrium・balance indicatorsの役割を分離しているか<br/>
 を順に確認してください．
@@ -1538,8 +1501,7 @@ guaranteed estimatorの係数ではありません．
 <h2>40．第33回の結論</h2>
 <div class="news"><article class="news-item">
 <p>
-solutionだけを出力するPINNでは，
-fluxは
+solutionだけを出力するPINNでは，fluxは
 </p>
 \[
 A\nabla u_\theta
@@ -1587,8 +1549,7 @@ A\nabla u_\theta,
 \tag{55}
 \]
 <p>
-を見ることで，
-pointwise residualとは別の保存則auditを持てます．
+を見ることで，pointwise residualとは別の保存則auditを持てます．
 </p>
 <p>
 そしてRT reconstructionを加えれば
@@ -1607,7 +1568,7 @@ pointwise residualとは別の保存則auditを持てます．
 まで接続できます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 第9回の原則</b><br/>
+<b>Season 3第9回の原則</b><br/>
 <b>保存則を入れるとは，residual lossに一項足すことではない．
 fluxという未知量，normal trace，local balance，equilibrationを区別して設計することである．</b>
 </div>
@@ -1632,7 +1593,7 @@ fluxという未知量，normal trace，local balance，equilibrationを区別�
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 3 前回：</b><a href="./chatgpt-fem-32.html">第32回：点配置を誤差から変える — residual-adaptive sampling</a></p>
+<p><b>Season 3前回：</b><a href="./chatgpt-fem-32.html">第32回：点配置を誤差から変える — residual-adaptive sampling</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-34.html">第34回：解を学ぶのではなくsolution operatorを学ぶ</a></p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

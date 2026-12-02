@@ -3,12 +3,12 @@
 <head>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-<title>PINNs / Deep Ritz / VPINN / WAN を並べて比べる | Hiroki Ishizaka</title>
+<title>PINNs / Deep Ritz / VPINN / WANを並べて比べる | Hiroki Ishizaka</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,Finite Element Method,有限要素法">
-<meta name="description" content="PINNs / Deep Ritz / VPINN / WAN を並べて比べるについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
+<meta name="description" content="PINNs / Deep Ritz / VPINN / WANを並べて比べるについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/pinns-04.html">
 
 <link rel="stylesheet" href="../../css/modern.css">
@@ -34,8 +34,8 @@
       "@type": "BlogPosting",
       "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/pinns-04.html#article",
       "url": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/pinns-04.html",
-      "headline": "第4回：PINNs / Deep Ritz / VPINN / WAN を並べて比べる",
-      "description": "PINNs / Deep Ritz / VPINN / WAN を並べて比べるについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．",
+      "headline": "第4回：PINNs / Deep Ritz / VPINN / WANを並べて比べる",
+      "description": "PINNs / Deep Ritz / VPINN / WANを並べて比べるについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．",
       "author": {
         "@id": "https://teamfem.github.io/hiroki_ishizaka/#person"
       },
@@ -73,7 +73,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "第4回：PINNs / Deep Ritz / VPINN / WAN を並べて比べる",
+          "name": "第4回：PINNs / Deep Ritz / VPINN / WANを並べて比べる",
           "item": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/pinns-04.html"
         }
       ]
@@ -123,8 +123,8 @@
 <meta property="article:section" content="Physics-informed neural networks and numerical analysis">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="PINNs / Deep Ritz / VPINN / WAN を並べて比べる | Hiroki Ishizaka">
-<meta property="og:description" content="PINNs / Deep Ritz / VPINN / WAN を並べて比べるについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
+<meta property="og:title" content="PINNs / Deep Ritz / VPINN / WANを並べて比べる | Hiroki Ishizaka">
+<meta property="og:description" content="PINNs / Deep Ritz / VPINN / WANを並べて比べるについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/pinns-04.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -134,8 +134,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@teamfem16key">
 <meta name="twitter:creator" content="@teamfem16key">
-<meta name="twitter:title" content="PINNs / Deep Ritz / VPINN / WAN を並べて比べる | Hiroki Ishizaka">
-<meta name="twitter:description" content="PINNs / Deep Ritz / VPINN / WAN を並べて比べるについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
+<meta name="twitter:title" content="PINNs / Deep Ritz / VPINN / WANを並べて比べる | Hiroki Ishizaka">
+<meta name="twitter:description" content="PINNs / Deep Ritz / VPINN / WANを並べて比べるについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
 <meta name="twitter:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta name="twitter:image:alt" content="Hiroki Ishizaka — Numerical Analysis · PDEs · FEM">
 </head>
@@ -217,7 +217,7 @@
 <div class="section-in">
 
 
-<h1 class="section-title">第4回：PINNs / Deep Ritz / VPINN / WAN を並べて比べる</h1>
+<h1 class="section-title">第4回：PINNs / Deep Ritz / VPINN / WANを並べて比べる</h1>
 <p style="color:#888; margin-bottom:2em;">連載：PINNsはなぜ失敗するのか — 1次元から探る幾何条件の役割　|　27th June 2026</p>
 
 <!-- ─── 0. この回の問い ─── -->
@@ -225,9 +225,9 @@
 <div class="news">
 <article class="news-item">
 <p>
-<a href="./pinns-03.html">第3回</a>では，PINNs の損失関数が数値求積であり，
-最大ギャップ \(h_{\max}\) が誤差と相関することを確認しました．
-その議論の中で「PINNs は 2 階微分を使う点が弱点」という指摘が生まれました．
+<a href="./pinns-03.html">第3回</a>では，PINNsの損失関数が数値求積であり，
+最大ギャップ\(h_{\max}\)が誤差と相関することを確認しました．
+その議論の中で「PINNsは2階微分を使う点が弱点」という指摘が生まれました．
 </p>
 <p>
 この回では，その問いを正面から扱います：
@@ -236,8 +236,7 @@
 <strong>損失関数で使う微分の次数を下げると，何が変わるか？</strong>
 </p>
 <p>
-具体的には，同じ 1 次元 Poisson 問題に対して
-PINNs・Deep Ritz・VPINN・WAN の 4 手法を数学的に整理し，
+具体的には，同じ1次元Poisson問題に対してPINNs・Deep Ritz・VPINN・WANの4手法を数学的に整理し，
 実装と数値比較を通じて各手法の性質を把握します．
 </p>
 </article>
@@ -248,15 +247,15 @@ PINNs・Deep Ritz・VPINN・WAN の 4 手法を数学的に整理し，
 <div class="news">
 <article class="news-item">
 <p>
-自動微分で \(k\) 階微分を計算するとき，計算グラフが \(k\) 段深くなります．
+自動微分で\(k\)階微分を計算するとき，計算グラフが\(k\)段深くなります．
 各段で丸め誤差と近似誤差が蓄積するため，<strong>次数が高いほど誤差が増幅されます</strong>．
 </p>
 <p>
 さらに重要なのは，正則性の要求が変わることです：
 </p>
 <ul>
-  <li><strong>2 階微分を使う（PINNs）</strong>：残差 \(-u_\theta'' - f\) の数値積分 → \(u_\theta \in H^2\) が必要</li>
-  <li><strong>1 階微分を使う（Deep Ritz，VPINN）</strong>：エネルギーや弱形式の数値積分 → \(u_\theta \in H^1\) で十分</li>
+  <li><strong>2階微分を使う（PINNs）</strong>：残差\(-u_\theta'' - f\)の数値積分 → \(u_\theta \in H^2\)が必要</li>
+  <li><strong>1階微分を使う（Deep Ritz，VPINN）</strong>：エネルギーや弱形式の数値積分 → \(u_\theta \in H^1\)で十分</li>
 </ul>
 <p>
 有限要素法がなぜ弱形式（部分積分で次数を下げた形式）を使うか，理由は全く同じです．
@@ -265,11 +264,11 @@ PINNs・Deep Ritz・VPINN・WAN の 4 手法を数学的に整理し，
 </div>
 
 <!-- ─── 2. 分類表 ─── -->
-<h2>4 手法の分類</h2>
+<h2>4手法の分類</h2>
 <div class="news">
 <article class="news-item">
 <p>
-1 次元 Poisson 問題 \(-u'' = f\)，\(u(0)=u(1)=0\) に対する 4 手法を整理します．
+1次元Poisson問題\(-u'' = f\)，\(u(0)=u(1)=0\)に対する4手法を整理します．
 </p>
 <table style="border-collapse:collapse; width:100%; margin-bottom:1em; font-size:0.95em;">
   <thead>
@@ -284,28 +283,28 @@ PINNs・Deep Ritz・VPINN・WAN の 4 手法を数学的に整理し，
   <tbody>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><strong>PINNs</strong></td>
-      <td style="border:1px solid #ccc; padding:7px 10px; text-align:center;">2 階</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">残差の 2 乗和</td>
+      <td style="border:1px solid #ccc; padding:7px 10px; text-align:center;">2階</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">残差の2乗和</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">強形式・有限差分法</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">広い（変分構造不要）</td>
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;"><strong>Deep Ritz</strong></td>
-      <td style="border:1px solid #ccc; padding:7px 10px; text-align:center;">1 階</td>
+      <td style="border:1px solid #ccc; padding:7px 10px; text-align:center;">1階</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">エネルギー汎関数</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">Ritz 法・エネルギー最小化</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">Ritz法・エネルギー最小化</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">自己随伴楕円型のみ</td>
     </tr>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;"><strong>VPINN</strong></td>
-      <td style="border:1px solid #ccc; padding:7px 10px; text-align:center;">1 階</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">弱形式残差の 2 乗和</td>
+      <td style="border:1px solid #ccc; padding:7px 10px; text-align:center;">1階</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">弱形式残差の2乗和</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">Galerkin FEM（固定テスト関数）</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">比較的広い</td>
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;"><strong>WAN</strong></td>
-      <td style="border:1px solid #ccc; padding:7px 10px; text-align:center;">1 階</td>
+      <td style="border:1px solid #ccc; padding:7px 10px; text-align:center;">1階</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">min-max（敵対的）</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">Galerkin FEM（最適テスト関数）</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">最も広い（非自己随伴も）</td>
@@ -322,7 +321,7 @@ PINNs・Deep Ritz・VPINN・WAN の 4 手法を数学的に整理し，
 
 <h3>PINNs（Physics-Informed Neural Networks）</h3>
 <p>
-<strong>アイデア：</strong>強形式の PDE 残差がゼロになるようにネットワークを訓練する．
+<strong>アイデア：</strong>強形式のPDE残差がゼロになるようにネットワークを訓練する．
 </p>
 <p>
 $$
@@ -333,23 +332,23 @@ $$
 </p>
 <p>
 <strong>強み：</strong>変分構造がない問題（非線形，非自己随伴，移流支配など）でも形式的に書ける．<br>
-<strong>弱み：</strong>2 階微分の数値精度が低い，\(H^2\) 正則性を要求する，
+<strong>弱み：</strong>2階微分の数値精度が低い，\(H^2\)正則性を要求する，
 損失が小さくても真の誤差が大きい可能性がある（第3回参照）．
 </p>
 
 <h3>Deep Ritz</h3>
 <p>
-<strong>アイデア：</strong>PDE と等価なエネルギー汎関数を最小化する．
-部分積分により 2 階微分を 1 階に下げる．
+<strong>アイデア：</strong>PDEと等価なエネルギー汎関数を最小化する．
+部分積分により2階微分を1階に下げる．
 </p>
 <p>
-Poisson 問題 \(-u''=f\)，\(u|_{\partial\Omega}=0\) のエネルギー汎関数：
+Poisson問題\(-u''=f\)，\(u|_{\partial\Omega}=0\)のエネルギー汎関数：
 $$
 E(v) = \frac{1}{2}\int_0^1 (v')^2\, dx - \int_0^1 f\cdot v\, dx.
 $$
 </p>
 <p>
-真の解 \(u\) は \(E(u) = \min_{v \in H^1_0} E(v)\) を達成します（変分原理）．ゆえに：
+真の解\(u\)は\(E(u) = \min_{v \in H^1_0} E(v)\)を達成します（変分原理）．ゆえに：
 $$
 \mathcal{L}_{\rm DeepRitz}(\theta)
 = \underbrace{\frac{1}{N}\sum_{i=1}^{N}\Bigl(\frac{1}{2}(u_\theta'(x_i))^2 - f(x_i)u_\theta(x_i)\Bigr)}_{\text{エネルギーの数値積分（1 階微分）}}
@@ -357,7 +356,7 @@ $$
 $$
 </p>
 <p>
-<strong>強み：</strong>1 階微分のみ，\(H^1\) 正則性で十分，エネルギーは下に有界（最適化が安定）．<br>
+<strong>強み：</strong>1階微分のみ，\(H^1\)正則性で十分，エネルギーは下に有界（最適化が安定）．<br>
 <strong>弱み：</strong>自己随伴な楕円型問題にしか使えない．
 移流項や非線形項があると変分形式が複雑になる．
 </p>
@@ -365,14 +364,14 @@ $$
 <h3>VPINN（Variational PINN）</h3>
 <p>
 <strong>アイデア：</strong>弱形式（テスト関数で掛けて積分）の残差を損失にする．
-テスト関数 \(\{\phi_k\}_{k=1}^K\) は事前に固定する（Legendre 多項式など）．
+テスト関数\(\{\phi_k\}_{k=1}^K\)は事前に固定する（Legendre多項式など）．
 </p>
 <p>
-弱形式：任意の \(v \in H^1_0(0,1)\) に対して
+弱形式：任意の\(v \in H^1_0(0,1)\)に対して
 $$
 \int_0^1 u' v'\, dx = \int_0^1 f v\, dx.
 $$
-これを \(v = \phi_k\)（\(k=1,\ldots,K\)）でサンプリングした残差の 2 乗和：
+これを\(v = \phi_k\)（\(k=1,\ldots,K\)）でサンプリングした残差の2乗和：
 $$
 \mathcal{L}_{\rm VPINN}(\theta)
 = \sum_{k=1}^{K}\left(\underbrace{\int_0^1 u_\theta' \phi_k'\, dx - \int_0^1 f \phi_k\, dx}_{\text{弱形式残差（1 階微分）}}\right)^2
@@ -381,18 +380,17 @@ $$
 </p>
 <p>
 積分はガウス数値積分で近似します．
-積分点（ガウス点）が FEM のメッシュに対応します．
+積分点（ガウス点）がFEMのメッシュに対応します．
 </p>
 <p>
-<strong>強み：</strong>1 階微分のみ，テスト関数の選択で精度を制御できる，
-FEM との対応が明確でガウス点は数値積分に最適．<br>
+<strong>強み：</strong>1階微分のみ，テスト関数の選択で精度を制御できる，FEMとの対応が明確でガウス点は数値積分に最適．<br>
 <strong>弱み：</strong>テスト関数を事前に選ぶ必要がある，
-K が小さいと弱形式を十分にサンプリングできない，自己随伴でない問題では不安定になることがある．
+Kが小さいと弱形式を十分にサンプリングできない，自己随伴でない問題では不安定になることがある．
 </p>
 
 <h3>WAN（Weak Adversarial Network）</h3>
 <p>
-<strong>アイデア：</strong>テスト関数もニューラルネットワーク \(v_\phi\) で表し，
+<strong>アイデア：</strong>テスト関数もニューラルネットワーク\(v_\phi\)で表し，
 「最もよく弱形式残差を露わにするテスト関数」を敵対的に探す．
 </p>
 <p>
@@ -402,21 +400,20 @@ $$
 $$
 </p>
 <p>
-ここで \(\mathcal{A}\) はテスト関数ネットワーク \(v_\phi\) の許容集合（例えばノルム 1 に規格化したもの）．
+ここで\(\mathcal{A}\)はテスト関数ネットワーク\(v_\phi\)の許容集合（例えばノルム1に規格化したもの）．
 </p>
 <p>
-直感的には，「\(u_\theta\) の弱い点を最も突くテスト関数を \(v_\phi\) が動的に探し，
-\(u_\theta\) はそれに対抗して改善する」という構造です．
+直感的には，「\(u_\theta\)の弱い点を最も突くテスト関数を\(v_\phi\)が動的に探し，\(u_\theta\)はそれに対抗して改善する」という構造です．
 </p>
 <p>
-<strong>強み：</strong>1 階微分のみ，テスト関数を事前指定しなくていい，
+<strong>強み：</strong>1階微分のみ，テスト関数を事前指定しなくていい，
 非自己随伴・非線形問題にも原理的に適用可能，
 弱形式を「最も厳しいテスト」でサンプリングするため精度が高くなりやすい．<br>
-<strong>弱み：</strong>min-max 最適化は不安定になりやすい（GAN と同じ問題），
+<strong>弱み：</strong>min-max最適化は不安定になりやすい（GANと同じ問題），
 計算コストが高い，収束の理論的保証が難しい．
 </p>
 
-<h3>FEM との対応の整理</h3>
+<h3>FEMとの対応の整理</h3>
 <p>
 古典的有限要素法の枠組みと対応させると：
 </p>
@@ -426,7 +423,7 @@ $$
       <th style="border:1px solid #ccc; padding:7px 10px;">古典的手法</th>
       <th style="border:1px solid #ccc; padding:7px 10px;">試験空間</th>
       <th style="border:1px solid #ccc; padding:7px 10px;">テスト空間</th>
-      <th style="border:1px solid #ccc; padding:7px 10px;">NN 版</th>
+      <th style="border:1px solid #ccc; padding:7px 10px;">NN版</th>
     </tr>
   </thead>
   <tbody>
@@ -437,7 +434,7 @@ $$
       <td style="border:1px solid #ccc; padding:7px 10px;">PINNs</td>
     </tr>
     <tr style="background:#fafafa;">
-      <td style="border:1px solid #ccc; padding:7px 10px;">Ritz 法</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">Ritz法</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">有限次元空間</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">＝試験空間</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">Deep Ritz</td>
@@ -445,7 +442,7 @@ $$
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;">Galerkin FEM（同一空間）</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">NN \(u_\theta\)</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">固定基底 \(\phi_k\)</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">固定基底\(\phi_k\)</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">VPINN</td>
     </tr>
     <tr style="background:#fafafa;">
@@ -460,16 +457,14 @@ $$
 </div>
 
 <!-- ─── 4. 実装コード ─── -->
-<h2>Google Colab で動かす</h2>
+<h2>Google Colabで動かす</h2>
 <div class="news">
 <article class="news-item">
 <p>
-PINNs・Deep Ritz・VPINN の 3 手法を同じ問題・同じネットワーク構造で比較します．
-WAN は min-max 最適化のため numpy+scipy での実装が困難なので，
-PyTorch 版の骨格をセル 6 に示します．
+PINNs・Deep Ritz・VPINNの3手法を同じ問題・同じネットワーク構造で比較します．WANはmin-max最適化のためnumpy+scipyでの実装が困難なので，PyTorch版の骨格をセル6に示します．
 </p>
 
-<h3>セル 1：共通定義</h3>
+<h3>セル1：共通定義</h3>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>import numpy as np
 from scipy.optimize import minimize
@@ -520,7 +515,7 @@ def eval_L2(p):
     return float(np.sqrt(np.mean((net_u(p, x_eval) - u_ref)**2)))</code></pre>
 </div>
 
-<h3>セル 2：PINNs の損失（2 階微分）</h3>
+<h3>セル2：PINNsの損失（2階微分）</h3>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>def loss_pinns(p, x_c, lam=100.0):
     """
@@ -534,7 +529,7 @@ def eval_L2(p):
     return l_pde + lam * l_bc</code></pre>
 </div>
 
-<h3>セル 3：Deep Ritz の損失（1 階微分）</h3>
+<h3>セル3：Deep Ritzの損失（1階微分）</h3>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>def loss_deepritz(p, x_q, w_q, lam=100.0):
     """
@@ -557,7 +552,7 @@ def gauss_points(n_q=50):
     return x_q, w_q</code></pre>
 </div>
 
-<h3>セル 4：VPINN の損失（1 階微分 + ルジャンドルテスト関数）</h3>
+<h3>セル4：VPINNの損失（1階微分 + ルジャンドルテスト関数）</h3>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>def loss_vpinn(p, x_q, w_q, K=10, lam=100.0):
     """
@@ -587,7 +582,7 @@ def gauss_points(n_q=50):
     return total + lam * l_bc</code></pre>
 </div>
 
-<h3>セル 5：3 手法を比較訓練</h3>
+<h3>セル5：3手法を比較訓練</h3>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>x_q, w_q = gauss_points(n_q=50)   # ガウス点（全手法共通）
 x_c      = np.linspace(0, 1, 32)[1:-1]  # 一様残差点（PINNs 用）
@@ -612,7 +607,7 @@ for name, r in results.items():
     print(f"{name:12s}  L2 error = {r['err']:.4e}")</code></pre>
 </div>
 
-<h3>セル 6：結果の可視化</h3>
+<h3>セル6：結果の可視化</h3>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>fig, axes = plt.subplots(1, 2, figsize=(13, 4))
 
@@ -642,10 +637,10 @@ plt.tight_layout()
 plt.show()</code></pre>
 </div>
 
-<h3>セル 7：WAN の PyTorch 実装骨格（参考）</h3>
+<h3>セル7：WANのPyTorch実装骨格（参考）</h3>
 <p>
-WAN の min-max 最適化は PyTorch で実装します．
-以下は骨格コードです（Google Colab の PyTorch 環境で動作します）．
+WANのmin-max最適化はPyTorchで実装します．
+以下は骨格コードです（Google ColabのPyTorch環境で動作します）．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>import torch
@@ -744,7 +739,7 @@ print(f"WAN L2 error = {np.sqrt(np.mean((u_wan - u_ref_np)**2)):.3e}")</code></p
 <div class="news">
 <article class="news-item">
 <p>
-4 手法はすべて，何らかの数値積分を含みます．
+4手法はすべて，何らかの数値積分を含みます．
 その積分点の配置（幾何）が誤差に与える影響を整理します．
 </p>
 <table style="border-collapse:collapse; width:100%; margin-bottom:1em; font-size:0.95em;">
@@ -753,20 +748,20 @@ print(f"WAN L2 error = {np.sqrt(np.mean((u_wan - u_ref_np)**2)):.3e}")</code></p
       <th style="border:1px solid #ccc; padding:7px 10px;">手法</th>
       <th style="border:1px solid #ccc; padding:7px 10px;">積分される量</th>
       <th style="border:1px solid #ccc; padding:7px 10px;">滑らかさ</th>
-      <th style="border:1px solid #ccc; padding:7px 10px;">\(h_{\max}\) への感度</th>
+      <th style="border:1px solid #ccc; padding:7px 10px;">\(h_{\max}\)への感度</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td style="border:1px solid #ccc; padding:7px 10px;">PINNs</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">\((-u''-f)^2\)</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">低（\(u\) の 2 階微分を含む）</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">低（\(u\)の2階微分を含む）</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">高い</td>
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;">Deep Ritz</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">\((u')^2/2 - fu\)</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">中（\(u\) の 1 階微分）</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">中（\(u\)の1階微分）</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">中程度</td>
     </tr>
     <tr>
@@ -777,21 +772,18 @@ print(f"WAN L2 error = {np.sqrt(np.mean((u_wan - u_ref_np)**2)):.3e}")</code></p
     </tr>
     <tr style="background:#fafafa;">
       <td style="border:1px solid #ccc; padding:7px 10px;">WAN</td>
-      <td style="border:1px solid #ccc; padding:7px 10px;">\(u'v' - fv\)（\(v\) は動的）</td>
+      <td style="border:1px solid #ccc; padding:7px 10px;">\(u'v' - fv\)（\(v\)は動的）</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">中</td>
       <td style="border:1px solid #ccc; padding:7px 10px;">低い（テスト関数が補正する）</td>
     </tr>
   </tbody>
 </table>
 <p>
-VPINN でガウス–ルジャンドル点を使うと，
-\(n\) 点で次数 \(2n-1\) の多項式を厳密に積分できます（ガウス積分の精度保証）．
-これは「積分点の配置に最適性が数学的に保証されている」という意味で，
-PINNs の残差点が「どこでもよい」とは本質的に異なります．
+VPINNでガウス–ルジャンドル点を使うと，\(n\)点で次数\(2n-1\)の多項式を厳密に積分できます（ガウス積分の精度保証）．
+これは「積分点の配置に最適性が数学的に保証されている」という意味で，PINNsの残差点が「どこでもよい」とは本質的に異なります．
 </p>
 <p>
-FEM との対応：ガウス点は FEM の数値積分でも使われます．
-VPINN はこの意味で FEM に最も近い手法です．
+FEMとの対応：ガウス点はFEMの数値積分でも使われます．VPINNはこの意味でFEMに最も近い手法です．
 </p>
 </article>
 </div>
@@ -801,29 +793,28 @@ VPINN はこの意味で FEM に最も近い手法です．
 <div class="news">
 <article class="news-item">
 <p>
-4 手法の選択指針を整理します：
+4手法の選択指針を整理します：
 </p>
 <ul>
   <li>
     <strong>PINNs</strong>：変分構造がない問題（移流支配，非自己随伴，複雑な非線形）には
-    現状これが最も素直に書けます．ただし 2 階微分の精度問題と
+    現状これが最も素直に書けます．ただし2階微分の精度問題と
     残差点配置への感度を常に意識する必要があります．
   </li>
   <li>
     <strong>Deep Ritz</strong>：自己随伴な楕円型問題（Poisson，線形弾性，拡散方程式）では
-    まず Deep Ritz を試す価値があります．
-    1 階微分のみで済むため精度と安定性が改善します．
+    まずDeep Ritzを試す価値があります．1階微分のみで済むため精度と安定性が改善します．
   </li>
   <li>
-    <strong>VPINN</strong>：FEM の経験・知識をそのまま活かせます．
-    テスト関数と積分点の設計に FEM の理論が流用でき，
+    <strong>VPINN</strong>：FEMの経験・知識をそのまま活かせます．
+    テスト関数と積分点の設計にFEMの理論が流用でき，
     誤差評価への接続も最もクリーンです．
     数値積分の精度保証（ガウス点）が使える点で理論上最も健全です．
   </li>
   <li>
-    <strong>WAN</strong>：非自己随伴問題で VPINN が不安定になる場合や，
+    <strong>WAN</strong>：非自己随伴問題でVPINNが不安定になる場合や，
     最適なテスト関数が事前に分からない問題に有望です．
-    ただし min-max 最適化の扱いに注意が必要です．
+    ただしmin-max最適化の扱いに注意が必要です．
   </li>
 </ul>
 <p>
@@ -833,15 +824,15 @@ VPINN はこの意味で FEM に最も近い手法です．
 どの手法にも地下水脈として流れています．
 </p>
 <p>
-VPINN においては，FEM の誤差評価で使うのと同じ道具——
+VPINNにおいては，FEMの誤差評価で使うのと同じ道具——
 \(h_{\max}\)，メッシュの正則性，補間誤差——が
-ほぼそのまま使えます．これが，FEM の知見が AI-based PDE ソルバーの
+ほぼそのまま使えます．これが，FEMの知見がAI-based PDEソルバーの
 品質保証に接続できる最も直接的な入口です
 （<a href="../../fem/">Research Visions B1</a>）．
 </p>
 <p style="margin-top:2em;">
 ← <a href="./pinns-03.html">第3回：どの幾何的量が誤差を支配するか</a><br>
-→ <a href="../../blog/">Blog トップへ戻る</a>
+→ <a href="../../blog/">Blogトップへ戻る</a>
 → <a href="../../fem/">Research Visions（Vision 2, B1）</a>
 </p>
 </article>

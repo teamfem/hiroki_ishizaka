@@ -130,7 +130,7 @@
 <h2>1．まず「欲しい量」を決める</h2>
 <div class="news"><article class="news-item">
 <p>
-解を \(u\) とするとき，最終的に知りたい量を
+解を\(u\)とするとき，最終的に知りたい量を
 \[
 \mathcal J(u)
 \]
@@ -164,7 +164,7 @@
 が小さいことは，同じ問題ではない．
 </p>
 <p>
-ある方向の誤差は \(\mathcal J\) にほとんど影響しないかもしれないし，逆に局所的な小さな誤差が目的量に強く効くこともある．
+ある方向の誤差は\(\mathcal J\)にほとんど影響しないかもしれないし，逆に局所的な小さな誤差が目的量に強く効くこともある．
 </p>
 </article></div>
 
@@ -177,7 +177,7 @@ a(u,v)=F(v)
 \qquad
 \forall v\in V
 \]
-とし，有限要素解を \(u_h\in V_h\) とする．
+とし，有限要素解を\(u_h\in V_h\)とする．
 </p>
 <p>
 primal residualを
@@ -189,7 +189,7 @@ F(v)-a(u_h,v)
 と定める．
 </p>
 <p>
-ここで，目的量 \(\mathcal J\) に対応するdual，あるいはadjoint solution \(z\) を
+ここで，目的量\(\mathcal J\)に対応するdual，あるいはadjoint solution \(z\)を
 \[
 a(w,z)=\mathcal J(w)
 \qquad
@@ -198,7 +198,7 @@ a(w,z)=\mathcal J(w)
 で定める．
 </p>
 <p>
-すると線形な \(\mathcal J\) について，
+すると線形な\(\mathcal J\)について，
 \[
 \mathcal J(u)-\mathcal J(u_h)
 =
@@ -207,7 +207,7 @@ R(u_h)(z)
 となる．
 </p>
 <p>
-さらに \(z_h\in V_h\) を使い，Galerkin orthogonalityが成り立てば，
+さらに\(z_h\in V_h\)を使い，Galerkin orthogonalityが成り立てば，
 \[
 \mathcal J(u)-\mathcal J(u_h)
 =
@@ -224,19 +224,19 @@ R(u_h)(z-z_h)
 <h2>3．adjointは「目的量への感度」を運ぶ</h2>
 <div class="news"><article class="news-item">
 <p>
-私はadjointを，目的量 \(\mathcal J\) の感度を方程式の中へ逆向きに伝えるもの，と考えると分かりやすいと思っている．
+私はadjointを，目的量\(\mathcal J\)の感度を方程式の中へ逆向きに伝えるもの，と考えると分かりやすいと思っている．
 </p>
 <p>
 primal problemは
 </p>
-<p><b>「この方程式を解くと，状態 \(u\) はどうなるか」</b></p>
+<p><b>「この方程式を解くと，状態\(u\)はどうなるか」</b></p>
 <p>
 を見る．
 </p>
 <p>
 adjoint problemは逆に，
 </p>
-<p><b>「状態のどの誤差が，最終的な \(\mathcal J\) に効くのか」</b></p>
+<p><b>「状態のどの誤差が，最終的な\(\mathcal J\)に効くのか」</b></p>
 <p>
 を教えてくれる．
 </p>
@@ -289,11 +289,10 @@ adjoint approximationの誤差，非線形ならTaylor remainder，残差評価�
 <div class="news"><article class="news-item">
 <p>
 私のpreprint
-<a href="https://arxiv.org/abs/2602.01636">Low-order CR–RT equilibrated-flux certification for semilinear problems on anisotropic meshes</a>
-では，最初からDWR estimatorを作るのではない．
+<a href="https://arxiv.org/abs/2602.01636">Low-order CR–RT equilibrated-flux certification for semilinear problems on anisotropic meshes</a>では，最初からDWR estimatorを作るのではない．
 </p>
 <p>
-まずNewton–Kantorovich型の議論を使って，計算した状態 \(\tilde u_h\) のまわりに
+まずNewton–Kantorovich型の議論を使って，計算した状態\(\tilde u_h\)のまわりに
 \[
 B_\rho(\tilde u_h)
 =
@@ -309,20 +308,20 @@ u\in B_\rho(\tilde u_h)
 であることをcertificateする．
 </p>
 <p>
-つまり，真の解がどこにあるかを，まず半径 \(\rho\) の中へ閉じ込める．
+つまり，真の解がどこにあるかを，まず半径\(\rho\)の中へ閉じ込める．
 </p>
 <p>
 このとき必要になるresidual boundの一部を，第9回で見たCR–RT equilibrated fluxとMarini型の再構成から作っている．
 </p>
 <p>
-なお，この論文のprimal state \(\tilde u_h\) はconforming有限要素空間で計算し，CR法はcertificate fluxを構成するための補助問題として使っている．
+なお，この論文のprimal state \(\tilde u_h\)はconforming有限要素空間で計算し，CR法はcertificate fluxを構成するための補助問題として使っている．
 </p>
 </article></div>
 
 <h2>6．adjointがなくても，まずQoIを囲うことはできる</h2>
 <div class="news"><article class="news-item">
 <p>
-verified ballが得られれば，\(\mathcal J\) の微分がそのball上で
+verified ballが得られれば，\(\mathcal J\)の微分がそのball上で
 \[
 \|D\mathcal J(w)\|_{\mathcal L(V,\mathbb R)}
 \leq
@@ -354,7 +353,7 @@ L_{\mathcal J}(\rho)\rho
 これは既にrigorousなoutput boundである．
 </p>
 <p>
-ただし，\(L_{\mathcal J}(\rho)\rho\) はworst-caseの感度を見るので，幅が大きくなることがある．
+ただし，\(L_{\mathcal J}(\rho)\rho\)はworst-caseの感度を見るので，幅が大きくなることがある．
 </p>
 <p>
 そこでadjointが出てくる．
@@ -368,7 +367,7 @@ L_{\mathcal J}(\rho)\rho
 \[
 \mathcal F(u)=0
 \]
-では，\(\tilde u_h\) で線形化して
+では，\(\tilde u_h\)で線形化して
 \[
 \mathcal L_{\tilde u_h}
 :=
@@ -383,7 +382,7 @@ j_{\tilde u_h}(v)
 :=
 D\mathcal J(\tilde u_h)v
 \]
-とし，adjoint state \(z\) を
+とし，adjoint state \(z\)を
 \[
 B_{\tilde u_h}(v,z)
 =
@@ -394,10 +393,10 @@ j_{\tilde u_h}(v)
 で定める．
 </p>
 <p>
-ここで \(B_{\tilde u_h}\) は線形化 \(\mathcal L_{\tilde u_h}\) に対応するbilinear formである．
+ここで\(B_{\tilde u_h}\)は線形化\(\mathcal L_{\tilde u_h}\)に対応するbilinear formである．
 </p>
 <p>
-adjoint approximationを \(z_h\) とすると，output errorの主要部分に
+adjoint approximationを\(z_h\)とすると，output errorの主要部分に
 \[
 \left|
 \langle
@@ -441,9 +440,9 @@ E_{\mathcal J}(\rho;z_h)
 </p>
 <p>
 primal residualをadjointで重み付けした項．<br>
-非線形な \(\mathcal F\) のremainder．<br>
+非線形な\(\mathcal F\)のremainder．<br>
 adjoint approximationの誤差．<br>
-\(\mathcal J\) 自身の非線形remainder．
+\(\mathcal J\)自身の非線形remainder．
 </p>
 <p>
 が入る．
@@ -457,21 +456,19 @@ adjoint approximationの誤差．<br>
 <h2>9．adjoint residualもcertificateしなければならない</h2>
 <div class="news"><article class="news-item">
 <p>
-adjoint approximation \(z_h\) を計算しただけでは，真のadjoint \(z\) との差は未知である．
+adjoint approximation \(z_h\)を計算しただけでは，真のadjoint \(z\)との差は未知である．
 </p>
 <p>
-そこでadjoint residual
-\[
+そこでadjoint residual\[
 \langle\mathcal G(z_h),v\rangle
 :=
 j_{\tilde u_h}(v)
 -
 B_{\tilde u_h}(v,z_h)
-\]
-を考える．
+\]を考える．
 </p>
 <p>
-coercivity constantを \(\alpha>0\) とすれば，
+coercivity constantを\(\alpha>0\)とすれば，
 \[
 \|z-z_h\|_V
 \leq
@@ -483,7 +480,7 @@ coercivity constantを \(\alpha>0\) とすれば，
 <p>
 すると新しい問題が出てくる．
 </p>
-<p><b>では，\(\|\mathcal G(z_h)\|_{V^*}\) をどう保証するのか．</b></p>
+<p><b>では，\(\|\mathcal G(z_h)\|_{V^*}\)をどう保証するのか．</b></p>
 </article></div>
 
 <h2>10．ここで第9回のequilibrated fluxがもう一度出てくる</h2>
@@ -501,7 +498,7 @@ coercivity constantを \(\alpha>0\) とすれば，
 にもcertificate fluxを作る．
 </p>
 <p>
-adjoint側でも \(H(\operatorname{div})\)-conforming fluxを構成し，そのflux mismatchとelement residualから
+adjoint側でも\(H(\operatorname{div})\)-conforming fluxを構成し，そのflux mismatchとelement residualから
 \[
 \|\mathcal G(z_h)\|_{V^*}
 \]
@@ -582,7 +579,7 @@ adjoint residualのcertificate．<br>
 ここも明確にしておきたい．
 </p>
 <p>
-今回の論文でcertificateするQoIは，微分が \(L^2(\Omega)\)-densityを持つvolume-typeの量に絞っている．
+今回の論文でcertificateするQoIは，微分が\(L^2(\Omega)\)-densityを持つvolume-typeの量に絞っている．
 </p>
 <p>
 例えば

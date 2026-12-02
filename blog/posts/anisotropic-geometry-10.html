@@ -214,8 +214,7 @@
 <div class="news">
 <article class="news-item">
 <p>
-第7回から第9回では，Shishkin mesh，Bakhvalov系mesh，
-Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
+第7回から第9回では，Shishkin mesh，Bakhvalov系mesh，Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
 今回は，これらを一つの表にまとめます．
 </p>
 <p>
@@ -223,16 +222,14 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
 「Bakhvalov mesh」や「Bakhvalov-type mesh」という名称も文献によって
 生成関数や接続方法が少し異なります．したがって本記事の表は，
 第7回から第9回で採用した代表的構成を比較するものであり，
-同じ名称を持つすべての変種を一つの公式で定義するものではありません
-<a href="#ref3">[3]</a>–<a href="#ref7">[7]</a>．
+同じ名称を持つすべての変種を一つの公式で定義するものではありません<a href="#ref3">[3]</a>–<a href="#ref7">[7]</a>．
 </p>
 <p>
 比較の核心は，layer-adapted meshには少なくとも次の三つの尺度があることです．
 </p>
 <ol>
   <li><b>層を解像する尺度：</b>遷移点，最小幅，生成関数，</li>
-  <li><b>要素形状の尺度：</b>
-    \(Q_T=h_T^2/|T|_2\) と \(H_T/h_T\)，</li>
+  <li><b>要素形状の尺度：</b>\(Q_T=h_T^2/|T|_2\)と\(H_T/h_T\)，</li>
   <li><b>誤差解析の尺度：</b>mesh-characterizing functionや対数因子．</li>
 </ol>
 <p>
@@ -242,7 +239,7 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
 <b>今回の結論</b>
 <ul>
   <li>境界層を解像するための強い異方性は，parameter-uniformなshape regularityと両立しないことがあります．</li>
-  <li>しかし，長方形セルを対角線で二分する標準構成では，すべての代表的layer-adapted meshで \(H_T/h_T=2\) です．</li>
+  <li>しかし，長方形セルを対角線で二分する標準構成では，すべての代表的layer-adapted meshで\(H_T/h_T=2\)です．</li>
   <li>したがって，これらは層パラメータに一様には「準正則だが非正則」となる典型例です．</li>
   <li>ShishkinとBakhvalov–Shishkinの精度差は，\(H_T/h_T\)ではなく生成関数とmesh factorに現れます．</li>
   <li>「最適なmesh」は一つではなく，実装の簡潔さ，局所幅の滑らかさ，対数因子，解析目的によって変わります．</li>
@@ -255,12 +252,11 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
 <div class="news">
 <article class="news-item">
 <p>
-単位正方形 \(\Omega=(0,1)^2\) を考え，\(x\) 方向に境界層があるとします．
-\(x\) 方向にはlayer-adaptedな格子点
+単位正方形\(\Omega=(0,1)^2\)を考え，\(x\)方向に境界層があるとします．\(x\)方向にはlayer-adaptedな格子点
 \[
   0=x_0\lt x_1\lt\cdots\lt x_N=1
 \]
-を置き，\(y\) 方向は
+を置き，\(y\)方向は
 \[
   y_j=\frac{j}{N},
   \qquad 0\le j\le N
@@ -300,10 +296,7 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>比較を一変数へ還元できる</b>
 <p>
-この構成では，すべてのmeshの幾何学的な違いは
-\(r_i=N h_{x,i}\) の分布へ集約されます．
-\(r_i\) が0または無限大へ近づけば \(Q_T\) は発散しますが，
-\(H_T/h_T\) は常に2です．
+この構成では，すべてのmeshの幾何学的な違いは\(r_i=N h_{x,i}\)の分布へ集約されます．\(r_i\)が0または無限大へ近づけば\(Q_T\)は発散しますが，\(H_T/h_T\)は常に2です．
 </p>
 </div>
 </article>
@@ -317,7 +310,7 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
 \[
   h_{x,\min}\lesssim\frac{\varepsilon}{N}
 \]
-となるmeshを考えます．横方向は \(h_y=1/N\) なので，対応する三角形では
+となるmeshを考えます．横方向は\(h_y=1/N\)なので，対応する三角形では
 \[
   r_{\min}
   =\frac{h_{x,\min}}{h_y}
@@ -335,14 +328,14 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
   \max_{T\in\mathcal T_{N,\varepsilon}}Q_T
   =\infty
 \]
-となり，\(\varepsilon\to0\) に一様なshape regularityは成立しません．
+となり，\(\varepsilon\to0\)に一様なshape regularityは成立しません．
 </p>
 <p>
 一方，直角三角形分割では
 \[
   \frac{H_T}{h_T}=2
 \]
-がすべての \(N\)，\(\varepsilon\)，局所幅に対して成立します．したがって，
+がすべての\(N\)，\(\varepsilon\)，局所幅に対して成立します．したがって，
 この構成で得られる代表的layer-adapted meshは
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
@@ -354,7 +347,7 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
 </div>
 <p>
 です．これはmeshの欠陥ではありません．むしろ，薄い層を少ない自由度で解像するために
-意図的に導入した異方性が，\(Q_T\) の発散として表れています．
+意図的に導入した異方性が，\(Q_T\)の発散として表れています．
 </p>
 </article>
 </div>
@@ -379,12 +372,12 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
       <td>層領域と外側をそれぞれ一様分割</td>
       <td>層の指数減衰に合わせて滑らかにgrading</td>
       <td>Shishkin型遷移点とBakhvalov型gradingを併用</td>
-      <td>生成関数 \(\varphi\) により層領域を統一的に記述</td>
+      <td>生成関数\(\varphi\)により層領域を統一的に記述</td>
     </tr>
     <tr>
       <td>代表的な遷移点</td>
       <td>\(O(\varepsilon\ln N)\)</td>
-      <td>しばしば \(O(\varepsilon\ln(1/\varepsilon))\)，ただし変種依存</td>
+      <td>しばしば\(O(\varepsilon\ln(1/\varepsilon))\)，ただし変種依存</td>
       <td>\(O(\varepsilon\ln N)\)</td>
       <td>\(\lambda=\min\{1/2,(\sigma\varepsilon/\beta)\ln N\}\)</td>
     </tr>
@@ -393,12 +386,12 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
       <td>一定</td>
       <td>境界から離れるにつれて増加</td>
       <td>境界から離れるにつれて増加</td>
-      <td>\(\varphi\) の選択による</td>
+      <td>\(\varphi\)の選択による</td>
     </tr>
     <tr>
       <td>最小幅</td>
-      <td>代表的に \(O(\varepsilon\ln N/N)\)</td>
-      <td>代表的に \(O(\varepsilon/N)\)</td>
+      <td>代表的に\(O(\varepsilon\ln N/N)\)</td>
+      <td>代表的に\(O(\varepsilon/N)\)</td>
       <td>\(O(\varepsilon/N)\)</td>
       <td>生成関数の端点挙動による</td>
     </tr>
@@ -406,7 +399,7 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
       <td>接続部</td>
       <td>幅が跳ぶpiecewise-uniform構造</td>
       <td>古典型では滑らかな接続を目指す</td>
-      <td>変種と \(\varepsilon\)-\(N\) 関係に依存</td>
+      <td>変種と\(\varepsilon\)-\(N\)関係に依存</td>
       <td>定義だけではlocal quasi-uniformityを保証しない</td>
     </tr>
     <tr>
@@ -443,25 +436,25 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
   </thead>
   <tbody>
     <tr>
-      <td>固定した \(\varepsilon\) に対するshape regularity</td>
+      <td>固定した\(\varepsilon\)に対するshape regularity</td>
       <td>標準的構成では成立</td>
       <td>標準的構成では成立</td>
       <td>標準的な分岐・飽和を含めれば成立</td>
       <td>生成関数への追加条件が必要</td>
     </tr>
     <tr>
-      <td>\(\varepsilon\to0\) に一様なshape regularity</td>
+      <td>\(\varepsilon\to0\)に一様なshape regularity</td>
       <td>一般に不成立</td>
       <td>一般に不成立</td>
       <td>一般に不成立</td>
-      <td>層解像幅が \(O(\varepsilon/N)\) なら不成立</td>
+      <td>層解像幅が\(O(\varepsilon/N)\)なら不成立</td>
     </tr>
     <tr>
       <td>直角三角形分割でのsemi-regularity</td>
       <td>\(H_T/h_T=2\)</td>
       <td>\(H_T/h_T=2\)</td>
       <td>\(H_T/h_T=2\)</td>
-      <td>同じtensor-product構成なら \(H_T/h_T=2\)</td>
+      <td>同じtensor-product構成なら\(H_T/h_T=2\)</td>
     </tr>
     <tr>
       <td>一次元layer方向の大域quasi-uniformity</td>
@@ -479,9 +472,9 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
     </tr>
     <tr>
       <td>二次元単体の直径に基づくsize-quasi-uniformity</td>
-      <td>横幅 \(1/N\) が支配すれば成立し得る</td>
+      <td>横幅\(1/N\)が支配すれば成立し得る</td>
       <td>局所最大幅と接続法に依存</td>
-      <td>\(\varepsilon\)-\(N\) 関係に依存</td>
+      <td>\(\varepsilon\)-\(N\)関係に依存</td>
       <td>S-typeの定義からは決まらない</td>
     </tr>
   </tbody>
@@ -491,7 +484,7 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
 <b>quasi-uniformityは何を測るかで結論が変わる</b>
 <p>
 一次元のlayer方向では細幅と粗幅の比が発散しても，二次元三角形の直径は
-横方向の \(1/N\) に支配され，互いに比較可能な場合があります．したがって，
+横方向の\(1/N\)に支配され，互いに比較可能な場合があります．したがって，
 「格子点列のquasi-uniformity」と「二次元単体の直径に基づくsize-quasi-uniformity」を
 区別しなければなりません．
 </p>
@@ -503,16 +496,15 @@ Bakhvalov–Shishkin mesh，S-type meshを個別に調べました．
 <div class="news">
 <article class="news-item">
 <p>
-S-type meshでは，層領域のmesh-generating function \(\varphi\) に対して
+S-type meshでは，層領域のmesh-generating function \(\varphi\)に対して
 \[
   \psi=e^{-\varphi}
 \]
-をmesh-characterizing functionと呼びます．多くのparameter-uniform誤差評価では，
-meshに由来する量として
+をmesh-characterizing functionと呼びます．多くのparameter-uniform誤差評価では，meshに由来する量として
 \[
   N^{-1}\max|\psi'|
 \]
-が現れます <a href="#ref4">[4]</a>，<a href="#ref7">[7]</a>．
+が現れます<a href="#ref4">[4]</a>，<a href="#ref7">[7]</a>．
 </p>
 <div style="overflow-x:auto;">
 <table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%; min-width: 820px;">
@@ -528,18 +520,18 @@ meshに由来する量として
     <tr>
       <td>Shishkin</td>
       <td>\(\max|\psi'|=O(\ln N)\)</td>
-      <td>評価に \(\ln N\) 因子が現れやすい</td>
+      <td>評価に\(\ln N\)因子が現れやすい</td>
       <td>簡潔さと頑健性が大きな利点</td>
     </tr>
     <tr>
       <td>Bakhvalov–Shishkin</td>
-      <td>代表例では \(\max|\psi'|=O(1)\)</td>
+      <td>代表例では\(\max|\psi'|=O(1)\)</td>
       <td>optimal S-type meshとして対数的mesh factorを避けられる</td>
       <td>最終的な誤差率は問題・要素・ノルムに依存</td>
     </tr>
     <tr>
       <td>一般のS-type</td>
-      <td>\(\max|\psi'|\) による</td>
+      <td>\(\max|\psi'|\)による</td>
       <td>生成関数の性質を一つの枠組みで比較できる</td>
       <td>optimal S-type性とshape regularityは別条件</td>
     </tr>
@@ -553,8 +545,7 @@ meshに由来する量として
 </table>
 </div>
 <p>
-重要なのは，\(H_T/h_T=2\) がすべてのmeshで同じでも，
-\(\max|\psi'|\) は異なることです．したがって
+重要なのは，\(H_T/h_T=2\)がすべてのmeshで同じでも，\(\max|\psi'|\)は異なることです．したがって
 \[
   \boxed{
   \text{semi-regularityは共通でも，layer resolutionの効率は同じではない}
@@ -565,7 +556,7 @@ meshに由来する量として
 </article>
 </div>
 
-<h2>6．遷移点の係数 \(\sigma\) は比較表の外に置けない</h2>
+<h2>6．遷移点の係数\(\sigma\)は比較表の外に置けない</h2>
 <div class="news">
 <article class="news-item">
 <p>
@@ -577,22 +568,22 @@ ShishkinおよびS-type meshの遷移点は，典型的には
       \frac{\sigma\varepsilon}{\beta}\ln N
     \right\}
 \]
-です．ここで \(\sigma\) は飾りではありません．
-多項式次数を \(k\) とすると，代表的な解析では
+です．ここで\(\sigma\)は飾りではありません．
+多項式次数を\(k\)とすると，代表的な解析では
 \[
   \sigma\ge k+1
 \]
-のような条件が用いられ，一次要素なら \(\sigma=2\) が自然な選択の一つです．
+のような条件が用いられ，一次要素なら\(\sigma=2\)が自然な選択の一つです．
 </p>
 <p>
-\(\sigma\) を大きくすれば層領域は広がり，層外へ残る指数成分は小さくなります．
+\(\sigma\)を大きくすれば層領域は広がり，層外へ残る指数成分は小さくなります．
 一方，層領域へ配分する要素数が同じなら局所幅は大きくなり，
 アスペクト比，接続部，計算量の配分も変わります．したがってmeshを比較するときは，
 </p>
 <ul>
-  <li>同じ \(N\) だけでなく，同じ \(\sigma\)，\(k\)，\(\beta\) を使っているか，</li>
-  <li>遷移点が \(1/2\) で飽和する場合をどう処理しているか，</li>
-  <li>\(\varepsilon\) と \(N\) に追加関係を仮定しているか，</li>
+  <li>同じ\(N\)だけでなく，同じ\(\sigma\)，\(k\)，\(\beta\)を使っているか，</li>
+  <li>遷移点が\(1/2\)で飽和する場合をどう処理しているか，</li>
+  <li>\(\varepsilon\)と\(N\)に追加関係を仮定しているか，</li>
 </ul>
 <p>
 を確認する必要があります．
@@ -633,17 +624,17 @@ ShishkinおよびS-type meshの遷移点は，典型的には
     <tr>
       <td>S-type解析で対数的mesh factorを避ける</td>
       <td>Bakhvalov–Shishkinなどのoptimal S-type</td>
-      <td>\(\max|\psi'|\) を一様有界にできる代表例がある</td>
+      <td>\(\max|\psi'|\)を一様有界にできる代表例がある</td>
     </tr>
     <tr>
       <td>複数の生成関数を統一的に解析する</td>
       <td>一般のS-type枠組み</td>
-      <td>meshの違いを \(\varphi\) と \(\psi\) の条件へ還元できる</td>
+      <td>meshの違いを\(\varphi\)と\(\psi\)の条件へ還元できる</td>
     </tr>
     <tr>
       <td>筆者の異方性補間・semi-regularity理論へ接続する</td>
       <td>いずれも候補</td>
-      <td>標準的な直角三角形分割なら \(H_T/h_T=2\)</td>
+      <td>標準的な直角三角形分割なら\(H_T/h_T=2\)</td>
     </tr>
   </tbody>
 </table>
@@ -661,20 +652,20 @@ ShishkinおよびS-type meshの遷移点は，典型的には
 <article class="news-item">
 <p>
 この比較から，筆者の異方性有限要素解析へ直接引き継げる情報は，
-少なくとも次の通りです <a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
+少なくとも次の通りです<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
 </p>
 <ul>
   <li>直角三角形分割ではsemi-regularity定数が層パラメータに依存しないこと，</li>
-  <li>shape-regularity定数に依存する古典評価は \(\varepsilon\to0\) で劣化し得ること，</li>
+  <li>shape-regularity定数に依存する古典評価は\(\varepsilon\to0\)で劣化し得ること，</li>
   <li>方向別の辺長を保持した異方性補間評価が自然であること，</li>
-  <li>mesh名ではなく，要素ごとの \(h_{x,i}\)，\(h_y\)，向きが解析入力になること．</li>
+  <li>mesh名ではなく，要素ごとの\(h_{x,i}\)，\(h_y\)，向きが解析入力になること．</li>
 </ul>
 <p>
-一方，次の性質は \(Q_T\) と \(H_T/h_T\) だけでは決まりません．
+一方，次の性質は\(Q_T\)と\(H_T/h_T\)だけでは決まりません．
 </p>
 <ul>
   <li>parameter-uniformな誤差次数，</li>
-  <li>\(\ln N\) 因子の有無，</li>
+  <li>\(\ln N\)因子の有無，</li>
   <li>DMPやM-matrix性，</li>
   <li>maximum-norm評価，</li>
   <li>condition numberと反復法の性能，</li>
@@ -716,7 +707,7 @@ ShishkinおよびS-type meshの遷移点は，典型的には
       <td>Shishkin</td>
       <td>簡潔</td>
       <td>piecewise uniform</td>
-      <td>典型的に \(O(\ln N)\)</td>
+      <td>典型的に\(O(\ln N)\)</td>
       <td>一般に否</td>
       <td>\(H_T/h_T=2\)</td>
     </tr>
@@ -732,17 +723,17 @@ ShishkinおよびS-type meshの遷移点は，典型的には
       <td>Bakhvalov–Shishkin</td>
       <td>中程度</td>
       <td>S-type領域内で非線形grading</td>
-      <td>代表例で \(O(1)\)</td>
+      <td>代表例で\(O(1)\)</td>
       <td>一般に否</td>
       <td>\(H_T/h_T=2\)</td>
     </tr>
     <tr>
       <td>一般のS-type</td>
       <td>生成関数による</td>
-      <td>\(\varphi\) による</td>
-      <td>\(\max|\psi'|\) による</td>
+      <td>\(\varphi\)による</td>
+      <td>\(\max|\psi'|\)による</td>
       <td>一般には保証されない</td>
-      <td>同じtensor-product分割なら \(H_T/h_T=2\)</td>
+      <td>同じtensor-product分割なら\(H_T/h_T=2\)</td>
     </tr>
   </tbody>
 </table>
@@ -763,19 +754,17 @@ Shishkin，Bakhvalov系，Bakhvalov–Shishkin，S-type meshは，
 となります．
 </p>
 <p>
-境界付近に \(O(\varepsilon/N)\) の幅を置けば，横方向幅 \(1/N\) との比から
+境界付近に\(O(\varepsilon/N)\)の幅を置けば，横方向幅\(1/N\)との比から
 \[
   Q_T\gtrsim\frac1\varepsilon
 \]
 となります．したがって，層パラメータに一様には非正則ですが準正則です．
-この共通の幾何学的分類だけでは，mesh間の精度差は説明できません．
-Shishkinの対数因子やBakhvalov–Shishkinのoptimal S-type性を理解するには，
+この共通の幾何学的分類だけでは，mesh間の精度差は説明できません．Shishkinの対数因子やBakhvalov–Shishkinのoptimal S-type性を理解するには，
 生成関数とmesh-characterizing functionが必要です．
 </p>
 <p>
 次回は，この二次元の結論が三次元でも自動的に保たれるのかを検討します．
-直方体型のlayer-adapted cellを四面体分割すると，分割パターン，頂点の並べ方，
-sliver型退化によって \(H_T/h_T\) が変わり得ます．
+直方体型のlayer-adapted cellを四面体分割すると，分割パターン，頂点の並べ方，sliver型退化によって\(H_T/h_T\)が変わり得ます．
 </p>
 </article>
 </div>
@@ -835,10 +824,7 @@ sliver型退化によって \(H_T/h_T\) が変わり得ます．
 関連ページ：
 <a href="./anisotropic-geometry-07.html">第7回：Shishkin meshは正則か，準正則か</a>，
 <a href="./anisotropic-geometry-08.html">第8回：Bakhvalov meshの滑らかなgradingと幾何条件</a>，
-<a href="./anisotropic-geometry-09.html">第9回：Bakhvalov–Shishkin meshとS-type mesh</a>，
-<a href="../../publications/">Publications</a>，
-<a href="../../geo/">History of Geometric Conditions in FEM</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-09.html">第9回：Bakhvalov–Shishkin meshとS-type mesh</a>，<a href="../../publications/">Publications</a>，<a href="../../geo/">History of Geometric Conditions in FEM</a>，<a href="../">Blog一覧</a>
 </p>
 </article>
 </div>

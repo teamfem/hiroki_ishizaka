@@ -79,7 +79,7 @@
       point(scene,q,'#c27a28','q',10,17);
       point(scene,p,'#1a845d','p',10,-10);
       const desc=svg.querySelector('desc');
-      if(desc)desc.textContent='直線 span((1,'+t.toFixed(1)+')) 上の候補点 q と直交射影 p、固定ベクトル b=(2,1)。緑色の線分は直交残差、橙色の破線は候補残差です。';
+      if(desc)desc.textContent='直線span((1,'+t.toFixed(1)+'))上の候補点qと直交射影p、固定ベクトルb=(2,1)。緑色の線分は直交残差、橙色の破線は候補残差です。';
     }
     function render(){
       const s=lesson.getState(),show=!!s.result;
@@ -97,14 +97,14 @@
       byId('orthogonality').textContent=show?s.result.residualDot.toExponential(2):'';
       for(const el of doc.querySelectorAll('.proof-step'))el.hidden=!show||Number(el.dataset.step)>s.proofStep;
       byId('proof-next').disabled=!show||s.proofStep===3;
-      byId('proof-progress').textContent=show?'証明 '+s.proofStep+'/3 段階':'';
+      byId('proof-progress').textContent=show?'証明'+s.proofStep+'/3段階':'';
       if(show)draw();
       else{const old=svg.querySelector('[data-scene]');if(old)old.remove();}
     }
     function restart(message){lesson.setT(Number(byId('t').value));render();byId('status').textContent=message;}
     byId('t').addEventListener('input',()=>restart('tを変更しました。新しい値で予想してください。'));
     byId('guess').addEventListener('input',()=>{byId('guess-output').textContent=Number(byId('guess').value).toFixed(1);});
-    byId('reset').addEventListener('click',()=>{lesson.reset();render();byId('status').textContent='初期値 t=1 に戻しました。';});
+    byId('reset').addEventListener('click',()=>{lesson.reset();render();byId('status').textContent='初期値t=1に戻しました。';});
     form.addEventListener('submit',e=>{
       e.preventDefault();
       lesson.predict(Number(byId('guess').value));

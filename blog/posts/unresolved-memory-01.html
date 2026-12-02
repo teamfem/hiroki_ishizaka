@@ -216,12 +216,9 @@ Revised on <time datetime="2026-08-02">2nd August 2026</time></p>
 安定性を壊さずに近似し，構造保存的に完全離散化するか．
 </div>
 <p>
-したがって，本連載で扱うのは「memory項を一つ追加して解く」だけの問題ではありません．
-
-modelling，well-posedness，kernel stability，model reduction，space-time discretisation，
+したがって，本連載で扱うのは「memory項を一つ追加して解く」だけの問題ではありません．modelling，well-posedness，kernel stability，model reduction，space-time discretisation，
 そしてcertificationを一つの誤差予算の中で結び付けることが目標です．
-確率性は必須ではありません．まずは決定論的な線形問題において，
-memoryがどのような構造をもち，何を制御し，どの極限で構造が変わるかを明らかにします．
+確率性は必須ではありません．まずは決定論的な線形問題において，memoryがどのような構造をもち，何を制御し，どの極限で構造が変わるかを明らかにします．
 </p>
 </article>
 </div>
@@ -243,13 +240,12 @@ memoryがどのような構造をもち，何を制御し，どの極限で構�
 <h3>1.1 measure-valued delay</h3>
 <p>
 有限の最大遅延をもつモデルは，Gelfand triple
-\(V\hookrightarrow H\cong H^*\hookrightarrow V^*\) 上で，例えば
+\(V\hookrightarrow H\cong H^*\hookrightarrow V^*\)上で，例えば
 \[
   \partial_t u(t)+A_0u(t)
   +\int_{[0,\tau]}A_1\widetilde u(t-s)\,d\mu(s)=f(t)
 \]
-と書けます．ここで，\(\widetilde u\) は未知の軌道と与えられた過去履歴を接続した関数，
-\(\mu\) は遅延時間の分布を表す有限Borel測度です．
+と書けます．ここで，\(\widetilde u\)は未知の軌道と与えられた過去履歴を接続した関数，\(\mu\)は遅延時間の分布を表す有限Borel測度です．
 </p>
 <ul>
   <li>\(\mu=m\delta_{\tau_d}\)：一つの離散遅延．</li>
@@ -258,8 +254,7 @@ memoryがどのような構造をもち，何を制御し，どの極限で構�
   <li>原子部分と密度部分の和：離散遅延と分布遅延の混合．</li>
 </ul>
 <p>
-原点の原子 \(m_0\delta_0\) は遅延ではなく瞬時作用です．したがって，
-\(m_0A_1\) を瞬時作用素へ吸収し，残りのretarded kernelと分けて考える必要があります．
+原点の原子\(m_0\delta_0\)は遅延ではなく瞬時作用です．したがって，\(m_0A_1\)を瞬時作用素へ吸収し，残りのretarded kernelと分けて考える必要があります．
 </p>
 
 <h3>1.2 Volterra memory</h3>
@@ -281,7 +276,7 @@ completely monotone kernelが
 \[
   k(t)=\int_{[0,\infty)}e^{-\lambda t}\,d\nu(\lambda)
 \]
-と表されるとき，各緩和率 \(\lambda\) に対して
+と表されるとき，各緩和率\(\lambda\)に対して
 \[
   \zeta(\lambda,t)
   :=\int_0^t e^{-\lambda(t-s)}u(s)\,ds,
@@ -325,18 +320,15 @@ completely monotone kernelが
 
 <h3>3.1 delayed operatorがpivot space上で有界とは限らない</h3>
 <p>
-遅延項が反応項ではなくprincipal spatial derivativeを含む場合，
-\(A_1:V\to V^*\) は自然でも，\(H\to V^*\) の有界作用素ではないことがあります．
-このとき，過去履歴を単に連続な \(H\)-値関数として扱う理論だけでは不十分です．
-平方可積分な \(V\)-値履歴に対して，原子遅延を代表元の点評価なしに定義する必要があります．
+遅延項が反応項ではなくprincipal spatial derivativeを含む場合，\(A_1:V\to V^*\)は自然でも，\(H\to V^*\)の有界作用素ではないことがあります．
+このとき，過去履歴を単に連続な\(H\)-値関数として扱う理論だけでは不十分です．
+平方可積分な\(V\)-値履歴に対して，原子遅延を代表元の点評価なしに定義する必要があります．
 </p>
 
 <h3>3.2 dissipativeであることとcoerciveであることは違う</h3>
 <p>
 positive-type memoryは非負のmemory dissipationを与えます．しかし，
-それが瞬時の \(L^2(0,T;V)\) エネルギーを一様に支配するとは限りません．
-completely monotone kernelでは，高周波に対するmemory symbolが零へ減衰するため，
-memoryはゆっくり変化する成分を強く見る一方，急速に振動する成分には弱くなります．
+それが瞬時の\(L^2(0,T;V)\)エネルギーを一様に支配するとは限りません．completely monotone kernelでは，高周波に対するmemory symbolが零へ減衰するため，memoryはゆっくり変化する成分を強く見る一方，急速に振動する成分には弱くなります．
 </p>
 <div style="padding: 12px; margin: 14px 0; border: 2px solid #666666;">
 <b>重要な区別</b><br>
@@ -344,11 +336,11 @@ positive type \(\Rightarrow\) memory dissipationは非負．<br>
 positive type \(\nRightarrow\) memoryだけで瞬時エネルギーを周波数一様に支配できる．
 </div>
 
-<h3>3.3 瞬時coercivityが消えると，自然な状態空間が変わる</h3>
+<h3>3.3瞬時coercivityが消えると，自然な状態空間が変わる</h3>
 <p>
-瞬時拡散 \(A_0\) がcoerciveなら，通常のparabolic energy spaceが基礎になります．
-一方，そのcoercivityが退化すると，物理変数 \(u\) だけのノルムではなく，
-内部変数 \(\zeta\) が蓄えるmemory energyを含む拡張状態を使う必要があります．
+瞬時拡散\(A_0\)がcoerciveなら，通常のparabolic energy spaceが基礎になります．
+一方，そのcoercivityが退化すると，物理変数\(u\)だけのノルムではなく，
+内部変数\(\zeta\)が蓄えるmemory energyを含む拡張状態を使う必要があります．
 この拡張状態のzero-prehistory軌道がmemory graph spaceを形成します．
 </p>
 </article>
@@ -360,16 +352,11 @@ positive type \(\nRightarrow\) memoryだけで瞬時エネルギーを周波数�
 <ol>
   <li>
     <b>coercive regimeの有限時間適切性：</b>
-    瞬時作用がcoerciveで，遅延測度が有限かつ原点に原子をもたない場合，
-    exponential weightによってcausal history operatorを縮小写像にできます．
-    kernelのtotal variationが小さいという仮定や，遅延形式の符号条件は不要です．
+    瞬時作用がcoerciveで，遅延測度が有限かつ原点に原子をもたない場合，exponential weightによってcausal history operatorを縮小写像にできます．kernelのtotal variationが小さいという仮定や，遅延形式の符号条件は不要です．
   </li>
   <li>
-    <b>kernel stability：</b>
-    signed kernelにはtotal-variation型の定量評価があり，
-    non-negative kernelにはnarrow convergenceによる強収束が得られます．
-    ただし，連続密度をDirac原子へ集中させる極限はtotal variationでは近づかないため，
-    topologyの選択自体が問題の一部です．
+    <b>kernel stability：</b>signed kernelにはtotal-variation型の定量評価があり，non-negative kernelにはnarrow convergenceによる強収束が得られます．
+    ただし，連続密度をDirac原子へ集中させる極限はtotal variationでは近づかないため，topologyの選択自体が問題の一部です．
   </li>
   <li>
     <b>positive-lag concentrationとzero-delay boundary：</b>
@@ -379,8 +366,7 @@ positive type \(\nRightarrow\) memoryだけで瞬時エネルギーを周波数�
   <li>
     <b>degenerate instantaneous diffusion：</b>
     瞬時coercivityが消えても適切性そのものが必ず失われるわけではありません．
-    ただし，安定性を測るべき量はinstantaneous energyではなく，
-    physical stateとinternal variablesを合わせたgraph energyです．
+    ただし，安定性を測るべき量はinstantaneous energyではなく，physical stateとinternal variablesを合わせたgraph energyです．
   </li>
 </ol>
 </article>
@@ -390,7 +376,7 @@ positive type \(\nRightarrow\) memoryだけで瞬時エネルギーを周波数�
 <div class="news">
 <article class="news-item">
 <p>
-完全離散解 \(U_{h,k,N}\) をfull modelの観測量 \(y_{\mathrm{full}}\) と比較するなら，
+完全離散解\(U_{h,k,N}\)をfull modelの観測量\(y_{\mathrm{full}}\)と比較するなら，
 誤差は少なくとも次のように分ける必要があります．
 \[
 \begin{aligned}
@@ -417,7 +403,7 @@ positive type \(\nRightarrow\) memoryだけで瞬時エネルギーを周波数�
   +E_{\mathrm{space}}+E_{\mathrm{time}}
   \bigr)
 \]
-という評価です．ここでは全ての比較対象を同じ空間 \(\mathfrak X\) に再構成したうえで差を取るものとします．さらに，\(C\) が瞬時coercivity parameter，空間メッシュ幅，
+という評価です．ここでは全ての比較対象を同じ空間\(\mathfrak X\)に再構成したうえで差を取るものとします．さらに，\(C\)が瞬時coercivity parameter，空間メッシュ幅，
 時間刻み，原子数，緩和スペクトルのquadratureへ不必要に依存しないことが重要です．
 </p>
 </article>
@@ -487,10 +473,7 @@ positive type \(\nRightarrow\) memoryだけで瞬時エネルギーを周波数�
 memory kernelが厳密に生成される過程を計算します．
 </div>
 <p>
-関連ページ：
-<a href="../../publications/">Publications</a>（S3–S5，A3），
-<a href="../../fem/">Research Visions</a>（Vision 11，18），
-<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
+関連ページ：<a href="../../publications/">Publications</a>（S3–S5，A3），<a href="../../fem/">Research Visions</a>（Vision 11，18），<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
 </p>
 </article>
 </div>

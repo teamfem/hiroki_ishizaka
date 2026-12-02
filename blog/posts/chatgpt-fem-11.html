@@ -132,9 +132,7 @@ Nédélec：接線方向のline momentをつなぐ．
 <h2>2．CR要素：頂点値を捨てて，辺平均を自由度にする</h2>
 <div class="news"><article class="news-item">
 <p>
-三角形 \(T\) の辺を \(E_0,E_1,E_2\) とし，
-\(E_i\) は頂点 \(p_i\) の反対側の辺とします．
-local CR spaceは
+三角形\(T\)の辺を\(E_0,E_1,E_2\)とし，\(E_i\)は頂点\(p_i\)の反対側の辺とします．local CR spaceは
 \[
 P_1(T)
 \]
@@ -151,8 +149,7 @@ m_i(v)
 です．
 </p>
 <p>
-隣接する二要素 \(T^+,T^-\) が内部辺 \(E\) を共有するとき，
-CR global spaceでは
+隣接する二要素\(T^+,T^-\)が内部辺\(E\)を共有するとき，CR global spaceでは
 \[
 \int_E
 \left(
@@ -166,8 +163,7 @@ v_h|_{T^-}
 \]
 </p>
 <p>
-従って関数値そのものはedge上で一致しなくても，
-<b>jumpのedge meanが0</b>になります．
+従って関数値そのものはedge上で一致しなくても，<b>jumpのedge meanが0</b>になります．
 これがnonconforming \(H^1\) elementという意味です．
 </p>
 </article></div>
@@ -175,14 +171,12 @@ v_h|_{T^-}
 <h2>3．reference triangle上のCR基底は非常に簡単</h2>
 <div class="news"><article class="news-item">
 <p>
-reference triangle
-\[
+reference triangle\[
 \widehat T
 =
 \operatorname{conv}
 \{(0,0)^{\top},(1,0)^{\top},(0,1)^{\top}\}
-\]
-のbarycentric coordinatesを
+\]のbarycentric coordinatesを
 \[
 \widehat\lambda_0=1-\xi-\eta,
 \qquad
@@ -193,7 +187,7 @@ reference triangle
 とします．
 </p>
 <p>
-edge \(E_i\) に対応するCR basisは
+edge \(E_i\)に対応するCR basisは
 \[
 \boxed{
 \widehat\psi_i
@@ -224,9 +218,7 @@ edge \(E_i\) に対応するCR basisは
 m_j(\widehat\psi_i)=\delta_{ij}
 \tag{5}
 \]
-を満たします．
-2次元でlinear functionのedge averageはedge midpointでの値と一致するので，
-CR自由度を「辺中点値」として実装することもできます．
+を満たします．2次元でlinear functionのedge averageはedge midpointでの値と一致するので，CR自由度を「辺中点値」として実装することもできます．
 ただし本質的な定義は<b>edge mean</b>です．
 </p>
 </article></div>
@@ -234,11 +226,9 @@ CR自由度を「辺中点値」として実装することもできます．
 <h2>4．CR mappingはscalar pullbackのまま</h2>
 <div class="news"><article class="news-item">
 <p>
-affine map
-\[
+affine map\[
 F_T(\widehat x)=p_0+J_T\widehat x
-\]
-に対してCR basisもscalar functionなので，
+\]に対してCR basisもscalar functionなので，
 \[
 \psi_i
 =
@@ -270,7 +260,7 @@ J_T^{-\top}
 <h2>5．CR interpolationにはgradientの可換性がある</h2>
 <div class="news"><article class="news-item">
 <p>
-CR interpolation \(I_T^{\mathrm{CR}}\) を
+CR interpolation \(I_T^{\mathrm{CR}}\)を
 \[
 \int_E I_T^{\mathrm{CR}}u\,ds
 =
@@ -282,8 +272,7 @@ CR interpolation \(I_T^{\mathrm{CR}}\) を
 で定めます．
 </p>
 <p>
-\(I_T^{\mathrm{CR}}u\) のgradientは要素内で定数です．
-Gaussの公式を使うと
+\(I_T^{\mathrm{CR}}u\)のgradientは要素内で定数です．Gaussの公式を使うと
 \[
 |T|\nabla I_T^{\mathrm{CR}}u
 =
@@ -303,7 +292,7 @@ Gaussの公式を使うと
 }
 \tag{9}
 \]
-ここで \(\Pi_T^0\) はelementwise \(L^2\)-projection onto constantsです．
+ここで\(\Pi_T^0\)はelementwise \(L^2\)-projection onto constantsです．
 </p>
 <p>
 これはCR要素が単なる「連続P1を少し壊した要素」ではなく，
@@ -314,7 +303,7 @@ Gaussの公式を使うと
 <h2>6．RT要素：自由度は法線fluxになる</h2>
 <div class="news"><article class="news-item">
 <p>
-lowest-order Raviart–Thomas spaceは \(d\) 次元simplex上で
+lowest-order Raviart–Thomas spaceは\(d\)次元simplex上で
 \[
 \boxed{
 RT_0(T)
@@ -334,7 +323,7 @@ a\in\mathbb R^d,\quad b\in\mathbb R.
 \]
 </p>
 <p>
-自由度は各face \(F\) 上のnormal flux
+自由度は各face \(F\)上のnormal flux
 \[
 \boxed{
 \ell_F(q)
@@ -345,8 +334,7 @@ a\in\mathbb R^d,\quad b\in\mathbb R.
 \]
 </p>
 <p>
-隣接要素でこのnormal fluxを一貫して共有することにより，
-global RT spaceは
+隣接要素でこのnormal fluxを一貫して共有することにより，global RT spaceは
 \[
 H(\mathrm{div};\Omega)
 \]
@@ -361,7 +349,7 @@ reference simplexの頂点を
 \[
 \widehat p_0,\ldots,\widehat p_d
 \]
-とし，\(\widehat F_i\) を \(\widehat p_i\) の反対faceとします．
+とし，\(\widehat F_i\)を\(\widehat p_i\)の反対faceとします．
 すると
 \[
 \boxed{
@@ -404,16 +392,13 @@ reference simplexの頂点を
 <h2>8．RTではscalar P1と同じmappingを使ってはいけない</h2>
 <div class="news"><article class="news-item">
 <p>
-ここがP1からRTへ進む最初の大きな違いです．
-orientation-preserving affine map
-\[
+ここがP1からRTへ進む最初の大きな違いです．orientation-preserving affine map\[
 x=F_T(\widehat x)
 =
 p_0+J_T\widehat x,
 \qquad
 \det J_T&gt;0
-\]
-に対してRT vector fieldは
+\]に対してRT vector fieldは
 \[
 \boxed{
 q(x)
@@ -456,7 +441,7 @@ gradient：\(J^{-\top}\)．<br/>
 <h2>9．Piola transformはdivergenceも正しく運ぶ</h2>
 <div class="news"><article class="news-item">
 <p>
-contravariant Piola transform (15) に対して
+contravariant Piola transform (15)に対して
 \[
 \boxed{
 \nabla\cdot q
@@ -468,7 +453,7 @@ contravariant Piola transform (15) に対して
 \]
 </p>
 <p>
-そのためRT interpolation \(I_T^{\mathrm{RT}}\) は
+そのためRT interpolation \(I_T^{\mathrm{RT}}\)は
 \[
 \boxed{
 \nabla\cdot I_T^{\mathrm{RT}}q
@@ -480,20 +465,15 @@ contravariant Piola transform (15) に対して
 というcommuting propertyを持ちます．
 </p>
 <p>
-CRではgradient，
-RTではdivergenceがelementwise constant projectionと可換になります．
+CRではgradient，RTではdivergenceがelementwise constant projectionと可換になります．
 </p>
 </article></div>
 
 <h2>10．CRとRTは離散部分積分でつながる</h2>
 <div class="news"><article class="news-item">
 <p>
-\(v_h\) をhomogeneous boundary conditionを持つCR function，
-\(q_h\) をlowest-order RT functionとします．
-要素ごとの部分積分を足し合わせると，
-CRのjumpはface meanが0，
-RTのnormal componentはface上で連続かつ定数なので，
-interior-face termが打ち消し合います．
+\(v_h\)をhomogeneous boundary conditionを持つCR function，\(q_h\)をlowest-order RT functionとします．
+要素ごとの部分積分を足し合わせると，CRのjumpはface meanが0，RTのnormal componentはface上で連続かつ定数なので，interior-face termが打ち消し合います．
 </p>
 <p>
 従って
@@ -513,9 +493,7 @@ v_h\,\nabla\cdot q_h\,dx
 \]
 </p>
 <p>
-これはCRとRTの相性がよい理由の一つです．
-CR側はnonconforming scalar variable，
-RT側はnormal-flux-conforming vector variableとして，
+これはCRとRTの相性がよい理由の一つです．CR側はnonconforming scalar variable，RT側はnormal-flux-conforming vector variableとして，
 離散gradientとfluxが自然に組み合わさります．
 </p>
 </article></div>
@@ -561,9 +539,7 @@ def rt0_basis(x):
     ])
 </code></pre>
 <p>
-CR edge meanはlinear functionなのでedge midpointで厳密に評価できます．
-RT0のnormal componentも各edge上で定数なので，
-midpoint value×edge lengthでflux integralを厳密に評価できます．
+CR edge meanはlinear functionなのでedge midpointで厳密に評価できます．RT0のnormal componentも各edge上で定数なので，midpoint value×edge lengthでflux integralを厳密に評価できます．
 </p>
 </article></div>
 
@@ -603,8 +579,7 @@ print(M)
 M=I_3.
 \tag{20}
 \]
-つまりreference basisとedge DoFの対応が正しいことを，
-assembly前にunit testできます．
+つまりreference basisとedge DoFの対応が正しいことを，assembly前にunit testできます．
 </p>
 </article></div>
 
@@ -695,7 +670,7 @@ grad_cr = np.linalg.solve(
 ).T
 </code></pre>
 <p>
-CR gradientは \(J^{-\top}\)，RT fieldは \(J/\det J\) です．
+CR gradientは\(J^{-\top}\)，RT fieldは\(J/\det J\)です．
 この二つを取り違えないことが，P1の次に進むときの最初のmapping auditになります．
 </p>
 </article></div>
@@ -703,12 +678,10 @@ CR gradientは \(J^{-\top}\)，RT fieldは \(J/\det J\) です．
 <h2>15．orientationがRT・Nédélecで急に重要になる</h2>
 <div class="news"><article class="news-item">
 <p>
-scalar P1やCRでは，local vertex orderingを一貫して扱えば，
-orientation signは主としてgeometry bookkeepingの問題でした．
+scalar P1やCRでは，local vertex orderingを一貫して扱えば，orientation signは主としてgeometry bookkeepingの問題でした．
 </p>
 <p>
-RTではglobal face normalをどちら向きに取るかによってDoFの符号が変わります．
-Nédélecではedge directionを反転するとtangential DoFの符号が変わります．
+RTではglobal face normalをどちら向きに取るかによってDoFの符号が変わります．Nédélecではedge directionを反転するとtangential DoFの符号が変わります．
 </p>
 <p>
 したがってvector finite elementでは，
@@ -761,21 +734,17 @@ P_0
 という対応が現れます．
 </p>
 <p>
-Nédélec elementはedge tangential momentを自由度に持ち，
-covariant Piola
-\[
+Nédélec elementはedge tangential momentを自由度に持ち，covariant Piola\[
 v(x)
 =
 J_T^{-\top}
 \widehat v(\widehat x)
 \tag{25}
-\]
-を使います．
+\]を使います．
 </p>
 <p>
 CRはこのconforming de Rham sequenceそのものの一員ではありません．
-一方，CR–RTには式 (19) の離散部分積分や，
-gradient / divergenceのcommuting structureを通じた強い関係があります．
+一方，CR–RTには式(19)の離散部分積分や，gradient / divergenceのcommuting structureを通じた強い関係があります．
 この二つを混同しないことが重要です．
 </p>
 </article></div>
@@ -799,10 +768,8 @@ gradient / divergenceのcommuting structureを通じた強い関係がありま�
 <h2>18．異方性meshではPiola transformとgeometryを同時に見る</h2>
 <div class="news"><article class="news-item">
 <p>
-第6–9回では，Jacobianを方向別scaleとshape deformationに分けました．
-RTやNédélecでは，そのJacobianがvector fieldそのもののtransformに入ります．
-従って異方性が強いと，
-vector componentのscaleも方向ごとに大きく変わります．
+第6–9回では，Jacobianを方向別scaleとshape deformationに分けました．RTやNédélecでは，そのJacobianがvector fieldそのもののtransformに入ります．
+従って異方性が強いと，vector componentのscaleも方向ごとに大きく変わります．
 </p>
 <p>
 このため
@@ -818,22 +785,16 @@ H_T/h_T
 をscalar P1以上に注意深く追う必要があります．
 </p>
 <p>
-実際，このサイトの研究記録には，
-anisotropic CR–RT error analysis，
-anisotropic Raviart–Thomas interpolation，
-semi-regular mesh上のnonconforming analysisが
-別々の研究課題として並んでいます．
-P1のerror estimateをそのままRTへコピーすることはできません．
+実際，このサイトの研究記録には，anisotropic CR–RT error analysis，anisotropic Raviart–Thomas interpolation，semi-regular mesh上のnonconforming analysisが
+別々の研究課題として並んでいます．P1のerror estimateをそのままRTへコピーすることはできません．
 </p>
 </article></div>
 
 <h2>19．CR・RTの組合せは局所保存とcertificationへつながる</h2>
 <div class="news"><article class="news-item">
 <p>
-RT fieldはnormal fluxをglobalに整合させるため，
-local conservationを表現するのに適しています．
-一方，CRはelementwise gradientを持ち，
-RTとの離散部分積分が自然に成立します．
+RT fieldはnormal fluxをglobalに整合させるため，local conservationを表現するのに適しています．
+一方，CRはelementwise gradientを持ち，RTとの離散部分積分が自然に成立します．
 </p>
 <p>
 この組合せは，
@@ -845,17 +806,10 @@ RTとの離散部分積分が自然に成立します．
 \]
 <p>
 という構造を作ります．
-その先にはStokes / Navier–Stokes，
-equilibrated-flux reconstruction，
-verified outputなどがあります．
+その先にはStokes / Navier–Stokes，equilibrated-flux reconstruction，verified outputなどがあります．
 </p>
 <p>
-本サイトでも
-<a href="../../publications/">Publications</a>
-にはanisotropic CR–RT error analysis，
-anisotropic RT interpolation，
-modified CR Navier–Stokes，
-CR–RT equilibrated-flux certificationが
+本サイトでも<a href="../../publications/">Publications</a>にはanisotropic CR–RT error analysis，anisotropic RT interpolation，modified CR Navier–Stokes，CR–RT equilibrated-flux certificationが
 それぞれ別のformal outputとして整理されています．
 </p>
 </article></div>
@@ -900,9 +854,7 @@ P1の次に学ぶべきことは，
 です．
 </p>
 <p>
-CRではedge / face mean，
-RTではnormal flux，
-Nédélecではtangential edge momentを使います．
+CRではedge / face mean，RTではnormal flux，Nédélecではtangential edge momentを使います．
 それに伴い，mappingも
 </p>
 \[

@@ -109,7 +109,7 @@ A_T
 </p>
 <ol>
 <li><b>semi-regularな強異方性メッシュ</b>，</li>
-<li><b>maximum angleが \(\pi\) に近づく扁平メッシュ</b></li>
+<li><b>maximum angleが\(\pi\)に近づく扁平メッシュ</b></li>
 </ol>
 <p>
 です．
@@ -163,7 +163,7 @@ f(x,y)=2\pi^2\sin(\pi x)\sin(\pi y).
 <h2>2．Mesh A：semi-regularな強異方性メッシュ</h2>
 <div class="news"><article class="news-item">
 <p>
-\(x\) 方向を \(n\) 分割，\(y\) 方向を \(n^2\) 分割します．
+\(x\)方向を\(n\)分割，\(y\)方向を\(n^2\)分割します．
 従って
 \[
 h_x=\frac1n,
@@ -189,7 +189,7 @@ h_y=\frac1{n^2},
 \frac{H_T}{h_T}=2
 \tag{7}
 \]
-であり，\(n\) に依存しません．
+であり，\(n\)に依存しません．
 </p>
 <p>
 一方，標準化したJacobianはscaleの違いを直接持つため
@@ -211,10 +211,10 @@ H_T/h_T=2
 </p>
 </article></div>
 
-<h2>3．Mesh B：最大角が \(\pi\) に近づくメッシュ</h2>
+<h2>3．Mesh B：最大角が\(\pi\)に近づくメッシュ</h2>
 <div class="news"><article class="news-item">
 <p>
-今度は単位正方形を \(n\times n\) の正方形に分けます．
+今度は単位正方形を\(n\times n\)の正方形に分けます．
 各cellの幅を
 \[
 h=\frac1n
@@ -222,11 +222,9 @@ h=\frac1n
 とします．
 </p>
 <p>
-各cell
-\[
+各cell\[
 [ih,(i+1)h]\times[jh,(j+1)h]
-\]
-の内部に
+\]の内部に
 \[
 c_{ij}
 =
@@ -236,7 +234,7 @@ jh+h^2
 \right)
 \tag{9}
 \]
-を置き，cellの四隅と \(c_{ij}\) を結んで4個の三角形にします．
+を置き，cellの四隅と\(c_{ij}\)を結んで4個の三角形にします．
 </p>
 <p>
 bottom edgeを底辺とする三角形は，高さが
@@ -244,7 +242,7 @@ bottom edgeを底辺とする三角形は，高さが
 h^2
 \]
 しかありません．
-その最大角は細分化とともに \(\pi\) へ近づきます．
+その最大角は細分化とともに\(\pi\)へ近づきます．
 </p>
 <p>
 このbad triangleでは
@@ -324,7 +322,7 @@ H_T
 </table>
 <p>
 両方ともJacobian condition numberは増えます．
-しかしMesh Aでは \(H_T/h_T\) が一定，Mesh Bでは発散します．
+しかしMesh Aでは\(H_T/h_T\)が一定，Mesh Bでは発散します．
 </p>
 </article></div>
 
@@ -340,8 +338,7 @@ u(x,y)=1+2x-3y
 \[
 -\Delta u=0
 \]
-を解きます．
-P1空間はこの一次式を厳密に含むので，非退化な三角形で正しくassemblyされている限り
+を解きます．P1空間はこの一次式を厳密に含むので，非退化な三角形で正しくassemblyされている限り
 \[
 u_h=u.
 \tag{13}
@@ -379,7 +376,7 @@ P1の一次式再現性とassemblyの整合性を確認できる．<br/>
 <h2>6．Mesh AではP1の標準収束次数が保たれる</h2>
 <div class="news"><article class="news-item">
 <p>
-厳密解 (3) に対する相対誤差
+厳密解(3)に対する相対誤差
 \[
 E_{L^2}^{\mathrm{rel}}
 =
@@ -407,7 +404,7 @@ E_{H^1}^{\mathrm{rel}}
 <tr><td style="border:1px solid #777; padding:7px;">16</td><td style="border:1px solid #777; padding:7px;">4369</td><td style="border:1px solid #777; padding:7px;">5.0459e-3</td><td style="border:1px solid #777; padding:7px;">2.014</td><td style="border:1px solid #777; padding:7px;">6.9492e-2</td><td style="border:1px solid #777; padding:7px;">1.004</td></tr>
 </table>
 <p>
-aspect ratioは \(n\) とともに増えていますが，
+aspect ratioは\(n\)とともに増えていますが，
 \[
 L^2:\ 2\text{次},
 \qquad
@@ -437,12 +434,11 @@ H^1:\ 1\text{次}
 <tr><td style="border:1px solid #777; padding:7px;">16</td><td style="border:1px solid #777; padding:7px;">545</td><td style="border:1px solid #777; padding:7px;">6.3577e-3</td><td style="border:1px solid #777; padding:7px;">1.746</td><td style="border:1px solid #777; padding:7px;">7.6408e-2</td><td style="border:1px solid #777; padding:7px;">0.865</td></tr>
 </table>
 <p>
-この範囲では誤差自体は減っていますが，
-Mesh Aのような明確な2次・1次は得られていません．
+この範囲では誤差自体は減っていますが，Mesh Aのような明確な2次・1次は得られていません．
 </p>
 <div style="padding:12px; margin:14px 0; border:1px solid #999999;">
 <b>ここで過剰な結論を出さない</b><br/>
-semi-regularityや \(H(h)\to0\) は，所定の誤差評価を一様に得るための十分条件です．
+semi-regularityや\(H(h)\to0\)は，所定の誤差評価を一様に得るための十分条件です．
 それを破ったからといって，あらゆる右辺・あらゆる解で有限要素解が必ず発散するわけではありません．
 今回のMesh Bとsmooth solutionでは，少なくとも計算した範囲で誤差は減っています．
 </div>
@@ -451,13 +447,10 @@ semi-regularityや \(H(h)\to0\) は，所定の誤差評価を一様に得るた
 <h2>8．Jacobianのcondition numberは両方で大きくなる</h2>
 <div class="news"><article class="news-item">
 <p>
-standard positionで見ると，
-Mesh Aでは
-\[
+standard positionで見ると，Mesh Aでは\[
 \kappa_2(J_T)=n,
 \tag{15}
-\]
-Mesh Bの最も扁平な三角形では
+\]Mesh Bの最も扁平な三角形では
 \[
 \kappa_2(J_T)
 =
@@ -503,7 +496,7 @@ Mesh Bの最も扁平な三角形では
 <h2>9．大域剛性行列のcondition numberはさらに別の量</h2>
 <div class="news"><article class="news-item">
 <p>
-Dirichlet自由度を除いたstiffness matrixを \(A_{II}\) とし，
+Dirichlet自由度を除いたstiffness matrixを\(A_{II}\)とし，
 \[
 \kappa_2(A_{II})
 =
@@ -533,7 +526,7 @@ Dirichlet自由度を除いたstiffness matrixを \(A_{II}\) とし，
 </table>
 <p>
 semi-regularなMesh Aの方が，この比較ではむしろ大きなglobal condition numberを持っています．
-これはMesh Aが \(y\) 方向を \(n^2\) 分割し，非常に短いmesh scale \(1/n^2\) を持つためです．
+これはMesh Aが\(y\)方向を\(n^2\)分割し，非常に短いmesh scale \(1/n^2\)を持つためです．
 </p>
 <p>
 ただし両familyは自由度数が違うので，この表を同一costでの優劣比較として読むべきではありません．
@@ -566,8 +559,7 @@ Mesh Aのpatch-test errorは
 \[
 u_h=u
 \]
-という数学的exactnessと，
-computer arithmeticで得られる誤差の大きさは区別する必要があります．
+という数学的exactnessと，computer arithmeticで得られる誤差の大きさは区別する必要があります．
 </p>
 </article></div>
 
@@ -694,8 +686,7 @@ for tri in triangles:
     # compute it directly in production code.
 </code></pre>
 <p>
-といった診断を別に持ちます．
-angleについては \(\sin\theta\) だけではacute/obtuseのbranchが区別できないため，
+といった診断を別に持ちます．angleについては\(\sin\theta\)だけではacute/obtuseのbranchが区別できないため，
 実装ではdot productや余弦定理から最大角を直接計算する方が安全です．
 </p>
 </article></div>
@@ -719,7 +710,7 @@ angleについては \(\sin\theta\) だけではacute/obtuseのbranchが区別�
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 この異方性P1メッシュを評価してください．
-単にaspect ratioや \(\kappa(J_T)\) だけで良否を判定せず，<br/>
+単にaspect ratioや\(\kappa(J_T)\)だけで良否を判定せず，<br/>
 (1) standard-position \(h_1,h_2\)，<br/>
 (2) \(H_T/h_T\)，<br/>
 (3) maximum angle，<br/>
@@ -781,8 +772,7 @@ geometry，approximation，exactness，conditioningを分離して診断する�
 関連ページ：
 <a href="./chatgpt-fem-06.html">第6回：異方性三角形ではJacobianをどう作るか</a>，
 <a href="./anisotropic-geometry-02.html">正則性と準正則性を角度を使わずに表す</a>，
-<a href="./anisotropic-geometry-06.html">長方形の三角形分割を \(Q_T\) と \(H_T/h_T\) で調べる</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-06.html">長方形の三角形分割を\(Q_T\)と\(H_T/h_T\)で調べる</a>，<a href="../">Blog一覧</a>
 </p>
 </article></div>
 

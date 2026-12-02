@@ -225,8 +225,7 @@
 </p>
 </div>
 <p>
-Thomas Apel，Leon Eckardt，Christof Haubner，Volker Kempfによる
-<i>The maximal angle condition on finite elements: useful or not?</i>は，
+Thomas Apel，Leon Eckardt，Christof Haubner，Volker Kempfによる<i>The maximal angle condition on finite elements: useful or not?</i>は，
 この危険をBabuška–Aziz型メッシュ上の数値実験で明確に示しています．
 本稿で強調したいのは，最大角条件を「必要か不要か」という二者択一で理解してはいけないことです．
 最大角条件を破っても正しく収束する特殊なメッシュ族は存在します．一方で，同じ条件を破る別のメッシュ族では，
@@ -287,8 +286,7 @@ Thomas Apel，Leon Eckardt，Christof Haubner，Volker Kempfによる
 
 <h3>1.2　最大角条件を破っても，特殊な構造の下では正しく収束する場合がある</h3>
 <p>
-一方，最大角条件は有限要素収束の論理的な必要条件ではありません．
-Hannukainen–Korotov–Křížekは，最大角条件を満たさないsimplicial meshでも，
+一方，最大角条件は有限要素収束の論理的な必要条件ではありません．Hannukainen–Korotov–Křížekは，最大角条件を満たさないsimplicial meshでも，
 楕円型問題に対する有限要素近似が最適収束次数を保ち得ることを示しています．
 したがって，
 </p>
@@ -450,8 +448,8 @@ Apel–Eckardt–Haubner–Kempfが改めて強調したのは，
 </p>
 
 <p>
-まず，このページで使う二つの量を区別します．各要素 \(T\) の幾何学的flatness parameterを \(H_T\)，
-要素径を \(h_T\) とします．semi-regular conditionは
+まず，このページで使う二つの量を区別します．各要素\(T\)の幾何学的flatness parameterを\(H_T\)，
+要素径を\(h_T\)とします．semi-regular conditionは
 </p>
 \[
   \frac{H_T}{h_T}\leq C
@@ -459,8 +457,7 @@ Apel–Eckardt–Haubner–Kempfが改めて強調したのは，
   \text{uniformly in }T\text{ and }h
 \]
 <p>
-という<b>無次元量の一様有界性</b>です．二次元では \(H_T\) はcircumradiusと同程度の量であり，
-\(H_T/h_T\) の一様有界性は最大角条件と同値です．三次元でも，対応するsemi-regular conditionは
+という<b>無次元量の一様有界性</b>です．二次元では\(H_T\)はcircumradiusと同程度の量であり，\(H_T/h_T\)の一様有界性は最大角条件と同値です．三次元でも，対応するsemi-regular conditionは
 面角・二面角に対する最大角条件と同値です．
 </p>
 
@@ -471,26 +468,26 @@ Apel–Eckardt–Haubner–Kempfが改めて強調したのは，
   H(h):=\max_{T\in\mathcal T_h} H_T
 \]
 <p>
-という<b>メッシュ全体で最も大きい \(H_T\)</b>も用います．したがって
+という<b>メッシュ全体で最も大きい\(H_T\)</b>も用います．したがって
 </p>
 \[
   H(h)\longrightarrow0
 \]
 <p>
-とは，「メッシュを細かくしたとき，最も悪い要素についてもcircumradius型の長さスケール \(H_T\) が0へ向かう」
+とは，「メッシュを細かくしたとき，最も悪い要素についてもcircumradius型の長さスケール\(H_T\)が0へ向かう」
 という意味です．これは最大角条件そのものではありません．
 </p>
 
 <div style="padding:10px; margin-bottom:10px; border:1px solid #999;">
 <p style="margin:0;">
 <b>ここは混同しないことが重要です．</b><br><br>
-最大角条件／semi-regularity：\(H_T/h_T\) を一様に抑える条件．<br>
-\(H(h)\to0\)：\(H_T\) そのものの最大値が0へ向かうという極限条件．
+最大角条件／semi-regularity：\(H_T/h_T\)を一様に抑える条件．<br>
+\(H(h)\to0\)：\(H_T\)そのものの最大値が0へ向かうという極限条件．
 </p>
 </div>
 
 <p>
-もし \(h:=\max_{T\in\mathcal T_h}h_T\to0\) かつsemi-regularityが成り立てば，
+もし\(h:=\max_{T\in\mathcal T_h}h_T\to0\)かつsemi-regularityが成り立てば，
 \[
   H(h)
   =\max_{T\in\mathcal T_h}H_T
@@ -506,7 +503,7 @@ Apel–Eckardt–Haubner–Kempfが改めて強調したのは，
   H(h)\to0.
 \]
 <p>
-しかし逆は成り立ちません．\(H(h)\to0\) であっても，\(H_T/h_T\) は発散し得ます．
+しかし逆は成り立ちません．\(H(h)\to0\)であっても，\(H_T/h_T\)は発散し得ます．
 この差が，本記事のBabuška–Aziz型メッシュを理解する鍵になります．
 </p>
 
@@ -521,7 +518,7 @@ Apel–Eckardt–Haubner–Kempfが改めて強調したのは，
 \[
   \frac{H_T}{h_T}\asymp\frac{n}{m}=m^{\beta-1}.
 \]
-したがって \(1<\beta<2\) では
+したがって\(1<\beta<2\)では
 \[
   \frac{H_T}{h_T}\to\infty,
   \qquad
@@ -533,9 +530,7 @@ Apel–Eckardt–Haubner–Kempfが改めて強調したのは，
 </p>
 
 <p>
-ただし，ここから「\(H(h)\to0\) なら任意の有限要素法で安全」と結論してはいけません．
-Raviart–Thomas，Crouzeix–Raviart，Morley，Nitsche法，DG法などでは，補間安定性，consistency，
-discrete Sobolev inequality，trace estimateなど，必要となる幾何条件がそれぞれ異なります．
+ただし，ここから「\(H(h)\to0\)なら任意の有限要素法で安全」と結論してはいけません．Raviart–Thomas，Crouzeix–Raviart，Morley，Nitsche法，DG法などでは，補間安定性，consistency，discrete Sobolev inequality，trace estimateなど，必要となる幾何条件がそれぞれ異なります．
 したがって本サイトでは，<b>要素の局所幾何，メッシュ族としての極限，mesh topology，有限要素空間と問題の構造</b>を
 分けて扱います．
 </p>
@@ -582,8 +577,7 @@ discrete Sobolev inequality，trace estimateなど，必要となる幾何条件
 <div class="news">
 <article class="news-item">
 <p>
-Babuška–Aziz／Oswaldの反例で用いられる基本問題は，単位正方形
-\(\Omega=(0,1)^2\)上のPoisson方程式です．上下端は周期的に同一視し，
+Babuška–Aziz／Oswaldの反例で用いられる基本問題は，単位正方形\(\Omega=(0,1)^2\)上のPoisson方程式です．上下端は周期的に同一視し，
 左右端に零Dirichlet条件を課します．
 </p>
 \[
@@ -1058,9 +1052,8 @@ Babuška–Aziz／Oswaldの反例で用いられる基本問題は，単位正�
 <p>
 この構成は，
 <a href="./article18apr26.html">異方性メッシュ族をPythonで再構成する</a>
-で用いた <code>mesh1_style_rows</code> と <code>build_mesh1_style_mesh</code> の接続そのものです．
-上下端に周期条件を課す場合も，図を円筒のように曲げて描く必要はありません．
-\(n\)を偶数に取れば上端と下端はいずれも通常格子となり，
+で用いた<code>mesh1_style_rows</code>と<code>build_mesh1_style_mesh</code>の接続そのものです．
+上下端に周期条件を課す場合も，図を円筒のように曲げて描く必要はありません．\(n\)を偶数に取れば上端と下端はいずれも通常格子となり，
 有限要素空間の組立時に対応する節点自由度を同一視します．
 </p>
 <p>
@@ -1082,8 +1075,7 @@ Babuška–Aziz／Oswaldの反例で用いられる基本問題は，単位正�
   =m^{\beta-2}
 \]
 <p>
-となります．したがって，最大角条件が既に破れている\(\beta>1\)の範囲でも，
-\(R_T\)の極限は三つに分かれます．
+となります．したがって，最大角条件が既に破れている\(\beta>1\)の範囲でも，\(R_T\)の極限は三つに分かれます．
 </p>
 <div style="overflow-x:auto; margin:12px 0;">
 <table style="border-collapse:collapse; width:100%; min-width:620px;">
@@ -1211,8 +1203,7 @@ Apelらが強調するのは，\(u_h\)が無秩序に発散するとは限らな
 \]
 <p>
 という要素残差と法線微分jumpの和です．ここでの\(h_T\)，\(h_E\)は，
-異方性を無視して単にdiameterを入れればよいわけではありません．
-Apelらの計算では，この評価量のeffectivity index
+異方性を無視して単にdiameterを入れればよいわけではありません．Apelらの計算では，この評価量のeffectivity index
 </p>
 \[
   \frac{\eta_h}{\lvert u-u_h\rvert_{H^1(\Omega)}}
@@ -1239,8 +1230,7 @@ Apelらの計算では，この評価量のeffectivity index
   A_T:=\frac{H_T}{h_T}
 \]
 <p>
-をsemi-regular parameterとします．二次元では，\(H_T\)は外接円半径\(R_T\)と同値な量であり，
-\(A_T\)の一様有界性は最大角条件と同値です．Babuška–Aziz型要素では
+をsemi-regular parameterとします．二次元では，\(H_T\)は外接円半径\(R_T\)と同値な量であり，\(A_T\)の一様有界性は最大角条件と同値です．Babuška–Aziz型要素では
 </p>
 \[
   h_T\asymp m^{-1},
@@ -1275,7 +1265,7 @@ Apelらの計算では，この評価量のeffectivity index
 <div class="news">
 <article class="news-item">
 <p>
-ここでは，Appendix 1 の完全コードを実際に実行して得られる結果を，
+ここでは，Appendix 1の完全コードを実際に実行して得られる結果を，
 <b>「どの数値を見れば，収束しているのか，していないのかが分かるのか」</b>という順序で整理します．
 出力される量は多いですが，最初に見るべき量は次の四つだけです．
 </p>
@@ -1296,7 +1286,7 @@ Apelらの計算では，この評価量のeffectivity index
 <tr>
 <td style="border:1px solid #999; padding:8px;">\(\max u_h\)</td>
 <td style="border:1px solid #999; padding:8px;">数値解の大きさ</td>
-<td style="border:1px solid #999; padding:8px;">厳密解の最大値 \(\max u=1/8=0.125\) に近づくか</td>
+<td style="border:1px solid #999; padding:8px;">厳密解の最大値\(\max u=1/8=0.125\)に近づくか</td>
 </tr>
 <tr>
 <td style="border:1px solid #999; padding:8px;">\(\lvert u_{\mathrm{fine}}-I_{\mathrm{fine}}u_h\rvert_{H^1(\Omega)}\)</td>
@@ -1306,7 +1296,7 @@ Apelらの計算では，この評価量のeffectivity index
 <tr>
 <td style="border:1px solid #999; padding:8px;">\(\max_T R_T\)</td>
 <td style="border:1px solid #999; padding:8px;">メッシュ退化を表す幾何量</td>
-<td style="border:1px solid #999; padding:8px;">\(R_T\to0\)，\(R_T\asymp1\)，\(R_T\to\infty\) のどの領域にいるか</td>
+<td style="border:1px solid #999; padding:8px;">\(R_T\to0\)，\(R_T\asymp1\)，\(R_T\to\infty\)のどの領域にいるか</td>
 </tr>
 </tbody>
 </table>
@@ -1362,8 +1352,7 @@ Apelらの計算では，この評価量のeffectivity index
 </table>
 <p>
 ここでは最大角が次第に大きくなっていますが，\(\max R_T\)は\(0\)へ減少しています．
-それと同時に，真の\(H^1\)誤差も\(0.0758\to0.0263\)と減少し，
-\(\max u_h\)は厳密解の最大値\(0.125\)へ近づいています．
+それと同時に，真の\(H^1\)誤差も\(0.0758\to0.0263\)と減少し，\(\max u_h\)は厳密解の最大値\(0.125\)へ近づいています．
 </p>
 <div style="padding:10px; margin-bottom:10px; border:1px solid #999;">
 <b>このケースの結論：</b><br>
@@ -1499,8 +1488,7 @@ fine solutionとの差は小さくなる<br>
 
 <h3>9.5　fine-solution gapの数値は「誤差」ではない</h3>
 <p>
-上の表で使ったfine solutionは，\(\beta=1.5,2\)では\(m_{\mathrm{fine}}=32\)，
-\(\beta=3\)では計算量を抑えるため\(m_{\mathrm{fine}}=17\)です．
+上の表で使ったfine solutionは，\(\beta=1.5,2\)では\(m_{\mathrm{fine}}=32\)，\(\beta=3\)では計算量を抑えるため\(m_{\mathrm{fine}}=17\)です．
 したがってfine-solution gapの絶対値や見かけの減少率を，厳密な収束次数として解釈してはいけません．
 この量を載せる目的はただ一つ，<b>同じ不適切なメッシュ族のfine solutionとの差が減っても，
 真の誤差は減らない場合がある</b>ことを確認するためです．
@@ -1568,8 +1556,7 @@ Appendix 1のコードは，NumPy，SciPy，Matplotlibだけで動作します�
 
 <h3>10.4　非適合・混合有限要素では何が変わるか</h3>
 <p>
-本反例は適合一次Lagrange要素のものです．Crouzeix–Raviart要素，Raviart–Thomas要素，
-Nédélec要素では，自由度，Piola変換，可換性，離散Poincaré・Sobolev不等式が異なります．
+本反例は適合一次Lagrange要素のものです．Crouzeix–Raviart要素，Raviart–Thomas要素，Nédélec要素では，自由度，Piola変換，可換性，離散Poincaré・Sobolev不等式が異なります．
 最大角条件の役割を要素族ごとに分けて検証する必要があります．
 </p>
 
@@ -1591,8 +1578,7 @@ Nédélec要素では，自由度，Piola変換，可換性，離散Poincaré・
 正しい収束が保たれる場合があります．したがって，最大角条件は有限要素収束の論理的な必要条件ではありません．
 </p>
 <p>
-しかし，その事実から「最大角条件を無条件に外してよい」と結論することはできません．
-Babuška–Aziz型メッシュでは，最大角が\(\pi\)へ近づく要素が特定の仕方で領域全体に連結されると，
+しかし，その事実から「最大角条件を無条件に外してよい」と結論することはできません．Babuška–Aziz型メッシュでは，最大角が\(\pi\)へ近づく要素が特定の仕方で領域全体に連結されると，
 収束が遅くなり，臨界を越えると真の解への収束そのものが失われます．
 さらにApelらが示したように，数値解列がある極限へ収束していても，その極限が元の問題の厳密解とは限りません．
 </p>
@@ -1643,8 +1629,7 @@ Babuška–Azizの “in some sense necessary” と，
 <p>
 次のコードを一つのセルまたは一つのPythonファイルとして実行できます．
 必要なパッケージはNumPy，SciPy，Matplotlibです．
-メッシュ生成，周期自由度の縮約，疎行列組立て，誤差積分，幾何量，残差指標，
-fine meshへの補間，表とグラフの出力をすべて含みます．
+メッシュ生成，周期自由度の縮約，疎行列組立て，誤差積分，幾何量，残差指標，fine meshへの補間，表とグラフの出力をすべて含みます．
 </p>
 <details>
 <summary><strong>完全コードを開く／閉じる</strong></summary>
@@ -2382,52 +2367,28 @@ if __name__ == "__main__":
 <article class="news-item">
 <ol>
 <li>
-T. Apel，L. Eckardt，C. Haubner，V. Kempf，
-<i>The maximal angle condition on finite elements: useful or not?</i>，
-PAMM 20 (2020)，e202000116．
-<a href="https://doi.org/10.1002/pamm.202000116">DOI</a>
+T. Apel，L. Eckardt，C. Haubner，V. Kempf，<i>The maximal angle condition on finite elements: useful or not?</i>，PAMM 20 (2020)，e202000116．<a href="https://doi.org/10.1002/pamm.202000116">DOI</a>
 </li>
 <li>
-I. Babuška，A. K. Aziz，
-<i>On the angle condition in the finite element method</i>，
-SIAM Journal on Numerical Analysis 13 (1976)，214–226．
-<a href="https://doi.org/10.1137/0713021">DOI</a>
+I. Babuška，A. K. Aziz，<i>On the angle condition in the finite element method</i>，SIAM Journal on Numerical Analysis 13 (1976)，214–226．<a href="https://doi.org/10.1137/0713021">DOI</a>
 </li>
 <li>
-P. Oswald，
-<i>Divergence of FEM: Babuška–Aziz triangulations revisited</i>，
-Applications of Mathematics 60 (2015)，473–484．
-<a href="https://doi.org/10.1007/s10492-015-0107-5">DOI</a>
+P. Oswald，<i>Divergence of FEM: Babuška–Aziz triangulations revisited</i>，Applications of Mathematics 60 (2015)，473–484．<a href="https://doi.org/10.1007/s10492-015-0107-5">DOI</a>
 </li>
 <li>
-A. Hannukainen，S. Korotov，M. Křížek，
-<i>The maximum angle condition is not necessary for convergence of the finite element method</i>，
-Numerische Mathematik 120 (2012)，79–88．
-<a href="https://doi.org/10.1007/s00211-011-0403-2">DOI</a>
+A. Hannukainen，S. Korotov，M. Křížek，<i>The maximum angle condition is not necessary for convergence of the finite element method</i>，Numerische Mathematik 120 (2012)，79–88．<a href="https://doi.org/10.1007/s00211-011-0403-2">DOI</a>
 </li>
 <li>
-K. Kobayashi，T. Tsuchiya，
-<i>A Babuška–Aziz type proof of the circumradius condition</i>，
-Japan Journal of Industrial and Applied Mathematics 31 (2014)，193–210．
-<a href="https://doi.org/10.1007/s13160-013-0128-y">DOI</a>
+K. Kobayashi，T. Tsuchiya，<i>A Babuška–Aziz type proof of the circumradius condition</i>，Japan Journal of Industrial and Applied Mathematics 31 (2014)，193–210．<a href="https://doi.org/10.1007/s13160-013-0128-y">DOI</a>
 </li>
 <li>
-H. Ishizaka，K. Kobayashi，T. Tsuchiya，
-<i>General theory of interpolation error estimates on anisotropic meshes</i>，
-Japan Journal of Industrial and Applied Mathematics 38 (2021)，163–191．
-<a href="https://doi.org/10.1007/s13160-020-00433-z">DOI</a>
+H. Ishizaka，K. Kobayashi，T. Tsuchiya，<i>General theory of interpolation error estimates on anisotropic meshes</i>，Japan Journal of Industrial and Applied Mathematics 38 (2021)，163–191．<a href="https://doi.org/10.1007/s13160-020-00433-z">DOI</a>
 </li>
 <li>
-H. Ishizaka，K. Kobayashi，T. Tsuchiya，
-<i>Anisotropic interpolation error estimates using a new geometric parameter</i>，
-Japan Journal of Industrial and Applied Mathematics 40 (2023)，475–512．
-<a href="https://doi.org/10.1007/s13160-022-00535-w">DOI</a>
+H. Ishizaka，K. Kobayashi，T. Tsuchiya，<i>Anisotropic interpolation error estimates using a new geometric parameter</i>，Japan Journal of Industrial and Applied Mathematics 40 (2023)，475–512．<a href="https://doi.org/10.1007/s13160-022-00535-w">DOI</a>
 </li>
 <li>
-V. Kučera，
-<i>On necessary and sufficient conditions for finite element convergence</i>，
-preprint，2016．
-<a href="https://arxiv.org/abs/1601.02942">arXiv</a>
+V. Kučera，<i>On necessary and sufficient conditions for finite element convergence</i>，preprint，2016．<a href="https://arxiv.org/abs/1601.02942">arXiv</a>
 </li>
 </ol>
 </article>

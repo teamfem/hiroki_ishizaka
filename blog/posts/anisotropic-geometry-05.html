@@ -219,15 +219,12 @@ graded meshという言葉を聞くと，「要素サイズが不均一だから
 しかし，これらは同じ概念ではありません．
 </p>
 <p>
-<b>grading</b>は，領域内で局所メッシュサイズをどのように変化させるかを表します．
-<b>quasi-uniformity</b>は，最大要素と最小要素の大きさがメッシュ全体で一様に比較できるかを表します．
-<b>shape regularity</b>は，各要素の形状がつぶれないかを表します．
+<b>grading</b>は，領域内で局所メッシュサイズをどのように変化させるかを表します．<b>quasi-uniformity</b>は，最大要素と最小要素の大きさがメッシュ全体で一様に比較できるかを表します．<b>shape regularity</b>は，各要素の形状がつぶれないかを表します．
 したがって，graded meshはquasi-uniformでない場合が多い一方，shape regularであることは十分に可能です．
 </p>
 <p>
 筆者らの補間論では，一次元のgraded meshをgrading functionによって定義し，
-要素ごとに尺度が異なっていても，適切な指数の範囲では局所補間評価を組み立てられることを確認しています
-<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
+要素ごとに尺度が異なっていても，適切な指数の範囲では局所補間評価を組み立てられることを確認しています<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
 今回は，この最も単純な例を使って三つの用語を切り分けます．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
@@ -254,7 +251,7 @@ graded meshという言葉を聞くと，「要素サイズが不均一だから
 <article class="news-item">
 <p>
 
-各細分化レベルのメッシュを \(\mathcal T_\ell\) とし，各要素 \(T\in\mathcal T_\ell\) の直径を
+各細分化レベルのメッシュを\(\mathcal T_\ell\)とし，各要素\(T\in\mathcal T_\ell\)の直径を
 \[
   h_T:=\operatorname{diam}(T)
 \]
@@ -270,11 +267,11 @@ graded meshという言葉を聞くと，「要素サイズが不均一だから
 <h3>1.1 grading</h3>
 <p>
 メッシュがgradedであるとは，特異点，境界層，界面などに近づくにつれて，
-局所サイズ \(h_T\) を意図的に変化させることです．
+局所サイズ\(h_T\)を意図的に変化させることです．
 これはメッシュの<b>サイズ分布</b>を表す概念であり，要素形状そのものを指定しません．
 </p>
 
-<h3>1.2 大域的なsize-quasi-uniformity</h3>
+<h3>1.2大域的なsize-quasi-uniformity</h3>
 <p>
 本記事では，要素サイズだけの条件を明確にするため，
 \[
@@ -285,7 +282,7 @@ graded meshという言葉を聞くと，「要素サイズが不均一だから
 \[
   \sup_{\ell\ge0}U_\ell<\infty
 \]
-を<b>size-quasi-uniformity</b>と呼びます．同値に，ある \(C_{\mathrm{qu}}>0\) が存在して
+を<b>size-quasi-uniformity</b>と呼びます．同値に，ある\(C_{\mathrm{qu}}>0\)が存在して
 \[
   h_\ell\le C_{\mathrm{qu}}h_T
   \qquad
@@ -313,9 +310,7 @@ graded meshという言葉を聞くと，「要素サイズが不均一だから
 <b>用語上の注意</b>
 <p>
 文献によっては，quasi-uniform meshという語にshape regularityまで含めます．
-一方，shape regularityとquasi-uniformityを別条件として並べる文献もあります
-<a href="#ref3">[3]</a>．本連載では混乱を避けるため，サイズ比較だけを
-<b>size-quasi-uniformity</b>と呼び，shape regularityとは分けて記述します．
+一方，shape regularityとquasi-uniformityを別条件として並べる文献もあります<a href="#ref3">[3]</a>．本連載では混乱を避けるため，サイズ比較だけを<b>size-quasi-uniformity</b>と呼び，shape regularityとは分けて記述します．
 </p>
 </div>
 </article>
@@ -325,7 +320,7 @@ graded meshという言葉を聞くと，「要素サイズが不均一だから
 <div class="news">
 <article class="news-item">
 <p>
-区間 \(\Omega=(0,1)\) を考えます．\(N\in\mathbb N\) に対して
+区間\(\Omega=(0,1)\)を考えます．\(N\in\mathbb N\)に対して
 \[
   0=x_0<x_1<\cdots<x_N=1
 \]
@@ -344,13 +339,12 @@ graded meshという言葉を聞くと，「要素サイズが不均一だから
 \[
   x_j=\frac{j}{N}
 \]
-です．一方，grading function \(g:[0,1]\to[0,1]\) を用いて
+です．一方，grading function \(g:[0,1]\to[0,1]\)を用いて
 \[
   x_j=g\!\left(\frac{j}{N}\right)
 \]
-と置くと，\(x=0\) に関するgraded meshが得られます．
-筆者らの論文と研究ノートでも，この形でgraded meshを導入しています
-<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
+と置くと，\(x=0\)に関するgraded meshが得られます．
+筆者らの論文と研究ノートでも，この形でgraded meshを導入しています<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
 </p>
 <p>
 代表例として
@@ -364,7 +358,7 @@ graded meshという言葉を聞くと，「要素サイズが不均一だから
   \qquad
   h_j=\frac{(j+1)^r-j^r}{N^r}
 \]
-です．\(x=0\) の近くでは要素が細かく，\(x=1\) に近づくにつれて粗くなります．
+です．\(x=0\)の近くでは要素が細かく，\(x=1\)に近づくにつれて粗くなります．
 </p>
 
 <figure style="margin: 20px auto; max-width: 760px;">
@@ -414,10 +408,10 @@ graded meshという言葉を聞くと，「要素サイズが不均一だから
   :=\frac{\max_jh_j}{\min_jh_j}
   \sim rN^{r-1}\to\infty
 \]
-です．つまり，\(r>1\) のpower-graded meshは大域的にはsize-quasi-uniformではありません．
+です．つまり，\(r>1\)のpower-graded meshは大域的にはsize-quasi-uniformではありません．
 </p>
 <p>
-しかし，一次元では各要素が区間であり，\(Q_{I_j}=h_j/|I_j|_1=1\) なので，形状の退化はありません．
+しかし，一次元では各要素が区間であり，\(Q_{I_j}=h_j/|I_j|_1=1\)なので，形状の退化はありません．
 したがってこの例は，
 \[
   \boxed{
@@ -427,8 +421,8 @@ graded meshという言葉を聞くと，「要素サイズが不均一だから
 ことを最も単純に示します．
 </p>
 <p>
-筆者らの一次元補間評価では，\(p=q\) の場合，要素ごとに尺度が異なっていても
-最適次数の局所評価が可能です <a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
+筆者らの一次元補間評価では，\(p=q\)の場合，要素ごとに尺度が異なっていても
+最適次数の局所評価が可能です<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
 これは，補間解析に大域的quasi-uniformityが常に必要なわけではないことを示しています．
 </p>
 </article>
@@ -452,7 +446,7 @@ graded meshでは，領域全体の最大要素と最小要素は大きく異な
 を局所サイズ比とします．
 </p>
 <p>
-power gradingでは，固定した \(r>1\) に対して隣接比は \(N\) に依存せず有界です．
+power gradingでは，固定した\(r>1\)に対して隣接比は\(N\)に依存せず有界です．
 特に左端の最も大きな比は
 \[
   \frac{h_1}{h_0}=2^r-1
@@ -469,7 +463,7 @@ power gradingでは，固定した \(r>1\) に対して隣接比は \(N\) に依
 これは，<b>大域的には強くgradedであっても，局所的には滑らかにサイズが変化する</b>ことを意味します．
 離散不等式やpatch解析では，大域quasi-uniformityではなく局所quasi-uniformityが使われる場合があります．
 一方，筆者の異方性離散Sobolev解析では，shape-regularityやquasi-uniformityに依存しない形へ
-議論を組み替えることが主要な課題の一つです <a href="#ref3">[3]</a>．
+議論を組み替えることが主要な課題の一つです<a href="#ref3">[3]</a>．
 </p>
 </article>
 </div>
@@ -482,7 +476,7 @@ gradingは局所サイズの分布を指定しますが，要素の方向別形�
 多次元では，少なくとも次の二種類を区別できます．
 </p>
 
-<h3>5.1 等方的grading</h3>
+<h3>5.1等方的grading</h3>
 <p>
 特異点に近づくにつれて要素直径を小さくしても，各要素を有限個の相似形状から作れば，
 \[
@@ -492,7 +486,7 @@ gradingは局所サイズの分布を指定しますが，要素の方向別形�
 局所サイズは強く変化しますが，要素のアスペクト比は一様に制御されています．
 </p>
 
-<h3>5.2 異方的grading</h3>
+<h3>5.2異方的grading</h3>
 <p>
 一方向のメッシュ幅を他方向より速く小さくすると，細分化とともにアスペクト比が増大します．
 この場合には
@@ -601,10 +595,8 @@ gradingは局所サイズの分布を指定しますが，要素の方向別形�
 </table>
 <p>
 「graded mesh」という名前だけでは，この表のどこに属するかは決まりません．
-実際の要素構成から \(U_\ell\)，\(Q_T\)，\(H_T/h_T\) を計算する必要があります．
-筆者の研究ノートに掲載したstandard，Shishkin，anisotropic，graded meshの数値例でも，
-shape-regularityを表す量とmaximum-angle型の量は異なる挙動を示します
-<a href="#ref1">[1]</a>．
+実際の要素構成から\(U_\ell\)，\(Q_T\)，\(H_T/h_T\)を計算する必要があります．
+筆者の研究ノートに掲載したstandard，Shishkin，anisotropic，graded meshの数値例でも，shape-regularityを表す量とmaximum-angle型の量は異なる挙動を示します<a href="#ref1">[1]</a>．
 </p>
 </article>
 </div>
@@ -614,8 +606,7 @@ shape-regularityを表す量とmaximum-angle型の量は異なる挙動を示し
 <article class="news-item">
 <p>
 局所補間誤差評価は，要素ごとに記述できるため，大域quasi-uniformityを必要としないことが多くあります．
-実際，一次元では要素サイズ \(h_j\) をそのまま残して局所評価を足し合わせられます
-<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
+実際，一次元では要素サイズ\(h_j\)をそのまま残して局所評価を足し合わせられます<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
 </p>
 <p>
 一方，逆不等式，条件数評価，離散Green関数，局所patchを使う議論などでは，
@@ -625,8 +616,7 @@ shape-regularityを表す量とmaximum-angle型の量は異なる挙動を示し
 </p>
 <p>
 筆者の離散Sobolev不等式では，定数がメッシュ幅だけでなく，
-アスペクト比や内角にもロバストになることを目標とし，semi-regularityを基礎条件として用いています
-<a href="#ref3">[3]</a>．これは，古典的なshape-regularかつquasi-uniformな設定より広いメッシュ族を扱うためです．
+アスペクト比や内角にもロバストになることを目標とし，semi-regularityを基礎条件として用いています<a href="#ref3">[3]</a>．これは，古典的なshape-regularかつquasi-uniformな設定より広いメッシュ族を扱うためです．
 </p>
 </article>
 </div>
@@ -639,16 +629,16 @@ graded meshを見たときには，次の順で確認します．
 </p>
 <ol>
   <li>grading functionまたは局所メッシュ幅を明示する．</li>
-  <li>最大要素サイズ \(h_\ell\) と最小要素サイズ \(\underline h_\ell\) を計算する．</li>
-  <li>大域サイズ比 \(U_\ell\) が一様有界か調べる．</li>
+  <li>最大要素サイズ\(h_\ell\)と最小要素サイズ\(\underline h_\ell\)を計算する．</li>
+  <li>大域サイズ比\(U_\ell\)が一様有界か調べる．</li>
   <li>隣接要素のサイズ比が一様有界か調べる．</li>
-  <li>各要素の \(Q_T\) を計算し，shape regularityを判定する．</li>
-  <li>必要なら \(H_T/h_T\) を計算し，semi-regularityを判定する．</li>
+  <li>各要素の\(Q_T\)を計算し，shape regularityを判定する．</li>
+  <li>必要なら\(H_T/h_T\)を計算し，semi-regularityを判定する．</li>
   <li>どのパラメータに関して定数の一様性を要求するかを明記する．</li>
 </ol>
 <p>
-特にlayer-adapted meshでは，分割数 \(N\) だけでなく特異摂動パラメータ \(\varepsilon\) に関する
-一様性も問題になります．固定 \(\varepsilon\) に対する性質と，\(\varepsilon\to0\) に対するロバスト性は分けて述べます．
+特にlayer-adapted meshでは，分割数\(N\)だけでなく特異摂動パラメータ\(\varepsilon\)に関する
+一様性も問題になります．固定\(\varepsilon\)に対する性質と，\(\varepsilon\to0\)に対するロバスト性は分けて述べます．
 </p>
 </article>
 </div>
@@ -662,22 +652,19 @@ graded meshは，局所メッシュサイズを場所に応じて変えるメッ
 これは要素形状が悪いことを意味しません．
 </p>
 <p>
-一次元のpower grading
-\[
+一次元のpower grading\[
   x_j=\left(\frac{j}{N}\right)^r,
   \qquad r>1
-\]
-では，最大・最小要素比が \(N^{r-1}\) のオーダーで増大するため非quasi-uniformです．
-一方，隣接要素比は固定した \(r\) に対して一様有界であり，局所的には滑らかなgradingです．
+\]では，最大・最小要素比が\(N^{r-1}\)のオーダーで増大するため非quasi-uniformです．
+一方，隣接要素比は固定した\(r\)に対して一様有界であり，局所的には滑らかなgradingです．
 </p>
 <p>
 多次元では，gradingと要素形状をさらに分ける必要があります．
-等方的graded meshはshape regularであり得ますが，異方的graded meshではshape regularityが破れ，
-semi-regularityだけが残る場合があります．
+等方的graded meshはshape regularであり得ますが，異方的graded meshではshape regularityが破れ，semi-regularityだけが残る場合があります．
 </p>
 <p>
 次回は，長方形を対角線で三角形分割した最小モデルを使い，
-辺長 \(h_x,h_y\) から \(Q_T\) と \(H_T/h_T\) を直接計算します．
+辺長\(h_x,h_y\)から\(Q_T\)と\(H_T/h_T\)を直接計算します．
 </p>
 </article>
 </div>
@@ -741,10 +728,7 @@ semi-regularityだけが残る場合があります．
 <a href="./anisotropic-geometry-01.html">第1回：有限要素法ではなぜメッシュの幾何条件が必要なのか</a>，
 <a href="./anisotropic-geometry-02.html">第2回：正則性と準正則性を角度を使わずに表す</a>，
 <a href="./anisotropic-geometry-03.html">第3回：異方性メッシュの二つの現れ方</a>，
-<a href="./anisotropic-geometry-04.html">第4回：相似縮小された細長い要素は非正則なのか</a>，
-<a href="../../publications/">Publications</a>，
-<a href="../../geo/">History of Geometric Conditions in FEM</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-04.html">第4回：相似縮小された細長い要素は非正則なのか</a>，<a href="../../publications/">Publications</a>，<a href="../../geo/">History of Geometric Conditions in FEM</a>，<a href="../">Blog一覧</a>
 </p>
 </article>
 </div>

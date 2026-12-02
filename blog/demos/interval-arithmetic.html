@@ -49,28 +49,28 @@ details{padding:10px 0;border-top:1px solid #d9e4ed}summary{cursor:pointer;font-
 <noscript><p class="alert">操作にはJavaScriptが必要です。<a href="../posts/codex-math-03.html">解説記事</a>では証明を読めます。</p></noscript>
 <section class="card" aria-labelledby="basics-section">
 <h2 id="basics-section">はじめに：区間の意味と四則演算</h2>
-<p>区間 \(X=[a,b]\) は、\(a\le x\le b\) を満たす実数をすべて集めた集合です。例えば、真の値が \(1\) 以上 \(2\) 以下と分かっていれば \(X=[1,2]\) と表せます。区間演算では、二つの区間から選んだ数を<strong>それぞれ独立に</strong>動かして、計算結果が取り得る範囲を求めます。</p>
-<p>例として \(X=[1,2]\)、\(Y=[3,4]\) のとき、</p>
+<p>区間\(X=[a,b]\)は、\(a\le x\le b\)を満たす実数をすべて集めた集合です。例えば、真の値が\(1\)以上\(2\)以下と分かっていれば\(X=[1,2]\)と表せます。区間演算では、二つの区間から選んだ数を<strong>それぞれ独立に</strong>動かして、計算結果が取り得る範囲を求めます。</p>
+<p>例として\(X=[1,2]\)、\(Y=[3,4]\)のとき、</p>
 <div class="stats">
-<div>和 \(X+Y\)<strong>\([4,6]\)</strong></div>
-<div>差 \(X-Y\)<strong>\([-3,-1]\)</strong></div>
-<div>積 \(XY\)<strong>\([3,8]\)</strong></div>
-<div>商 \(X/Y\)<strong>\([1/4,2/3]\)</strong></div>
+<div>和\(X+Y\)<strong>\([4,6]\)</strong></div>
+<div>差\(X-Y\)<strong>\([-3,-1]\)</strong></div>
+<div>積\(XY\)<strong>\([3,8]\)</strong></div>
+<div>商\(X/Y\)<strong>\([1/4,2/3]\)</strong></div>
 </div>
 <p class="small">商の演算は、ここでは分母の区間が0を含まない場合だけを扱います。これらは実数集合としての厳密な演算式であり、このページのJavaScriptが外向き丸めを保証するという意味ではありません。</p>
-<details><summary>なぜ差は \([-3,-1]\) になるのか</summary>
-<p>最小値は \(1-4=-3\)、最大値は \(2-3=-1\) です。両者を含む区間 \([-3,-1]\) が結果になります。</p></details>
+<details><summary>なぜ差は\([-3,-1]\)になるのか</summary>
+<p>最小値は\(1-4=-3\)、最大値は\(2-3=-1\)です。両者を含む区間\([-3,-1]\)が結果になります。</p></details>
 <p><a href="../posts/codex-math-03.html#interval-basics">区間の定義・包含保証・四則演算を基礎から読む</a></p>
 </section>
 <section class="card" aria-labelledby="dependency-section">
-<h2 id="dependency-section">1．依存性問題：x−x は本当に広がるか</h2>
-<p>集合 \(X=[0,r]\) を考えます。同じ \(x\in X\) を2回使う関数 \(f(x)=x-x\) の値域は \(\{0\}\) ですが、独立した区間として \(X-X\) を計算するとどうなるでしょうか。</p>
-<label for="r">区間の上端 r：<output id="r-output" for="r">1.00</output></label>
+<h2 id="dependency-section">1．依存性問題：x−xは本当に広がるか</h2>
+<p>集合\(X=[0,r]\)を考えます。同じ\(x\in X\)を2回使う関数\(f(x)=x-x\)の値域は\(\{0\}\)ですが、独立した区間として\(X-X\)を計算するとどうなるでしょうか。</p>
+<label for="r">区間の上端r：<output id="r-output" for="r">1.00</output></label>
 <input id="r" type="range" min="0" max="2" step="0.25" value="1">
 <form id="dependency-form">
-<fieldset><legend>現在の r に対する区間式 X−X の結果を予想する</legend>
-<label class="choice"><input type="radio" name="dependency-prediction" value="zero" required>この r では点区間 [0,0] になる</label>
-<label class="choice"><input type="radio" name="dependency-prediction" value="wide" required>この r では幅が正の区間になる</label>
+<fieldset><legend>現在のrに対する区間式X−Xの結果を予想する</legend>
+<label class="choice"><input type="radio" name="dependency-prediction" value="zero" required>このrでは点区間[0,0]になる</label>
+<label class="choice"><input type="radio" name="dependency-prediction" value="wide" required>このrでは幅が正の区間になる</label>
 </fieldset>
 <button type="submit" id="dep-confirm">予想を確定して比較する</button>
 </form>
@@ -78,24 +78,24 @@ details{padding:10px 0;border-top:1px solid #d9e4ed}summary{cursor:pointer;font-
 <div id="dependency-answer" hidden>
 <h3 id="dependency-title" tabindex="-1">観察：同じ変数と独立した変数の違い</h3>
 <p id="dep-prediction" role="status"></p>
-<div class="stats"><div>区間式 X−X <strong id="dep-interval"></strong></div><div>区間式の幅 <strong id="dep-width"></strong></div></div>
+<div class="stats"><div>区間式X−X <strong id="dep-interval"></strong></div><div>区間式の幅 <strong id="dep-width"></strong></div></div>
 <svg id="dependency-svg" viewBox="0 0 600 140" role="img" aria-labelledby="dep-figure-title dep-figure-desc">
 <title id="dep-figure-title">真の値域と区間式の比較</title><desc id="dep-figure-desc">橙色の区間と、青い点で真の値域を表示します。</desc></svg>
-<div class="legend"><span class="orange">区間式 X−X（橙）</span><span class="blue">同じ変数 f(x)=x−x の真の値域（青）</span></div>
+<div class="legend"><span class="orange">区間式X−X（橙）</span><span class="blue">同じ変数f(x)=x−xの真の値域（青）</span></div>
 <details><summary>証明1：区間の引き算の定義</summary>
-<p>二つの区間 \(X=[0,r]\) と \(Y=[0,r]\) を独立に動く変数として計算すると、\(X-Y=[0-r,r-0]=[-r,r]\) です。</p></details>
+<p>二つの区間\(X=[0,r]\)と\(Y=[0,r]\)を独立に動く変数として計算すると、\(X-Y=[0-r,r-0]=[-r,r]\)です。</p></details>
 <details><summary>証明2：同じ変数の場合</summary>
-<p>\(f(x)=x-x=0\) は任意の \(x\in X\) で成り立つため、関数の真の値域は常に \(\{0\}\) です。区間式は値を含みますが、一般に鋭くありません。</p></details>
+<p>\(f(x)=x-x=0\)は任意の\(x\in X\)で成り立つため、関数の真の値域は常に\(\{0\}\)です。区間式は値を含みますが、一般に鋭くありません。</p></details>
 </div></section>
 <section class="card" aria-labelledby="wrapping-section">
 <h2 id="wrapping-section">2．Wrapping effect：回転しただけで箱が膨らむ</h2>
-<p>初期集合 \(B_0=[-1,1]^2\) を45度ずつ回転させます。青が<strong>初期正方形をそのまま回転した集合</strong>、橙が<strong>各回転後に軸平行な箱へ囲い直した集合</strong>です。</p>
+<p>初期集合\(B_0=[-1,1]^2\)を45度ずつ回転させます。青が<strong>初期正方形をそのまま回転した集合</strong>、橙が<strong>各回転後に軸平行な箱へ囲い直した集合</strong>です。</p>
 <label for="n">45度回転と囲い直しの回数：<output id="n-output" for="n">2</output></label>
 <input id="n" type="range" min="0" max="4" step="1" value="2">
 <form id="wrapping-form">
-<fieldset><legend>現在の回数 n に対して橙色の最終ボックスの面積を予想する</legend>
-<label class="choice"><input type="radio" name="wrapping-prediction" value="same" required>この n では面積は4である</label>
-<label class="choice"><input type="radio" name="wrapping-prediction" value="increase" required>この n では面積は4より大きい</label>
+<fieldset><legend>現在の回数nに対して橙色の最終ボックスの面積を予想する</legend>
+<label class="choice"><input type="radio" name="wrapping-prediction" value="same" required>このnでは面積は4である</label>
+<label class="choice"><input type="radio" name="wrapping-prediction" value="increase" required>このnでは面積は4より大きい</label>
 </fieldset>
 <button type="submit" id="wrap-confirm">予想を確定して図を見る</button>
 </form>
@@ -109,16 +109,16 @@ details{padding:10px 0;border-top:1px solid #d9e4ed}summary{cursor:pointer;font-
 <svg id="wrapping-svg" viewBox="-170 -170 340 340" role="img" aria-labelledby="wrap-figure-title wrap-figure-desc">
 <title id="wrap-figure-title">回転した正方形と包含区間ボックス</title><desc id="wrap-figure-desc">真の回転正方形と、各回に囲い直した大きい区間ボックスを比較します。</desc></svg>
 <div class="legend"><span class="blue">真の回転正方形（青）</span><span class="orange">繰返し囲い直した箱（橙の破線）</span></div>
-<p class="small">図は各回の区間ボックスを同じ画面サイズに収めるため、n ごとに表示縮尺を変更しています。青い真の正方形が縮小したわけではなく、真の面積は常に4です。面積は上の数値で比較してください。</p>
+<p class="small">図は各回の区間ボックスを同じ画面サイズに収めるため、nごとに表示縮尺を変更しています。青い真の正方形が縮小したわけではなく、真の面積は常に4です。面積は上の数値で比較してください。</p>
 <details><summary>証明1：回転は面積を保存する</summary>
-<p>45度回転行列 \(R\) は \(\det R=1\) なので、\(R^nB_0\) の面積は全ての \(n\) で4です。</p></details>
+<p>45度回転行列\(R\)は\(\det R=1\)なので、\(R^nB_0\)の面積は全ての\(n\)で4です。</p></details>
 <details><summary>証明2：区間ボックスの漸化式</summary>
-<p>軸平行な箱 \(B_n=[-h_n,h_n]^2\) を45度回転すると、各座標の最大絶対値は \(\sqrt{2}h_n\) です。したがって \(h_{n+1}=\sqrt{2}h_n\)、\(h_0=1\)。</p></details>
+<p>軸平行な箱\(B_n=[-h_n,h_n]^2\)を45度回転すると、各座標の最大絶対値は\(\sqrt{2}h_n\)です。したがって\(h_{n+1}=\sqrt{2}h_n\)、\(h_0=1\)。</p></details>
 <details><summary>証明3：面積比を求める</summary>
-<p>\(h_n=2^{n/2}\)、\(\operatorname{area}(B_n)=4h_n^2=4\cdot2^n\)。真の集合との面積比は \(2^n\) です。これは丸め誤差ではなく、集合を軸平行な区間ボックスに置き換える際の幾何学的情報損失によるものです。</p></details>
+<p>\(h_n=2^{n/2}\)、\(\operatorname{area}(B_n)=4h_n^2=4\cdot2^n\)。真の集合との面積比は\(2^n\)です。これは丸め誤差ではなく、集合を軸平行な区間ボックスに置き換える際の幾何学的情報損失によるものです。</p></details>
 </div></section>
 <section class="card"><button type="button" id="reset" class="secondary">両方の実験を最初から</button>
 <h2>さらに考えてみよう</h2>
-<ol><li>同じ変数 \(x\) を追跡できれば、\(X-X\) の結果はどのように変わるでしょうか。</li><li>回転した集合を平行四辺形として保持すれば、面積はどうなるでしょうか。</li><li>数学的に正しい包含と、コンピューターで保証された包含には何が必要でしょうか。</li></ol>
+<ol><li>同じ変数\(x\)を追跡できれば、\(X-X\)の結果はどのように変わるでしょうか。</li><li>回転した集合を平行四辺形として保持すれば、面積はどうなるでしょうか。</li><li>数学的に正しい包含と、コンピューターで保証された包含には何が必要でしょうか。</li></ol>
 <p class="small"><a href="../posts/codex-math-03.html">第3回の解説記事</a> ／ <a href="../demos/linear-algebra-projection.html">第2回の教材</a> ／ <a href="../">ブログ一覧</a></p></section>
 </main></body></html>

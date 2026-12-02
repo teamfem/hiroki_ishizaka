@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,Finite Element Method,有限要素法">
-<meta name="description" content="CIP法の二つの顔：Constrained Interpolation Profile と Continuous Interior Penaltyについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
+<meta name="description" content="CIP法の二つの顔：Constrained Interpolation ProfileとContinuous Interior Penaltyについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/article10may26_5.html">
 
 <link rel="stylesheet" href="../../css/modern.css">
@@ -34,8 +34,8 @@
       "@type": "BlogPosting",
       "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/article10may26_5.html#article",
       "url": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/article10may26_5.html",
-      "headline": "CIP法の二つの顔：Constrained Interpolation Profile と Continuous Interior Penalty",
-      "description": "CIP法の二つの顔：Constrained Interpolation Profile と Continuous Interior Penaltyについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．",
+      "headline": "CIP法の二つの顔：Constrained Interpolation ProfileとContinuous Interior Penalty",
+      "description": "CIP法の二つの顔：Constrained Interpolation ProfileとContinuous Interior Penaltyについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．",
       "author": {
         "@id": "https://teamfem.github.io/hiroki_ishizaka/#person"
       },
@@ -73,7 +73,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "CIP法の二つの顔：Constrained Interpolation Profile と Continuous Interior Penalty",
+          "name": "CIP法の二つの顔：Constrained Interpolation ProfileとContinuous Interior Penalty",
           "item": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/article10may26_5.html"
         }
       ]
@@ -124,7 +124,7 @@
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="CIP法の二つの顔：Constrained Profile法とInterior Penalty法 | Hiroki Ishizaka">
-<meta property="og:description" content="CIP法の二つの顔：Constrained Interpolation Profile と Continuous Interior Penaltyについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
+<meta property="og:description" content="CIP法の二つの顔：Constrained Interpolation ProfileとContinuous Interior Penaltyについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/article10may26_5.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -135,7 +135,7 @@
 <meta name="twitter:site" content="@teamfem16key">
 <meta name="twitter:creator" content="@teamfem16key">
 <meta name="twitter:title" content="CIP法の二つの顔：Constrained Profile法とInterior Penalty法 | Hiroki Ishizaka">
-<meta name="twitter:description" content="CIP法の二つの顔：Constrained Interpolation Profile と Continuous Interior Penaltyについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
+<meta name="twitter:description" content="CIP法の二つの顔：Constrained Interpolation ProfileとContinuous Interior Penaltyについて，有限要素法・数値解析・PDEの観点から整理するHiroki Ishizakaの研究ノートです．">
 <meta name="twitter:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta name="twitter:image:alt" content="Hiroki Ishizaka — Numerical Analysis · PDEs · FEM">
 </head>
@@ -217,46 +217,46 @@
 <div class="section-in">
 
 
-<h1 class="section-title">CIP法の二つの顔：Constrained Interpolation Profile と Continuous Interior Penalty</h1>
+<h1 class="section-title">CIP法の二つの顔：Constrained Interpolation ProfileとContinuous Interior Penalty</h1>
 <!---->
 <h2>Introduction</h2>
 <div class="news">
 <article class="news-item">
 <p>
-CIP という略語には，少なくとも二つの重要な意味があります．一つは，移流問題において値と導関数を用いてプロファイルを復元する <strong>Constrained Interpolation Profile</strong> です．もう一つは，有限要素法において要素境界での導関数ジャンプを抑える <strong>Continuous Interior Penalty</strong> です．本連載では，この二つを「プロファイルをどのように作り，運び，正則化するか」という観点から整理します．論文投稿前の研究構想メモとして書いたものです．今後，定式化・安定性評価・数値実験の結果に応じて内容を更新します．
+CIPという略語には，少なくとも二つの重要な意味があります．一つは，移流問題において値と導関数を用いてプロファイルを復元する<strong>Constrained Interpolation Profile</strong>です．もう一つは，有限要素法において要素境界での導関数ジャンプを抑える<strong>Continuous Interior Penalty</strong>です．本連載では，この二つを「プロファイルをどのように作り，運び，正則化するか」という観点から整理します．論文投稿前の研究構想メモとして書いたものです．今後，定式化・安定性評価・数値実験の結果に応じて内容を更新します．
 </p>
 </article>
 </div>
 
-<h2>1．なぜ今 CIP を見直すのか</h2>
+<h2>1．なぜ今CIPを見直すのか</h2>
 <div class="news">
 <article class="news-item">
 <p>
       移流方程式の数値計算では，解の形をなるべく壊さずに運ぶことが重要です．鋭い層，段差，波の山，あるいは局所的なピークを含む問題では，単純な低次補間を使うと数値拡散により解が丸くなります．一方で，高次補間を安易に使うと，非物理的な振動が生じることがあります．
     </p>
     <p>
-      この問題に対して，古典的な Constrained Interpolation Profile 型の CIP 法は，値だけでなく導関数も用いて，セル内のプロファイルを高精度に復元するという考え方を採ります．一方，有限要素法の世界で CIP と呼ばれる Continuous Interior Penalty 法は，連続有限要素空間を用いながら，要素間の導関数ジャンプにペナルティを課して安定化する方法です．
+      この問題に対して，古典的なConstrained Interpolation Profile型のCIP法は，値だけでなく導関数も用いて，セル内のプロファイルを高精度に復元するという考え方を採ります．一方，有限要素法の世界でCIPと呼ばれるContinuous Interior Penalty法は，連続有限要素空間を用いながら，要素間の導関数ジャンプにペナルティを課して安定化する方法です．
     </p>
     <p>
-      名前は同じ CIP ですが，出発点はかなり違います．前者は「プロファイルを復元して運ぶ」方法，後者は「有限要素解の不安定な成分を抑える」方法です．しかし，どちらも導関数，プロファイル，正則化という共通語を持っています．ここに，短いが面白い研究テーマがあります．
+      名前は同じCIPですが，出発点はかなり違います．前者は「プロファイルを復元して運ぶ」方法，後者は「有限要素解の不安定な成分を抑える」方法です．しかし，どちらも導関数，プロファイル，正則化という共通語を持っています．ここに，短いが面白い研究テーマがあります．
     </p>
 </article>
 </div>
 
-<h2>2．二つの CIP</h2>
+<h2>2．二つのCIP</h2>
 <div class="news">
 <article class="news-item">
 <p>
-      次の二つは，通常は別々の文脈で語られます．しかし，1次元移流方程式を共通の舞台にすると，両者の距離は意外に近くなります．Constrained Interpolation Profile は，導関数情報を使ってプロファイルを作ります．Continuous Interior Penalty は，導関数ジャンプを抑えることで，プロファイルとして使える情報を整えます．この見方を採ると，後者は単なる安定化項ではなく，<strong>プロファイル生成・正則化のための機構</strong>として見えてきます．
+      次の二つは，通常は別々の文脈で語られます．しかし，1次元移流方程式を共通の舞台にすると，両者の距離は意外に近くなります．Constrained Interpolation Profileは，導関数情報を使ってプロファイルを作ります．Continuous Interior Penaltyは，導関数ジャンプを抑えることで，プロファイルとして使える情報を整えます．この見方を採ると，後者は単なる安定化項ではなく，<strong>プロファイル生成・正則化のための機構</strong>として見えてきます．
 </p>
 
 <h3>Constrained Interpolation Profile</h3>
 <p>
-          値と導関数を同時に使い，セル内の補間プロファイルを作る方法です．典型的には，節点値と節点導関数から三次 Hermite 型の多項式を構成し，特性の足で関数値を評価します．移流問題に対して，低拡散で高解像度な計算を狙う方法です．
+          値と導関数を同時に使い，セル内の補間プロファイルを作る方法です．典型的には，節点値と節点導関数から三次Hermite型の多項式を構成し，特性の足で関数値を評価します．移流問題に対して，低拡散で高解像度な計算を狙う方法です．
 </p>
 <h3>Continuous Interior Penalty</h3>
 <p>
-          連続有限要素空間を用いながら，要素境界での導関数ジャンプを安定化項として加える方法です．移流優勢問題や移流拡散問題において，Galerkin 法だけでは不足する安定性を補う役割を持ちます．
+          連続有限要素空間を用いながら，要素境界での導関数ジャンプを安定化項として加える方法です．移流優勢問題や移流拡散問題において，Galerkin法だけでは不足する安定性を補う役割を持ちます．
 </p>
 
 </article>
@@ -272,26 +272,26 @@ CIP という略語には，少なくとも二つの重要な意味がありま�
         \quad x\in (0,1),\quad t>0,
 \]
 <p>
-      ここで，速度 \(b\) は簡単のため正の定数とします．この方程式の解は，特性曲線に沿って運ばれます．したがって，時間刻み \(\Delta t\) に対して，形式的には
+      ここで，速度\(b\)は簡単のため正の定数とします．この方程式の解は，特性曲線に沿って運ばれます．したがって，時間刻み\(\Delta t\)に対して，形式的には
 </p>
 \[
         u(x,t^{n+1}) = u(x-b\Delta t,t^n)
 \]
 <p>
-      と書けます．問題は，特性の足 \(x-b\Delta t\) が一般にメッシュの節点とは一致しないことです．したがって，数値解を更新するためには，どこかで補間または再構成が必要になります．
+      と書けます．問題は，特性の足\(x-b\Delta t\)が一般にメッシュの節点とは一致しないことです．したがって，数値解を更新するためには，どこかで補間または再構成が必要になります．
 </p>
 <p>
-      この「特性の足でどう評価するか」という一点に，CIP 型の考え方が現れます．値だけで評価するのか．導関数も使うのか．導関数を点値として持つのか．弱形式で持つのか．あるいは，有限要素の安定化によって導関数プロファイルを整えてから使うのか．本連載の中心は，まさにこの分岐です．
+      この「特性の足でどう評価するか」という一点に，CIP型の考え方が現れます．値だけで評価するのか．導関数も使うのか．導関数を点値として持つのか．弱形式で持つのか．あるいは，有限要素の安定化によって導関数プロファイルを整えてから使うのか．本連載の中心は，まさにこの分岐です．
 </p>
 
 </article>
 </div>
 
-<h2>4．古典的 CIP の見方：値と勾配を運ぶ</h2>
+<h2>4．古典的CIPの見方：値と勾配を運ぶ</h2>
 <div class="news">
 <article class="news-item">
 <p>
-      古典的な Constrained Interpolation Profile 型の方法では，各節点で
+      古典的なConstrained Interpolation Profile型の方法では，各節点で
     </p>
     <div class="equation-box">
       \[
@@ -301,7 +301,7 @@ CIP という略語には，少なくとも二つの重要な意味がありま�
       \]
     </div>
     <p>
-      のように，値 \(u_i^n\) と導関数 \(g_i^n\) を保持します．そして，区間 \([x_i,x_{i+1}]\) 上で，これらの値を満たす三次多項式を作ります．これは Hermite 型の再構成と見ることができます．
+      のように，値\(u_i^n\)と導関数\(g_i^n\)を保持します．そして，区間\([x_i,x_{i+1}]\)上で，これらの値を満たす三次多項式を作ります．これはHermite型の再構成と見ることができます．
     </p>
     <p>
       この方法の魅力は，セル内の形状をある程度保ったまま，特性の足で値を評価できる点にあります．値だけを線形補間するよりも多くの情報を使うため，低拡散な計算が期待できます．
@@ -316,16 +316,16 @@ CIP という略語には，少なくとも二つの重要な意味がありま�
 <div class="news">
 <article class="news-item">
 <p>
-      有限要素法の立場から見ると，古典的 CIP には次の問いが自然に出てきます．
+      有限要素法の立場から見ると，古典的CIPには次の問いが自然に出てきます．
     </p>
     <ol>
       <li>導関数プロファイルを，点値ではなく弱形式で保持できないか．</li>
-      <li>semi-Lagrangian 型の更新を，射影や質量行列を含む有限要素の言葉で書けないか．</li>
+      <li>semi-Lagrangian型の更新を，射影や質量行列を含む有限要素の言葉で書けないか．</li>
       <li>保存形の移流方程式に対して，質量保存と高解像度性を両立できないか．</li>
-      <li>Continuous Interior Penalty を，導関数プロファイルの正則化として解釈できないか．</li>
+      <li>Continuous Interior Penaltyを，導関数プロファイルの正則化として解釈できないか．</li>
     </ol>
     <p>
-      この問いのうち，前半は weak-moment CIP finite elements につながります．後半は CIP-regularised Hermite reconstruction in conservative Lagrange–Galerkin FEM につながります．つまり，この連載は，二つの短報候補のための前段階でもあります．
+      この問いのうち，前半はweak-moment CIP finite elementsにつながります．後半はCIP-regularised Hermite reconstruction in conservative Lagrange–Galerkin FEMにつながります．つまり，この連載は，二つの短報候補のための前段階でもあります．
     </p>
 
 </article>
@@ -335,7 +335,7 @@ CIP という略語には，少なくとも二つの重要な意味がありま�
 <div class="news">
 <article class="news-item">
 <p>
-      第2回以降で詳しく扱いますが，重要な方針は，導関数情報を点値として持つのではなく，弱い意味で持つことです．たとえば，セル \(I_j\) 上で補助変数 \(q_h\) を導入し，
+      第2回以降で詳しく扱いますが，重要な方針は，導関数情報を点値として持つのではなく，弱い意味で持つことです．たとえば，セル\(I_j\)上で補助変数\(q_h\)を導入し，
     </p>
     <div class="equation-box">
       \[
@@ -345,19 +345,19 @@ CIP という略語には，少なくとも二つの重要な意味がありま�
       \]
     </div>
     <p>
-      のような関係で，導関数プロファイルを弱形式として管理する考え方です．これはまだ最終的な定式化ではありませんが，点値導関数に依存しない CIP 的再構成へ進むための自然な出発点です．
+      のような関係で，導関数プロファイルを弱形式として管理する考え方です．これはまだ最終的な定式化ではありませんが，点値導関数に依存しないCIP的再構成へ進むための自然な出発点です．
     </p>
     <p>
-      この方向では，CIP を単なる補間公式ではなく，有限要素空間，射影，弱モーメント，再構成からなる一つの構造として捉え直します．ここが，通常の「CIP 法の紹介」とは異なる点です．
+      この方向では，CIPを単なる補間公式ではなく，有限要素空間，射影，弱モーメント，再構成からなる一つの構造として捉え直します．ここが，通常の「CIP法の紹介」とは異なる点です．
     </p>
 </article>
 </div>
 
-<h2>7．Continuous Interior Penalty をどう見るか</h2>
+<h2>7．Continuous Interior Penaltyをどう見るか</h2>
 <div class="news">
 <article class="news-item">
 <p>
-      Continuous Interior Penalty 型の安定化では，要素境界における導関数ジャンプを罰します．1次元のイメージでは，内部節点 \(x_i\) に対して，
+      Continuous Interior Penalty型の安定化では，要素境界における導関数ジャンプを罰します．1次元のイメージでは，内部節点\(x_i\)に対して，
     </p>
     <div class="equation-box">
       \[
@@ -369,10 +369,10 @@ CIP という略語には，少なくとも二つの重要な意味がありま�
       のような項が現れます．通常，これは移流優勢問題に対する安定化項として説明されます．しかし，本連載では，もう一つの見方を採ります．
     </p>
     <div class="note">
-      <strong>見方の転換．</strong> Continuous Interior Penalty は，要素間の高周波な導関数ジャンプを抑えることで，有限要素解からより滑らかな導関数プロファイルを取り出すための正則化と見ることができます．
+      <strong>見方の転換．</strong>Continuous Interior Penaltyは，要素間の高周波な導関数ジャンプを抑えることで，有限要素解からより滑らかな導関数プロファイルを取り出すための正則化と見ることができます．
     </div>
     <p>
-      もしこの見方が有効なら，Continuous Interior Penalty によって整えられた導関数情報を，Hermite 型再構成に使うことができます．すると，Constrained Interpolation Profile と Continuous Interior Penalty の間に，「プロファイル」という共通の橋が架かります．少し大げさに言えば，CIP と CIP がここで出会います．略語が同じなのは偶然かもしれませんが，研究テーマとしては都合がよい偶然です．
+      もしこの見方が有効なら，Continuous Interior Penaltyによって整えられた導関数情報を，Hermite型再構成に使うことができます．すると，Constrained Interpolation ProfileとContinuous Interior Penaltyの間に，「プロファイル」という共通の橋が架かります．少し大げさに言えば，CIPとCIPがここで出会います．略語が同じなのは偶然かもしれませんが，研究テーマとしては都合がよい偶然です．
     </p>
 </article>
 </div>
@@ -384,13 +384,13 @@ CIP という略語には，少なくとも二つの重要な意味がありま�
       本連載では，次の順番で話を進めます．
     </p>
     <ol>
-      <li><strong>第1回：</strong> CIP 法の二つの顔を整理する．</li>
-      <li><strong>第2回：</strong> 1次元移流方程式と semi-Lagrangian 更新を導入する．</li>
-      <li><strong>第3回：</strong> 古典的 CIP の Hermite 再構成を確認する．</li>
+      <li><strong>第1回：</strong>CIP法の二つの顔を整理する．</li>
+      <li><strong>第2回：</strong>1次元移流方程式とsemi-Lagrangian更新を導入する．</li>
+      <li><strong>第3回：</strong> 古典的CIPのHermite再構成を確認する．</li>
       <li><strong>第4回：</strong> 点値導関数ではなく，弱モーメントでプロファイルを持つ方法を考える．</li>
-      <li><strong>第5回：</strong> Continuous Interior Penalty を導関数プロファイルの正則化として見る．</li>
-      <li><strong>第6回：</strong> 保存形 Lagrange–Galerkin 有限要素法との接続を整理する．</li>
-      <li><strong>第7回：</strong> 数値実験の最小コードを作り，古典的 CIP，弱モーメント型，CIP 正則化型を比較する．</li>
+      <li><strong>第5回：</strong>Continuous Interior Penaltyを導関数プロファイルの正則化として見る．</li>
+      <li><strong>第6回：</strong> 保存形Lagrange–Galerkin有限要素法との接続を整理する．</li>
+      <li><strong>第7回：</strong> 数値実験の最小コードを作り，古典的CIP，弱モーメント型，CIP正則化型を比較する．</li>
     </ol>
 </article>
 </div>
@@ -402,10 +402,10 @@ CIP という略語には，少なくとも二つの重要な意味がありま�
       現時点では，この構想を大きな主力論文としてではなく，1次元から始める短報型の研究として育てるのが現実的です．まずは，導関数プロファイルをどのように定義し，どのように特性写像上で使うかを明確にする必要があります．その後で，安定性，保存性，誤差分解を順に確認します．
     </p>
     <p>
-      特に重要なのは，古典的 CIP の直感的な強さを尊重しつつ，有限要素法の弱形式に載せ直すことです．この変換がうまくいけば，CIP 法を「工学的に有効な補間テクニック」から，「解析可能な有限要素再構成手法」へ近づけられます．
+      特に重要なのは，古典的CIPの直感的な強さを尊重しつつ，有限要素法の弱形式に載せ直すことです．この変換がうまくいけば，CIP法を「工学的に有効な補間テクニック」から，「解析可能な有限要素再構成手法」へ近づけられます．
     </p>
     <p>
-      次回は，1次元移流方程式を題材として，特性曲線，semi-Lagrangian 更新，および Lagrange–Galerkin 型の弱形式を整理します．ここからようやく，数式が少しだけ本気を出します．ただし，まだ暴れません．
+      次回は，1次元移流方程式を題材として，特性曲線，semi-Lagrangian更新，およびLagrange–Galerkin型の弱形式を整理します．ここからようやく，数式が少しだけ本気を出します．ただし，まだ暴れません．
     </p>
 </article>
 </div>

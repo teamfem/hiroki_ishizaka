@@ -77,13 +77,13 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第12回（通算第36回・Season 3最終回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第12回（通算第36回・Season 3最終回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第36回：geometry-aware operator learning — 点配置・異方性・有限観測</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第12回（通算第36回・Season 3最終回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第12回（通算第36回・Season 3最終回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――メッシュを捨てても幾何は消えない</h2>
 <div class="news"><article class="news-item">
@@ -136,7 +136,7 @@ Season 3では，有限要素法からDeep Ritz，PINNs，solution operator lear
 <tr><td style="border:1px solid #777; padding:7px;">Deep Ritz quadrature</td><td style="border:1px solid #777; padding:7px;">energy integral</td><td style="border:1px solid #777; padding:7px;">quadrature bias / concentration</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">PINN collocation</td><td style="border:1px solid #777; padding:7px;">strong residual</td><td style="border:1px solid #777; padding:7px;">between-point residual</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">boundary points</td><td style="border:1px solid #777; padding:7px;">trace</td><td style="border:1px solid #777; padding:7px;">sample間のboundary oscillation</td></tr>
-<tr><td style="border:1px solid #777; padding:7px;">operator sensors</td><td style="border:1px solid #777; padding:7px;">input function</td><td style="border:1px solid #777; padding:7px;">\(\ker\mathcal O_m\) のblind directions</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">operator sensors</td><td style="border:1px solid #777; padding:7px;">input function</td><td style="border:1px solid #777; padding:7px;">\(\ker\mathcal O_m\)のblind directions</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">output queries</td><td style="border:1px solid #777; padding:7px;">solution representation</td><td style="border:1px solid #777; padding:7px;">unqueried output geometry</td></tr>
 </table>
 <p>
@@ -158,7 +158,7 @@ Season 3では，有限要素法からDeep Ritz，PINNs，solution operator lear
 <h2>2．solution operatorをもう一度出発点にする</h2>
 <div class="news"><article class="news-item">
 <p>
-input space \(X\)，output space \(Y\) に対して
+input space \(X\)，output space \(Y\)に対して
 </p>
 \[
 \boxed{
@@ -198,11 +198,9 @@ Sf
 を目指します．
 </p>
 <p>
-添字 \(X\) はsensor set
-\[
+添字\(X\)はsensor set\[
 X_m=\{x_1,\ldots,x_m\}
-\]
-にobservation mapが依存することを表します．
+\]にobservation mapが依存することを表します．
 </p>
 </article></div>
 
@@ -239,7 +237,7 @@ sensor coordinatesをfeatureとして与えることは一つの実装です．
 <h2>4．anisotropic elliptic operatorをmodel problemにする</h2>
 <div class="news"><article class="news-item">
 <p>
-\(\Omega=(0,1)^2\) で
+\(\Omega=(0,1)^2\)で
 </p>
 \[
 \boxed{
@@ -358,7 +356,7 @@ Sf
 </p>
 </article></div>
 
-<h2>7．small \(\varepsilon\) では \(x\)-directionの高周波が比較的残る</h2>
+<h2>7．small \(\varepsilon\)では\(x\)-directionの高周波が比較的残る</h2>
 <div class="news"><article class="news-item">
 <p>
 同じattenuation level
@@ -380,8 +378,7 @@ k
 \tag{15}
 \]
 <p>
-つまり \(\varepsilon\ll1\) では，
-solution operatorは \(x\)-directionのより高いfrequencyまで残します．
+つまり\(\varepsilon\ll1\)では，solution operatorは\(x\)-directionのより高いfrequencyまで残します．
 </p>
 <p>
 これはsensor resolutionにも方向依存を要求します．
@@ -391,11 +388,9 @@ solution operatorは \(x\)-directionのより高いfrequencyまで残します�
 <h2>8．PDE-aware sensor spacingのprototype</h2>
 <div class="news"><article class="news-item">
 <p>
-mode scale
-\[
+mode scale\[
 k\sim\varepsilon^{-1/2}\ell
-\]
-を同程度にresolveするなら
+\]を同程度にresolveするなら
 </p>
 \[
 \boxed{
@@ -421,12 +416,11 @@ h_y
 というanisotropic sensor placementが自然です．
 </p>
 <p>
-これはuniversal optimality theoremではなく，
-spectral transfer structureから出るPDE-aware design ruleです．
+これはuniversal optimality theoremではなく，spectral transfer structureから出るPDE-aware design ruleです．
 </p>
 </article></div>
 
-<h2>9．固定sensor budgetなら \(N_x:N_y\) を変える</h2>
+<h2>9．固定sensor budgetなら\(N_x:N_y\)を変える</h2>
 <div class="news"><article class="news-item">
 <p>
 tensor sensorsで
@@ -445,7 +439,7 @@ h_y\approx N_y^{-1}
 \]
 <p>
 とします．
-式 (16) を満たすには
+式(16)を満たすには
 </p>
 \[
 \boxed{
@@ -456,7 +450,7 @@ h_y\approx N_y^{-1}
 \tag{19}
 \]
 <p>
-固定 \(m\) なら
+固定\(m\)なら
 </p>
 \[
 \boxed{
@@ -502,15 +496,14 @@ m=4000
 のような配置がprototypeになります．
 </p>
 <p>
-\(64\times64=4096\) のisotropic gridとほぼ同じsensor数でも，
-directional resolutionは大きく異なります．
+\(64\times64=4096\)のisotropic gridとほぼ同じsensor数でも，directional resolutionは大きく異なります．
 </p>
 </article></div>
 
 <h2>11．anisotropic metricとして書く</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (16) をdistanceとして表すため
+式(16)をdistanceとして表すため
 </p>
 \[
 \boxed{
@@ -542,8 +535,7 @@ M_\varepsilon
 \tag{23}
 \]
 <p>
-とすると，
-\(x\)-directionの物理距離は
+とすると，\(x\)-directionの物理距離は
 \[
 \varepsilon^{-1/2}
 \]
@@ -554,7 +546,7 @@ M_\varepsilon
 <h2>12．metric fill distance</h2>
 <div class="news"><article class="news-item">
 <p>
-sensor set \(X_m\) のcoverageを
+sensor set \(X_m\)のcoverageを
 </p>
 \[
 \boxed{
@@ -570,8 +562,7 @@ d_M(x,x_j)
 で測ります．
 </p>
 <p>
-Euclidean fill distanceが小さくても，
-PDE metricで
+Euclidean fill distanceが小さくても，PDE metricで
 \[
 h_{X,M}
 \]
@@ -608,7 +599,7 @@ q_{X,M}
 をprototype mesh-ratioならぬsensor-ratioとして記録できます．
 </p>
 <p>
-大きな \(\rho_{X,M}\) はcoverageとclusteringの不均衡を示します．
+大きな\(\rho_{X,M}\)はcoverageとclusteringの不均衡を示します．
 </p>
 </article></div>
 
@@ -631,8 +622,7 @@ R^{\top}
 とします．
 </p>
 <p>
-anisotropyはcoordinate axesではなく
-\(R\) のprincipal directionsに沿います．
+anisotropyはcoordinate axesではなく\(R\)のprincipal directionsに沿います．
 </p>
 <p>
 したがって
@@ -685,7 +675,7 @@ A
 に依存します．
 </p>
 <p>
-従って \(A^{-1}\) を「常に最適なsensor metric」とは呼びません．
+従って\(A^{-1}\)を「常に最適なsensor metric」とは呼びません．
 </p>
 </article></div>
 
@@ -744,8 +734,7 @@ geometry-aware sensor designは
 \tag{33}
 \]
 <p>
-を改善するだけでなく，
-PDE outputへの影響
+を改善するだけでなく，PDE outputへの影響
 </p>
 \[
 \boxed{
@@ -761,14 +750,13 @@ PDE outputへの影響
 <h2>18．operator errorの第一分解</h2>
 <div class="news"><article class="news-item">
 <p>
-output representation space \(Y_n\subset Y\) とprojection
+output representation space \(Y_n\subset Y\)とprojection
 </p>
 \[
 P_n:Y\to Y_n
 \]
 <p>
-を用意し，
-learner outputを
+を用意し，learner outputを
 </p>
 \[
 G_\theta(\mathcal O_Xf)\in Y_n
@@ -804,7 +792,7 @@ G_\theta(\mathcal O_Xf)
 <h2>19．三つのerror source</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (35) は
+式(35)は
 </p>
 \[
 \boxed{
@@ -866,7 +854,7 @@ sensor geometryの悪さはPDE stability constantを通ってsolution errorへ�
 <h2>21．learning errorもさらに分解する</h2>
 <div class="news"><article class="news-item">
 <p>
-input distributionを \(\mu\) としてpopulation riskを
+input distributionを\(\mu\)としてpopulation riskを
 </p>
 \[
 \boxed{
@@ -887,7 +875,7 @@ G_\theta(\mathcal O_Xf)
 とします．
 </p>
 <p>
-training functions \(f^{(1)},\ldots,f^{(N)}\) に対するempirical riskは
+training functions \(f^{(1)},\ldots,f^{(N)}\)に対するempirical riskは
 </p>
 \[
 \boxed{
@@ -908,11 +896,9 @@ G_\theta(\mathcal O_Xf^{(j)})
 <h2>22．representation・optimisation・generalisationを区別する</h2>
 <div class="news"><article class="news-item">
 <p>
-model class
-\[
+model class\[
 \mathfrak G
-\]
-を固定すれば，
+\]を固定すれば，
 </p>
 \[
 \boxed{
@@ -982,15 +968,14 @@ trained modelについて
 \]
 <p>
 これは一つのuniversal additive identityではなく，
-式 (35) とrisk decompositionをまとめた
-<b>audit map</b>です．
+式(35)とrisk decompositionをまとめた<b>audit map</b>です．
 </p>
 </article></div>
 
 <h2>24．geometry errorはpoint countだけでは決まらない</h2>
 <div class="news"><article class="news-item">
 <p>
-同じ \(m\) sensorsでも
+同じ\(m\) sensorsでも
 </p>
 \[
 \boxed{
@@ -1080,8 +1065,7 @@ d_{k\ell}
 とします．
 </p>
 <p>
-\(\ker V\) のorthonormal basis matrixを \(N\) とし，
-\(D=\operatorname{diag}(d_{k\ell})\) とすれば
+\(\ker V\)のorthonormal basis matrixを\(N\)とし，\(D=\operatorname{diag}(d_{k\ell})\)とすれば
 </p>
 \[
 \boxed{
@@ -1120,15 +1104,14 @@ DN
 です．
 </p>
 <p>
-PDEが強く減衰するblind modesは，
-inputとして見えなくてもoutput errorにはあまり残らない場合があります．
+PDEが強く減衰するblind modesは，inputとして見えなくてもoutput errorにはあまり残らない場合があります．
 </p>
 </article></div>
 
 <h2>28．sensor designをminimax problemとして書く</h2>
 <div class="news"><article class="news-item">
 <p>
-input class \(\mathcal K\subset X\) に対して
+input class \(\mathcal K\subset X\)に対して
 </p>
 \[
 \boxed{
@@ -1144,17 +1127,14 @@ Sf-G(\mathcal O_{X_m}f)
 \tag{53}
 \]
 <p>
-geometry-aware operator learningのsensor designは，
-architecture optimisationより前にある
-<b>information optimisation</b>として書けます．
+geometry-aware operator learningのsensor designは，architecture optimisationより前にある<b>information optimisation</b>として書けます．
 </p>
 </article></div>
 
 <h2>29．variable sensor setsではcoordinatesを必ず渡す</h2>
 <div class="news"><article class="news-item">
 <p>
-全training samplesでsensor setが固定なら，
-ordered input vectorのindexがgeometryを暗黙に持てます．
+全training samplesでsensor setが固定なら，ordered input vectorのindexがgeometryを暗黙に持てます．
 </p>
 <p>
 しかしsampleごとに
@@ -1218,7 +1198,7 @@ equal weightsが常に正しいとは限りません．
 <h2>31．anisotropic geometry featureも渡せる</h2>
 <div class="news"><article class="news-item">
 <p>
-local metric \(M(x_j)\) が既知なら
+local metric \(M(x_j)\)が既知なら
 </p>
 \[
 \boxed{
@@ -1269,8 +1249,7 @@ M(x_j)
 <h2>33．output geometryにもanisotropyがある</h2>
 <div class="news"><article class="news-item">
 <p>
-solutionをquery pointsで返す場合，
-input sensorsだけでなくoutput query set
+solutionをquery pointsで返す場合，input sensorsだけでなくoutput query set
 </p>
 \[
 Y_n=\{y_1,\ldots,y_n\}
@@ -1314,8 +1293,7 @@ f^{(1)},\ldots,f^{(N)}
 がfunction spaceのどこをcoverしているかも重要です．
 </p>
 <p>
-frequency，localisation，anisotropy，regularityが狭いfamilyに偏れば，
-spatial sensorsが良くてもoperator generalisationは狭くなります．
+frequency，localisation，anisotropy，regularityが狭いfamilyに偏れば，spatial sensorsが良くてもoperator generalisationは狭くなります．
 </p>
 </article></div>
 
@@ -1528,8 +1506,7 @@ q_{X,M},
 さらにpoint cloudそのものをplotします．
 </p>
 <p>
-scalar metricsだけでは
-line concentration，hole，directional alignmentを見落とすことがあるからです．
+scalar metricsだけではline concentration，hole，directional alignmentを見落とすことがあるからです．
 </p>
 </article></div>
 
@@ -1599,8 +1576,7 @@ neural PDE methodsではnetwork trial classとpoint geometryを分離しやす�
 <h2>43．「mesh-free」をgeometry-freeと読まない</h2>
 <div class="news"><article class="news-item">
 <p>
-mesh connectivityを持たないことと，
-geometry assumptionsを持たないことは別です．
+mesh connectivityを持たないことと，geometry assumptionsを持たないことは別です．
 </p>
 <p>
 PINNsやoperator learningでも
@@ -1644,10 +1620,10 @@ PINNsやoperator learningでも
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 このgeometry-aware PDE operator-learning implementationを数学的に監査してください．<br/>
-(1) input space \(X\)，output space \(Y\)，solution operator \(S\) を明示しているか，<br/>
+(1) input space \(X\)，output space \(Y\)，solution operator \(S\)を明示しているか，<br/>
 (2) PDEのanisotropic directions / scalesをspectral・coefficient・regularityのどこから得たか説明しているか，<br/>
 (3) sensor metricを普遍的な最適量として過大主張していないか，<br/>
-(4) sensor countだけでなく \(h_{X,M}\)，\(q_{X,M}\)，conditioningを記録しているか，<br/>
+(4) sensor countだけでなく\(h_{X,M}\)，\(q_{X,M}\)，conditioningを記録しているか，<br/>
 (5) input observation geometryとoutput representation geometryを分離しているか，<br/>
 (6) finite observation kernel / near-kernelを監査しているか，<br/>
 (7) PDE-aware invisible radiusまたは同等のoutput-weighted information measureを確認しているか，<br/>
@@ -1732,7 +1708,7 @@ Deep RitzでもPINNsでもoperator learningでも，
 そしてPDEはdirectionごとに異なるscale，regularity，smoothingを持ち得ます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 最終原則</b><br/>
+<b>Season 3最終原則</b><br/>
 <b>メッシュを使わなくても，点はどこかに置かなければならない．<br/>
 その点配置はPDEの外側にある前処理ではなく，近似空間・観測情報・誤差・安定性を結ぶ数値解析の一部である．</b>
 </div>
@@ -1782,8 +1758,7 @@ finite observationsでは
 \tag{71}
 \]
 <p>
-がalgorithm-independent blind directionsを作り，
-outputでは
+がalgorithm-independent blind directionsを作り，outputでは
 </p>
 \[
 \boxed{
@@ -1813,8 +1788,7 @@ outputでは
 という一つの流れになります．
 </p>
 <p>
-これで
-<b>Season 3 — AI・データ駆動PDEを数値解析する</b>
+これで<b>Season 3 — AI・データ駆動PDEを数値解析する</b>
 は完結です．
 </p>
 </article></div>
@@ -1822,7 +1796,7 @@ outputでは
 <h2>49．Season 4へ――forward mapを逆向きに見る</h2>
 <div class="news"><article class="news-item">
 <p>
-ここまでのsolution operatorをright-hand sideだけに限定せず，source・coefficient・initial dataなどのparameter \(p\) からstate \(u\) への写像として
+ここまでのsolution operatorをright-hand sideだけに限定せず，source・coefficient・initial dataなどのparameter \(p\)からstate \(u\)への写像として
 </p>
 \[
 \boxed{
@@ -1830,7 +1804,7 @@ S:p\longmapsto u
 }
 \]
 <p>
-と書きます．実際の観測ではstate全体が見えるとは限らないので，観測作用素 \(C\) を通して
+と書きます．実際の観測ではstate全体が見えるとは限らないので，観測作用素\(C\)を通して
 </p>
 \[
 \boxed{
@@ -1840,7 +1814,7 @@ F:=C\circ S
 }
 \]
 <p>
-というparameter-to-observation map \(F\) が現れます．Season 3では \(p\) から \(u\)，さらに \(y\) へ進むforward directionを見てきました．Season 4ではこの向きを逆にし，観測 \(y\) から未知のparameterやstateをどこまで復元できるかを考えます．
+というparameter-to-observation map \(F\)が現れます．Season 3では\(p\)から\(u\)，さらに\(y\)へ進むforward directionを見てきました．Season 4ではこの向きを逆にし，観測\(y\)から未知のparameterやstateをどこまで復元できるかを考えます．
 </p>
 \[
 \boxed{
@@ -1850,7 +1824,7 @@ F:=C\circ S
 }
 \]
 <p>
-ただし逆問題は単純に \(S^{-1}\) を計算する問題ではありません．有限観測を含む \(F=C\circ S\) が情報を失えば，\(F^{-1}\) は一意でないか，不安定になり得ます．このinformation lossが，identifiability・regularisation・sensor placementの問題になります．
+ただし逆問題は単純に\(S^{-1}\)を計算する問題ではありません．有限観測を含む\(F=C\circ S\)が情報を失えば，\(F^{-1}\)は一意でないか，不安定になり得ます．このinformation lossが，identifiability・regularisation・sensor placementの問題になります．
 </p>
 <p>
 またforward modelをstrong residualで書く必要もありません．FEMと同様に
@@ -1860,18 +1834,17 @@ F:=C\circ S
 a_p(u,v)=\ell_p(v)\qquad\forall v\in V}
 \]
 <p>
-というweak formulationから \(S\) を定めれば，Season 4で使うadjointも同じvariational structureから導けます．したがってweak operator approximation，adjoint-based inversion，data assimilationは別々の話ではなく，同じforward mapを異なる向きから見る問題です．
+というweak formulationから\(S\)を定めれば，Season 4で使うadjointも同じvariational structureから導けます．したがってweak operator approximation，adjoint-based inversion，data assimilationは別々の話ではなく，同じforward mapを異なる向きから見る問題です．
 </p>
 </article></div>
 
-<h2>Season 4 予告――ChatGPTで作る数値PDE・逆問題</h2>
+<h2>Season 4予告――ChatGPTで作る数値PDE・逆問題</h2>
 <div class="news"><article class="news-item">
 <p>
-Season 1–3では「ChatGPTで作る有限要素プログラム入門」として，FEMからPINNs・operator learningまで進みました．
-Season 4からは「ChatGPTで作る」というシリーズの軸を残しつつ，副題を<b>数値PDE・逆問題</b>へ広げます．
+Season 1–3では「ChatGPTで作る有限要素プログラム入門」として，FEMからPINNs・operator learningまで進みました．Season 4からは「ChatGPTで作る」というシリーズの軸を残しつつ，副題を<b>数値PDE・逆問題</b>へ広げます．
 </p>
 <p>
-Season 4では，有限観測によってPDE solution operatorのどこまでが見えるかというSeason 3の問いを逆向きにし，parameter-to-observation map \(F=C\circ S\) を通して，有限個の観測から未知のsource・coefficient・state，さらに観測されない自由度の影響をどこまで復元できるかを扱います．
+Season 4では，有限観測によってPDE solution operatorのどこまでが見えるかというSeason 3の問いを逆向きにし，parameter-to-observation map \(F=C\circ S\)を通して，有限個の観測から未知のsource・coefficient・state，さらに観測されない自由度の影響をどこまで復元できるかを扱います．
 </p>
 <p><b>ChatGPTで作る数値PDE・逆問題 — Season 4</b><br/>
 <b>観測から見えないダイナミクスを復元する</b><br/>
@@ -1920,7 +1893,7 @@ Season 4では，有限観測によってPDE solution operatorのどこまでが
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 3 前回：</b><a href="./chatgpt-fem-35.html">第35回：sensor pointsをどこに置くか — 有限観測の限界</a></p>
+<p><b>Season 3前回：</b><a href="./chatgpt-fem-35.html">第35回：sensor pointsをどこに置くか — 有限観測の限界</a></p>
 <p><b>Season 3：</b>全12回（第25–36回）完結．</p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

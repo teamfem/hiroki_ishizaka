@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,finite element method,Python,Poisson equation,三角形要素,P1 element,reference element,Jacobian,Jacobian matrix,gradient transformation,assembly"/>
-<meta name="description" content="2次元三角形P1有限要素について，reference triangleからphysical triangleへのアフィン写像，Jacobian，勾配変換 J^{-top}，|det J|，局所剛性行列，数値積分，assemblyを数式とPythonで確認します．"/>
+<meta name="description" content="2次元三角形P1有限要素について，reference triangleからphysical triangleへのアフィン写像，Jacobian，勾配変換J^{-top}，|det J|，局所剛性行列，数値積分，assemblyを数式とPythonで確認します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -85,13 +85,11 @@
 <h2>はじめに――2次元では「要素の形」が数式に入ってくる</h2>
 <div class="news"><article class="news-item">
 <p>
-第2回では，1次元Poisson方程式について，弱形式から局所行列，assemblyまでを追いました．
-2次元でも有限要素法の基本構造は同じですが，新しい要素が一つ入ります．
-<b>reference elementからphysical elementへの座標変換</b>です．
+第2回では，1次元Poisson方程式について，弱形式から局所行列，assemblyまでを追いました．2次元でも有限要素法の基本構造は同じですが，新しい要素が一つ入ります．<b>reference elementからphysical elementへの座標変換</b>です．
 </p>
 <p>
 三角形の形，大きさ，向きはJacobian行列に集約されます．
-そして勾配には \(J^{-\top}\)，積分には \(|\det J|\) が現れます．
+そして勾配には\(J^{-\top}\)，積分には\(|\det J|\)が現れます．
 この二つを間違えると，コードは動いても別の離散問題を解くことになります．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
@@ -206,7 +204,7 @@ T=\operatorname{conv}\{p_0,p_1,p_2\},
 p_i\in\mathbb R^2
 \tag{9}
 \]
-とします．reference triangleから \(T\) へのアフィン写像を
+とします．reference triangleから\(T\)へのアフィン写像を
 \[
 F_T(\widehat x)
 =
@@ -231,7 +229,7 @@ p_1-p_0&p_2-p_0\\
 <pre style="overflow-x:auto; padding:12px; border:1px solid #aaa; background:#f7f7f7; color:#111;"><code style="color:#111;">J = np.column_stack((p1 - p0, p2 - p0))
 </code></pre>
 <p>
-です．列を辺ベクトルにするという convention を固定しておくことが重要です．
+です．列を辺ベクトルにするというconventionを固定しておくことが重要です．
 </p>
 </article></div>
 
@@ -242,7 +240,7 @@ reference triangleの面積は
 \[
 |\widehat T|=\frac12.
 \]
-アフィン写像によって面積は \(|\det J_T|\) 倍されるので，
+アフィン写像によって面積は\(|\det J_T|\)倍されるので，
 \[
 |T|
 =
@@ -253,7 +251,7 @@ reference triangleの面積は
 \]
 </p>
 <p>
-\(\det J_T&gt;0\) なら頂点は反時計回り，\(\det J_T&lt;0\) なら時計回りです．
+\(\det J_T&gt;0\)なら頂点は反時計回り，\(\det J_T&lt;0\)なら時計回りです．
 積分measureには符号ではなく絶対値が必要なので，
 \[
 dx=|\det J_T|\,d\widehat x.
@@ -262,12 +260,12 @@ dx=|\det J_T|\,d\widehat x.
 </p>
 <div style="padding:12px; margin:14px 0; border:1px solid #999999;">
 <b>監査ポイント</b><br/>
-<code>detJ</code> と <code>abs(detJ)</code> を区別する．
-向きの検査には符号付き \(\det J_T\) を使い，面積積分には \(|\det J_T|\) を使う．
+<code>detJ</code>と<code>abs(detJ)</code>を区別する．
+向きの検査には符号付き\(\det J_T\)を使い，面積積分には\(|\det J_T|\)を使う．
 </div>
 </article></div>
 
-<h2>5．なぜ勾配に \(J^{-\top}\) が現れるのか</h2>
+<h2>5．なぜ勾配に\(J^{-\top}\)が現れるのか</h2>
 <div class="news"><article class="news-item">
 <p>
 実要素上の基底関数を
@@ -295,8 +293,7 @@ J_T^{-\top}\widehat\nabla\widehat\phi_i
 です．
 </p>
 <p>
-ここはAI生成コードで非常に間違えやすい部分です．
-scalar P1要素の勾配変換は \(J_T^{-1}\) ではなく
+ここはAI生成コードで非常に間違えやすい部分です．scalar P1要素の勾配変換は\(J_T^{-1}\)ではなく
 \[
 J_T^{-\top}
 \]
@@ -318,7 +315,7 @@ K^{(T)}_{ij}
 \nabla\phi_j\cdot\nabla\phi_i\,dx.
 \tag{16}
 \]
-式 (13)，(15) を使うと
+式(13)，(15)を使うと
 \[
 K^{(T)}_{ij}
 =
@@ -375,7 +372,7 @@ G_TG_T^{\top}
 </p>
 </article></div>
 
-<h2>7．具体例で \(J^{-\top}\) を確認する</h2>
+<h2>7．具体例で\(J^{-\top}\)を確認する</h2>
 <div class="news"><article class="news-item">
 <p>
 例えば
@@ -415,7 +412,7 @@ J_T^{-\top}
 \]
 </p>
 <p>
-\(|\det J_T|/2=1\) なので，
+\(|\det J_T|/2=1\)なので，
 \[
 K^{(T)}
 =
@@ -461,8 +458,7 @@ f(F_T(\widehat x))
 \]
 </p>
 <p>
-ここでも \(|\det J_T|\) が必要です．
-1次元で現れた \(h/2\) が，2次元ではJacobian determinantへ置き換わったと考えると分かりやすいです．
+ここでも\(|\det J_T|\)が必要です．1次元で現れた\(h/2\)が，2次元ではJacobian determinantへ置き換わったと考えると分かりやすいです．
 </p>
 </article></div>
 
@@ -505,15 +501,15 @@ def local_stiffness(P):
     return Ke, detJ, grads
 </code></pre>
 <p>
-このコードでは，<code>detJ</code> の符号を残して向きを検査し，
-面積では <code>abs(detJ)</code> を使っています．
+このコードでは，<code>detJ</code>の符号を残して向きを検査し，
+面積では<code>abs(detJ)</code>を使っています．
 </p>
 </article></div>
 
 <h2>10．unit squareを三角形分割する</h2>
 <div class="news"><article class="news-item">
 <p>
-単位正方形を \(n\times n\) の小正方形に分け，各小正方形を対角線で二つの三角形へ分割します．
+単位正方形を\(n\times n\)の小正方形に分け，各小正方形を対角線で二つの三角形へ分割します．
 </p>
 <pre style="overflow-x:auto; padding:12px; border:1px solid #aaa; background:#f7f7f7; color:#111;"><code style="color:#111;">def make_unit_square_mesh(n):
     grid = np.linspace(0.0, 1.0, n + 1)
@@ -544,7 +540,7 @@ def local_stiffness(P):
 </code></pre>
 <p>
 ここでは三角形を反時計回りに並べています．
-面積積分には \(|\det J|\) を使うため，頂点順序を反転してもscalar P1要素の積分は正しく評価できます．
+面積積分には\(|\det J|\)を使うため，頂点順序を反転してもscalar P1要素の積分は正しく評価できます．
 ただし，局所自由度の番号を入れ替えれば，局所行列の表示も同じ行・列の置換を受けます．connectivityとの対応を一貫させることが必要です．
 また，RT要素やNédélec要素のようにorientationが自由度の符号やPiola変換に関わる場合には，頂点・辺・面の向きをより慎重に管理しなければなりません．
 </p>
@@ -573,22 +569,20 @@ Pythonでは
         A[tri[a], tri[c]] += Ke[a, c]
 </code></pre>
 <p>
-となります．
-local-to-global mapが <code>tri = [i0, i1, i2]</code> そのものになっている点が重要です．
+となります．local-to-global mapが<code>tri = [i0, i1, i2]</code>そのものになっている点が重要です．
 </p>
 <div style="padding:12px; margin:14px 0; border:1px solid #999999;">
 <b>大域行列についての注意</b><br/>
 Dirichlet境界条件をまだ課していないPoisson stiffness matrixは，定数関数に対応する零固有値を持つため正定値ではなく半正定値です．
-実際，各局所行列の行和が0なので，大域行列についても (A_{m full}{f 1}=0) です．
-同次Dirichlet境界自由度を除去した内部行列 (A_{II}) が対称正定値になります．
+実際，各局所行列の行和が0なので，大域行列についても(A_{m full}{f 1}=0)です．
+同次Dirichlet境界自由度を除去した内部行列(A_{II})が対称正定値になります．
 </div>
 </article></div>
 
 <h2>12．Poisson問題を解く完全な最小コード</h2>
 <div class="news"><article class="news-item">
 <p>
-以下では7点三角形quadratureを使って荷重ベクトルを計算します．
-dense matrixを使うのは構造を見やすくするためであり，大規模計算ではsparse matrixへ置き換える必要があります．
+以下では7点三角形quadratureを使って荷重ベクトルを計算します．dense matrixを使うのは構造を見やすくするためであり，大規模計算ではsparse matrixへ置き換える必要があります．
 </p>
 <pre style="overflow-x:auto; padding:12px; border:1px solid #aaa; background:#f7f7f7; color:#111;"><code style="color:#111;">def triangle_quadrature_7():
     points = [
@@ -735,8 +729,7 @@ E_{H^1}^{\mathrm{rel}}=O(h)
 <tr><td style="border:1px solid #777; padding:7px;">32</td><td style="border:1px solid #777; padding:7px;">2.7009e-3</td><td style="border:1px solid #777; padding:7px;">1.994</td><td style="border:1px solid #777; padding:7px;">4.9056e-2</td><td style="border:1px solid #777; padding:7px;">0.997</td></tr>
 </table>
 <p>
-\(L^2\)相対誤差は2次へ，\(H^1\)半ノルム相対誤差は1次へ近づいています．
-Jacobianと勾配変換を正しく実装できていることを確認する重要な数値監査です．
+\(L^2\)相対誤差は2次へ，\(H^1\)半ノルム相対誤差は1次へ近づいています．Jacobianと勾配変換を正しく実装できていることを確認する重要な数値監査です．
 </p>
 </article></div>
 
@@ -759,7 +752,7 @@ u\in V_h^g.
 \]
 </p>
 <p>
-任意の \(v_h\in V_h^0\) に対して，Greenの公式より
+任意の\(v_h\in V_h^0\)に対して，Greenの公式より
 \[
 \int_\Omega\nabla u\cdot\nabla v_h\,dx
 =
@@ -770,7 +763,7 @@ u\in V_h^g.
 =
 0.
 \]
-従って \(u\) 自身が離散問題を満たし，一意性から
+従って\(u\)自身が離散問題を満たし，一意性から
 \[
 \boxed{u_h=u}.
 \tag{27}
@@ -792,16 +785,16 @@ u(x,y)=1+2x-3y
 </table>
 <p>
 理論的な有限要素誤差は0であり，表に現れているのは丸め誤差です．
-このテストは \(J^{-\top}\)，assembly，Dirichlet境界条件を同時に検査できます．
+このテストは\(J^{-\top}\)，assembly，Dirichlet境界条件を同時に検査できます．
 </p>
 </article></div>
 
 <h2>15．ChatGPTが間違えやすい場所</h2>
 <div class="news"><article class="news-item">
 <ol>
-<li><b>\(J^{-1}\) と \(J^{-\top}\) を取り違える：</b>scalar P1の勾配は \(J^{-\top}\widehat\nabla\widehat\phi\)．</li>
-<li><b>\(|\det J|\) を落とす：</b>荷重積分も剛性積分もphysical measureへの変換が必要．</li>
-<li><b>面積を \(|\det J|\) とする：</b>reference triangleの面積は \(1/2\) なので \(|T|=|\det J|/2\)．</li>
+<li><b>\(J^{-1}\)と\(J^{-\top}\)を取り違える：</b>scalar P1の勾配は\(J^{-\top}\widehat\nabla\widehat\phi\)．</li>
+<li><b>\(|\det J|\)を落とす：</b>荷重積分も剛性積分もphysical measureへの変換が必要．</li>
+<li><b>面積を\(|\det J|\)とする：</b>reference triangleの面積は\(1/2\)なので\(|T|=|\det J|/2\)．</li>
 <li><b>頂点を行に並べるか列に並べるかを混同する：</b>Jacobian conventionを固定する．</li>
 <li><b>reference gradientをphysical gradientとして使う：</b>非標準三角形では誤り．</li>
 <li><b>determinantの符号を無視する：</b>向きの検査と積分measureでは用途が違う．</li>
@@ -840,7 +833,7 @@ dx
 <p>
 つまり，Jacobianは単なる座標変換の補助量ではありません．
 <b>要素の形状を，微分と積分の双方を通して離散作用素へ伝える量</b>です．
-ここから先で異方性三角形を扱うと，\(J_T\) と \(J_T^{-1}\) の大きさが誤差解析や安定性に直接関わってきます．
+ここから先で異方性三角形を扱うと，\(J_T\)と\(J_T^{-1}\)の大きさが誤差解析や安定性に直接関わってきます．
 </p>
 </article></div>
 
@@ -855,8 +848,7 @@ dx
 関連ページ：
 <a href="./chatgpt-fem-01.html">第1回：ChatGPTだけで有限要素プログラムは作れるか</a>，
 <a href="./chatgpt-fem-02.html">第2回：1次元Poisson方程式を有限要素法で解く</a>，
-<a href="./anisotropic-geometry-01.html">有限要素法ではなぜメッシュの幾何条件が必要なのか</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-01.html">有限要素法ではなぜメッシュの幾何条件が必要なのか</a>，<a href="../">Blog一覧</a>
 </p>
 </article></div>
 

@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,operator learning,sensor points,finite observations,information based complexity,sampling geometry,solution operator,DeepONet,observation map,smallest singular value,point concentration"/>
-<meta name="description" content="Season 3 第11回（通算第35回）として，operator learningにおけるsensor pointsの有限観測限界を解析します．observation mapのkernelからalgorithm-independent lower boundを導き，Poisson問題のblind frequency，sensor-free gap，一点集中，observation matrixの最小特異値，noise amplification，PDE-aware sensor designを実装・監査します．"/>
+<meta name="description" content="Season 3第11回（通算第35回）として，operator learningにおけるsensor pointsの有限観測限界を解析します．observation mapのkernelからalgorithm-independent lower boundを導き，Poisson問題のblind frequency，sensor-free gap，一点集中，observation matrixの最小特異値，noise amplification，PDE-aware sensor designを実装・監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,13 +77,13 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第11回（通算第35回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第11回（通算第35回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第35回：sensor pointsをどこに置くか — 有限観測の限界</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第11回（通算第35回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第11回（通算第35回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――学習器より前に，観測できない情報がある</h2>
 <div class="news"><article class="news-item">
@@ -95,7 +95,7 @@ S:X\to Y
 \tag{1}
 \]
 <p>
-とし，computerへinput function \(f\) を渡すために
+とし，computerへinput function \(f\)を渡すために
 </p>
 \[
 \mathcal O_mf
@@ -205,8 +205,7 @@ triangle inequalityから
 \tag{6}
 \]
 <p>
-これはtraining failureではなく
-<b>information failure</b>です．
+これはtraining failureではなく<b>information failure</b>です．
 </p>
 </article></div>
 
@@ -230,7 +229,7 @@ h\in X:
 を考えます．
 </p>
 <p>
-\(h\in\ker\mathcal O_m\) なら
+\(h\in\ker\mathcal O_m\)なら
 \[
 f
 \]
@@ -257,7 +256,7 @@ f+h
 <h2>4．symmetric input classではalgorithm-independent boundが強くなる</h2>
 <div class="news"><article class="news-item">
 <p>
-input class \(\mathcal K\subset X\) がsymmetric，
+input class \(\mathcal K\subset X\)がsymmetric，
 すなわち
 </p>
 \[
@@ -269,8 +268,7 @@ h\in\mathcal K
 とします．
 </p>
 <p>
-\(h\in\mathcal K\cap\ker\mathcal O_m\) に対し，
-\(+h\) と \(-h\) はどちらもzero observationです．
+\(h\in\mathcal K\cap\ker\mathcal O_m\)に対し，\(+h\)と\(-h\)はどちらもzero observationです．
 </p>
 <p>
 linear solution operatorなら
@@ -279,7 +277,7 @@ linear solution operatorなら
 S(-h)=-Sh.
 \]
 <p>
-従って任意のdecoder \(G\) に対し
+従って任意のdecoder \(G\)に対し
 </p>
 \[
 \boxed{
@@ -304,7 +302,7 @@ f\in X:
 \}
 \]
 <p>
-なら式 (9) から
+なら式(9)から
 </p>
 \[
 \boxed{
@@ -323,8 +321,7 @@ h\in\ker\mathcal O_m\\
 \tag{10}
 \]
 <p>
-右辺は
-<b>sensorが完全に見落とすinput directionsをPDEへ通した大きさ</b>です．
+右辺は<b>sensorが完全に見落とすinput directionsをPDEへ通した大きさ</b>です．
 </p>
 </article></div>
 
@@ -340,7 +337,7 @@ sensor designで
 だけを見ると，「inputをどれだけ再構成できるか」を測っています．
 </p>
 <p>
-式 (10) は
+式(10)は
 </p>
 \[
 \boxed{
@@ -423,7 +420,7 @@ h_m(x_j)
 \tag{15}
 \]
 <p>
-つまりzero forcingと \(h_m\) はpoint sensorsから区別できません．
+つまりzero forcingと\(h_m\)はpoint sensorsから区別できません．
 </p>
 </article></div>
 
@@ -474,7 +471,7 @@ input classが
 \[
 \pm h_m
 \]
-を含むなら，式 (9) から
+を含むなら，式(9)から
 </p>
 \[
 \boxed{
@@ -486,7 +483,7 @@ input classが
 \tag{19}
 \]
 <p>
-同様に \(L^2\) output errorでは
+同様に\(L^2\) output errorでは
 </p>
 \[
 \boxed{
@@ -533,11 +530,9 @@ input classが
 <h2>12．sensor-free gapにはinvisible bumpを置ける</h2>
 <div class="news"><article class="news-item">
 <p>
-point sensors
-\[
+point sensors\[
 X_m=\{x_1,\ldots,x_m\}
-\]
-に対し，sensorを含まないopen interval
+\]に対し，sensorを含まないopen interval
 </p>
 \[
 I=(a,b)
@@ -568,7 +563,7 @@ C_c^\infty(I)
 \tag{23}
 \]
 <p>
-従って \(\psi\in\ker\mathcal O_m\) です．
+従って\(\psi\in\ker\mathcal O_m\)です．
 </p>
 </article></div>
 
@@ -601,22 +596,21 @@ G(x,y)\psi(y)\,dy.
 \tag{25}
 \]
 <p>
-\(\psi\ge0\)，\(\psi\not\equiv0\) なら
+\(\psi\ge0\)，\(\psi\not\equiv0\)なら
 \[
 S\psi
 \]
 は非零です．
 </p>
 <p>
-つまりsensor-free gapは
-<b>inputだけでなくsolution operatorのpredictionにもblind directionを作ります</b>．
+つまりsensor-free gapは<b>inputだけでなくsolution operatorのpredictionにもblind directionを作ります</b>．
 </p>
 </article></div>
 
 <h2>14．fill distanceはblind regionの大きさを測る</h2>
 <div class="news"><article class="news-item">
 <p>
-point set \(X_m\subset[0,1]\) に対して
+point set \(X_m\subset[0,1]\)に対して
 </p>
 \[
 \boxed{
@@ -632,7 +626,7 @@ h_X
 を使います．
 </p>
 <p>
-\(h_X\) が大きいほど，
+\(h_X\)が大きいほど，
 大きなsensor-free regionを作れる可能性があります．
 </p>
 <p>
@@ -668,7 +662,7 @@ f(x_0),\ldots,f(x_0)
 \tag{28}
 \]
 <p>
-観測vectorは \(m\)-dimensionalでも，
+観測vectorは\(m\)-dimensionalでも，
 独立な情報は一つのscalarだけです．
 </p>
 <p>
@@ -734,7 +728,7 @@ V\boldsymbol c.
 <h2>17．identifiabilityはrankで決まる</h2>
 <div class="news"><article class="news-item">
 <p>
-finite-dimensional class \(X_p\) 上では
+finite-dimensional class \(X_p\)上では
 </p>
 \[
 \boxed{
@@ -764,7 +758,7 @@ finite-dimensional class \(X_p\) 上では
 <h2>18．全sensorが同一点ならrankは高々1</h2>
 <div class="news"><article class="news-item">
 <p>
-\(x_j=x_0\) ならmatrixの全rowsは
+\(x_j=x_0\)ならmatrixの全rowsは
 </p>
 \[
 \bigl(
@@ -785,7 +779,7 @@ finite-dimensional class \(X_p\) 上では
 \tag{33}
 \]
 <p>
-\(p&gt;1\) なら，sensorを何個重ねてもinput classを識別できません．
+\(p&gt;1\)なら，sensorを何個重ねてもinput classを識別できません．
 </p>
 </article></div>
 
@@ -800,11 +794,10 @@ x_0+\varepsilon\xi_j,
 \varepsilon\to0
 \]
 <p>
-とします．
-\(\phi_k\) がcontinuousなら各rowは同じrowへ近づきます．
+とします．\(\phi_k\)がcontinuousなら各rowは同じrowへ近づきます．
 </p>
 <p>
-従って \(p&gt;1\) では
+従って\(p&gt;1\)では
 </p>
 \[
 \boxed{
@@ -815,12 +808,11 @@ x_0+\varepsilon\xi_j,
 \tag{34}
 \]
 <p>
-exact rankが落ちる前から，
-finite observationsは数値的に不安定になります．
+exact rankが落ちる前から，finite observationsは数値的に不安定になります．
 </p>
 </article></div>
 
-<h2>20．noise amplificationは \(\sigma_{\min}(V)\) で決まる</h2>
+<h2>20．noise amplificationは\(\sigma_{\min}(V)\)で決まる</h2>
 <div class="news"><article class="news-item">
 <p>
 observation noiseを
@@ -834,8 +826,7 @@ V\boldsymbol c
 \tag{35}
 \]
 <p>
-とします．
-full-column-rankならleast-squares reconstructionは
+とします．full-column-rankならleast-squares reconstructionは
 </p>
 \[
 \widehat{\boldsymbol c}
@@ -862,15 +853,14 @@ V^\dagger\boldsymbol z.
 \tag{36}
 \]
 <p>
-sensor placementはinformation量だけでなく
-<b>noise stability</b>も決めます．
+sensor placementはinformation量だけでなく<b>noise stability</b>も決めます．
 </p>
 </article></div>
 
 <h2>21．PDE output errorにもnoiseが伝わる</h2>
 <div class="news"><article class="news-item">
 <p>
-coefficient space上のdiscrete solution operatorを \(T\) とすれば
+coefficient space上のdiscrete solution operatorを\(T\)とすれば
 </p>
 \[
 \widehat{\boldsymbol a}
@@ -925,11 +915,9 @@ k=1,\ldots,p
 を使います．
 </p>
 <p>
-equispaced sensors
-\[
+equispaced sensors\[
 x_j=j/(m+1)
-\]
-で \(p\le m\) ならdiscrete sine orthogonalityから
+\]で\(p\le m\)ならdiscrete sine orthogonalityから
 </p>
 \[
 \boxed{
@@ -940,14 +928,14 @@ V^{\top}V
 \tag{39}
 \]
 <p>
-ここでは \(\sqrt2\) normalisationを含めているため，columnsは同じscaleで直交します．
+ここでは\(\sqrt2\) normalisationを含めているため，columnsは同じscaleで直交します．
 </p>
 </article></div>
 
 <h2>23．しかし一つmodeを増やすとblind directionが現れる</h2>
 <div class="news"><article class="news-item">
 <p>
-\(p=m+1\) にするとlast basis function
+\(p=m+1\)にするとlast basis function
 </p>
 \[
 \phi_{m+1}(x)
@@ -1010,8 +998,7 @@ print(s_good[-1])
 print(s_blind[-1])
 </code></pre>
 <p>
-\(p=m\) ではwell-conditionedですが，
-\(p=m+1\) ではnontrivial nullspaceが生じます．
+\(p=m\)ではwell-conditionedですが，\(p=m+1\)ではnontrivial nullspaceが生じます．
 </p>
 </article></div>
 
@@ -1035,12 +1022,11 @@ D
 \tag{41}
 \]
 <p>
-\(N\) を
+\(N\)を
 \[
 \ker V
 \]
-のorthonormal basis matrixとすると，
-unit \(L^2\) forcing class上のinvisible output radiusは
+のorthonormal basis matrixとすると，unit \(L^2\) forcing class上のinvisible output radiusは
 </p>
 \[
 \boxed{
@@ -1051,8 +1037,7 @@ unit \(L^2\) forcing class上のinvisible output radiusは
 \tag{42}
 \]
 <p>
-これは「sensorが見落とすdirectionsのうち，
-Poisson solutionとして最も大きく残るもの」を測ります．
+これは「sensorが見落とすdirectionsのうち，Poisson solutionとして最も大きく残るもの」を測ります．
 </p>
 </article></div>
 
@@ -1096,7 +1081,7 @@ def poisson_invisible_radius(x, p):
     )
 </code></pre>
 <p>
-同じ \(m\) でもsensor geometryを変えれば
+同じ\(m\)でもsensor geometryを変えれば
 \[
 \rho_{\rm inv}
 \]
@@ -1136,19 +1121,16 @@ h\in\ker\mathcal O_m,
 を小さくする方が直接的です．
 </p>
 <p>
-elliptic smoothingによりhigh-frequency blind modesが強くattenuateされるなら，
-PDE-aware sensor placementはinput interpolationとは異なる最適配置を持ち得ます．
+elliptic smoothingによりhigh-frequency blind modesが強くattenuateされるなら，PDE-aware sensor placementはinput interpolationとは異なる最適配置を持ち得ます．
 </p>
 </article></div>
 
 <h2>28．sensor placement自体をminimax problemとして書く</h2>
 <div class="news"><article class="news-item">
 <p>
-sensor set
-\[
+sensor set\[
 X_m=\{x_1,\ldots,x_m\}
-\]
-をdesign variableとすれば，
+\]をdesign variableとすれば，
 </p>
 \[
 \boxed{
@@ -1165,15 +1147,14 @@ Sf-G(\mathcal O_{X_m}f)
 \tag{44}
 \]
 <p>
-これはarchitecture selectionより前にある
-<b>information design problem</b>です．
+これはarchitecture selectionより前にある<b>information design problem</b>です．
 </p>
 </article></div>
 
 <h2>29．finite-dimensional modelならconditioningもobjectiveに入れる</h2>
 <div class="news"><article class="news-item">
 <p>
-model class \(X_p\) が明示されるなら，
+model class \(X_p\)が明示されるなら，
 </p>
 \[
 \boxed{
@@ -1196,15 +1177,14 @@ model class \(X_p\) が明示されるなら，
 はnoise-stable sensor placementのprototypeです．
 </p>
 <p>
-ただしこれもbasis / input norm依存であり，
-PDE output normを直接最適化する式 (44) とは別です．
+ただしこれもbasis / input norm依存であり，PDE output normを直接最適化する式(44)とは別です．
 </p>
 </article></div>
 
 <h2>30．2次元ではline concentrationがdimensionを失わせる</h2>
 <div class="news"><article class="news-item">
 <p>
-2次元input \(f(x,y)\) を観測するのに，
+2次元input \(f(x,y)\)を観測するのに，
 全sensorsをline
 </p>
 \[
@@ -1231,8 +1211,7 @@ y-\frac12
 は全sensorsでzeroです．
 </p>
 <p>
-\(\psi\) を適切に選べば \(Sh\ne0\) なので，
-ambient dimensionは2でもsensor informationはlineへcollapseしています．
+\(\psi\)を適切に選べば\(Sh\ne0\)なので，ambient dimensionは2でもsensor informationはlineへcollapseしています．
 </p>
 </article></div>
 
@@ -1261,8 +1240,7 @@ h_x^{\rm sensor}
 というdirectional sensor resolutionが自然です．
 </p>
 <p>
-ただし必要なanisotropyは
-<b>input regularityだけでなくsolution operator \(S\) がどの方向を増幅・減衰するか</b>
+ただし必要なanisotropyは<b>input regularityだけでなくsolution operator \(S\)がどの方向を増幅・減衰するか</b>
 にも依存します．
 </p>
 </article></div>
@@ -1284,8 +1262,7 @@ h_x^{\rm sensor}
 <h2>33．adaptive sensor placementはresidual-adaptive samplingと別問題である</h2>
 <div class="news"><article class="news-item">
 <p>
-第32回ではcurrent solution residualから
-collocation pointsを更新しました．
+第32回ではcurrent solution residualからcollocation pointsを更新しました．
 </p>
 <p>
 operator sensorを更新するなら，
@@ -1308,7 +1285,7 @@ sensorを全input functionsで固定するのか，
 <h2>34．noiseがあるとexact indistinguishabilityからapproximate indistinguishabilityへ変わる</h2>
 <div class="news"><article class="news-item">
 <p>
-observation error levelを \(\delta\) とすると，
+observation error levelを\(\delta\)とすると，
 </p>
 \[
 \boxed{
@@ -1327,16 +1304,14 @@ observation error levelを \(\delta\) とすると，
 二つのinputsを安定に区別することは困難になります．
 </p>
 <p>
-従って実際にはkernelだけでなく
-<b>near-kernel directions</b>も重要です．
+従って実際にはkernelだけでなく<b>near-kernel directions</b>も重要です．
 </p>
 </article></div>
 
 <h2>35．small singular valuesはnear-kernelを可視化する</h2>
 <div class="news"><article class="news-item">
 <p>
-finite-dimensional observation matrix \(V\) では，
-right singular vector \(\boldsymbol v_{\min}\) に対して
+finite-dimensional observation matrix \(V\)では，right singular vector \(\boldsymbol v_{\min}\)に対して
 </p>
 \[
 \boxed{
@@ -1347,8 +1322,7 @@ right singular vector \(\boldsymbol v_{\min}\) に対して
 \tag{51}
 \]
 <p>
-\(\sigma_{\min}\ll1\) なら，
-unit-size input perturbationがsensor dataでは非常に小さく見えます．
+\(\sigma_{\min}\ll1\)なら，unit-size input perturbationがsensor dataでは非常に小さく見えます．
 </p>
 <p>
 exact nullspaceだけでなくsingular spectrum全体を保存します．
@@ -1378,8 +1352,7 @@ random test functionsがたまたま
 を意図的に作る必要があります．
 </p>
 <p>
-これはadversarial attackではなく，
-observation mapそのもののnumerical auditです．
+これはadversarial attackではなく，observation mapそのもののnumerical auditです．
 </p>
 </article></div>
 
@@ -1408,8 +1381,7 @@ q_X,
 を記録します．
 </p>
 <p>
-ここで \(q_X\) はpoint separation，
-\(\rho_{\rm inv}\) はmodel classを指定したPDE-aware invisible radiusです．
+ここで\(q_X\)はpoint separation，\(\rho_{\rm inv}\)はmodel classを指定したPDE-aware invisible radiusです．
 </p>
 <p>
 sensor countだけをtableに書いてもgeometryは再現できません．
@@ -1437,16 +1409,16 @@ sensor countだけをtableに書いてもgeometryは再現できません．
 このoperator-learning sensor designを数学的に監査してください．<br/>
 (1) input class \(\mathcal K\)，input norm，output normを明示しているか，<br/>
 (2) observation functionalsがinput class上でwell-definedか，<br/>
-(3) \(\ker\mathcal O_m\) にnontrivial directionsがあるか確認しているか，<br/>
+(3) \(\ker\mathcal O_m\)にnontrivial directionsがあるか確認しているか，<br/>
 (4) indistinguishable inputsからalgorithm-independent lower boundを計算しているか，<br/>
-(5) point-sensor gapとconcentrationを \(h_X\)，\(q_X\) で記録しているか，<br/>
-(6) finite-dimensional modelではobservation matrixのrankと \(\sigma_{\min}\) を確認しているか，<br/>
+(5) point-sensor gapとconcentrationを\(h_X\)，\(q_X\)で記録しているか，<br/>
+(6) finite-dimensional modelではobservation matrixのrankと\(\sigma_{\min}\)を確認しているか，<br/>
 (7) repeated / near-repeated sensorsによるeffective-rank lossを監査しているか，<br/>
 (8) noise levelに対するreconstruction amplificationを評価しているか，<br/>
 (9) input-reconstruction errorとPDE-output errorを区別しているか，<br/>
 (10) null / near-null directionsを意図的なstress testに含めているか，<br/>
 (11) sensor points，collocation points，output query pointsを区別しているか，<br/>
-(12) sensor placement criterionがPDE operator \(S\) とoutput normを反映しているか<br/>
+(12) sensor placement criterionがPDE operator \(S\)とoutput normを反映しているか<br/>
 を順に確認してください．
 </div>
 </article></div>
@@ -1454,8 +1426,7 @@ sensor countだけをtableに書いてもgeometryは再現できません．
 <h2>40．第35回の結論</h2>
 <div class="news"><article class="news-item">
 <p>
-finite observationsを使うoperator learnerには，
-learning algorithm以前に
+finite observationsを使うoperator learnerには，learning algorithm以前に
 </p>
 \[
 \boxed{
@@ -1467,7 +1438,7 @@ learning algorithm以前に
 というinformation lossがあります．
 </p>
 <p>
-見えない方向 \(h\) がsolutionへ強く残るなら，
+見えない方向\(h\)がsolutionへ強く残るなら，
 </p>
 \[
 \boxed{
@@ -1511,7 +1482,7 @@ m\to\infty
 という極端なfailureが起こります．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 第11回の原則</b><br/>
+<b>Season 3第11回の原則</b><br/>
 <b>operator learningでsensorを置くとは，
 点を増やすことではない．
 solution operatorにとって重要なinput directionsを，
@@ -1538,7 +1509,7 @@ solution operatorにとって重要なinput directionsを，
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 3 前回：</b><a href="./chatgpt-fem-34.html">第34回：解を学ぶのではなくsolution operatorを学ぶ</a></p>
+<p><b>Season 3前回：</b><a href="./chatgpt-fem-34.html">第34回：解を学ぶのではなくsolution operatorを学ぶ</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-36.html">第36回：geometry-aware operator learning — 点配置・異方性・有限観測</a></p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

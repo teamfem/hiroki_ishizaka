@@ -214,7 +214,7 @@
 <div class="news">
 <article class="news-item">
 <p>
-第6回では，辺長 \(h_x,h_y\) の長方形を対角線で二分した直角三角形について，
+第6回では，辺長\(h_x,h_y\)の長方形を対角線で二分した直角三角形について，
 \[
   Q_T
   =2\left(\frac{h_x}{h_y}+\frac{h_y}{h_x}\right),
@@ -224,27 +224,24 @@
 となることを示しました．今回は，この局所公式をShishkin meshへ適用します．
 </p>
 <p>
-Shishkin meshは，境界層の近くとその外側でメッシュ幅を切り替える
-piecewise-uniformなlayer-adapted meshです．見た目には細長い要素を含みますが，
+Shishkin meshは，境界層の近くとその外側でメッシュ幅を切り替えるpiecewise-uniformなlayer-adapted meshです．見た目には細長い要素を含みますが，
 「正則か，非正則か」という答えは，何を固定し，どのパラメータに関して
 一様性を要求するかによって変わります．
 </p>
 <p>
 本記事では，筆者の研究ノート第9節で用いられている二次元Shishkin mesh
-<a href="#ref1">[1]</a>を直接の出発点とします．そこでは
-\(\delta=1/128\) を固定し，\(N=32,64,128\) に対して幾何量が計算され，
+<a href="#ref1">[1]</a>を直接の出発点とします．そこでは\(\delta=1/128\)を固定し，\(N=32,64,128\)に対して幾何量が計算され，
 この数値系列がshape-regularであることが確認されています．
-本記事では，その表の値を第6回の公式から再現した後，
-\(\delta\) も変化させる二重パラメータ族では何が起こるかを区別します．
+本記事では，その表の値を第6回の公式から再現した後，\(\delta\)も変化させる二重パラメータ族では何が起こるかを区別します．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <b>今回の結論</b>
 <ul>
-  <li>各長方形セルを対角線で二分する限り，すべての要素で \(H_T/h_T=2\) です．</li>
-  <li>固定した \(\delta>0\) に対しては，通常の上限制御を含むShishkin mesh族は \(N\) に関して正則です．</li>
-  <li>正則性定数は \(\delta\) に依存し，\(\delta\to0\) に対して一様ではありません．</li>
-  <li>したがって二重パラメータ族 \(\{\mathcal T_{N,\delta}\}\) は，一般に「準正則だが，\(\delta\) に一様な意味では非正則」です．</li>
-  <li>「Shishkin meshは正則である」とだけ述べるのではなく，固定 \(\delta\) かparameter-uniformかを明記する必要があります．</li>
+  <li>各長方形セルを対角線で二分する限り，すべての要素で\(H_T/h_T=2\)です．</li>
+  <li>固定した\(\delta>0\)に対しては，通常の上限制御を含むShishkin mesh族は\(N\)に関して正則です．</li>
+  <li>正則性定数は\(\delta\)に依存し，\(\delta\to0\)に対して一様ではありません．</li>
+  <li>したがって二重パラメータ族\(\{\mathcal T_{N,\delta}\}\)は，一般に「準正則だが，\(\delta\)に一様な意味では非正則」です．</li>
+  <li>「Shishkin meshは正則である」とだけ述べるのではなく，固定\(\delta\)かparameter-uniformかを明記する必要があります．</li>
   <li>遷移点の係数は普遍定数ではなく，有限要素次数と目標とする層誤差評価に応じて選ぶ必要があります．</li>
 </ul>
 </div>
@@ -265,19 +262,19 @@ piecewise-uniformなlayer-adapted meshです．見た目には細長い要素を
 \[
   \Omega=(0,1)^2
 \]
-とし，\(N\in\mathbb N\) を偶数とします．研究ノートでは，格子点を
+とし，\(N\in\mathbb N\)を偶数とします．研究ノートでは，格子点を
 \[
   (x_i,y_j)^{\top},
   \qquad 0\le i,j\le N
 \]
-として，\(x\) 方向を一様に
+として，\(x\)方向を一様に
 \[
   x_i=\frac{i}{N}
 \]
-と分割します <a href="#ref1">[1]</a>．
+と分割します<a href="#ref1">[1]</a>．
 </p>
 <p>
-\(y\) 方向には遷移点
+\(y\)方向には遷移点
 \[
   \tau=2\delta |\ln N|
 \]
@@ -296,7 +293,7 @@ piecewise-uniformなlayer-adapted meshです．見た目には細長い要素を
       & N/2\lt j\le N
   \end{cases}
 \]
-です．したがって，\([0,\tau]\) と \([\tau,1]\) をそれぞれ \(N/2\) 等分します．
+です．したがって，\([0,\tau]\)と\([\tau,1]\)をそれぞれ\(N/2\)等分します．
 </p>
 <div style="padding: 12px; margin-bottom: 14px; border: 5px double #333333;">
 <b>重要：遷移点の係数2は普遍定数ではない</b>
@@ -311,41 +308,38 @@ piecewise-uniformなlayer-adapted meshです．見た目には細長い要素を
   \tau_{N,\delta}
   =\min\left\{\frac12,\,\sigma\delta\ln N\right\}
 \]
-と書き，係数 \(\sigma\) を有限要素の多項式次数，層の減衰率，
+と書き，係数\(\sigma\)を有限要素の多項式次数，層の減衰率，
 および証明したい誤差評価に応じて定めます．
 よく用いられる次数依存の選択の一つは
 \[
   \sigma=k+1
 \]
-です．ここで \(k\) は有限要素の多項式次数です．したがって，一次要素では
-\(k=1\) なので \(\sigma=2\) となります．
+です．ここで\(k\)は有限要素の多項式次数です．したがって，一次要素では\(k=1\)なので\(\sigma=2\)となります．
 </p>
 <p>
 この係数は単なる記号上の違いではありません．係数を大きくするとfine regionが広がり，
 層をより広い範囲で細かく解像する一方，自由度の配分と局所アスペクト比が変わります．
-逆に係数が小さすぎると，層の外側への減衰を十分に捉えられず，
-parameter-uniformな誤差評価の前提を満たさない可能性があります．
+逆に係数が小さすぎると，層の外側への減衰を十分に捉えられず，parameter-uniformな誤差評価の前提を満たさない可能性があります．
 したがって，例えば一次要素に係数4を採用する場合には，
-標準的な \(k+1\) という選択とは異なるため，その理由を明記すべきです．
+標準的な\(k+1\)という選択とは異なるため，その理由を明記すべきです．
 </p>
 <p>
 以下の幾何計算自体は，係数2に固有ではありません．
-一般の \(\sigma\) に対して \(\tau=\sigma\delta\ln N\) と置き換えれば，
-同じ公式がそのまま使えます．本記事では，添付研究ノートの一次要素の数値例に合わせて
-\(\sigma=2\) を用います．
+一般の\(\sigma\)に対して\(\tau=\sigma\delta\ln N\)と置き換えれば，
+同じ公式がそのまま使えます．本記事では，添付研究ノートの一次要素の数値例に合わせて\(\sigma=2\)を用います．
 </p>
 </div>
 
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>遷移点の上限について</b>
 <p>
-添付資料の計算範囲では \(\tau\lt 1/2\) なので，上の式をそのまま用いることができます．
-無限の \(N\)-系列を一般に定義するときには，通常，
+添付資料の計算範囲では\(\tau\lt 1/2\)なので，上の式をそのまま用いることができます．
+無限の\(N\)-系列を一般に定義するときには，通常，
 \[
   \tau_{N,\delta}
   =\min\left\{\frac12,\,2\delta\ln N\right\}
 \]
-のように遷移点へ上限を設けます．以下では，まず添付資料の \(\tau\lt 1/2\) の場合を計算し，
+のように遷移点へ上限を設けます．以下では，まず添付資料の\(\tau\lt 1/2\)の場合を計算し，
 その後に上限を含む族の一様性を説明します．
 </p>
 </div>
@@ -356,11 +350,11 @@ parameter-uniformな誤差評価の前提を満たさない可能性がありま
 <div class="news">
 <article class="news-item">
 <p>
-\(x\) 方向の幅は全領域で
+\(x\)方向の幅は全領域で
 \[
   h_x=\frac1N
 \]
-です．一方，\(y\) 方向の幅は二種類あります．境界層側の細分領域では
+です．一方，\(y\)方向の幅は二種類あります．境界層側の細分領域では
 \[
   h_y^{\mathrm{f}}
   =\frac{2\tau}{N},
@@ -370,11 +364,10 @@ parameter-uniformな誤差評価の前提を満たさない可能性がありま
   h_y^{\mathrm{c}}
   =\frac{2(1-\tau)}{N}
 \]
-です．ここで上付きの \(\mathrm f\) と \(\mathrm c\) はfine regionとcoarse regionを表します．
+です．ここで上付きの\(\mathrm f\)と\(\mathrm c\)はfine regionとcoarse regionを表します．
 </p>
 <p>
-遷移点の上下で幅は不連続に切り替わります．これがShishkin meshの
-piecewise-uniformな構造です．Bakhvalov meshでは，次回見るように，
+遷移点の上下で幅は不連続に切り替わります．これがShishkin meshのpiecewise-uniformな構造です．Bakhvalov meshでは，次回見るように，
 この切替をより滑らかなgradingで置き換えます．
 </p>
 <div style="text-align:center; margin:18px 0; overflow-x:auto;">
@@ -445,12 +438,11 @@ fine regionの長方形セルは
 となります．
 </p>
 <p>
-特に \(\tau\ll1\) では
+特に\(\tau\ll1\)では
 \[
   Q_T^{\mathrm f}\sim\frac1\tau
 \]
-です．細い層領域の厚さが小さくなるほど，fine regionの三角形は
-shape regularityの観点では悪化します．一方，\(H_T/h_T=2\) は全く変化しません．
+です．細い層領域の厚さが小さくなるほど，fine regionの三角形はshape regularityの観点では悪化します．一方，\(H_T/h_T=2\)は全く変化しません．
 </p>
 </article>
 </div>
@@ -479,9 +471,7 @@ coarse regionでは
 です．
 </p>
 <p>
-\(0\lt\tau\le1/2\) なら \(1-\tau\in[1/2,1)\) であるため，
-\(Q_T^{\mathrm c}\) は一様に有界です．したがって，
-Shishkin meshのshape regularityを悪化させる可能性があるのは，
+\(0\lt\tau\le1/2\)なら\(1-\tau\in[1/2,1)\)であるため，\(Q_T^{\mathrm c}\)は一様に有界です．したがって，Shishkin meshのshape regularityを悪化させる可能性があるのは，
 主にfine regionの細長い要素です．
 </p>
 </article>
@@ -514,11 +504,10 @@ Shishkin meshのshape regularityを悪化させる可能性があるのは，
   \text{semi-regularityは }N,\delta\text{ に依存せず成立する}
   }
 \]
-ことが直ちに分かります．これはmaximum-angle conditionが
-parameter-uniformに保たれることを意味します．
+ことが直ちに分かります．これはmaximum-angle conditionがparameter-uniformに保たれることを意味します．
 </p>
 <p>
-これに対してshape regularityは，\(Q_{N,\delta}\) が
+これに対してshape regularityは，\(Q_{N,\delta}\)が
 どのパラメータに関して一様有界かを調べなければなりません．
 </p>
 </article>
@@ -534,7 +523,7 @@ parameter-uniformに保たれることを意味します．
   \qquad
   \tau=\frac{\ln N}{64}
 \]
-として，\(N=32,64,128\) を計算しています <a href="#ref1">[1]</a>．
+として，\(N=32,64,128\)を計算しています<a href="#ref1">[1]</a>．
 この範囲ではfine regionの値が最大となるため，
 \[
   Q_{N,\delta}=\frac1\tau+4\tau
@@ -553,20 +542,20 @@ parameter-uniformに保たれることを意味します．
   <tbody>
     <tr>
       <td>32</td>
-      <td>約 \(5.415\times10^{-2}\)</td>
-      <td>約 \(1.868\times10^{1}\)</td>
+      <td>約\(5.415\times10^{-2}\)</td>
+      <td>約\(1.868\times10^{1}\)</td>
       <td>2</td>
     </tr>
     <tr>
       <td>64</td>
-      <td>約 \(6.498\times10^{-2}\)</td>
-      <td>約 \(1.565\times10^{1}\)</td>
+      <td>約\(6.498\times10^{-2}\)</td>
+      <td>約\(1.565\times10^{1}\)</td>
       <td>2</td>
     </tr>
     <tr>
       <td>128</td>
-      <td>約 \(7.581\times10^{-2}\)</td>
-      <td>約 \(1.349\times10^{1}\)</td>
+      <td>約\(7.581\times10^{-2}\)</td>
+      <td>約\(1.349\times10^{1}\)</td>
       <td>2</td>
     </tr>
   </tbody>
@@ -574,19 +563,16 @@ parameter-uniformに保たれることを意味します．
 <p>
 これらは研究ノートのTable 10に示された値と一致します．
 同表ではstandard meshとこのShishkin meshがshape-regular，
-別のanisotropic meshとgraded meshが非shape-regularと判定されています
-<a href="#ref1">[1]</a>．
+別のanisotropic meshとgraded meshが非shape-regularと判定されています<a href="#ref1">[1]</a>．
 </p>
 <p>
-ここで重要なのは，\(Q_{N,\delta}\) が約13から19という比較的大きな値でも，
-\(N\) に対する一様上界が存在すれば，固定した \(\delta\) のメッシュ族としては正則だという点です．
-shape regularityは「正三角形に近いこと」ではなく，メッシュ族の最悪形状が
+ここで重要なのは，\(Q_{N,\delta}\)が約13から19という比較的大きな値でも，\(N\)に対する一様上界が存在すれば，固定した\(\delta\)のメッシュ族としては正則だという点です．shape regularityは「正三角形に近いこと」ではなく，メッシュ族の最悪形状が
 細分化とともに無限に悪化しないことを要求します．
 </p>
 </article>
 </div>
 
-<h2>7．固定した \(\delta\) では正則</h2>
+<h2>7．固定した\(\delta\)では正則</h2>
 <div class="news">
 <article class="news-item">
 <p>
@@ -595,15 +581,14 @@ shape regularityは「正三角形に近いこと」ではなく，メッシュ�
   \tau_{N,\delta}
   =\min\left\{\frac12,2\delta\ln N\right\}
 \]
-を用いるとします．\(\delta>0\) を固定すれば，\(N\) が大きくなった後は
-\(\tau_{N,\delta}=1/2\) となり，\(y\) 方向も一様幅 \(1/N\) になります．
+を用いるとします．\(\delta>0\)を固定すれば，\(N\)が大きくなった後は\(\tau_{N,\delta}=1/2\)となり，\(y\)方向も一様幅\(1/N\)になります．
 </p>
 <p>
-それ以前でも，固定した \(\delta\) に対して
+それ以前でも，固定した\(\delta\)に対して
 \[
   \tau_{N,\delta}\ge 2\delta\ln 2>0
 \]
-なので，\(N\ge2\) の範囲で
+なので，\(N\ge2\)の範囲で
 \[
   Q_{N,\delta}
   \le C(\delta)\lt\infty
@@ -614,18 +599,17 @@ shape regularityは「正三角形に近いこと」ではなく，メッシュ�
   \delta>0\text{ を固定すれば，Shishkin mesh族は }N\text{ に関して正則}
   }
 \]
-です．もちろん，正則性定数 \(C(\delta)\) は \(\delta\) に依存します．
+です．もちろん，正則性定数\(C(\delta)\)は\(\delta\)に依存します．
 </p>
 </article>
 </div>
 
-<h2>8．\(\delta\to0\) に対しては正則でない</h2>
+<h2>8．\(\delta\to0\)に対しては正則でない</h2>
 <div class="news">
 <article class="news-item">
 <p>
-特異摂動問題で本当に重要なのは，\(N\) だけでなく，
-層厚を表す \(\delta\) がゼロへ近づいても評価定数が悪化しないかという問題です．
-\(2\delta\ln N\lt1/2\) の領域では
+特異摂動問題で本当に重要なのは，\(N\)だけでなく，
+層厚を表す\(\delta\)がゼロへ近づいても評価定数が悪化しないかという問題です．\(2\delta\ln N\lt1/2\)の領域では
 \[
   \tau=2\delta\ln N
 \]
@@ -634,7 +618,7 @@ shape regularityは「正三角形に近いこと」ではなく，メッシュ�
   Q_T^{\mathrm f}
   =\frac{1}{2\delta\ln N}+8\delta\ln N
 \]
-です．固定した \(N\) に対して \(\delta\to0\) とすれば
+です．固定した\(N\)に対して\(\delta\to0\)とすれば
 \[
   Q_T^{\mathrm f}\to\infty
 \]
@@ -646,7 +630,7 @@ shape regularityは「正三角形に近いこと」ではなく，メッシュ�
   \left\{\mathcal T_{N,\delta}
   \right\}_{N,\delta}
 \]
-を考え，\(N\) と \(\delta\) の双方に独立なshape-regularity定数を要求すると，
+を考え，\(N\)と\(\delta\)の双方に独立なshape-regularity定数を要求すると，
 その条件は成立しません．一方で
 \[
   \frac{H_T}{h_T}=2
@@ -662,8 +646,8 @@ shape regularityは「正三角形に近いこと」ではなく，メッシュ�
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>二つの正しい言い方</b>
 <ul>
-  <li>「固定した \(\delta\) に対して，Shishkin meshはshape regularである」．</li>
-  <li>「\(\delta\to0\) まで一様に見ると，shape regularityは失われるがsemi-regularityは保たれる」．</li>
+  <li>「固定した\(\delta\)に対して，Shishkin meshはshape regularである」．</li>
+  <li>「\(\delta\to0\)まで一様に見ると，shape regularityは失われるがsemi-regularityは保たれる」．</li>
 </ul>
 <p>
 両者は矛盾しません．一様性を要求するパラメータが異なります．
@@ -676,8 +660,7 @@ shape regularityは「正三角形に近いこと」ではなく，メッシュ�
 <div class="news">
 <article class="news-item">
 <p>
-第5回で導入したsize-quasi-uniformityも確認しておきます．
-fine regionとcoarse regionの三角形直径は，それぞれ
+第5回で導入したsize-quasi-uniformityも確認しておきます．fine regionとcoarse regionの三角形直径は，それぞれ
 \[
   h_T^{\mathrm f}
   =\frac1N\sqrt{1+4\tau^2},
@@ -685,25 +668,23 @@ fine regionとcoarse regionの三角形直径は，それぞれ
   h_T^{\mathrm c}
   =\frac1N\sqrt{1+4(1-\tau)^2}
 \]
-です．\(0\lt\tau\le1/2\) なら
+です．\(0\lt\tau\le1/2\)なら
 \[
   1\le
   \frac{h_T^{\mathrm c}}{h_T^{\mathrm f}}
   \le\sqrt5
 \]
-なので，要素直径だけを比較する意味では，メッシュは \(N,\delta\) に一様に
-size-quasi-uniformです．
+なので，要素直径だけを比較する意味では，メッシュは\(N,\delta\)に一様にsize-quasi-uniformです．
 </p>
 <p>
-しかし，\(\delta\to0\) ではfine regionの縦横比が発散し，shape regularityは失われます．
+しかし，\(\delta\to0\)ではfine regionの縦横比が発散し，shape regularityは失われます．
 したがってこの例は，
 \[
   \boxed{
   \text{要素直径がほぼ一様でも，要素形状はparameter-uniformに正則とは限らない}
   }
 \]
-ことを示します．quasi-uniformityとshape regularityを分ける必要がある理由が，
-Shishkin meshには明確に現れます．
+ことを示します．quasi-uniformityとshape regularityを分ける必要がある理由が，Shishkin meshには明確に現れます．
 </p>
 </article>
 </div>
@@ -713,9 +694,7 @@ Shishkin meshには明確に現れます．
 <article class="news-item">
 <p>
 筆者らの異方性補間理論では，方向別長さを残した評価を用いることで，
-大きなアスペクト比をshape-regularity定数へ押し込めずに扱います
-<a href="#ref2">[2]</a>–<a href="#ref4">[4]</a>．
-Shishkin meshのfine regionでは，\(x\) 方向と \(y\) 方向の幅を
+大きなアスペクト比をshape-regularity定数へ押し込めずに扱います<a href="#ref2">[2]</a>–<a href="#ref4">[4]</a>．Shishkin meshのfine regionでは，\(x\)方向と\(y\)方向の幅を
 \[
   h_x=\frac1N,
   \qquad
@@ -724,11 +703,8 @@ Shishkin meshのfine regionでは，\(x\) 方向と \(y\) 方向の幅を
 として，解の方向別微分と組み合わせることが重要です．
 </p>
 <p>
-また，\(H_T/h_T=2\) がparameter-uniformに保たれるため，
-semi-regularityを仮定するCR，RT，Morley，WOPSIP，Nitsche，
-離散Sobolev型の解析へ接続できます．筆者のWOPSIPおよびhybrid WOPSIP論文では，
-Shishkin meshを含む異方性メッシュ上の数値実験が行われています
-<a href="#ref5">[5]</a>，<a href="#ref6">[6]</a>．
+また，\(H_T/h_T=2\)がparameter-uniformに保たれるため，semi-regularityを仮定するCR，RT，Morley，WOPSIP，Nitsche，
+離散Sobolev型の解析へ接続できます．筆者のWOPSIPおよびhybrid WOPSIP論文では，Shishkin meshを含む異方性メッシュ上の数値実験が行われています<a href="#ref5">[5]</a>，<a href="#ref6">[6]</a>．
 </p>
 <p>
 ただし，semi-regularityだけで境界層問題のparameter-uniformな誤差評価が完成するわけではありません．
@@ -754,8 +730,7 @@ Shishkin meshが準正則であることは，maximum-angle conditionと
   <li>対角線方向やpatch connectivityに依存する大域的性質．</li>
 </ul>
 <p>
-実際，筆者のStokes計算ではShishkin meshを用いても数値振動が完全には消えない例が報告されています
-<a href="#ref5">[5]</a>．これは，layer resolutionと単調性・安定化が別問題であることを示します．
+実際，筆者のStokes計算ではShishkin meshを用いても数値振動が完全には消えない例が報告されています<a href="#ref5">[5]</a>．これは，layer resolutionと単調性・安定化が別問題であることを示します．
 </p>
 </article>
 </div>
@@ -767,16 +742,15 @@ Shishkin meshが準正則であることは，maximum-angle conditionと
 「Shishkin meshは正則か」という問いに答えるには，少なくとも次を明記する必要があります．
 </p>
 <ol>
-  <li>遷移点 \(\tau\) の式と上限，</li>
-  <li>分割数 \(N\) を各領域へどう配分するか，</li>
+  <li>遷移点\(\tau\)の式と上限，</li>
+  <li>分割数\(N\)を各領域へどう配分するか，</li>
   <li>どの座標方向に層を置くか，</li>
   <li>長方形セルをどのように三角形分割するか，</li>
   <li>固定するパラメータと，一様性を要求するパラメータ，</li>
   <li>shape regularity，semi-regularity，quasi-uniformityのどれを判定するか．</li>
 </ol>
 <p>
-同じ「Shishkin mesh」という名称でも，三角形の接続方法を変えれば
-\(H_T/h_T\) が2ではない構成もあり得ます．したがって，メッシュ名ではなく，
+同じ「Shishkin mesh」という名称でも，三角形の接続方法を変えれば\(H_T/h_T\)が2ではない構成もあり得ます．したがって，メッシュ名ではなく，
 座標式と単体分割から幾何量を計算することが必要です．
 </p>
 </article>
@@ -786,8 +760,7 @@ Shishkin meshが準正則であることは，maximum-angle conditionと
 <div class="news">
 <article class="news-item">
 <p>
-添付資料のShishkin meshでは，\(x\) 方向幅が \(1/N\)，
-\(y\) 方向幅が
+添付資料のShishkin meshでは，\(x\)方向幅が\(1/N\)，\(y\)方向幅が
 \[
   \frac{2\tau}{N},
   \qquad
@@ -806,9 +779,7 @@ Shishkin meshが準正則であることは，maximum-angle conditionと
   \qquad
   Q_T^{\mathrm c}=\frac1{1-\tau}+4(1-\tau)
 \]
-です．固定した \(\delta\) に対しては \(N\) に関する一様上界が得られるため，
-Shishkin meshはshape regularです．一方，\(\delta\to0\) まで一様に考えると
-\(Q_T^{\mathrm f}\to\infty\) となり，shape regularityは失われます．
+です．固定した\(\delta\)に対しては\(N\)に関する一様上界が得られるため，Shishkin meshはshape regularです．一方，\(\delta\to0\)まで一様に考えると\(Q_T^{\mathrm f}\to\infty\)となり，shape regularityは失われます．
 </p>
 <p>
 したがって最も正確な結論は，
@@ -897,10 +868,7 @@ Shishkin meshはshape regularです．一方，\(\delta\to0\) まで一様に考
 <a href="./anisotropic-geometry-03.html">第3回：異方性メッシュの二つの現れ方</a>，
 <a href="./anisotropic-geometry-04.html">第4回：相似縮小された細長い要素は非正則なのか</a>，
 <a href="./anisotropic-geometry-05.html">第5回：graded mesh，quasi-uniformity，shape regularityの違い</a>，
-<a href="./anisotropic-geometry-06.html">第6回：長方形の三角形分割を\(Q_T\)と\(H_T/h_T\)で調べる</a>，
-<a href="../../publications/">Publications</a>，
-<a href="../../geo/">History of Geometric Conditions in FEM</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-06.html">第6回：長方形の三角形分割を\(Q_T\)と\(H_T/h_T\)で調べる</a>，<a href="../../publications/">Publications</a>，<a href="../../geo/">History of Geometric Conditions in FEM</a>，<a href="../">Blog一覧</a>
 </p>
 </article>
 </div>

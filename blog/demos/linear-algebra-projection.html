@@ -42,16 +42,16 @@ svg{display:block;width:min(100%,480px);height:auto;aspect-ratio:1;background:#f
 <body><main class="page">
 <p class="small">Mathematics Education with Codex · 第2回</p>
 <h1>直交射影と最小二乗法：最も近い点はどこか</h1>
-<p>固定ベクトル <strong>b=(2,1)</strong> を直線上の点で近似します。どの係数が最も誤差を小さくするか、まず予想してください。</p>
+<p>固定ベクトル<strong>b=(2,1)</strong>を直線上の点で近似します。どの係数が最も誤差を小さくするか、まず予想してください。</p>
 <ol class="steps"><li>1．予想する</li><li>2．観察する</li><li>3．証明する</li></ol>
 <noscript><p class="notice">操作にはJavaScriptが必要です。<a href="../posts/codex-math-02.html">解説記事</a>でも数学を確認できます。</p></noscript>
 <section class="card" aria-labelledby="prediction-title">
 <h2 id="prediction-title">1．直線と候補点を選んで予想する</h2>
-<p>方向ベクトル \(a(t)=(1,t)^\top\)、直線 \(L(t)=\{\alpha a(t):\alpha\in\mathbb R\}\) とします。\(A(t)\) を2行1列の行列とみなせば、これは \(\|A(t)\alpha-b\|_{\mathbb R^2}^2\) の最小化問題です。</p>
+<p>方向ベクトル\(a(t)=(1,t)^\top\)、直線\(L(t)=\{\alpha a(t):\alpha\in\mathbb R\}\)とします。\(A(t)\)を2行1列の行列とみなせば、これは\(\|A(t)\alpha-b\|_{\mathbb R^2}^2\)の最小化問題です。</p>
 <div class="controls">
-<div><label for="t">直線の傾き t：<output id="t-output" for="t">1.0</output></label><input type="range" id="t" min="-2" max="2" step="0.1" value="1" aria-describedby="control-help"></div>
+<div><label for="t">直線の傾きt：<output id="t-output" for="t">1.0</output></label><input type="range" id="t" min="-2" max="2" step="0.1" value="1" aria-describedby="control-help"></div>
 <form id="prediction-form">
-<label for="guess">予想する係数 α：<output id="guess-output" for="guess">0.0</output></label>
+<label for="guess">予想する係数α：<output id="guess-output" for="guess">0.0</output></label>
 <input type="range" id="guess" min="-1" max="3" step="0.1" value="0">
 <button id="confirm" type="submit">予想を確定して図を見る</button>
 </form>
@@ -63,7 +63,7 @@ svg{display:block;width:min(100%,480px);height:auto;aspect-ratio:1;background:#f
 <section class="card" id="observation" hidden aria-labelledby="observation-title">
 <h2 id="observation-title" tabindex="-1">2．候補点と直交射影を比べる</h2>
 <div class="data">
-<div>最適係数 α* <b id="optimal"></b></div>
+<div>最適係数α* <b id="optimal"></b></div>
 <div>候補の二乗誤差 <b id="cost-guess"></b></div>
 <div>最小二乗誤差 <b id="cost-best"></b></div>
 <div>残差とaの内積 <b id="orthogonality"></b></div>
@@ -72,7 +72,7 @@ svg{display:block;width:min(100%,480px);height:auto;aspect-ratio:1;background:#f
 <title id="figure-title">直交射影と候補点の比較</title>
 <desc id="figure-desc">予想確定後に直線、ベクトルb、候補点、最小二乗の射影点、残差の線分を描きます。</desc>
 </svg>
-<div class="legend"><span class="blue">近似する直線 L(t)</span><span class="orange">予想した候補点と残差</span><span class="green">最適な射影点と残差</span></div>
+<div class="legend"><span class="blue">近似する直線L(t)</span><span class="orange">予想した候補点と残差</span><span class="green">最適な射影点と残差</span></div>
 <p class="small">緑の残差は直線と直交します。表示数値はJavaScriptの浮動小数点計算による近似値です。ごく小さい残差内積は丸め誤差であり、厳密な証明ではありません。</p>
 </section>
 <section class="card" id="proof" hidden aria-labelledby="proof-title">
@@ -82,14 +82,14 @@ svg{display:block;width:min(100%,480px);height:auto;aspect-ratio:1;background:#f
 <ol>
 <li class="proof-step" data-step="1" hidden><h3>段階1：二乗誤差を展開する</h3>
 <p class="formula">\[F_t(\alpha)=\|\alpha a(t)-b\|_{\mathbb R^2}^2=(\alpha-2)^2+(t\alpha-1)^2.\]</p>
-<p>方向 \(a(t)=(1,t)^\top\) は零ベクトルではないので、\(F_t\) は \(\alpha\) について狭義凸な二次式です。</p></li>
+<p>方向\(a(t)=(1,t)^\top\)は零ベクトルではないので、\(F_t\)は\(\alpha\)について狭義凸な二次式です。</p></li>
 <li class="proof-step" data-step="2" hidden><h3>段階2：正規方程式から最適係数を求める</h3>
 <p class="formula">\[F_t'(\alpha)=2\bigl((1+t^2)\alpha-(2+t)\bigr)=0.\]</p>
 <p class="formula">\[\alpha_*=\frac{2+t}{1+t^2}.\]</p>
-<p>射影 \(p=\alpha_*a(t)\) の残差 \(r=b-p\) について \((a(t),r)_{\mathbb R^2}=0\) が成立します。</p></li>
+<p>射影\(p=\alpha_*a(t)\)の残差\(r=b-p\)について\((a(t),r)_{\mathbb R^2}=0\)が成立します。</p></li>
 <li class="proof-step" data-step="3" hidden><h3>段階3：ピタゴラスの定理で最小性を証明する</h3>
 <p class="formula">\[\|b-\alpha a(t)\|_{\mathbb R^2}^2=\|b-p\|_{\mathbb R^2}^2+(\alpha-\alpha_*)^2\|a(t)\|_{\mathbb R^2}^2.\]</p>
-<p>右辺の第2項は非負なので、\(\alpha=\alpha_*\) で最小値を取ります。さらに \(\|a(t)\|_{\mathbb R^2}^2=1+t^2>0\) なので、\(\alpha\ne\alpha_*\) なら第2項は正です。従って、この最小点は一意です。一般の行列 \(A\) については、残差の直交条件 \(A^\top(b-Ax)=0\) が正規方程式 \(A^\top Ax=A^\top b\) になります。ただし \(A\) の列が一次独立でない場合、係数の一意性には注意が必要です。</p></li>
+<p>右辺の第2項は非負なので、\(\alpha=\alpha_*\)で最小値を取ります。さらに\(\|a(t)\|_{\mathbb R^2}^2=1+t^2>0\)なので、\(\alpha\ne\alpha_*\)なら第2項は正です。従って、この最小点は一意です。一般の行列\(A\)については、残差の直交条件\(A^\top(b-Ax)=0\)が正規方程式\(A^\top Ax=A^\top b\)になります。ただし\(A\)の列が一次独立でない場合、係数の一意性には注意が必要です。</p></li>
 </ol>
 </section>
 <section class="card"><h2>考えてみよう</h2>

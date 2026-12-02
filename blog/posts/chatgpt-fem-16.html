@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,mixed finite element,Raviart-Thomas,RT0,P0,Poisson,H(div),local conservation,inf-sup,saddle point,Python"/>
-<meta name="description" content="Season 2 第4回（通算第16回）として，Poisson方程式をdual mixed formulationで書き，RT0–P0でfluxとscalarを同時に近似します．saddle-point assembly，discrete inf-sup，局所保存，誤差評価をPythonと数学監査で確認します．"/>
+<meta name="description" content="Season 2第4回（通算第16回）として，Poisson方程式をdual mixed formulationで書き，RT0–P0でfluxとscalarを同時に近似します．saddle-point assembly，discrete inf-sup，局所保存，誤差評価をPythonと数学監査で確認します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,25 +77,24 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 2 第4回（通算第16回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 2第4回（通算第16回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第16回：mixed Poisson問題を解く — RT0–P0と局所保存</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 2 第4回（通算第16回）</b><br/><time datetime="2026-08-29">29th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 2第4回（通算第16回）</b><br/><time datetime="2026-08-29">29th August 2026</time></p>
 
 <h2>はじめに――今度はfluxを未知量として解く</h2>
 <div class="news"><article class="news-item">
 <p>
-Season 1のPoisson FEMではscalar solution \(u_h\) を直接求め，
+Season 1のPoisson FEMではscalar solution \(u_h\)を直接求め，
 そのgradientを後から計算しました．
 第14回ではRT0 interpolationを，
 第15回ではCR–RTの離散部分積分を扱いました．
 </p>
 <p>
-今回はRaviart–Thomas spaceを<b>本当にtrial spaceとして使います</b>．
-Poisson equationをfirst-order systemへ分解し，
+今回はRaviart–Thomas spaceを<b>本当にtrial spaceとして使います</b>．Poisson equationをfirst-order systemへ分解し，
 </p>
 \[
 \boxed{
@@ -108,26 +107,22 @@ Poisson equationをfirst-order systemへ分解し，
 を同時に求めます．
 </p>
 <p>
-この方法の大きな特徴は，
-elementごとのbalance lawがdiscrete equationそのものに組み込まれることです．
+この方法の大きな特徴は，elementごとのbalance lawがdiscrete equationそのものに組み込まれることです．
 </p>
 </article></div>
 
 <h2>1．符号規約を最初に固定する</h2>
 <div class="news"><article class="news-item">
 <p>
-Poisson problem
-\[
+Poisson problem\[
 -\Delta u=f
 \qquad\text{in }\Omega,
 \tag{1}
-\]
-\[
+\]\[
 u=0
 \qquad\text{on }\partial\Omega
 \tag{2}
-\]
-を考えます．
+\]を考えます．
 </p>
 <p>
 ここでは符号規約として
@@ -154,7 +149,7 @@ u=0
 -\nabla u
 \]
 と定義する流儀とは符号が逆です．
-以下では式 (3) の規約を最後まで固定します．
+以下では式(3)の規約を最後まで固定します．
 </p>
 </article></div>
 
@@ -167,8 +162,7 @@ V:=H(\operatorname{div};\Omega),
 Q:=L^2(\Omega)
 \]
 とします．
-式 (3) を \(\boldsymbol v\in V\) でtestし，gradient termを部分積分すると，
-\(u=0\) on \(\partial\Omega\) から
+式(3)を\(\boldsymbol v\in V\)でtestし，gradient termを部分積分すると，\(u=0\) on \(\partial\Omega\)から
 \[
 (\boldsymbol\sigma,\boldsymbol v)
 +
@@ -221,15 +215,14 @@ b(\boldsymbol v,q)
 <h2>3．Dirichlet条件をedge DoFへ直接課してはいけない</h2>
 <div class="news"><article class="news-item">
 <p>
-これは実装で非常に重要です．
-mixed formulationでは
+これは実装で非常に重要です．mixed formulationでは
 \[
 u\in L^2(\Omega)
 \]
-なので，\(u_h\) はboundary traceを持つconforming \(H^1\) functionではありません．
+なので，\(u_h\)はboundary traceを持つconforming \(H^1\) functionではありません．
 </p>
 <p>
-homogeneous Dirichlet conditionは式 (5) を導く部分積分の中へ入っています．
+homogeneous Dirichlet conditionは式(5)を導く部分積分の中へ入っています．
 従って
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
@@ -312,12 +305,10 @@ RT0のglobal DoFを
 とします．
 </p>
 <p>
-P0 unknownは各triangle \(T\) 上のconstant
-\[
+P0 unknownは各triangle \(T\)上のconstant\[
 u_h|_T=U_T
 \tag{13}
-\]
-です．
+\]です．
 </p>
 <p>
 従ってunknown vectorは
@@ -340,8 +331,7 @@ u_h|_T=U_T
 <h2>6．block saddle-point system</h2>
 <div class="news"><article class="news-item">
 <p>
-global RT basisを \(\{\boldsymbol\phi_E\}\)，
-cell characteristic basisを \(\{\chi_T\}\) とします．
+global RT basisを\(\{\boldsymbol\phi_E\}\)，cell characteristic basisを\(\{\chi_T\}\)とします．
 </p>
 <p>
 mass matrixとdivergence matrixを
@@ -385,16 +375,14 @@ F_T=\int_Tf\,dx.
 \]
 </p>
 <p>
-matrixはsymmetricですがpositive definiteではなく，
-<b>symmetric indefinite saddle-point matrix</b>です．
+matrixはsymmetricですがpositive definiteではなく，<b>symmetric indefinite saddle-point matrix</b>です．
 </p>
 </article></div>
 
-<h2>7．RT0–P0では \(B\) がsigned incidence matrixになる</h2>
+<h2>7．RT0–P0では\(B\)がsigned incidence matrixになる</h2>
 <div class="news"><article class="news-item">
 <p>
-第14回でlocal RT basis \(\boldsymbol\theta_{T,i}\) を
-outward normal fluxが1になるように取りました．
+第14回でlocal RT basis \(\boldsymbol\theta_{T,i}\)をoutward normal fluxが1になるように取りました．
 すると
 \[
 \int_T
@@ -423,30 +411,27 @@ s_{T,E},&E\subset\partial T,\\
 \]
 </p>
 <p>
-つまり \(B\) は幾何的なlengthを含むmatrixではなく，
-<b>cell–edge connectivityとorientationを記録したsigned incidence matrix</b>になります．
+つまり\(B\)は幾何的なlengthを含むmatrixではなく，<b>cell–edge connectivityとorientationを記録したsigned incidence matrix</b>になります．
 </p>
 <p>
-geometryは主にRT mass matrix \(M\) に入ります．
+geometryは主にRT mass matrix \(M\)に入ります．
 </p>
 </article></div>
 
 <h2>8．局所保存は第二式をcellごとに読むだけ</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (11) で
+式(11)で
 \[
 q_h=\chi_T
 \]
-を選ぶと
-\[
+を選ぶと\[
 \int_T
 \nabla\cdot\boldsymbol\sigma_h\,dx
 =
 -\int_Tf\,dx.
 \tag{21}
-\]
-Gaussの公式から
+\]Gaussの公式から
 \[
 \boxed{
 \int_{\partial T}
@@ -470,22 +455,19 @@ solutionを得た後にfluxを調整して保存させるのではなく，
 <h2>9．quadratureを使う場合の「exact conservation」</h2>
 <div class="news"><article class="news-item">
 <p>
-今回のsource
-\[
+今回のsource\[
 f(x,y)
 =
 2\pi^2\sin(\pi x)\sin(\pi y)
 \tag{23}
-\]
-は多項式ではないので，
-finite-order Gauss quadratureで
+\]は多項式ではないので，finite-order Gauss quadratureで
 \[
 F_T=\int_Tf\,dx
 \]
 を数学的にexactには積分できません．
 </p>
 <p>
-実装でquadrature値を \(F_T^Q\) とすれば，linear systemは
+実装でquadrature値を\(F_T^Q\)とすれば，linear systemは
 \[
 \boxed{
 \int_{\partial T}
@@ -498,9 +480,7 @@ F_T=\int_Tf\,dx
 をsolver toleranceまでexactに満たします．
 </p>
 <p>
-従って「局所保存がexact」というときは，
-<b>assembled discrete loadに対してexact</b>であることを明確にします．
-exact source integralとの違いはquadrature errorです．
+従って「局所保存がexact」というときは，<b>assembled discrete loadに対してexact</b>であることを明確にします．exact source integralとの違いはquadrature errorです．
 </p>
 </article></div>
 
@@ -631,7 +611,7 @@ s_{T,E}s_{T,E'}
 \]
 </p>
 <p>
-\(B\) にsignを入れて，\(M\) では忘れるというbugもあり得ます．
+\(B\)にsignを入れて，\(M\)では忘れるというbugもあり得ます．
 第14回のorientation mapは<b>全RT basis evaluationに適用</b>しなければなりません．
 </p>
 </article></div>
@@ -639,8 +619,7 @@ s_{T,E}s_{T,E'}
 <h2>12．discrete inf-supは「matrixが解けた」より強い</h2>
 <div class="news"><article class="news-item">
 <p>
-mixed methodのwell-posednessには，
-kernel上のcoercivityに加えて
+mixed methodのwell-posednessには，kernel上のcoercivityに加えて
 \[
 \boxed{
 \inf_{0\neq q_h\in Q_h}
@@ -664,16 +643,14 @@ kernel上のcoercivityに加えて
 \beta_h
 \]
 がmesh refinementで0へ落ちないことです．
-一つの有限meshでsaddle matrixがnonsingularだっただけでは，
-uniform stabilityを証明したことにはなりません．
+一つの有限meshでsaddle matrixがnonsingularだっただけでは，uniform stabilityを証明したことにはなりません．
 </p>
 </article></div>
 
 <h2>13．RT interpolationの注意がinf-sup proofにも現れる</h2>
 <div class="news"><article class="news-item">
 <p>
-discrete inf-sup proofでは，
-\(q_h\in Q_h\) に対して
+discrete inf-sup proofでは，\(q_h\in Q_h\)に対して
 \[
 \nabla\cdot\boldsymbol v=q_h
 \]
@@ -701,9 +678,7 @@ H(\operatorname{div};\Omega)
 proofでは<b>\(H^1\)-regularなright inverse of divergence</b>上でRT interpolationを使う．
 </div>
 <p>
-さらにanisotropic meshでは，
-\(I_h^{RT}\) のstability constantをgeometryに一様に制御できるかが
-discrete inf-sup constantに関係します．
+さらにanisotropic meshでは，\(I_h^{RT}\)のstability constantをgeometryに一様に制御できるかがdiscrete inf-sup constantに関係します．
 </p>
 </article></div>
 
@@ -724,8 +699,7 @@ semi-regularityを仮定するanisotropic analysisでは
 \frac{H_T}{h_T}\le\gamma
 \tag{28}
 \]
-と \(h\le1\) の下でRT interpolation stabilityを使い，
-mesh-independentなdiscrete inf-sup boundを導いています．
+と\(h\le1\)の下でRT interpolation stabilityを使い，mesh-independentなdiscrete inf-sup boundを導いています．
 </p>
 <p>
 したがってanisotropic mixed FEMでは，
@@ -792,8 +766,7 @@ mixed RT flux errorがRT interpolation errorに直接支配される，
 <h2>16．scalar errorにはinf-sup stabilityが入る</h2>
 <div class="news"><article class="news-item">
 <p>
-\(L^2\)-projectionを \(\Pi_h^0\) とすると，
-discrete inf-sup conditionから
+\(L^2\)-projectionを\(\Pi_h^0\)とすると，discrete inf-sup conditionから
 \[
 \boxed{
 \|u-u_h\|_{L^2}
@@ -824,8 +797,7 @@ P_0\text{ projection error}
 +
 \text{consistency}
 \]
-でしたが，
-conforming mixed methodでは別のerror structureになります．
+でしたが，conforming mixed methodでは別のerror structureになります．
 </p>
 </article></div>
 
@@ -842,7 +814,7 @@ u(x,y)
 を使います．
 </p>
 <p>
-符号規約 \(\boldsymbol\sigma=\nabla u\) なので
+符号規約\(\boldsymbol\sigma=\nabla u\)なので
 \[
 \boldsymbol\sigma(x,y)
 =
@@ -860,10 +832,7 @@ f(x,y)
 \]
 </p>
 <p>
-unit squareのuniform triangulationを使い，
-RT mass matrixはdegree-2 polynomialをexactに積分できるquadratureで，
-source loadは7点triangle quadratureで評価しました．
-error integralにはさらに高次のquadratureを使っています．
+unit squareのuniform triangulationを使い，RT mass matrixはdegree-2 polynomialをexactに積分できるquadratureで，source loadは7点triangle quadratureで評価しました．error integralにはさらに高次のquadratureを使っています．
 </p>
 </article></div>
 
@@ -910,14 +879,12 @@ O(h).
 <h2>19．local conservation residualはmachine precision</h2>
 <div class="news"><article class="news-item">
 <p>
-algebraic balance residual
-\[
+algebraic balance residual\[
 \boldsymbol r_{\mathrm{cons}}
 =
 B\boldsymbol\Sigma+\boldsymbol F
 \tag{37}
-\]
-を測りました．
+\]を測りました．
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">\(n\)</th><th style="border:1px solid #777; padding:7px;">\(\|\boldsymbol r_{\mathrm{cons}}\|_{\infty}\)</th></tr>
@@ -928,20 +895,18 @@ B\boldsymbol\Sigma+\boldsymbol F
 <tr><td style="border:1px solid #777; padding:7px;">32</td><td style="border:1px solid #777; padding:7px;">2.78e-15</td></tr>
 </table>
 <p>
-これは式 (24) のcellwise balanceがlinear-solver accuracyまで成立していることを示します．
+これは式(24)のcellwise balanceがlinear-solver accuracyまで成立していることを示します．
 </p>
 </article></div>
 
 <h2>20．solver residualとconservation residualは同じではない</h2>
 <div class="news"><article class="news-item">
 <p>
-global saddle-point residual
-\[
+global saddle-point residual\[
 \left\|
 A\mathbf x-\mathbf b
 \right\|
-\]
-が小さいことは必要です．
+\]が小さいことは必要です．
 しかしlocal conservationを監査したいなら，
 第二blockだけを取り出した
 \[
@@ -967,7 +932,7 @@ B\boldsymbol\Sigma+\boldsymbol F
 <h2>21．divergence errorには特別な構造がある</h2>
 <div class="news"><article class="news-item">
 <p>
-exact load integrationなら式 (11) から
+exact load integrationなら式(11)から
 \[
 \nabla\cdot\boldsymbol\sigma_h
 =
@@ -994,8 +959,7 @@ exact load integrationなら式 (11) から
 このPoisson settingでは<b>sourceのP0 projection errorそのもの</b>です．
 </p>
 <p>
-quadratureを使った場合は，
-\(\Pi_h^0f\) をquadratureで定義されたcell averageに置き換えて読む必要があります．
+quadratureを使った場合は，\(\Pi_h^0f\)をquadratureで定義されたcell averageに置き換えて読む必要があります．
 </p>
 </article></div>
 
@@ -1003,10 +967,10 @@ quadratureを使った場合は，
 <div class="news"><article class="news-item">
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">mistake</th><th style="border:1px solid #777; padding:7px;">何が壊れるか</th><th style="border:1px solid #777; padding:7px;">test</th></tr>
-<tr><td style="border:1px solid #777; padding:7px;">\(\boldsymbol\sigma=-\nabla u\) と途中で符号変更</td><td style="border:1px solid #777; padding:7px;">\(B\Sigma=\pm F\) が逆転</td><td style="border:1px solid #777; padding:7px;">manufactured flux</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">\(\boldsymbol\sigma=-\nabla u\)と途中で符号変更</td><td style="border:1px solid #777; padding:7px;">\(B\Sigma=\pm F\)が逆転</td><td style="border:1px solid #777; padding:7px;">manufactured flux</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">boundary RT fluxを0にする</td><td style="border:1px solid #777; padding:7px;">別のboundary condition</td><td style="border:1px solid #777; padding:7px;">boundary flux audit</td></tr>
-<tr><td style="border:1px solid #777; padding:7px;">\(M\) のorientation signを忘れる</td><td style="border:1px solid #777; padding:7px;">global RT basis不整合</td><td style="border:1px solid #777; padding:7px;">mass symmetry + flux test</td></tr>
-<tr><td style="border:1px solid #777; padding:7px;">\(B\) のsignを忘れる</td><td style="border:1px solid #777; padding:7px;">divergence / conservation破壊</td><td style="border:1px solid #777; padding:7px;">\(B\Sigma+F\)</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">\(M\)のorientation signを忘れる</td><td style="border:1px solid #777; padding:7px;">global RT basis不整合</td><td style="border:1px solid #777; padding:7px;">mass symmetry + flux test</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">\(B\)のsignを忘れる</td><td style="border:1px solid #777; padding:7px;">divergence / conservation破壊</td><td style="border:1px solid #777; padding:7px;">\(B\Sigma+F\)</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">saddle matrixをSPD solverへ渡す</td><td style="border:1px solid #777; padding:7px;">solver assumption違反</td><td style="border:1px solid #777; padding:7px;">spectrum / solver type</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">matrix rankだけでstabilityと判断</td><td style="border:1px solid #777; padding:7px;">uniform inf-supを未確認</td><td style="border:1px solid #777; padding:7px;">\(\beta_h\) / theory</td></tr>
 </table>
@@ -1017,16 +981,16 @@ quadratureを使った場合は，
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 このRT0–P0 mixed Poisson codeを数学的に監査してください．<br/>
-(1) 符号規約が \(\boldsymbol\sigma=\nabla u\)，\(\operatorname{div}\boldsymbol\sigma=-f\) で一貫しているか，<br/>
-(2) discrete spacesが \(RT_0\subset H(\operatorname{div})\) とcellwise \(P_0\) か，<br/>
-(3) Dirichlet \(u=0\) をboundary RT fluxへ誤ってstrongly imposedしていないか，<br/>
+(1)符号規約が\(\boldsymbol\sigma=\nabla u\)，\(\operatorname{div}\boldsymbol\sigma=-f\)で一貫しているか，<br/>
+(2) discrete spacesが\(RT_0\subset H(\operatorname{div})\)とcellwise \(P_0\)か，<br/>
+(3) Dirichlet \(u=0\)をboundary RT fluxへ誤ってstrongly imposedしていないか，<br/>
 (4) global RT orientation signがmass matrixとdivergence matrixの両方に入っているか，<br/>
-(5) block systemが \(\begin{psmallmatrix}M&B^\top\\B&0\end{psmallmatrix}\) か，<br/>
-(6) \(B_{TE}=s_{T,E}\) というRT0–P0 incidence structureを満たすか，<br/>
+(5) block systemが\(\begin{psmallmatrix}M&B^\top\\B&0\end{psmallmatrix}\)か，<br/>
+(6) \(B_{TE}=s_{T,E}\)というRT0–P0 incidence structureを満たすか，<br/>
 (7) saddle-point matrixをSPDと誤認していないか，<br/>
 (8) discrete inf-sup stabilityを単なるmatrix nonsingularityと混同していないか，<br/>
 (9) RT interpolationをFortin argumentに使うときdomain regularityを確認しているか，<br/>
-(10) cellwise conservation residual \(B\Sigma+F\) とconvergence rateを別々に確認しているか<br/>
+(10) cellwise conservation residual \(B\Sigma+F\)とconvergence rateを別々に確認しているか<br/>
 を順に検査してください．
 </div>
 </article></div>
@@ -1034,8 +998,7 @@ quadratureを使った場合は，
 <h2>24．第16回の結論</h2>
 <div class="news"><article class="news-item">
 <p>
-RT0–P0 mixed FEMでは，
-Poisson equationを
+RT0–P0 mixed FEMでは，Poisson equationを
 </p>
 \[
 \boldsymbol\sigma-\nabla u=0,
@@ -1077,14 +1040,12 @@ B\boldsymbol\Sigma=-\boldsymbol F
 を表しています．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 2 第4回の原則</b><br/>
+<b>Season 2第4回の原則</b><br/>
 mixed FEMでは，
 <b>未知量・function space・block stability・保存則を同時に設計する</b>．
 </div>
 <p>
-次回はvector velocityとscalar pressureを未知量に持つ
-<b>Stokes方程式</b>へ進み，
-inf-sup conditionがelement choiceをどう決めるかを実装から見ます．
+次回はvector velocityとscalar pressureを未知量に持つ<b>Stokes方程式</b>へ進み，inf-sup conditionがelement choiceをどう決めるかを実装から見ます．
 </p>
 </article></div>
 
@@ -1101,7 +1062,7 @@ inf-sup conditionがelement choiceをどう決めるかを実装から見ます�
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 2 前回：</b><a href="./chatgpt-fem-15.html">第15回：CRとRTはなぜ相性がよいのか — 離散部分積分とcommuting property</a></p>
+<p><b>Season 2前回：</b><a href="./chatgpt-fem-15.html">第15回：CRとRTはなぜ相性がよいのか — 離散部分積分とcommuting property</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-17.html">第17回：Stokes方程式を有限要素法で解く — velocity・pressure・inf-sup条件</a></p>
 <p><a href="../#chatgpt-fem-season2">Season 2一覧へ戻る</a></p>
 </div>

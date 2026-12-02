@@ -107,8 +107,7 @@ J_T^{-\top}
 \[
 J_T^{-1}
 \]
-と誤って実装したコードが，symmetry testやlinear patch testを通過しながら，
-smooth solutionに対する収束試験で失敗する例を見ました．
+と誤って実装したコードが，symmetry testやlinear patch testを通過しながら，smooth solutionに対する収束試験で失敗する例を見ました．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>FEM debuggingの原則</b><br/>
@@ -217,31 +216,27 @@ a(u,v)
 -\int_\Omega\nabla u\cdot\nabla v\,dx
 \]
 のように符号を誤れば，局所行列は対称のままでもenergy signが反転します．
-つまり
-<b>symmetryだけではweak-form bugを検出できません</b>．
+つまり<b>symmetryだけではweak-form bugを検出できません</b>．
 </p>
 <p>
 manufactured solutionを使う場合には，
-選んだ \(u\) から
+選んだ\(u\)から
 \[
 f=-\Delta u
 \]
-をコードとは独立に計算し，
-PDE residualが0になることを確認します．
+をコードとは独立に計算し，PDE residualが0になることを確認します．
 </p>
 </article></div>
 
 <h2>4．Step 2：geometryを局所要素だけで検査する</h2>
 <div class="news"><article class="news-item">
 <p>
-2次元三角形なら
-\[
+2次元三角形なら\[
 J_T=[p_1-p_0,\ p_2-p_0],
 \qquad
 |T|=\frac{|\det J_T|}{2},
 \tag{5}
-\]
-3次元四面体なら
+\]3次元四面体なら
 \[
 J_T=[p_1-p_0,\ p_2-p_0,\ p_3-p_0],
 \qquad
@@ -279,7 +274,7 @@ J_T^{-\top}
 <h2>5．Step 3：局所剛性行列の不変量を調べる</h2>
 <div class="news"><article class="news-item">
 <p>
-nondegenerate simplex上のP1 Laplace stiffness matrix \(K^{(T)}\) は，
+nondegenerate simplex上のP1 Laplace stiffness matrix \(K^{(T)}\)は，
 </p>
 \[
 (K^{(T)})^{\top}=K^{(T)},
@@ -295,14 +290,11 @@ z^{\top}K^{(T)}z\ge0
 \]
 <p>
 を満たします．
-さらにnullspaceは定数だけなので，2次元三角形ではrank 2，
-3次元四面体ではrank 3です．
+さらにnullspaceは定数だけなので，2次元三角形ではrank 2，3次元四面体ではrank 3です．
 </p>
 <p>
 ただし異方性要素ではmatrix scaleが極端になることがあります．
-固定した
-<code>1e-12</code>
-だけで判定するより，matrix normに応じたscale-aware toleranceを使う方が安全です．
+固定した<code>1e-12</code>だけで判定するより，matrix normに応じたscale-aware toleranceを使う方が安全です．
 </p>
 <pre style="overflow-x:auto; padding:12px; border:1px solid #aaa; background:#f7f7f7; color:#111;"><code style="color:#111;">def local_stiffness_audit(Ke):
     scale = max(
@@ -350,8 +342,7 @@ Dirichlet条件をまだ入れていないfull stiffness matrixを
 \[
 A_{\mathrm{full}}
 \]
-とします．
-connected meshのpure Laplace operatorなら，
+とします．connected meshのpure Laplace operatorなら，
 </p>
 \[
 A_{\mathrm{full}}\mathbf1=0,
@@ -372,8 +363,7 @@ A_{\mathrm{full}}^{\top}.
 本来のassembly invariantが見えなくなります．
 </p>
 <p>
-局所行列が正しくてもglobal row sumが壊れているなら，
-local-to-global numberingまたはassembly loopを疑います．
+局所行列が正しくてもglobal row sumが壊れているなら，local-to-global numberingまたはassembly loopを疑います．
 </p>
 </article></div>
 
@@ -385,7 +375,7 @@ local-to-global numberingまたはassembly loopを疑います．
 u=0
 \]
 だけで開発していると，boundary eliminationのbugを見逃すことがあります．
-非同次境界値 \(U_B\) を与える場合，内部自由度は
+非同次境界値\(U_B\)を与える場合，内部自由度は
 </p>
 \[
 \boxed{
@@ -425,8 +415,7 @@ u_h=u
 <h2>8．Step 6：quadratureをdiscretisationから分離する</h2>
 <div class="news"><article class="news-item">
 <p>
-「FEMが間違っている」のではなく，quadratureだけが間違っている場合もあります．
-reference element上のweightについて，まず
+「FEMが間違っている」のではなく，quadratureだけが間違っている場合もあります．reference element上のweightについて，まず
 </p>
 \[
 \sum_q w_q
@@ -436,7 +425,7 @@ reference element上のweightについて，まず
 \]
 <p>
 を確認します．
-三角形なら \(1/2\)，四面体なら \(1/6\) です．
+三角形なら\(1/2\)，四面体なら\(1/6\)です．
 </p>
 <p>
 affine P1 simplexでPoisson stiffnessを作る場合，
@@ -448,13 +437,12 @@ affine P1 simplexでPoisson stiffnessを作る場合，
 \[
 \int_T f\phi_i\,dx
 \]
-は \(f\) に依存します．
+は\(f\)に依存します．
 三角関数をmanufactured forcingに使えば，有限点Gauss公式は一般に数学的なexact integrationではありません．
 </p>
 <p>
 debuggingではquadrature orderを変えて，
-解・誤差・observed rateがどう変化するかを比較します．
-quadratureを上げても結果が変わらなければ，別の層を疑います．
+解・誤差・observed rateがどう変化するかを比較します．quadratureを上げても結果が変わらなければ，別の層を疑います．
 </p>
 </article></div>
 
@@ -475,8 +463,7 @@ r_I=A_{II}U_I-b_I^{\mathrm{eff}}
 のようなscaled residualを確認します．
 </p>
 <p>
-しかしresidualが \(10^{-14}\) でも，
-\(A_{II}\) 自体を間違えて組み立てていれば有限要素解は間違っています．
+しかしresidualが\(10^{-14}\)でも，\(A_{II}\)自体を間違えて組み立てていれば有限要素解は間違っています．
 </p>
 <p>
 第7回では，semi-regularな強異方性meshでもglobal stiffness matrixのcondition numberが大きくなることを確認しました．
@@ -494,11 +481,9 @@ r_I=A_{II}U_I-b_I^{\mathrm{eff}}
 <h2>10．Step 8：patch testは必要だが十分ではない</h2>
 <div class="news"><article class="news-item">
 <p>
-P1要素なら，2次元では
-\[
+P1要素なら，2次元では\[
 u(x,y)=a+bx+cy,
-\]
-3次元では
+\]3次元では
 \[
 u(x,y,z)=a+bx+cy+dz
 \tag{19}
@@ -544,9 +529,7 @@ u(x,y)=\sin(\pi x)\sin(\pi y)
 が期待されます．
 </p>
 <p>
-第4回のintentional bugでは，
-\(J_T^{-\top}\) を \(J_T^{-1}\) に変えたコードがpatch testを通ったにもかかわらず，
-\(n=32\) でも相対誤差が概ね
+第4回のintentional bugでは，\(J_T^{-\top}\)を\(J_T^{-1}\)に変えたコードがpatch testを通ったにもかかわらず，\(n=32\)でも相対誤差が概ね
 \[
 E_{L^2}^{\mathrm{rel}}
 \approx2.99\times10^{-1},
@@ -558,8 +541,7 @@ E_{H^1}^{\mathrm{rel}}
 </p>
 <p>
 このため収束試験は，
-<b>理論上のerror estimateを実装仕様として使うverification test</b>
-だと考えることができます．
+<b>理論上のerror estimateを実装仕様として使うverification test</b>だと考えることができます．
 </p>
 </article></div>
 
@@ -595,9 +577,7 @@ H_T/h_T
 が一様有界な強異方性meshは存在します．
 </p>
 <p>
-3次元では第9回のsliverのように，
-edge ratioがほぼ2でも体積が潰れて
-semi-regularity certificateが発散する場合があります．
+3次元では第9回のsliverのように，edge ratioがほぼ2でも体積が潰れてsemi-regularity certificateが発散する場合があります．
 </p>
 </article></div>
 
@@ -720,9 +700,7 @@ debug時だけ使う小規模なdiagnostic functionを用意しておくと便�
     }
 </code></pre>
 <p>
-非同次Dirichlet条件なら
-<code>boundary_value_max</code>
-の代わりに
+非同次Dirichlet条件なら<code>boundary_value_max</code>の代わりに
 \[
 \max_{i\in B}|U_i-g(x_i)|
 \]
@@ -733,13 +711,11 @@ debug時だけ使う小規模なdiagnostic functionを用意しておくと便�
 <h2>16．assertionは「証明」ではなくearly warningである</h2>
 <div class="news"><article class="news-item">
 <p>
-コード中の
-<code>assert</code>
-は非常に有効ですが，
+コード中の<code>assert</code>は非常に有効ですが，
 全assertionを通過したから数学的正しさが証明されたわけではありません．
 </p>
 <p>
-第4回の \(J^{-1}\) bugのように，
+第4回の\(J^{-1}\) bugのように，
 </p>
 \[
 \text{symmetry},
@@ -779,8 +755,7 @@ exact solutionがない問題では，fine-mesh solutionをreferenceにしたく
 で扱ったfalse convergenceと同じ警告です．
 </p>
 <p>
-debugging段階では，可能な限りmanufactured exact solutionを使います．
-exact solutionが使えない場合には，
+debugging段階では，可能な限りmanufactured exact solutionを使います．exact solutionが使えない場合には，
 別method，verified bound，equilibrated flux，mesh-independent quantityなど，
 <b>独立なreference</b>を用意することが重要です．
 </p>
@@ -811,8 +786,7 @@ anisotropic/skew mesh stress testを行ってください．
 <p>
 ChatGPTに「全部直して」と頼むと，
 元のbugを消す代わりに別の部分まで書き換え，
-原因が分からなくなることがあります．
-debuggingでは変更量を小さく保つ方がよいです．
+原因が分からなくなることがあります．debuggingでは変更量を小さく保つ方がよいです．
 </p>
 </article></div>
 
@@ -875,8 +849,7 @@ bugを見つけるというより，
 <div class="news"><article class="news-item">
 <p>
 ChatGPTはFEMコードを速く生成できます．
-しかし，生成されたコードの正しさを
-ChatGPT自身の説明だけで保証することはできません．
+しかし，生成されたコードの正しさをChatGPT自身の説明だけで保証することはできません．
 </p>
 <p>
 有限要素法には，
@@ -896,8 +869,7 @@ ChatGPT自身の説明だけで保証することはできません．
 \]
 <p>
 という多数の数学的不変量があります．
-これらをunit testとして利用すれば，
-AI生成コードをかなり系統的に監査できます．
+これらをunit testとして利用すれば，AI生成コードをかなり系統的に監査できます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>AIにFEMをデバッグしてもらうときの最重要原則</b><br/>
@@ -905,11 +877,9 @@ AIの「修正案」を信用するのではなく，
 <b>修正後のコードが満たすべき数学をtest specificationにする</b>．
 </div>
 <p>
-次回はP1要素を離れ，
-<b>CR・RTなど，P1の次に何を見るか</b>
+次回はP1要素を離れ，<b>CR・RTなど，P1の次に何を見るか</b>
 を扱います．
-ここでは自由度そのものが頂点値から辺平均・fluxへ変わり，
-mappingとdebuggingの考え方も一段進みます．
+ここでは自由度そのものが頂点値から辺平均・fluxへ変わり，mappingとdebuggingの考え方も一段進みます．
 </p>
 </article></div>
 

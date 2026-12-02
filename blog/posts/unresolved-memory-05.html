@@ -199,8 +199,7 @@
 <article class="news-item">
 <p>
 前回は，分布遅延，原子遅延，混合遅延を有限Borel測度で統一しました．
-今回は対象をVolterra型のmemoryへ戻し，kernelがcompletely monotoneである場合に，
-memory termがどのようなenergyを制御するかを調べます．
+今回は対象をVolterra型のmemoryへ戻し，kernelがcompletely monotoneである場合に，memory termがどのようなenergyを制御するかを調べます．
 </p>
 <p>
 completely monotone kernelから得られるmemory quadratic formは非負です．
@@ -213,8 +212,7 @@ memory dissipationが常に非負なら，瞬時拡散が失った
 \(L^2(0,T;V)\)-coercivityをmemoryだけで回復できるのか．
 </div>
 <p>
-答えは否定的です．
-memoryは散逸を与えますが，高い時間周波数に対してその強さがゼロへ減衰するため，
+答えは否定的です．memoryは散逸を与えますが，高い時間周波数に対してその強さがゼロへ減衰するため，
 瞬時energyを周波数一様には支配できません．
 重要なのは，memoryが「何も制御しない」のではなく，
 <b>瞬時energyとは異なるenergy scaleを選ぶ</b>ということです．
@@ -232,15 +230,13 @@ memoryは散逸を与えますが，高い時間周波数に対してその強�
 <div class="news">
 <article class="news-item">
 <p>
-有界Lipschitz領域 \(\Omega\subset\mathbb R^d\)，\(d\in\{1,2,3\}\) 上で，
+有界Lipschitz領域\(\Omega\subset\mathbb R^d\)，\(d\in\{1,2,3\}\)上で，
 \[
   H:=L^2(\Omega),
   \qquad
   V:=H_0^1(\Omega)
 \]
-とします．
-\(A_0,A_1:V\to V^*\) を対称な双線形形式 \(a_0,a_1\) から生成される作用素とし，
-\(a_1\) は非負であるとします．
+とします．\(A_0,A_1:V\to V^*\)を対称な双線形形式\(a_0,a_1\)から生成される作用素とし，\(a_1\)は非負であるとします．
 考える方程式は
 \[
   \partial_tu(t)+A_0u(t)+A_1(k*u)(t)=f(t),
@@ -256,7 +252,7 @@ memoryは散逸を与えますが，高い時間周波数に対してその強�
 とします．
 </p>
 <p>
-\(a_1\) を係数場 \(A_1(x)\) で
+\(a_1\)を係数場\(A_1(x)\)で
 \[
   a_1(w,v)
   =\int_\Omega A_1(x)\nabla w\cdot\nabla v\,dx
@@ -291,7 +287,7 @@ memoryは散逸を与えますが，高い時間周波数に対してその強�
 <div class="news">
 <article class="news-item">
 <p>
-kernel \(k:(0,\infty)\to[0,\infty)\) がcompletely monotoneであるとは，
+kernel \(k:(0,\infty)\to[0,\infty)\)がcompletely monotoneであるとは，
 \[
   (-1)^n k^{(n)}(t)\ge0
   \qquad
@@ -303,8 +299,7 @@ kernel \(k:(0,\infty)\to[0,\infty)\) がcompletely monotoneであるとは，
   k(t)=\int_{[0,\infty)}e^{-\lambda t}\,d\nu(\lambda)
 \tag{7}
 \]
-と表せることと同値です．
-\(\nu\) は非負Borel測度であり，緩和率 \(\lambda\) の分布を表します．
+と表せることと同値です．\(\nu\)は非負Borel測度であり，緩和率\(\lambda\)の分布を表します．
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
   <tr>
@@ -329,16 +324,13 @@ kernel \(k:(0,\infty)\to[0,\infty)\) がcompletely monotoneであるとは，
   </tr>
 </table>
 <p>
-注意すべき量は二つあります．
-\[
+注意すべき量は二つあります．\[
   M_0:=\nu([0,\infty)),
   \qquad
   \|k\|_{L^1(0,\infty)}
   =\int_{[0,\infty)}\lambda^{-1}\,d\nu(\lambda).
 \tag{8}
-\]
-\(M_0\) はBernstein measureの総質量であり，
-\(\|k\|_{L^1}\) は時間kernelの総質量です．両者は同じではありません．
+\]\(M_0\)はBernstein measureの総質量であり，\(\|k\|_{L^1}\)は時間kernelの総質量です．両者は同じではありません．
 </p>
 </article>
 </div>
@@ -379,8 +371,8 @@ positive typeとは，
 positive type：
 \(D_k[u](T)\ge0\)．<br>
 instantaneous coercivity：
-\(D_k[u](T)\ge cE_{\mathrm{inst}}[u](T)\) を
-軌道に依らない \(c>0\) で示すこと．
+\(D_k[u](T)\ge cE_{\mathrm{inst}}[u](T)\)を
+軌道に依らない\(c>0\)で示すこと．
 </div>
 </article>
 </div>
@@ -389,7 +381,7 @@ instantaneous coercivity：
 <div class="news">
 <article class="news-item">
 <p>
-各緩和率 \(\lambda\ge0\) に対して，
+各緩和率\(\lambda\ge0\)に対して，
 \[
   Z(\lambda,t)
   :=\int_0^t e^{-\lambda(t-s)}W(s)\,ds
@@ -411,7 +403,7 @@ instantaneous coercivity：
 です．
 </p>
 <p>
-式 (13) を使うと，memory dissipationは
+式(13)を使うと，memory dissipationは
 \[
 \begin{aligned}
   D_k[u](T)
@@ -429,9 +421,8 @@ instantaneous coercivity：
 </p>
 <p>
 右辺は，各内部モードの終端energyと散逸の和です．
-したがって，memoryが自然に制御するのは
-\(u\) の瞬時 \(V\)-energyそのものではなく，
-内部変数 \(Z(\lambda,\cdot)\) のenergyです．
+したがって，memoryが自然に制御するのは\(u\)の瞬時\(V\)-energyそのものではなく，
+内部変数\(Z(\lambda,\cdot)\)のenergyです．
 これが次回のmemory graph spaceへつながる最初の手掛かりです．
 </p>
 </article>
@@ -441,14 +432,12 @@ instantaneous coercivity：
 <div class="news">
 <article class="news-item">
 <p>
-正規化された単一指数kernel
-\[
+正規化された単一指数kernel\[
   k(t)=\gamma e^{-\gamma t},
   \qquad
   \gamma>0
 \tag{16}
-\]
-を考えます．このとき \(\|k\|_{L^1(0,\infty)}=1\) であり，
+\]を考えます．このとき\(\|k\|_{L^1(0,\infty)}=1\)であり，
 内部変数を
 \[
   Z(t):=\int_0^t e^{-\gamma(t-s)}W(s)\,ds
@@ -471,11 +460,8 @@ instantaneous coercivity：
 </p>
 <p>
 つまり，このkernelではmemory dissipationは瞬時energyを超えません．
-しかし，式 (17) は
-\(D_k[u](T)\ge cE_{\mathrm{inst}}[u](T)\)
-を与えていません．
-むしろ，急激に振動する入力では \(\partial_tZ\) が大きくなり，
-instantaneous energyとmemory dissipationのgapが広がり得ることを示しています．
+しかし，式(17)は\(D_k[u](T)\ge cE_{\mathrm{inst}}[u](T)\)を与えていません．
+むしろ，急激に振動する入力では\(\partial_tZ\)が大きくなり，instantaneous energyとmemory dissipationのgapが広がり得ることを示しています．
 </p>
 </article>
 </div>
@@ -484,8 +470,7 @@ instantaneous energyとmemory dissipationのgapが広がり得ることを示し
 <div class="news">
 <article class="news-item">
 <p>
-memoryがどの時間周波数を制御するかを見るため，
-memory coercivity symbolを
+memoryがどの時間周波数を制御するかを見るため，memory coercivity symbolを
 \[
   m(\omega)
   :=\int_{[0,\infty)}
@@ -494,30 +479,24 @@ memory coercivity symbolを
   \omega\in\mathbb R
 \tag{18}
 \]
-と定めます．
-\(k\in L^1(0,\infty)\) なら，
-causal Fourier transform
-\[
+と定めます．\(k\in L^1(0,\infty)\)なら，causal Fourier transform\[
   \widehat k(\omega)
   :=\int_0^\infty k(t)e^{-i\omega t}\,dt
-\]
-が存在し，
+\]が存在し，
 \[
   m(\omega)=\operatorname{Re}\widehat k(\omega)
 \tag{19}
 \]
-です．
-\(\nu(\{0\})>0\) のときは定数kernel成分があり，全時間のFourier transformには原点周波数の分布的寄与が生じます．この場合，式 (18) を \(\omega=0\) で機械的に代入してはいけません．後述のPlancherel表示 (20) は \(k\in L^1(0,\infty)\) に限定します．
+です．\(\nu(\{0\})>0\)のときは定数kernel成分があり，全時間のFourier transformには原点周波数の分布的寄与が生じます．この場合，式(18)を\(\omega=0\)で機械的に代入してはいけません．後述のPlancherel表示(20)は\(k\in L^1(0,\infty)\)に限定します．
 </p>
 <p>
 symbolには次の性質があります．
 </p>
 <ul>
-  <li>\(m\) は偶関数である．</li>
-  <li>\(|\omega|\) に関して非増加である．</li>
-  <li>\(k\in L^1(0,\infty)\) なら \(\displaystyle m(0)=\|k\|_{L^1(0,\infty)}\)．非可積分kernelではゼロ周波数の定義に注意が必要です．</li>
-  <li>任意の局所可積分completely monotone kernelについて
-      \(\displaystyle m(\omega)\to0\) as \(|\omega|\to\infty\)．</li>
+  <li>\(m\)は偶関数である．</li>
+  <li>\(|\omega|\)に関して非増加である．</li>
+  <li>\(k\in L^1(0,\infty)\)なら\(\displaystyle m(0)=\|k\|_{L^1(0,\infty)}\)．非可積分kernelではゼロ周波数の定義に注意が必要です．</li>
+  <li>任意の局所可積分completely monotone kernelについて\(\displaystyle m(\omega)\to0\) as \(|\omega|\to\infty\)．</li>
 </ul>
 <p>
 したがって，memoryは低周波成分には強く作用しますが，
@@ -531,8 +510,7 @@ symbolには次の性質があります．
 <div class="news">
 <article class="news-item">
 <p>
-\(k\in L^1(0,\infty)\) とし，
-\(W\) を \((0,T)\) の外へ零拡張します．Plancherelの定理により，
+\(k\in L^1(0,\infty)\)とし，\(W\)を\((0,T)\)の外へ零拡張します．Plancherelの定理により，
 \[
 \begin{aligned}
   E_{\mathrm{inst}}[u](T)-D_k[u](T)
@@ -544,12 +522,12 @@ symbolには次の性質があります．
 \]
 </p>
 <p>
-瞬時energyはすべての周波数へ重み \(1\) を与えます．
-一方，memory dissipationは周波数 \(\omega\) へ重み \(m(\omega)\) を与えます．
-したがって，gapの符号は \(1-m(\omega)\) で決まります．
+瞬時energyはすべての周波数へ重み\(1\)を与えます．
+一方，memory dissipationは周波数\(\omega\)へ重み\(m(\omega)\)を与えます．
+したがって，gapの符号は\(1-m(\omega)\)で決まります．
 </p>
 <p>
-特に，\(a_1\not\equiv0\) なら，
+特に，\(a_1\not\equiv0\)なら，
 \[
   E_{\mathrm{inst}}[u](T)-D_k[u](T)\ge0
 \]
@@ -558,14 +536,11 @@ symbolには次の性質があります．
   \|k\|_{L^1(0,\infty)}\le1
 \tag{21}
 \]
-です．
-\(\|k\|_{L^1}>1\) なら，\(m(\omega)>1\) となる低周波領域が存在し，
+です．\(\|k\|_{L^1}>1\)なら，\(m(\omega)>1\)となる低周波領域が存在し，
 低周波に集中した状態についてgapは負になります．
 </p>
 <p>
-ここでgapが負になることは，
-memory dissipation \(D_k[u](T)\) 自体が負になることを意味しません．
-positive typeにより \(D_k[u](T)\ge0\) は維持されています．
+ここでgapが負になることは，memory dissipation \(D_k[u](T)\)自体が負になることを意味しません．positive typeにより\(D_k[u](T)\ge0\)は維持されています．
 負になるのは
 \[
   E_{\mathrm{inst}}[u](T)-D_k[u](T)
@@ -579,12 +554,11 @@ positive typeにより \(D_k[u](T)\ge0\) は維持されています．
 <div class="news">
 <article class="news-item">
 <p>
-条件 (21) は，すべての時間区間を同時に扱うglobalな条件です．
-固定した \(T>0\) だけを考えるなら，必要な情報はkernelの全時間質量ではなく，
-\((0,T)\) 上のmemory quadratic formのoperator normです．
+条件(21)は，すべての時間区間を同時に扱うglobalな条件です．
+固定した\(T>0\)だけを考えるなら，必要な情報はkernelの全時間質量ではなく，\((0,T)\)上のmemory quadratic formのoperator normです．
 </p>
 <p>
-\(\varphi\in L^2(0,T)\) に対して
+\(\varphi\in L^2(0,T)\)に対して
 \[
   Q_{k,T}[\varphi]
   :=\int_0^T
@@ -607,7 +581,7 @@ positive typeにより \(D_k[u](T)\ge0\) は維持されています．
   0<\Lambda_k(T)\le\int_0^Tk(s)\,ds,
 \tag{24}
 \]
-を満たし，\(T\) に関して非減少かつ左連続です．さらに，
+を満たし，\(T\)に関して非減少かつ左連続です．さらに，
 \[
   \Lambda_k(T)\to0
   \quad(T\downarrow0),
@@ -616,16 +590,15 @@ positive typeにより \(D_k[u](T)\ge0\) は維持されています．
   \quad(T\to\infty),
 \tag{25}
 \]
-ここで右端は \(+\infty\) でも構いません．
+ここで右端は\(+\infty\)でも構いません．
 </p>
 <p>
-そして，固定した \(T\) でgapがすべての状態について非負となるためのsharpな条件は
+そして，固定した\(T\)でgapがすべての状態について非負となるためのsharpな条件は
 \[
   \Lambda_k(T)\le1
 \tag{26}
 \]
-です．この結果はkernelの局所可積分性だけを使うため，
-\(L^1(0,\infty)\)-massが無限大のfractional kernelにも適用できます．
+です．この結果はkernelの局所可積分性だけを使うため，\(L^1(0,\infty)\)-massが無限大のfractional kernelにも適用できます．
 </p>
 </article>
 </div>
@@ -637,8 +610,8 @@ positive typeにより \(D_k[u](T)\ge0\) は維持されています．
 \[
   \|k\|_{L^1(0,\infty)}>1
 \]
-である場合，長時間では必ず \(\Lambda_k(T)>1\) になります．
-一方，短時間では \(\Lambda_k(T)\to0\) なので，gapは非負です．
+である場合，長時間では必ず\(\Lambda_k(T)>1\)になります．
+一方，短時間では\(\Lambda_k(T)\to0\)なので，gapは非負です．
 そこで
 \[
   T_*:=\sup\{T>0:\Lambda_k(T)\le1\}
@@ -664,13 +637,11 @@ positive typeにより \(D_k[u](T)\ge0\) は維持されています．
 しかし，critical horizonを越えると，gapが負になる状態が現れます．
 </p>
 <p>
-fractional kernel
-\[
+fractional kernel\[
   k_\alpha(t)=\frac{t^{-\alpha}}{\Gamma(1-\alpha)},
   \qquad
   0<\alpha<1
-\]
-ではscalingにより
+\]ではscalingにより
 \[
   \Lambda_{k_\alpha}(T)
   =T^{1-\alpha}\Lambda_{k_\alpha}(1)
@@ -697,7 +668,7 @@ fractional kernel
   D_k[u](T)\ge c\,E_{\mathrm{inst}}[u](T)
 \tag{31}
 \]
-を満たす軌道に依らない定数 \(c>0\) は存在しない，ということです．
+を満たす軌道に依らない定数\(c>0\)は存在しない，ということです．
 </p>
 <p>
 直観的には，高周波振動
@@ -713,8 +684,7 @@ fractional kernel
   \longrightarrow
   \frac{T}{2}a_1(w_0,w_0)>0
 \]
-である一方，
-memory symbolは
+である一方，memory symbolは
 \[
   m(\omega)\longrightarrow0
   \qquad(|\omega|\to\infty)
@@ -729,12 +699,12 @@ memory symbolは
 <b>no-go theoremの意味</b><br>
 positive-type memoryは散逸的である．<br>
 しかし，急速に振動する時間成分を一様には制御できない．<br>
-したがって，失われた \(L^2(0,T;V)\)-coercivityをmemoryだけで置き換えることはできない．
+したがって，失われた\(L^2(0,T;V)\)-coercivityをmemoryだけで置き換えることはできない．
 </div>
 <p>
-この障害は \(A_0\) がcoerciveな場合には表面化しません．
-その場合，瞬時項 \(A_0\) が必要な \(L^2(0,T;V)\)-controlをすでに与えるからです．
-問題になるのは，\(A_0\) のcoercivity constantが0へ近づく，または完全に消える場合です．
+この障害は\(A_0\)がcoerciveな場合には表面化しません．
+その場合，瞬時項\(A_0\)が必要な\(L^2(0,T;V)\)-controlをすでに与えるからです．
+問題になるのは，\(A_0\)のcoercivity constantが0へ近づく，または完全に消える場合です．
 </p>
 </article>
 </div>
@@ -761,12 +731,10 @@ symbolの高周波減衰を定量化するため，
   m(\omega)\asymp|\omega|^{-r}
   \qquad(|\omega|\to\infty)
 \]
-なら，
-\[
+なら，\[
   \rho(k)=r.
-\]
-\(\rho\) が大きいほどsymbolは速く0へ落ちるため，
-瞬時 \(L^2\)-coercivityからの損失が大きいことを意味します．
+\]\(\rho\)が大きいほどsymbolは速く0へ落ちるため，
+瞬時\(L^2\)-coercivityからの損失が大きいことを意味します．
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
   <tr>
@@ -796,11 +764,9 @@ symbolの高周波減衰を定量化するため，
   0\le\rho(k)\le2.
 \tag{35}
 \]
-さらに，第一Bernstein moment
-\[
+さらに，第一Bernstein moment\[
   M_1:=\int_{[0,\infty)}\lambda\,d\nu(\lambda)
-\]
-が有限かつ正，すなわち \(0<M_1<\infty\) なら，
+\]が有限かつ正，すなわち \(0<M_1<\infty\) なら，
 \[
   m(\omega)\sim M_1|\omega|^{-2},
   \qquad
@@ -830,8 +796,8 @@ symbolの高周波減衰を定量化するため，
   \mu_n\rightharpoonup^*\delta_0.
 \tag{38}
 \]
-また，\(k_n\) は一方向のapproximate identityなので，
-適切な \(L^p\)-空間で
+また，\(k_n\)は一方向のapproximate identityなので，
+適切な\(L^p\)-空間で
 \[
   k_n*F\longrightarrow F.
 \tag{39}
@@ -844,19 +810,19 @@ symbolの高周波減衰を定量化するため，
   m_n(\omega)=\frac{n^2}{n^2+\omega^2}.
 \tag{40}
 \]
-固定した \(n\) ごとには
+固定した\(n\)ごとには
 \[
   m_n(\omega)\to0
   \qquad(|\omega|\to\infty),
   \qquad
   \rho(k_n)=2.
 \]
-一方，固定した \(\omega\) に対して
+一方，固定した\(\omega\)に対して
 \[
   m_n(\omega)\to1
   \qquad(n\to\infty),
 \]
-極限 \(\delta_0\) のsymbolは定数 \(1\) で，indexは \(0\) です．
+極限\(\delta_0\)のsymbolは定数\(1\)で，indexは\(0\)です．
 したがって，
 \[
   \lim_{|\omega|\to\infty}\lim_{n\to\infty}m_n(\omega)=1,
@@ -885,20 +851,18 @@ symbolの高周波減衰を定量化するため，
   </li>
   <li>
     <b>internal-variable energy：</b>
-    瞬時 \(V\)-normだけでなく，離散内部変数のenergyを追跡すること．
+    瞬時\(V\)-normだけでなく，離散内部変数のenergyを追跡すること．
   </li>
   <li>
-    <b>vanishing-coercivity robustness：</b>
-    \(a_0\) のcoercivity constantが0へ近づいても安定性定数が破綻しないこと．
+    <b>vanishing-coercivity robustness：</b>\(a_0\)のcoercivity constantが0へ近づいても安定性定数が破綻しないこと．
   </li>
   <li>
-    <b>singular-limit awareness：</b>
-    kernel concentrationと時間離散化の極限順序を区別すること．
+    <b>singular-limit awareness：</b>kernel concentrationと時間離散化の極限順序を区別すること．
   </li>
 </ol>
 <p>
 memory termがpositive typeだからといって，
-標準的な \(L^2(0,T;V)\)-energy estimateをそのまま流用することはできません．
+標準的な\(L^2(0,T;V)\)-energy estimateをそのまま流用することはできません．
 必要なのは，memoryが実際に制御する拡張energyに合わせて状態空間を作ることです．
 </p>
 </article>
@@ -911,7 +875,7 @@ memory termがpositive typeだからといって，
 completely monotone kernelは，Bernstein representationを通して非負の内部変数energyを生成します．
 したがってmemory dissipationはpositive typeです．
 しかし，memory coercivity symbolは高周波で0へ減衰するため，
-その散逸は瞬時 \(L^2(0,T;V)\)-energyを一様には支配しません．
+その散逸は瞬時\(L^2(0,T;V)\)-energyを一様には支配しません．
 </p>
 <p>
 \[
@@ -921,10 +885,10 @@ completely monotone kernelは，Bernstein representationを通して非負の内
 \]
 </p>
 <p>
-finite \(L^1\)-massでは，gapは周波数重み \(1-m(\omega)\) によって正確に記述されます．
-固定時間区間ではfinite-horizon profile \(\Lambda_k(T)\) がsharpな閾値となり，
+finite \(L^1\)-massでは，gapは周波数重み\(1-m(\omega)\)によって正確に記述されます．
+固定時間区間ではfinite-horizon profile \(\Lambda_k(T)\)がsharpな閾値となり，
 そのunit crossingがcritical horizonを定めます．
-さらに，高周波のcoercivity lossはindex \(\rho\) で定量化できます．
+さらに，高周波のcoercivity lossはindex \(\rho\)で定量化できます．
 </p>
 <div style="padding: 12px; margin: 14px 0; border: 5px double #333333;">
 <b>次回：</b>
@@ -937,10 +901,7 @@ memoryが瞬時energyをcoerciveに支配できないなら，どの空間でwel
 <a href="./unresolved-memory-04.html">第4回：指数重みでmeasure-valued delayのwell-posednessを得る</a>
 </p>
 <p>
-関連ページ：
-<a href="../../publications/">Publications</a>（S3–S5，A3），
-<a href="../../fem/">Research Visions</a>（Vision 11，18），
-<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
+関連ページ：<a href="../../publications/">Publications</a>（S3–S5，A3），<a href="../../fem/">Research Visions</a>（Vision 11，18），<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
 </p>
 </article>
 </div>

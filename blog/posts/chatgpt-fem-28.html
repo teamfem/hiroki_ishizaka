@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,PINNs,Physics-Informed Neural Networks,collocation points,uniform sampling,random sampling,adaptive sampling,residual adaptive sampling,sampling geometry,fill distance,point concentration,PyTorch"/>
-<meta name="description" content="Season 3 第4回（通算第28回）として，PINNsのcollocation pointsをuniform・random・adaptive samplingで比較します．点数だけでなくcoverage，最大ギャップ，sampling measure，残差適応のexplorationとexploitationを数学的に監査し，一点集中や未観測領域のfailure modeも扱います．"/>
+<meta name="description" content="Season 3第4回（通算第28回）として，PINNsのcollocation pointsをuniform・random・adaptive samplingで比較します．点数だけでなくcoverage，最大ギャップ，sampling measure，残差適応のexplorationとexploitationを数学的に監査し，一点集中や未観測領域のfailure modeも扱います．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,13 +77,13 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第4回（通算第28回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第4回（通算第28回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第28回：PINNsでは点配置で答えが変わるか — uniform・random・adaptive sampling</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第4回（通算第28回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第4回（通算第28回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――同じPINNでも「どこで見るか」が違えば別のtraining problemになる</h2>
 <div class="news"><article class="news-item">
@@ -109,8 +109,7 @@ r_\theta(x)
 を最小化しました．
 </p>
 <p>
-今回はnetwork architecture，initial seed，optimizer，training budgetを固定し，
-<b>collocation pointsだけ</b>を変えます．
+今回はnetwork architecture，initial seed，optimizer，training budgetを固定し，<b>collocation pointsだけ</b>を変えます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>第28回の問い</b><br/>
@@ -206,7 +205,7 @@ U(0,1)
 </p>
 <p>
 empirical measureはsample数を増やすとLebesgue measureへ近づきますが，
-有限 \(N\) では大きなgapと非常に近いpoint pairが同時に現れ得ます．
+有限\(N\)では大きなgapと非常に近いpoint pairが同時に現れ得ます．
 </p>
 <p>
 従って
@@ -224,7 +223,7 @@ empirical measureはsample数を増やすとLebesgue measureへ近づきます�
 <h2>4．random samplingではseedもgeometry parameterである</h2>
 <div class="news"><article class="news-item">
 <p>
-同じ \(N\) でもseedが違えば
+同じ\(N\)でもseedが違えば
 </p>
 \[
 X_N^{(1)},
@@ -255,11 +254,9 @@ X_N^{(3)}
 <h2>5．最大gapは「見ていない領域」の大きさを測る</h2>
 <div class="news"><article class="news-item">
 <p>
-sorted point set
-\[
+sorted point set\[
 0&lt;x_1&lt;\cdots&lt;x_N&lt;1
-\]
-に対して
+\]に対して
 </p>
 \[
 \boxed{
@@ -279,26 +276,21 @@ x_N-x_{N-1},\,
 を今回も使います．
 </p>
 <p>
-\(h_X\) が大きいほど，
-PDE residualを直接観測していない長いintervalがあります．
+\(h_X\)が大きいほど，PDE residualを直接観測していない長いintervalがあります．
 </p>
 </article></div>
 
 <h2>6．gapの中にはsampled lossから見えないerrorを埋め込める</h2>
 <div class="news"><article class="news-item">
 <p>
-collocation pointsを含まないopen interval
-\[
+collocation pointsを含まないopen interval\[
 I=(a,b)
-\]
-があるとします．
+\]があるとします．
 </p>
 <p>
-任意のnonzero
-\[
+任意のnonzero\[
 \psi\in C_c^\infty(I)
-\]
-を取り，
+\]を取り，
 </p>
 \[
 \boxed{
@@ -309,8 +301,7 @@ u^\ast+c\psi
 \tag{11}
 \]
 <p>
-とします．
-\(\psi\) は全collocation pointsの近傍でzeroなので
+とします．\(\psi\)は全collocation pointsの近傍でzeroなので
 </p>
 \[
 \boxed{
@@ -330,15 +321,14 @@ r_{u^\ast}(x_i)
 です．
 </p>
 <p>
-つまりgapは単なるvisual defectではなく，
-<b>finite observationsから完全に見えないperturbationを置ける領域</b>です．
+つまりgapは単なるvisual defectではなく，<b>finite observationsから完全に見えないperturbationを置ける領域</b>です．
 </p>
 </article></div>
 
 <h2>7．uniform samplingの強みは「最悪の穴」を制御できること</h2>
 <div class="news"><article class="news-item">
 <p>
-uniform pointsでは式 (6) により
+uniform pointsでは式(6)により
 </p>
 \[
 h_X=O(N^{-1})
@@ -369,8 +359,7 @@ h_X=O(N^{-1})
 <h2>8．random resamplingには別の意味がある</h2>
 <div class="news"><article class="news-item">
 <p>
-random pointsをtraining開始時に一度だけ固定する方法と，
-epochごとにresampleする方法は別物です．
+random pointsをtraining開始時に一度だけ固定する方法と，epochごとにresampleする方法は別物です．
 </p>
 <p>
 fixed random cloudでは
@@ -393,15 +382,11 @@ resamplingでは各stepでmeasureが変わり，
 <h2>9．adaptive samplingではpoint setがsolutionに依存する</h2>
 <div class="news"><article class="news-item">
 <p>
-residual-adaptive samplingではcurrent model
-\[
+residual-adaptive samplingではcurrent model\[
 u_{\theta_k}
-\]
-からresidual
-\[
+\]からresidual\[
 r_{\theta_k}
-\]
-を計算し，次のpoint setを決めます．
+\]を計算し，次のpoint setを決めます．
 </p>
 \[
 \boxed{
@@ -434,11 +419,9 @@ X_{k+1}
 <h2>10．最も単純なresidual-adaptive rule</h2>
 <div class="news"><article class="news-item">
 <p>
-dense candidate pool
-\[
+dense candidate pool\[
 Y_M=\{y_1,\ldots,y_M\}
-\]
-でresidualを評価し，
+\]でresidualを評価し，
 </p>
 \[
 \boxed{
@@ -470,8 +453,7 @@ X_k
 <h2>11．top-\(K\)だけだと一点集中に近づくことがある</h2>
 <div class="news"><article class="news-item">
 <p>
-residualに一つ鋭いpeakがあると，
-top-\(K\) pointsはその近傍へ集中します．
+residualに一つ鋭いpeakがあると，top-\(K\) pointsはその近傍へ集中します．
 </p>
 <p>
 すると
@@ -490,8 +472,7 @@ top-\(K\) pointsはその近傍へ集中します．
 となり得ます．
 </p>
 <p>
-第26回の一点集中と同じfailure mechanismが，
-adaptive method自身によって作られる可能性があります．
+第26回の一点集中と同じfailure mechanismが，adaptive method自身によって作られる可能性があります．
 </p>
 </article></div>
 
@@ -516,7 +497,7 @@ d\nu_k
 とすることです．
 </p>
 <p>
-ここで \(\rho_k\) はresidual-based densityです．
+ここで\(\rho_k\)はresidual-based densityです．
 一様成分
 \[
 (1-\beta)dx
@@ -548,19 +529,16 @@ d\nu_k
 とします．
 </p>
 <p>
-\(\gamma\) が大きいほどpeakへ集中し，
-\(\varepsilon&gt;0\) はzero-residual領域にもsampling probabilityを残します．
+\(\gamma\)が大きいほどpeakへ集中し，\(\varepsilon&gt;0\)はzero-residual領域にもsampling probabilityを残します．
 </p>
 </article></div>
 
 <h2>14．adaptive samplingはerror estimatorではない</h2>
 <div class="news"><article class="news-item">
 <p>
-large
-\[
+large\[
 |r_{\theta_k}(x)|
-\]
-は「その点でstrong residualが大きい」ことを意味します．
+\]は「その点でstrong residualが大きい」ことを意味します．
 しかし
 </p>
 \[
@@ -574,20 +552,17 @@ large
 \tag{23}
 \]
 <p>
-特にPDE operator，regularity，stabilityによって
-residualからsolution errorへのmapは変わります．
+特にPDE operator，regularity，stabilityによってresidualからsolution errorへのmapは変わります．
 </p>
 <p>
-従ってresidual-adaptive samplingを
-<b>guaranteed a posteriori error estimator</b>と呼んではいけません．
+従ってresidual-adaptive samplingを<b>guaranteed a posteriori error estimator</b>と呼んではいけません．
 </p>
 </article></div>
 
 <h2>15．adaptive candidate poolにもsampling errorがある</h2>
 <div class="news"><article class="news-item">
 <p>
-adaptive algorithmがresidual peakを探すために使う
-candidate pool \(Y_M\) も有限です．
+adaptive algorithmがresidual peakを探すために使うcandidate pool \(Y_M\)も有限です．
 </p>
 <p>
 もしtrue residual peakがcandidate pointsの間に隠れていれば，
@@ -604,8 +579,7 @@ candidate pool \(Y_M\) も有限です．
 となり得ます．
 </p>
 <p>
-adaptive samplingは「sampling problemを消す」のではなく，
-<b>samplingを二段階にする</b>方法です．
+adaptive samplingは「sampling problemを消す」のではなく，<b>samplingを二段階にする</b>方法です．
 </p>
 </article></div>
 
@@ -739,7 +713,7 @@ def topk_residual_points(model, y, K):
     return x_new
 </code></pre>
 <p>
-実装上，<code>pde_residual</code> はautomatic differentiationを使うので，
+実装上，<code>pde_residual</code>はautomatic differentiationを使うので，
 候補点生成とresidual評価のgrad contextは分けて扱います．
 </p>
 </article></div>
@@ -747,7 +721,7 @@ def topk_residual_points(model, y, K):
 <h2>21．coverage-preserving adaptive rule</h2>
 <div class="news"><article class="news-item">
 <p>
-例えばtotal budget \(N\) のうち
+例えばtotal budget \(N\)のうち
 </p>
 \[
 \boxed{
@@ -770,8 +744,7 @@ N
 に分けます．
 </p>
 <p>
-これならadaptive concentrationが起きても
-baseline coverageを完全には失いません．
+これならadaptive concentrationが起きてもbaseline coverageを完全には失いません．
 </p>
 </article></div>
 
@@ -826,12 +799,9 @@ E_{H^1}
 \tag{30}
 \]
 <p>
-training loss
-\[
+training loss\[
 \mathcal L_N
-\]
-はperformance metricではなく，
-optimizerが見ていたobjectiveとして別列に残します．
+\]はperformance metricではなく，optimizerが見ていたobjectiveとして別列に残します．
 </p>
 </article></div>
 
@@ -853,9 +823,7 @@ optimizerが見ていたobjectiveとして別列に残します．
 <h2>25．uniformがadaptiveより良い場合もある</h2>
 <div class="news"><article class="news-item">
 <p>
-solutionとresidualがsmoothで，
-uniform pointsが既に十分denseなら，
-adaptive samplingが大きな改善を与えないことがあります．
+solutionとresidualがsmoothで，uniform pointsが既に十分denseなら，adaptive samplingが大きな改善を与えないことがあります．
 </p>
 <p>
 それどころかadaptive concentrationによってcoverageが悪化すれば，
@@ -869,16 +837,14 @@ adaptive samplingが大きな改善を与えないことがあります．
 \tag{31}
 \]
 <p>
-adaptive methodはproblem structureを利用する追加mechanismであって，
-automatic superiorityではありません．
+adaptive methodはproblem structureを利用する追加mechanismであって，automatic superiorityではありません．
 </p>
 </article></div>
 
 <h2>26．randomがuniformより良い場合も悪い場合もある</h2>
 <div class="news"><article class="news-item">
 <p>
-random pointsはfixed gridのaliasing patternを避けやすい一方，
-finite sampleではunlucky gapを作れます．
+random pointsはfixed gridのaliasing patternを避けやすい一方，finite sampleではunlucky gapを作れます．
 </p>
 <p>
 従って一つのrandom seedだけから
@@ -920,7 +886,7 @@ PINNsではこの場合
 \[
 \mathcal L_N
 \]
-がほぼ \(x_0\) 近傍のresidualしか見なくなります．
+がほぼ\(x_0\)近傍のresidualしか見なくなります．
 </p>
 <p>
 これにより
@@ -1008,8 +974,7 @@ PINNsのadaptive samplingも
 という似た形です．
 </p>
 <p>
-しかしFEMのrefinementではmesh connectivityとtrial space自体が変わるのに対し，
-PINN samplingでは主にtraining measureが変わります．
+しかしFEMのrefinementではmesh connectivityとtrial space自体が変わるのに対し，PINN samplingでは主にtraining measureが変わります．
 両者を同一視してはいけません．
 </p>
 </article></div>
@@ -1066,7 +1031,7 @@ h_\parallel
 (1) uniform・random・adaptiveでnetworkとoptimiser条件を揃えているか，<br/>
 (2) point countだけでなくpoint coordinatesとweightsを保存しているか，<br/>
 (3) random samplingではpoint seedとnetwork seedを分離しているか，<br/>
-(4) \(h_X\) と \(q_X\) を使ってcoverage / clusteringを記録しているか，<br/>
+(4) \(h_X\)と\(q_X\)を使ってcoverage / clusteringを記録しているか，<br/>
 (5) training lossとindependent reference residualを区別しているか，<br/>
 (6) adaptive methodのcandidate pool自体のresolutionを記録しているか，<br/>
 (7) residual-adaptive samplingをguaranteed error estimatorと呼んでいないか，<br/>
@@ -1074,7 +1039,7 @@ h_\parallel
 (9) exploration用のuniform baselineを残すか，その理由を説明しているか，<br/>
 (10) adaptive methodのstatic / cumulative budgetを区別しているか，<br/>
 (11) random methodは複数seedでvariationを報告しているか，<br/>
-(12) 最終比較を同じreference quadratureで行っているか<br/>
+(12)最終比較を同じreference quadratureで行っているか<br/>
 を順に確認してください．
 </div>
 </article></div>
@@ -1094,8 +1059,7 @@ PINNsでは
 \tag{39}
 \]
 <p>
-なので，
-sampling strategyは単なるdata-loaderの選択ではありません．
+なので，sampling strategyは単なるdata-loaderの選択ではありません．
 </p>
 <p>
 uniform，random，adaptiveはそれぞれ
@@ -1114,8 +1078,7 @@ uniform，random，adaptiveはそれぞれ
 という異なる設計です．
 </p>
 <p>
-そしてadaptive samplingでも，
-coverageを失えば
+そしてadaptive samplingでも，coverageを失えば
 </p>
 \[
 \boxed{
@@ -1126,17 +1089,15 @@ coverageを失えば
 \tag{41}
 \]
 <p>
-第26回の一点集中は例外的なtoy problemではなく，
-adaptive concentrationの極限としても現れ得ます．
+第26回の一点集中は例外的なtoy problemではなく，adaptive concentrationの極限としても現れ得ます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 第4回の原則</b><br/>
+<b>Season 3第4回の原則</b><br/>
 <b>PINNsで点を適応的に増やすなら，residualだけでなくcoverageも同時に適応させる．</b>
 </div>
 <p>
 次回はboundary samplingを独立に取り出し，
-<b>第29回：境界点は何点必要か — interior lossとboundary loss</b>
-へ進みます．
+<b>第29回：境界点は何点必要か — interior lossとboundary loss</b>へ進みます．
 </p>
 </article></div>
 
@@ -1153,7 +1114,7 @@ adaptive concentrationの極限としても現れ得ます．
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 3 前回：</b><a href="./chatgpt-fem-27.html">第27回：PINNsを作る — strong residualを点で最小化する</a></p>
+<p><b>Season 3前回：</b><a href="./chatgpt-fem-27.html">第27回：PINNsを作る — strong residualを点で最小化する</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-29.html">第29回：境界点は何点必要か — interior lossとboundary loss</a></p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

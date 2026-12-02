@@ -230,13 +230,13 @@
 </p>
 <p>
 一方，細分化のたびに短辺が長辺よりも速く縮み，アスペクト比そのものが増大するなら，
-もはや相似縮小ではありません．その場合，\(Q_T\) は発散し得ます．
+もはや相似縮小ではありません．その場合，\(Q_T\)は発散し得ます．
 本記事では，この違いを量化し，正則性に現れる定数が何に依存するかを整理します．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <b>今回の結論</b>
 <ul>
-  <li>相似縮小では，\(Q_T\) と \(H_T/h_T\) は変化しません．</li>
+  <li>相似縮小では，\(Q_T\)と\(H_T/h_T\)は変化しません．</li>
   <li>固定された細長い三角形の相似縮小系列は，細分化レベルに関して正則です．</li>
   <li>ただし，正則定数は元の三角形の細長さに依存し，非常に大きくなり得ます．</li>
   <li>異方性パラメータもゼロへ動かすと，一様なshape regularityは失われます．</li>
@@ -265,7 +265,7 @@
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>量化記号が重要である</b>
 <p>
-固定された形状パラメータ \(\delta>0\) に対して
+固定された形状パラメータ\(\delta>0\)に対して
 \[
   \sup_{\ell\ge0}Q_{T_{\ell,\delta}}<\infty
 \]
@@ -283,8 +283,7 @@
 <div class="news">
 <article class="news-item">
 <p>
-固定された \(d\) 次元単体 \(\widehat T\subset\mathbb R^d\) を考えます．
-\(s_\ell>0\)，\(s_\ell\to0\) とし，\(R_\ell\) を直交行列，\(b_\ell\in\mathbb R^d\) として
+固定された\(d\)次元単体\(\widehat T\subset\mathbb R^d\)を考えます．\(s_\ell>0\)，\(s_\ell\to0\)とし，\(R_\ell\)を直交行列，\(b_\ell\in\mathbb R^d\)として
 \[
   T_\ell
   :=\left\{
@@ -293,8 +292,7 @@
        \widehat x\in\widehat T
      \right\}
 \]
-と定めます．これは，\(\widehat T\) を回転・鏡映・平行移動した後，すべての方向に同じ倍率
-\(s_\ell\) を掛ける相似変換です．
+と定めます．これは，\(\widehat T\)を回転・鏡映・平行移動した後，すべての方向に同じ倍率\(s_\ell\)を掛ける相似変換です．
 </p>
 <p>
 このとき，要素直径，体積，標準辺長は
@@ -319,7 +317,7 @@
          {s_\ell^d|\widehat T|_d}
   =\frac{H_{\widehat T}}{h_{\widehat T}}
 \]
-となります．さらに，\(H_T\) 自体は長さの次元を持つので
+となります．さらに，\(H_T\)自体は長さの次元を持つので
 \[
   H_{T_\ell}=s_\ell H_{\widehat T}
 \]
@@ -327,8 +325,8 @@
 </p>
 <p>
 つまり，相似縮小では，長さを持つ量は縮小しますが，
-形状だけを測る無次元量 \(Q_T\) と \(H_T/h_T\) は完全に保存されます．
-正則性・準正則性の分類は，縮小率ではなく元の単体 \(\widehat T\) の形だけで決まります．
+形状だけを測る無次元量\(Q_T\)と\(H_T/h_T\)は完全に保存されます．
+正則性・準正則性の分類は，縮小率ではなく元の単体\(\widehat T\)の形だけで決まります．
 </p>
 </article>
 </div>
@@ -337,7 +335,7 @@
 <div class="news">
 <article class="news-item">
 <p>
-\(0<\delta\le1\) を固定し，基準三角形を
+\(0<\delta\le1\)を固定し，基準三角形を
 \[
   \widehat T_\delta
   :=\operatorname{conv}\left\{
@@ -346,7 +344,7 @@
        (0,\delta)^{\top}
      \right\}
 \]
-とします．\(\delta\ll1\) なら，非常に細長い直角三角形です．
+とします．\(\delta\ll1\)なら，非常に細長い直角三角形です．
 </p>
 <p>
 この三角形では，直角を挟む二辺を標準辺として
@@ -374,7 +372,7 @@
 です．
 </p>
 <p>
-次に，\(s_\ell\to0\) として
+次に，\(s_\ell\to0\)として
 \[
   T_{\ell,\delta}:=s_\ell\widehat T_\delta
 \]
@@ -385,15 +383,15 @@
   \qquad
   \frac{H_{T_{\ell,\delta}}}{h_{T_{\ell,\delta}}}=2
 \]
-であり，どちらも \(\ell\) に依存しません．
+であり，どちらも\(\ell\)に依存しません．
 </p>
 <p>
-したがって，\(\delta>0\) を固定すれば，この要素系列は
+したがって，\(\delta>0\)を固定すれば，この要素系列は
 \[
   \boxed{\text{正則，したがって準正則}}
 \]
-です．\(\delta=10^{-6}\) のような極端に小さい値でも結論は変わりません．
-ただし，そのとき正則性指標はおよそ \(2\times10^6\) であり，定数は非常に大きくなります．
+です．\(\delta=10^{-6}\)のような極端に小さい値でも結論は変わりません．
+ただし，そのとき正則性指標はおよそ\(2\times10^6\)であり，定数は非常に大きくなります．
 </p>
 </article>
 </div>
@@ -403,7 +401,7 @@
 <article class="news-item">
 <p>
 shape regularityが要求するのは，メッシュ族に対して有限な一様上界が存在することです．
-上界が小さいことまでは要求していません．したがって，固定された \(\delta\) に対して
+上界が小さいことまでは要求していません．したがって，固定された\(\delta\)に対して
 \[
   C_\delta
   :=2\left(\delta+\frac1\delta\right)
@@ -416,12 +414,12 @@ shape regularityが要求するのは，メッシュ族に対して有限な一�
 が成り立ちます．
 </p>
 <p>
-しかし，\(\delta\to0\) では
+しかし，\(\delta\to0\)では
 \[
   C_\delta\sim\frac{2}{\delta}\to\infty
 \]
 です．このため，古典的なshape-regularityに基づく誤差評価や逆不等式の定数は，
-固定した \(\delta\) に対しては一様でも，異方性を強くする極限に対してはロバストではありません．
+固定した\(\delta\)に対しては一様でも，異方性を強くする極限に対してはロバストではありません．
 </p>
 <table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%;">
   <thead>
@@ -433,25 +431,24 @@ shape regularityが要求するのは，メッシュ族に対して有限な一�
   </thead>
   <tbody>
     <tr>
-      <td>\(\delta\) を固定し，\(\ell\to\infty\)</td>
+      <td>\(\delta\)を固定し，\(\ell\to\infty\)</td>
       <td>正則</td>
       <td>\(C_\delta&lt;\infty\)</td>
     </tr>
     <tr>
-      <td>\(0&lt;\delta\le1\) 全体と全レベル</td>
+      <td>\(0&lt;\delta\le1\)全体と全レベル</td>
       <td>一様正則ではない</td>
       <td>\(\sup_\delta C_\delta=\infty\)</td>
     </tr>
     <tr>
       <td>準正則性</td>
-      <td>\(\delta\) に関しても一様</td>
+      <td>\(\delta\)に関しても一様</td>
       <td>\(H_T/h_T=2\)</td>
     </tr>
   </tbody>
 </table>
 <p>
-この例は，shape regularityよりsemi-regularityが異方性解析に適した理由を最も単純に示しています．
-\(Q_T\) は細長さに反応しますが，\(H_T/h_T\) は直角三角形の最大角が退化していないことを正しく捉えます．
+この例は，shape regularityよりsemi-regularityが異方性解析に適した理由を最も単純に示しています．\(Q_T\)は細長さに反応しますが，\(H_T/h_T\)は直角三角形の最大角が退化していないことを正しく捉えます．
 </p>
 </article>
 </div>
@@ -460,7 +457,7 @@ shape regularityが要求するのは，メッシュ族に対して有限な一�
 <div class="news">
 <article class="news-item">
 <p>
-今度は，形状パラメータを固定せず，\(\delta=\delta_\ell\to0\) とします．
+今度は，形状パラメータを固定せず，\(\delta=\delta_\ell\to0\)とします．
 \[
   T_\ell=s_\ell\widehat T_{\delta_\ell}
 \]
@@ -479,7 +476,7 @@ shape regularityが要求するのは，メッシュ族に対して有限な一�
 となります．
 </p>
 <p>
-筆者の研究ノートにあるright-angled triangleの例では，\(0<s\ll1\)，\(\varepsilon>1\) として
+筆者の研究ノートにあるright-angled triangleの例では，\(0<s\ll1\)，\(\varepsilon>1\)として
 \[
   T_s
   :=\operatorname{conv}\left\{
@@ -488,7 +485,7 @@ shape regularityが要求するのは，メッシュ族に対して有限な一�
        (0,s^\varepsilon)^{\top}
      \right\}
 \]
-を考えています <a href="#ref1">[1]</a>．ここでは
+を考えています<a href="#ref1">[1]</a>．ここでは
 \[
   \delta_s=s^{\varepsilon-1}\to0
 \]
@@ -515,7 +512,7 @@ shape regularityが要求するのは，メッシュ族に対して有限な一�
 <p>
 次の二系列を比較します．
 </p>
-<h3>6.1 固定された細長さ</h3>
+<h3>6.1固定された細長さ</h3>
 <p>
 \[
   T_\ell^{(A)}
@@ -532,7 +529,7 @@ shape regularityが要求するのは，メッシュ族に対して有限な一�
   =2\left(\delta+\frac1\delta\right)<\infty．
 \]
 </p>
-<h3>6.2 増大する細長さ</h3>
+<h3>6.2増大する細長さ</h3>
 <p>
 \[
   T_\ell^{(B)}
@@ -542,7 +539,7 @@ shape regularityが要求するのは，メッシュ族に対して有限な一�
        (0,2^{-2\ell})^{\top}
      \right\}
 \]
-では，長辺は \(2^{-\ell}\)，短辺は \(2^{-2\ell}\) なので，アスペクト比は \(2^\ell\) です．
+では，長辺は\(2^{-\ell}\)，短辺は\(2^{-2\ell}\)なので，アスペクト比は\(2^\ell\)です．
 そのため
 \[
   Q_{T_\ell^{(B)}}
@@ -572,7 +569,7 @@ shape regularityが要求するのは，メッシュ族に対して有限な一�
   \le
   \max_{1\le m\le M}Q_{\widehat T^{(m)}}
 \]
-なので，メッシュ族は正則です．同様に，\(H_T/h_T\) も有限個の基準形上の最大値で制御されます．
+なので，メッシュ族は正則です．同様に，\(H_T/h_T\)も有限個の基準形上の最大値で制御されます．
 </p>
 <p>
 これは，通常の一様細分化や，有限個の参照パターンを反復する細分化がshape regularityを保つ基本的な理由です．
@@ -584,23 +581,21 @@ shape regularityが要求するのは，メッシュ族に対して有限な一�
 <h2>8．有限要素誤差評価では何を意味するか</h2>
 <div class="news">
 <article class="news-item">
-<h3>8.1 固定された \(\delta\) に対する収束</h3>
+<h3>8.1固定された\(\delta\)に対する収束</h3>
 <p>
-固定した \(\delta>0\) のもとでは，古典的なshape-regularityに基づく有限要素誤差評価を適用できます．
-細分化により \(h\to0\) となれば，正則定数はレベルに依存しません．
+固定した\(\delta>0\)のもとでは，古典的なshape-regularityに基づく有限要素誤差評価を適用できます．
+細分化により\(h\to0\)となれば，正則定数はレベルに依存しません．
 </p>
-<h3>8.2 \(\delta\to0\) に対するロバスト性</h3>
+<h3>8.2 \(\delta\to0\)に対するロバスト性</h3>
 <p>
-同じ評価を \(\delta\) に関して一様に使おうとすると，定数が \(1/\delta\) 程度で増大し得ます．
-そのため，境界層幅や異方性パラメータがゼロへ近づく問題では，
-shape-regularityだけを用いる解析はロバストでない可能性があります．
+同じ評価を\(\delta\)に関して一様に使おうとすると，定数が\(1/\delta\)程度で増大し得ます．
+そのため，境界層幅や異方性パラメータがゼロへ近づく問題では，shape-regularityだけを用いる解析はロバストでない可能性があります．
 </p>
-<h3>8.3 方向別誤差評価</h3>
+<h3>8.3方向別誤差評価</h3>
 <p>
-筆者らの異方性補間理論では，方向別辺長と \(H_T/h_T\) を用いて，
-アスペクト比をすべて隠れた定数へ押し込めない評価を構成します
-<a href="#ref2">[2]</a>，<a href="#ref3">[3]</a>．
-直角三角形では \(H_T/h_T=2\) が保たれるため，長辺方向と短辺方向の微分を分ければ，
+筆者らの異方性補間理論では，方向別辺長と\(H_T/h_T\)を用いて，
+アスペクト比をすべて隠れた定数へ押し込めない評価を構成します<a href="#ref2">[2]</a>，<a href="#ref3">[3]</a>．
+直角三角形では\(H_T/h_T=2\)が保たれるため，長辺方向と短辺方向の微分を分ければ，
 異方性の強さに適合した評価が可能になります．
 </p>
 </article>
@@ -634,7 +629,7 @@ shape regularityは重要な基礎条件ですが，メッシュの目的適合�
 <ol>
   <li>基準要素の形状パラメータを固定しているか．</li>
   <li>すべての方向に同じ縮小率を掛けているか．</li>
-  <li>\(Q_T\) と \(H_T/h_T\) がレベルに依存しないか．</li>
+  <li>\(Q_T\)と\(H_T/h_T\)がレベルに依存しないか．</li>
   <li>正則定数がどの固定パラメータに依存するか．</li>
   <li>そのパラメータも動かしたときに，一様性が残るか．</li>
 </ol>
@@ -649,13 +644,12 @@ shape regularityは重要な基礎条件ですが，メッシュの目的適合�
 <div class="news">
 <article class="news-item">
 <p>
-固定された細長い単体を相似縮小すると，\(Q_T\) と \(H_T/h_T\) は保存されます．
+固定された細長い単体を相似縮小すると，\(Q_T\)と\(H_T/h_T\)は保存されます．
 したがって，元の単体が非退化である限り，その相似像からなるメッシュ族は細分化レベルに関して正則です．
 </p>
 <p>
-ただし，正則定数は元の形状に依存します．細長さを表す \(\delta\) が小さければ
-\(Q_T\sim2/\delta\) は大きく，\(\delta\to0\) まで含めた一様なshape regularityは成立しません．
-一方，直角三角形では \(H_T/h_T=2\) が保たれるため，semi-regularityは異方性パラメータに関しても一様です．
+ただし，正則定数は元の形状に依存します．細長さを表す\(\delta\)が小さければ\(Q_T\sim2/\delta\)は大きく，\(\delta\to0\)まで含めた一様なshape regularityは成立しません．
+一方，直角三角形では\(H_T/h_T=2\)が保たれるため，semi-regularityは異方性パラメータに関しても一様です．
 </p>
 <p>
 結局，「細長いから非正則」なのではありません．
@@ -721,10 +715,7 @@ shape regularityは重要な基礎条件ですが，メッシュの目的適合�
 関連ページ：
 <a href="./anisotropic-geometry-01.html">第1回：有限要素法ではなぜメッシュの幾何条件が必要なのか</a>，
 <a href="./anisotropic-geometry-02.html">第2回：正則性と準正則性を角度を使わずに表す</a>，
-<a href="./anisotropic-geometry-03.html">第3回：異方性メッシュの二つの現れ方</a>，
-<a href="../../publications/">Publications</a>，
-<a href="../../geo/">History of Geometric Conditions in FEM</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-03.html">第3回：異方性メッシュの二つの現れ方</a>，<a href="../../publications/">Publications</a>，<a href="../../geo/">History of Geometric Conditions in FEM</a>，<a href="../">Blog一覧</a>
 </p>
 </article>
 </div>

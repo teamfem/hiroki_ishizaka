@@ -242,8 +242,7 @@
 <div class="news">
 <article class="news-item">
 <p>
-\(\omega\subset\mathbb{R}^2\)を滑らかな曲線境界をもつ領域とし，
-\(\omega_m\)をその内部に作った多角形領域とします．典型例は，円板\(\omega\)を，
+\(\omega\subset\mathbb{R}^2\)を滑らかな曲線境界をもつ領域とし，\(\omega_m\)をその内部に作った多角形領域とします．典型例は，円板\(\omega\)を，
 頂点が円周上にある正多角形\(\omega_m\)で近似する場合です．
 </p>
 <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:stretch; justify-content:center; margin:12px 0;">
@@ -311,8 +310,7 @@ Poisson比を\(\sigma\in[0,1)\)，荷重を\(f\)とします．単純支持板�
 <p>
 多角形の各辺では曲率はゼロです．曲率は頂点に集中した特異な量として現れます．
 ところが，適合的な近似空間で多角形境界全体に\(u_m=0\)を強く課すと，
-隣接する二辺が交わる頂点では勾配も強く拘束されます．その結果，本来は曲線境界上に残る
-\(\kappa\partial_nu\)の効果が，極限で正しく再現されません．
+隣接する二辺が交わる頂点では勾配も強く拘束されます．その結果，本来は曲線境界上に残る\(\kappa\partial_nu\)の効果が，極限で正しく再現されません．
 </p>
 <p>
 多角形上の問題を細分化していくと，極限はしばしば
@@ -400,10 +398,7 @@ Poisson比を\(\sigma\in[0,1)\)，荷重を\(f\)とします．単純支持板�
 <div class="news">
 <article class="news-item">
 <p>
-バブシュカ・パラドックスを有限要素法の問題として論じるとき，
-Rannacherの1979年論文
-<cite>Finite Element Approximation of Simply Supported Plates and the Babuška Paradox</cite>
-は外せません．この論文は，曲線領域を多角形で近似したときの誤収束を，
+バブシュカ・パラドックスを有限要素法の問題として論じるとき，Rannacherの1979年論文<cite>Finite Element Approximation of Simply Supported Plates and the Babuška Paradox</cite>は外せません．この論文は，曲線領域を多角形で近似したときの誤収束を，
 有限要素空間と境界条件の実現方法の問題として早い段階から扱っています．
 同年の非適合・混合法に関する論文と合わせると，
 「多角形近似を使えば必ず誤る」のではなく，
@@ -457,8 +452,7 @@ Rannacherの1979年論文
   F_K=\Psi_K\circ\Phi_{T_K}
 \]
 <p>
-と分け，\(\Phi_{T_K}\)が要素のaffine coreを，
-\(\Psi_K\)が曲線境界への補正を担います．
+と分け，\(\Phi_{T_K}\)が要素のaffine coreを，\(\Psi_K\)が曲線境界への補正を担います．
 境界点だけでなく，法線，Jacobian，曲率を元の境界上で扱えれば，
 領域近似によって別の連続問題が選ばれる機構を切り離せます．
 </p>
@@ -541,7 +535,7 @@ Rannacherの1979年論文
 元の曲線領域上で，broken Hessian，penalty項，曲率を含む境界条件を整合的に離散化できるか．
 </p>
 <ul>
-<li>写像 \(F_K=\Psi_K\circ\Phi_{T_K}\) の下でHessian変換を導出する．</li>
+<li>写像\(F_K=\Psi_K\circ\Phi_{T_K}\)の下でHessian変換を導出する．</li>
 <li>法線，辺測度，曲率，境界モーメントの変換を整理する．</li>
 <li>exact geometryとisoparametric geometryの誤差差を定量化する．</li>
 <li>Strang型評価で離散化・幾何・数値積分の寄与を分離する．</li>
@@ -598,16 +592,14 @@ Rannacherの1979年論文
 <li>曲率の大きい場所と異方性の強い場所が重なる場合を扱う．</li>
 <li>Morley，HHJ，\(C^0\)-IPの各方法で共通する幾何条件を探す．</li>
 </ul>
-<p><b>難所：</b>
-\(D^2\Psi_K\)に由来する曲率項が，異方性スケールと結合して増幅され得ること．
+<p><b>難所：</b>\(D^2\Psi_K\)に由来する曲率項が，異方性スケールと結合して増幅され得ること．
 </p>
 </div>
 
 <h3>難易度E：正しい変分極限の統一理論を作る</h3>
 <div style="padding:10px; margin-bottom:12px; border:1px solid #999;">
 <p><b>テーマ案：</b>Geometry–boundary compatibility and correct variational limits</p>
-<p><b>核心の問い：</b>
-polygonal，isoparametric，exact-curved，CutFEM，level-set，spline geometryを横断して，
+<p><b>核心の問い：</b>polygonal，isoparametric，exact-curved，CutFEM，level-set，spline geometryを横断して，
 正しい連続問題への収束を保証する最小条件を特徴付けられるか．
 </p>
 <ul>
@@ -689,9 +681,7 @@ Rannacher以降の既存研究を踏まえると，
 <div class="news">
 <article class="news-item">
 <p>
-本記事の幾何近似の問題は，Blogの
-<a href="../#exact-curved-programme">Exact-curved geometry programme</a>
-と直接関係します．特に，affine coreとcurved correctionの分離，曲CR–RT構造，
+本記事の幾何近似の問題は，Blogの<a href="../#exact-curved-programme">Exact-curved geometry programme</a>と直接関係します．特に，affine coreとcurved correctionの分離，曲CR–RT構造，
 形状微分，移動領域において，「どの連続問題を離散化しているか」を固定することが共通課題です．
 </p>
 </article>
@@ -705,8 +695,7 @@ Rannacher以降の既存研究を踏まえると，
 I. Babuška,
 “Stability of the domain in relation to the main problems of the theory of partial differential equations, especially in connection with the elasticity theory, I–II,”
 <cite>Czechoslovak Mathematical Journal</cite>, 11 (1961), 76–105 and 165–203.
-<a href="https://eudml.org/doc/12060" target="_blank" rel="noopener">Part I</a>，
-<a href="https://eudml.org/doc/12068" target="_blank" rel="noopener">Part II</a>．
+<a href="https://eudml.org/doc/12060" target="_blank" rel="noopener">Part I</a>，<a href="https://eudml.org/doc/12068" target="_blank" rel="noopener">Part II</a>．
 </li>
 <li>
 I. Babuška,
@@ -741,8 +730,7 @@ D. N. Arnold and S. W. Walker,
 S. Bartels and P. Tscherner,
 “Necessary and sufficient conditions for avoiding Babuška’s paradox on simplicial meshes,”
 <cite>IMA Journal of Numerical Analysis</cite>, 45 (2025), 1300–1319.
-<a href="https://doi.org/10.1093/imanum/drae050" target="_blank" rel="noopener">DOI</a>，
-<a href="https://arxiv.org/abs/2401.05897" target="_blank" rel="noopener">arXiv</a>．
+<a href="https://doi.org/10.1093/imanum/drae050" target="_blank" rel="noopener">DOI</a>，<a href="https://arxiv.org/abs/2401.05897" target="_blank" rel="noopener">arXiv</a>．
 </li>
 <li>
 S. Bartels, A. Bonito, P. Hornung and M. Neunteufel,

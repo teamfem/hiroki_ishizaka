@@ -76,7 +76,7 @@
    e('line',{x1:a,y1:54,x2:b,y2:54,stroke:'#c47a24','stroke-width':12,'stroke-linecap':'round'},layer);
    e('circle',{cx:300,cy:75,r:7,fill:'#167b9d'},layer);
    const desc=svg.querySelector('desc');
-   if(desc)desc.textContent='橙色の区間演算結果は ['+(-r).toFixed(2)+','+r.toFixed(2)+']。青い点は同じ変数 x-x の真の値域 {0}。';
+   if(desc)desc.textContent='橙色の区間演算結果は['+(-r).toFixed(2)+','+r.toFixed(2)+']。青い点は同じ変数x-xの真の値域{0}。';
   }
   function wrapDraw(n){
    const data=wrapping(n),svg=byId('wrapping-svg');

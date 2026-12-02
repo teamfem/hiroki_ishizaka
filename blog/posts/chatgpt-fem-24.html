@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,AI,method design,mathematical structure,finite element exterior calculus,de Rham,Piola,nonconforming,mixed method,Nitsche,DG,Morley,Nedelec,Raviart Thomas,pressure robustness,hypercircle,verified computation,anisotropic mesh"/>
-<meta name="description" content="Season 2 最終回（通算第24回）として，AI時代の有限要素法をmethod名からではなく，PDE作用素・trace・DoF・complex・境界条件・geometry・regularity・conservation・stability・certificationという数学構造から設計し，コードを定理として監査する方法を整理します．"/>
+<meta name="description" content="Season 2最終回（通算第24回）として，AI時代の有限要素法をmethod名からではなく，PDE作用素・trace・DoF・complex・境界条件・geometry・regularity・conservation・stability・certificationという数学構造から設計し，コードを定理として監査する方法を整理します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,21 +77,19 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 2 第12回（通算第24回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 2第12回（通算第24回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第24回：AI時代に有限要素法をどう設計・検証するか — 数学構造からmethodを選ぶ</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 2 第12回（通算第24回・Season 2最終回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 2第12回（通算第24回・Season 2最終回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――AIに有限要素法の名前を選ばせない</h2>
 <div class="news"><article class="news-item">
 <p>
-「このPDEにはどの有限要素法を使えばよいか」とAIに聞くと，
-P1，Taylor–Hood，DG，Nédélec，RTなど，それらしいmethod名はすぐ返ってきます．
-しかしmethod名が正しくても，
-trace，orientation，kernel，boundary condition，geometry，regularityのどれかを外せば，
+「このPDEにはどの有限要素法を使えばよいか」とAIに聞くと，P1，Taylor–Hood，DG，Nédélec，RTなど，それらしいmethod名はすぐ返ってきます．
+しかしmethod名が正しくても，trace，orientation，kernel，boundary condition，geometry，regularityのどれかを外せば，
 コードは静かに別の問題を解き始めます．
 </p>
 <p>
@@ -146,9 +144,7 @@ AIに「methodを教えてもらう」のではなく，
 です．
 </p>
 <p>
-例えば同じPoisson equationでも，
-solutionだけ欲しいのか，normal fluxを局所保存したいのか，
-guaranteed upper boundまで欲しいのかでmethod designは変わります．
+例えば同じPoisson equationでも，solutionだけ欲しいのか，normal fluxを局所保存したいのか，guaranteed upper boundまで欲しいのかでmethod designは変わります．
 </p>
 </article></div>
 
@@ -158,7 +154,7 @@ guaranteed upper boundまで欲しいのかでmethod designは変わります．
 finite elementのglobal conformityはtrace continuityの選択です．
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
-<tr><th style="border:1px solid #777; padding:7px;">space</th><th style="border:1px solid #777; padding:7px;">global structure</th><th style="border:1px solid #777; padding:7px;">代表 element</th></tr>
+<tr><th style="border:1px solid #777; padding:7px;">space</th><th style="border:1px solid #777; padding:7px;">global structure</th><th style="border:1px solid #777; padding:7px;">代表element</th></tr>
 <tr><td style="border:1px solid #777; padding:7px;">\(H^1\)</td><td style="border:1px solid #777; padding:7px;">function trace</td><td style="border:1px solid #777; padding:7px;">Lagrange</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">\(H(\operatorname{curl})\)</td><td style="border:1px solid #777; padding:7px;">tangential trace</td><td style="border:1px solid #777; padding:7px;">Nédélec</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">\(H(\operatorname{div})\)</td><td style="border:1px solid #777; padding:7px;">normal trace</td><td style="border:1px solid #777; padding:7px;">Raviart–Thomas / BDM</td></tr>
@@ -166,16 +162,14 @@ finite elementのglobal conformityはtrace continuityの選択です．
 <tr><td style="border:1px solid #777; padding:7px;">broken \(H^2\)</td><td style="border:1px solid #777; padding:7px;">vertex + derivative momentsなど</td><td style="border:1px solid #777; padding:7px;">Morley</td></tr>
 </table>
 <p>
-この表を飛ばしてbasis formulaから始めると，
-vector elementを「vector-valued P1」として実装する典型的な誤りが起きます．
+この表を飛ばしてbasis formulaから始めると，vector elementを「vector-valued P1」として実装する典型的な誤りが起きます．
 </p>
 </article></div>
 
 <h2>3．DoFは「保存したい情報」から決める</h2>
 <div class="news"><article class="news-item">
 <p>
-DoFはbasisを決めるための番号ではなく，
-discrete fieldがelement間で共有する情報です．
+DoFはbasisを決めるための番号ではなく，discrete fieldがelement間で共有する情報です．
 </p>
 \[
 \boxed{
@@ -211,12 +205,9 @@ v(p_i),\
 <h2>4．Piola transformは暗記せずDoF invarianceから導く</h2>
 <div class="news"><article class="news-item">
 <p>
-affine map
-\[
+affine map\[
 F_T(\widehat x)=J_T\widehat x+b_T
-\]
-に対し，
-Nédélecではedge circulationを保存するため
+\]に対し，Nédélecではedge circulationを保存するため
 </p>
 \[
 \boxed{
@@ -227,8 +218,7 @@ J_T^{-\top}\widehat{\boldsymbol v}
 \tag{5}
 \]
 <p>
-を使います．
-RTではnormal fluxを保存するため
+を使います．RTではnormal fluxを保存するため
 </p>
 \[
 \boxed{
@@ -317,15 +307,14 @@ DC=0.
 このidentityはgeometryやquadratureに依存しません．
 </p>
 <p>
-従ってAIが作ったmesh codeを監査するときは，
-PDEを解く前にinteger arithmeticで式 (10) をtestできます．
+従ってAIが作ったmesh codeを監査するときは，PDEを解く前にinteger arithmeticで式(10)をtestできます．
 </p>
 </article></div>
 
 <h2>7．穴があるならexactnessではなくcohomologyを見る</h2>
 <div class="news"><article class="news-item">
 <p>
-domain topologyがnontrivialでも式 (10) は成立します．
+domain topologyがnontrivialでも式(10)は成立します．
 変わるのは
 </p>
 \[
@@ -340,8 +329,7 @@ domain topologyがnontrivialでも式 (10) は成立します．
 です．
 </p>
 <p>
-tunnelがあればharmonic Nédélec modes，
-cavityがあればharmonic \(H(\operatorname{div})\) modesが残り得ます．
+tunnelがあればharmonic Nédélec modes，cavityがあればharmonic \(H(\operatorname{div})\) modesが残り得ます．
 </p>
 <p>
 したがって
@@ -362,8 +350,7 @@ cavityがあればharmonic \(H(\operatorname{div})\) modesが残り得ます．
 <h2>8．内積を入れるとHodge–Helmholtz分解になる</h2>
 <div class="news"><article class="news-item">
 <p>
-incidence matrixにmass matrixを組み合わせると，
-topologyとmetricが接続されます．
+incidence matrixにmass matrixを組み合わせると，topologyとmetricが接続されます．
 例えば
 </p>
 \[
@@ -404,10 +391,7 @@ V_h\subset V
 \tag{15}
 \]
 <p>
-という単純さです．
-Galerkin orthogonality，
-energy minimisation，
-standard duality argumentを直接使えます．
+という単純さです．Galerkin orthogonality，energy minimisation，standard duality argumentを直接使えます．
 </p>
 <p>
 一方，local conservationやspecial tracesを優先するなら，
@@ -458,13 +442,10 @@ AIがnonconforming methodで最もよく落とすのは第二項です．
 <h2>11．CRを選ぶならRTとの離散部分積分まで見る</h2>
 <div class="news"><article class="news-item">
 <p>
-CRのface mean continuityとRTのnormal flux continuityは
-discrete integration by partsで結びつきます．
+CRのface mean continuityとRTのnormal flux continuityはdiscrete integration by partsで結びつきます．
 </p>
 <p>
-この関係により，
-nonconforming consistency termを
-\(H(\operatorname{div})\) fieldで制御できます．
+この関係により，nonconforming consistency termを\(H(\operatorname{div})\) fieldで制御できます．
 </p>
 \[
 \boxed{
@@ -492,8 +473,7 @@ Poissonを
 \qquad
 \nabla\cdot\boldsymbol\sigma=-f
 \]
-と書いてRT–P0 mixed methodを使うと，
-normal fluxとcell balanceがprimary unknownになります．
+と書いてRT–P0 mixed methodを使うと，normal fluxとcell balanceがprimary unknownになります．
 </p>
 <p>
 目的が
@@ -508,8 +488,7 @@ normal fluxとcell balanceがprimary unknownになります．
 なら非常に自然です．
 </p>
 <p>
-ただしmixed matrixがnonsingularだっただけでは十分ではなく，
-mesh familyに対するuniform inf–sup stabilityは別に確認します．
+ただしmixed matrixがnonsingularだっただけでは十分ではなく，mesh familyに対するuniform inf–sup stabilityは別に確認します．
 </p>
 </article></div>
 
@@ -517,8 +496,7 @@ mesh familyに対するuniform inf–sup stabilityは別に確認します．
 <div class="news"><article class="news-item">
 <p>
 incompressible Stokesで必要なのはまずinf–sup stabilityです．
-しかしvelocity errorがpressureやgradient forcingに汚染されないためには
-pressure robustnessも重要です．
+しかしvelocity errorがpressureやgradient forcingに汚染されないためにはpressure robustnessも重要です．
 </p>
 <p>
 forcingを
@@ -532,8 +510,7 @@ forcingを
 \tag{20}
 \]
 <p>
-と分けたとき，
-velocityが本来反応すべきなのはsolenoidal partです．
+と分けたとき，velocityが本来反応すべきなのはsolenoidal partです．
 </p>
 <p>
 したがって
@@ -571,15 +548,14 @@ Dirichlet condition一つでも
 という選択があります．
 </p>
 <p>
-Nitscheではboundary trace inequalityとpenalty scaling，
-DGではinterior jump / average / penaltyまで設計対象になります．
+Nitscheではboundary trace inequalityとpenalty scaling，DGではinterior jump / average / penaltyまで設計対象になります．
 </p>
 </article></div>
 
 <h2>15．anisotropic Nitscheでは「\(h^{-1}\)」だけでは足りない</h2>
 <div class="news"><article class="news-item">
 <p>
-face \(F\subset\partial T\) に対してnormal thicknessを
+face \(F\subset\partial T\)に対してnormal thicknessを
 </p>
 \[
 \boxed{
@@ -605,8 +581,7 @@ isotropicな
 <h2>16．DGではjumpを入れる理由をoperatorから説明する</h2>
 <div class="news"><article class="news-item">
 <p>
-broken spaceではelementwise integration by partsをすると
-interface termsが残ります．
+broken spaceではelementwise integration by partsをするとinterface termsが残ります．
 そこで
 </p>
 \[
@@ -623,16 +598,14 @@ interface termsが残ります．
 を使ってglobal couplingを設計します．
 </p>
 <p>
-penaltyは「大きければ大きいほど安全」ではありません．
-coercivityを確保しながらconditioningを壊さないscaleが必要です．
+penaltyは「大きければ大きいほど安全」ではありません．coercivityを確保しながらconditioningを壊さないscaleが必要です．
 </p>
 </article></div>
 
 <h2>17．hybridisationではglobal unknownの意味が変わる</h2>
 <div class="news"><article class="news-item">
 <p>
-hybridised DG / mixed methodではelement interior unknownをlocalに消去し，
-skeleton trace \(\lambda_h\) をglobal unknownにできます．
+hybridised DG / mixed methodではelement interior unknownをlocalに消去し，skeleton trace \(\lambda_h\)をglobal unknownにできます．
 </p>
 <p>
 schematically
@@ -660,16 +633,14 @@ D_T-C_TA_T^{-1}C_T^{\top}
 \tag{26}
 \]
 <p>
-です．
-solverとspace designを分けて評価します．
+です．solverとspace designを分けて評価します．
 </p>
 </article></div>
 
 <h2>18．4階問題ではregularityをmethodより先に調べる</h2>
 <div class="news"><article class="news-item">
 <p>
-Morleyや\(C^0\) interior penaltyを選ぶ前に，
-biharmonic solutionがどこまでsmoothかを確認します．
+Morleyや\(C^0\) interior penaltyを選ぶ前に，biharmonic solutionがどこまでsmoothかを確認します．
 </p>
 <p>
 Morley energy errorでは例えば
@@ -699,13 +670,11 @@ h^\alpha
 <h2>19．corner singularityはmesh designの入力である</h2>
 <div class="news"><article class="news-item">
 <p>
-corner近傍のsingular mode
-\[
+corner近傍のsingular mode\[
 u_s
 =
 r^\lambda\Phi(\theta)
-\]
-に対し
+\]に対し
 \[
 D^m u_s
 \sim
@@ -722,8 +691,7 @@ s
 \tag{28}
 \]
 <p>
-regularityが不足するなら，
-uniform refinementの前にgraded meshや\(hp\)-designを検討します．
+regularityが不足するなら，uniform refinementの前にgraded meshや\(hp\)-designを検討します．
 </p>
 </article></div>
 
@@ -750,8 +718,7 @@ curved domainをpolygonで近似するとき，
 という分解を意識します．
 </p>
 <p>
-mesh-to-mesh convergenceが綺麗でも，
-limit problem自体が違えば正しいsolutionへは行きません．
+mesh-to-mesh convergenceが綺麗でも，limit problem自体が違えば正しいsolutionへは行きません．
 </p>
 </article></div>
 
@@ -772,16 +739,14 @@ u_h\text{ が正しいvariational limitへ収束するか}.
 \tag{30}
 \]
 <p>
-Babuška paradoxは，
-geometry–boundary consistencyを検査する代表的benchmarkとして読めます．
+Babuška paradoxは，geometry–boundary consistencyを検査する代表的benchmarkとして読めます．
 </p>
 </article></div>
 
 <h2>22．curved elementではmapping derivativeの階数を確認する</h2>
 <div class="news"><article class="news-item">
 <p>
-second-order problemではgradient transformが中心ですが，
-fourth-order problemではnon-affine map \(F_T\) に対して
+second-order problemではgradient transformが中心ですが，fourth-order problemではnon-affine map \(F_T\)に対して
 </p>
 \[
 \boxed{
@@ -809,7 +774,7 @@ AIが二階問題のmapping formulaをそのまま四階問題へコピーして
 </p>
 </article></div>
 
-<h2>23．anisotropyでは「最大径 \(h_T\)」だけを見ない</h2>
+<h2>23．anisotropyでは「最大径\(h_T\)」だけを見ない</h2>
 <div class="news"><article class="news-item">
 <p>
 anisotropic simplexではJacobianのsingular valuesが方向ごとに異なります．
@@ -821,8 +786,7 @@ anisotropic simplexではJacobianのsingular valuesが方向ごとに異なり�
 \qquad
 \|J_T^{-1}\|
 \]
-だけへ全てを潰すと，
-directional derivative structureを失う場合があります．
+だけへ全てを潰すと，directional derivative structureを失う場合があります．
 </p>
 <p>
 監査すべきなのは
@@ -848,10 +812,7 @@ directional derivative structureを失う場合があります．
 mesh quality conditionは一種類ではありません．
 </p>
 <p>
-shape regularity，
-maximum-angle-type conditions，
-semi-regular conditions，
-normal-thickness conditionsなどは
+shape regularity，maximum-angle-type conditions，semi-regular conditions，normal-thickness conditionsなどは
 <b>同じ仮定の言い換えではありません</b>．
 </p>
 <p>
@@ -905,8 +866,7 @@ O(h),\quad O(h^2)
 <h2>26．定理をunit testへ変換する</h2>
 <div class="news"><article class="news-item">
 <p>
-AI時代のFEM codeでは，
-proofで使うidentityをそのままtestへ変換するのが有効です．
+AI時代のFEM codeでは，proofで使うidentityをそのままtestへ変換するのが有効です．
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">mathematics</th><th style="border:1px solid #777; padding:7px;">unit test</th></tr>
@@ -942,8 +902,7 @@ proofで使うidentityをそのままtestへ変換するのが有効です．
         assert fem.divergence_target_defect() &lt; 1.0e-12
 </code></pre>
 <p>
-PDE convergence testはこの後です．
-structureが壊れたコードをmesh refinementで救おうとしてはいけません．
+PDE convergence testはこの後です．structureが壊れたコードをmesh refinementで救おうとしてはいけません．
 </p>
 </article></div>
 
@@ -966,7 +925,7 @@ L5&:\ \text{guaranteed error / verified enclosure}.
 \tag{35}
 \]
 <p>
-「動いた」は \(L0\) に過ぎません．
+「動いた」は\(L0\)に過ぎません．
 </p>
 </article></div>
 
@@ -1007,7 +966,7 @@ L5&:\ \text{guaranteed error / verified enclosure}.
 <div style="padding:12px; margin:14px 0; border:2px solid #666; background:#fafafa;">
 2D simplicial mesh上のPoisson problemを実装する．<br/>
 trial spaceはconforming \(P_1\)，Dirichlet dataはstrongly imposeする．<br/>
-local stiffnessはaffine mapから導出し，triangle orientationは \(\det J_T&gt;0\) を確認する．<br/>
+local stiffnessはaffine mapから導出し，triangle orientationは\(\det J_T&gt;0\)を確認する．<br/>
 constant / affine patch test，matrix symmetry，energy convergenceをtestする．<br/>
 数式とコードで使うsign conventionを最初に一覧化する．
 </div>
@@ -1090,22 +1049,18 @@ AIは長いproofを流暢に生成できますが，
 \tag{38}
 \]
 <p>
-AIが高精度なsolverを生成しても，
-boundary conditionやphysical model自体が違えばvalidationは失敗します．
+AIが高精度なsolverを生成しても，boundary conditionやphysical model自体が違えばvalidationは失敗します．
 </p>
 </article></div>
 
 <h2>34．error estimateとerror certificateを分ける</h2>
 <div class="news"><article class="news-item">
 <p>
-asymptotic statement
-\[
+asymptotic statement\[
 \|u-u_h\|
 =
 O(h^p)
-\]
-と，
-specific computationに対する
+\]と，specific computationに対する
 \[
 \|u-\widetilde u_h\|
 \le
@@ -1130,8 +1085,7 @@ specific computationに対する
 <h2>35．fully verified computationでは浮動小数点まで閉じる</h2>
 <div class="news"><article class="news-item">
 <p>
-guaranteed estimator formulaをdouble precisionで評価しただけでは，
-strict interval proofにはなりません．
+guaranteed estimator formulaをdouble precisionで評価しただけでは，strict interval proofにはなりません．
 </p>
 <p>
 必要なら最後に
@@ -1228,7 +1182,7 @@ syntax errorは見つけやすく，
 (5) edge / face orientationをglobalに整合させる，<br/>
 (6) conformingならsubspace inclusion，nonconformingならconsistency termを確認する，<br/>
 (7) mixed / saddle-point problemならkernelとinf–sup conditionを確認する，<br/>
-(8) de Rham structureがある場合 \(CG=0,\ DC=0\) とcommuting projectionを確認する，<br/>
+(8) de Rham structureがある場合\(CG=0,\ DC=0\)とcommuting projectionを確認する，<br/>
 (9) boundary conditionがstrong / weak / naturalのどれかを区別する，<br/>
 (10) anisotropic meshでtheoremのgeometry hypothesisとmesh generatorを照合する，<br/>
 (11) solution regularityが主張する収束率に十分か確認する，<br/>
@@ -1237,7 +1191,7 @@ syntax errorは見つけやすく，
 (14) patch test・operator identity・energy testを収束試験より先に実行する，<br/>
 (15) guaranteed errorを主張する場合はequilibrationやresidual upper boundを確認する，<br/>
 (16) fully rigorous computationを主張する場合はroundingまで含めて閉じる，<br/>
-(17) 最後に「証明済み・数値確認のみ・未確認」の三分類でaudit結果を返す<br/>
+(17)最後に「証明済み・数値確認のみ・未確認」の三分類でaudit結果を返す<br/>
 こと．
 </div>
 </article></div>
@@ -1280,17 +1234,14 @@ methodはPDE名だけの関数ではありません．
 \tag{44}
 \]
 <p>
-であり，
-mathematical acceptance criterionは人間側が明示します．
+であり，mathematical acceptance criterionは人間側が明示します．
 </p>
 </article></div>
 
 <h2>40．Season 2の結論――コードに数学構造を埋め込む</h2>
 <div class="news"><article class="news-item">
 <p>
-Season 2では，nodal P1から離れて
-CR，RT，mixed Poisson，Stokes，Nitsche，DG，Morley，Nédélec，
-de Rham complex，equilibrated fluxまで実装しました．
+Season 2では，nodal P1から離れてCR，RT，mixed Poisson，Stokes，Nitsche，DG，Morley，Nédélec，de Rham complex，equilibrated fluxまで実装しました．
 </p>
 <p>
 一見ばらばらなmethodsに共通していたのは
@@ -1326,7 +1277,7 @@ AIがコード生成を高速化するほど，
 \tag{46}
 \]
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 2 最終原則</b><br/>
+<b>Season 2最終原則</b><br/>
 <b>有限要素法は「basis functionを並べる技術」ではない．
 連続問題の構造を，有限次元のDoF・operator・orientation・energyへ移す技術である．</b>
 </div>
@@ -1356,7 +1307,7 @@ AIがコード生成を高速化するほど，
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 2 前回：</b><a href="./chatgpt-fem-23.html">第23回：有限要素解の誤差を保証する — equilibrated fluxとhypercircle</a></p>
+<p><b>Season 2前回：</b><a href="./chatgpt-fem-23.html">第23回：有限要素解の誤差を保証する — equilibrated fluxとhypercircle</a></p>
 <p><b>Season 2：</b>第24回で完結です．</p>
 <p><b>Season 3：</b><a href="./chatgpt-fem-25.html">第25回：Deep Ritz法を作る — FEMのenergy minimisationからneural trial spaceへ</a></p>
 <p><a href="../#chatgpt-fem-season2">Season 2一覧へ戻る</a></p>

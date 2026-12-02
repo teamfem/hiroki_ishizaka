@@ -225,19 +225,18 @@
 <div class="news">
 <article class="news-item">
 <p>
-<a href="./pinns-02.html">第2回</a>では，残差点の配置を変えると PINNs の近似誤差が大きく変わること，
-そして<strong>最大ギャップ \(h_{\max}\) が誤差と相関する</strong>らしいことを数値的に観察しました．
+<a href="./pinns-02.html">第2回</a>では，残差点の配置を変えるとPINNsの近似誤差が大きく変わること，
+そして<strong>最大ギャップ\(h_{\max}\)が誤差と相関する</strong>らしいことを数値的に観察しました．
 </p>
 <p>
 しかし，これは5種類の配置を比べた段階の印象です．
 次の問いに答えるには，より系統的な実験が必要です：
 </p>
 <p>
-<strong>残差点の配置から計算できる幾何的量のうち，どれが PINNs の誤差を最もよく予測するか？</strong>
+<strong>残差点の配置から計算できる幾何的量のうち，どれがPINNsの誤差を最もよく予測するか？</strong>
 </p>
 <p>
-この回では，複数の配置族・複数の点数 \(N\) にわたって誤差を計測し，
-5つの幾何的量との相関を系統的に調べます．
+この回では，複数の配置族・複数の点数\(N\)にわたって誤差を計測し，5つの幾何的量との相関を系統的に調べます．
 数値実験の前に，なぜ幾何的量が誤差に現れるかを，損失関数の構造から確認します．
 </p>
 </article>
@@ -248,7 +247,7 @@
 <div class="news">
 <article class="news-item">
 <p>
-PINNs の PDE 損失は
+PINNsのPDE損失は
 $$
 \mathcal{L}_{\rm pde}(\theta)
 = \frac{1}{N} \sum_{i=1}^{N} r_\theta(x_i)^2,
@@ -261,30 +260,29 @@ $$
 の<strong>数値求積近似</strong>とみなせます．
 </p>
 <p>
-数値求積の誤差は，点集合 \(\{x_i\}\) の均一性に依存します．
-これを定量化する理論が <strong>Koksma–Hlawka の不等式</strong> です：
+数値求積の誤差は，点集合\(\{x_i\}\)の均一性に依存します．
+これを定量化する理論が<strong>Koksma–Hlawkaの不等式</strong> です：
 $$
 \left| \frac{1}{N} \sum_{i=1}^{N} g(x_i) - \int_0^1 g(x)\, dx \right|
 \leq D_N^* \cdot V(g).
 $$
-ここで \(D_N^*\) は点集合の<strong>スター乖離度（star discrepancy）</strong>，
-\(V(g)\) は \(g\) の全変動です．
+ここで\(D_N^*\)は点集合の<strong>スター乖離度（star discrepancy）</strong>，\(V(g)\)は\(g\)の全変動です．
 </p>
 <p>
-したがって，損失関数 \(\mathcal{L}_{\rm pde}\) が小さくなっても，
-それは \(I[r^2]\) が小さいことを意味するわけではありません．
-<strong>乖離度 \(D_N^*\) が大きいほど，損失と真の積分の差が大きくなり得ます．</strong>
+したがって，損失関数\(\mathcal{L}_{\rm pde}\)が小さくなっても，
+それは\(I[r^2]\)が小さいことを意味するわけではありません．
+<strong>乖離度\(D_N^*\)が大きいほど，損失と真の積分の差が大きくなり得ます．</strong>
 これが，残差点の配置が誤差に影響する根本的な理由です．
 </p>
 
 <h3>最大ギャップと乖離度の関係</h3>
 <p>
-スター乖離度と最大ギャップ \(h_{\max}\) の間には，次の関係があります：
+スター乖離度と最大ギャップ\(h_{\max}\)の間には，次の関係があります：
 $$
 \frac{h_{\max}}{2} \leq D_N^* \leq h_{\max}.
 $$
-つまり，\(h_{\max}\) は \(D_N^*\) の上下界を与えます．
-有限要素法の誤差評価で最大要素径 \(h = \max_K h_K\) が主役を演じるのと
+つまり，\(h_{\max}\)は\(D_N^*\)の上下界を与えます．
+有限要素法の誤差評価で最大要素径\(h = \max_K h_K\)が主役を演じるのと
 同じ構造が，ここにも現れています．
 </p>
 </article>
@@ -295,31 +293,29 @@ $$
 <div class="news">
 <article class="news-item">
 <p>
-残差点 \(0 &lt; x_1 &lt; \cdots &lt; x_N &lt; 1\) に対して，
-\(x_0 := 0,\, x_{N+1} := 1\) とおき，
-ギャップ列 \(\Delta_i := x_i - x_{i-1}\)（\(i=1,\ldots,N+1\)）を定義します．
+残差点\(0 &lt; x_1 &lt; \cdots &lt; x_N &lt; 1\)に対して，\(x_0 := 0,\, x_{N+1} := 1\)とおき，
+ギャップ列\(\Delta_i := x_i - x_{i-1}\)（\(i=1,\ldots,N+1\)）を定義します．
 今回調べる5つの幾何的量：
 </p>
 <ul>
-  <li>\(h_{\max} = \max_i \Delta_i\)：最大ギャップ．FEM の最大要素径に対応．</li>
+  <li>\(h_{\max} = \max_i \Delta_i\)：最大ギャップ．FEMの最大要素径に対応．</li>
   <li>\(\bar{h} = 1/(N+1)\)：平均ギャップ．点数のみで決まる基準値．</li>
   <li>\(\sigma_h = \mathrm{std}(\Delta_i)\)：ギャップの標準偏差．配置の不均一さを測る．</li>
-  <li>\(\rho = h_{\max} / \min_i \Delta_i\)：最大最小比．FEM の異方性比に対応．</li>
-  <li>\(D_N^*\)：スター乖離度．Koksma–Hlawka 不等式に直接現れる量．</li>
+  <li>\(\rho = h_{\max} / \min_i \Delta_i\)：最大最小比．FEMの異方性比に対応．</li>
+  <li>\(D_N^*\)：スター乖離度．Koksma–Hlawka不等式に直接現れる量．</li>
 </ul>
 </article>
 </div>
 
 <!-- ─── 3. コード ─── -->
-<h2>Google Colab で動かす</h2>
+<h2>Google Colabで動かす</h2>
 <div class="news">
 <article class="news-item">
 <p>
-以下のコードは，PyTorch の代わりに numpy と scipy のみで動作します．
-1 隠れ層 MLP の 2 階微分を解析的に計算し，L-BFGS-B で最適化します．
+以下のコードは，PyTorchの代わりにnumpyとscipyのみで動作します．1隠れ層MLPの2階微分を解析的に計算し，L-BFGS-Bで最適化します．
 </p>
 
-<h3>セル 1：共通定義（MLP・PDE 残差・幾何的量）</h3>
+<h3>セル1：共通定義（MLP・PDE残差・幾何的量）</h3>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>import numpy as np
 from scipy.optimize import minimize
@@ -394,7 +390,7 @@ def pts_center(N, w):
     return (1-w)/2 + np.linspace(0,1,N+2)[1:-1]*w</code></pre>
 </div>
 
-<h3>セル 2：系統的データ収集（33 件）</h3>
+<h3>セル2：系統的データ収集（33件）</h3>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>records = []
 
@@ -429,7 +425,7 @@ for w in [0.10, 0.20, 0.30, 0.50, 0.70, 0.90]:
 print(f"\n合計 {len(records)} 件")</code></pre>
 </div>
 
-<h3>セル 3：相関分析と散布図</h3>
+<h3>セル3：相関分析と散布図</h3>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>qty_keys = ["h_max", "h_mean", "h_std", "h_ratio", "disc"]
 qty_disp = {
@@ -475,7 +471,7 @@ plt.tight_layout()
 plt.show()</code></pre>
 </div>
 
-<h3>セル 4：\(h_{\max}\) vs 誤差（配置族別・収束次数）</h3>
+<h3>セル4：\(h_{\max}\) vs誤差（配置族別・収束次数）</h3>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code>fig, ax = plt.subplots(figsize=(8, 5))
 for r in records:
@@ -521,7 +517,7 @@ plt.show()</code></pre>
   <thead>
     <tr style="background:#f0f0f0;">
       <th style="border:1px solid #ccc; padding:6px 10px; text-align:left;">配置</th>
-      <th style="border:1px solid #ccc; padding:6px 10px; text-align:right;">L2 誤差</th>
+      <th style="border:1px solid #ccc; padding:6px 10px; text-align:right;">L2誤差</th>
       <th style="border:1px solid #ccc; padding:6px 10px; text-align:right;">\(h_{\max}\)</th>
       <th style="border:1px solid #ccc; padding:6px 10px; text-align:right;">\(D_N^*\)</th>
     </tr>
@@ -560,12 +556,11 @@ plt.show()</code></pre>
   </tbody>
 </table>
 <p>
-Center-clustered だけが 2 桁悪化しており，その \(h_{\max} = 0.36\)（全区間の 36%）が
-原因として明確に読み取れます．Chebyshev は N=10 でも L2=1.4e−4 と，
-Uniform の N=30 に匹敵する精度を出しており，<strong>点の質が点の数を上回る</strong>例になっています．
+Center-clusteredだけが2桁悪化しており，その\(h_{\max} = 0.36\)（全区間の36%）が
+原因として明確に読み取れます．ChebyshevはN=10でもL2=1.4e−4と，UniformのN=30に匹敵する精度を出しており，<strong>点の質が点の数を上回る</strong>例になっています．
 </p>
 
-<h3>33 件の系統実験：相関係数</h3>
+<h3>33件の系統実験：相関係数</h3>
 <table style="border-collapse:collapse; width:70%; margin-bottom:1.5em;">
   <thead>
     <tr style="background:#f0f0f0;">
@@ -603,36 +598,29 @@ Uniform の N=30 に匹敵する精度を出しており，<strong>点の質が�
   </tbody>
 </table>
 <p>
-<strong>\(h_{\max}\) が Pearson 0.68 で最も高い相関</strong>を示しました．
-\(D_N^*\) も同程度（Spearman 0.56）であり，Koksma–Hlawka 不等式との整合が取れています．
+<strong>\(h_{\max}\)がPearson 0.68で最も高い相関</strong>を示しました．\(D_N^*\)も同程度（Spearman 0.56）であり，Koksma–Hlawka不等式との整合が取れています．
 </p>
 <p>
 \(\bar{h}\)（点数のみで決まる平均ギャップ）の相関が<strong>負</strong>になっている点も重要です．
 これは，「点数を増やせば必ず誤差が改善する」とは言えないことを示しています——
-N=50 の Uniform と N=10 の Chebyshev の誤差が近い（それぞれ 6.4e−4，1.4e−4）ことが，
+N=50のUniformとN=10のChebyshevの誤差が近い（それぞれ6.4e−4，1.4e−4）ことが，
 その具体例です．
 </p>
 
 <h3>一様分布での収束次数：\(\alpha \approx 0.36\)</h3>
 <p>
-Uniform 配置（N=5,8,10,15,20,30,50）について
-\(\log(\text{err}) \sim \alpha \log(h_{\max})\) で推定すると，
-\(\alpha \approx 0.36\) という値が得られました．
+Uniform配置（N=5,8,10,15,20,30,50）について\(\log(\text{err}) \sim \alpha \log(h_{\max})\)で推定すると，\(\alpha \approx 0.36\)という値が得られました．
 </p>
 <p>
-有限要素法の \(L^2\) 誤差が \(O(h^2)\) であることと比較すると低い値です．
-これには主に 2 つの原因が考えられます：
+有限要素法の\(L^2\)誤差が\(O(h^2)\)であることと比較すると低い値です．
+これには主に2つの原因が考えられます：
 </p>
 <ul>
-  <li><strong>最適化の収束不足</strong>：L-BFGS-B の maxiter=3000 では，
-      N が大きい（h_max が小さい）場合に十分収束していない可能性があります．
-      maxiter を増やすと \(\alpha\) が改善するかが次の確認事項です．</li>
-  <li><strong>Spectral bias</strong>：ニューラルネットワークは低周波成分を先に学習する傾向があり，
-      h_max を小さくしても高精度化に限界が生じることが知られています．</li>
+  <li><strong>最適化の収束不足</strong>：L-BFGS-Bのmaxiter=3000では，Nが大きい（h_maxが小さい）場合に十分収束していない可能性があります．maxiterを増やすと\(\alpha\)が改善するかが次の確認事項です．</li>
+  <li><strong>Spectral bias</strong>：ニューラルネットワークは低周波成分を先に学習する傾向があり，h_maxを小さくしても高精度化に限界が生じることが知られています．</li>
 </ul>
 <p>
-どちらが支配的かを切り分けるには，訓練を十分に収束させたうえで
-N を変えた実験が必要です．これは今後の課題です．
+どちらが支配的かを切り分けるには，訓練を十分に収束させたうえでNを変えた実験が必要です．これは今後の課題です．
 </p>
 </article>
 </div>
@@ -641,34 +629,31 @@ N を変えた実験が必要です．これは今後の課題です．
 <h2>実験結果から読み取れること</h2>
 <div class="news">
 <article class="news-item">
-<h3>\(h_{\max}\) が最良の予測量</h3>
+<h3>\(h_{\max}\)が最良の予測量</h3>
 <p>
-5つの幾何的量の中で \(h_{\max}\) が最も高い相関を示しました．
+5つの幾何的量の中で\(h_{\max}\)が最も高い相関を示しました．
 これは有限要素法の誤差評価で最大要素径が主役を演じることと対応しています．
 </p>
 <p>
-ただし，相関係数は 0.68 であり，\(h_{\max}\) だけで誤差の全てを説明できるわけではありません．
-特に Random 配置は同じ N=30 でシードによって誤差が 1.9e−4 から 1.5e−3 まで散らばっており，
-\(h_{\max}\) だけでは捉えきれない変動があります．
+ただし，相関係数は0.68であり，\(h_{\max}\)だけで誤差の全てを説明できるわけではありません．
+特にRandom配置は同じN=30でシードによって誤差が1.9e−4から1.5e−3まで散らばっており，\(h_{\max}\)だけでは捉えきれない変動があります．
 </p>
 
 <h3>平均ギャップ（＝点数）は予測量として不適切</h3>
 <p>
-\(\bar{h} = 1/(N+1)\) の相関が負（Pearson −0.16）というのは，
-「N が大きいほど \(\bar{h}\) は小さく，誤差も小さい傾向がある」という
+\(\bar{h} = 1/(N+1)\)の相関が負（Pearson −0.16）というのは，
+「Nが大きいほど\(\bar{h}\)は小さく，誤差も小さい傾向がある」という
 当然の傾向ですが，<strong>配置の悪さを識別できない</strong>ということを意味します．
-同じ N=30 でも，Uniform の L2 誤差（3.6e−4）と
-Center-clustered（幅 0.10）の L2 誤差（1.0e−1）は 300 倍近く違います．
-\(\bar{h}\) はこの差を全く捉えられません．
+同じN=30でも，UniformのL2誤差（3.6e−4）とCenter-clustered（幅0.10）のL2誤差（1.0e−1）は300倍近く違います．\(\bar{h}\)はこの差を全く捉えられません．
 </p>
 
-<h3>Chebyshev は「点の質」で勝る</h3>
+<h3>Chebyshevは「点の質」で勝る</h3>
 <p>
-Chebyshev 点は両端に集中するため \(D_N^*\) が中程度になりますが，
-最大ギャップは Uniform より大きいのに精度が同等かそれ以上です．
-これは，Chebyshev 点が補間理論で最適に近い配置であることと関係しており，
+Chebyshev点は両端に集中するため\(D_N^*\)が中程度になりますが，
+最大ギャップはUniformより大きいのに精度が同等かそれ以上です．
+これは，Chebyshev点が補間理論で最適に近い配置であることと関係しており，
 ネットワークが解を近似しやすい構造になっているためと考えられます．
-この点は \(h_{\max}\) 単独では説明しきれない部分であり，今後の検討事項です．
+この点は\(h_{\max}\)単独では説明しきれない部分であり，今後の検討事項です．
 </p>
 </article>
 </div>
@@ -681,8 +666,8 @@ Chebyshev 点は両端に集中するため \(D_N^*\) が中程度になりま�
 この連載の数値実験から浮かび上がるのは，次の仮説です：
 </p>
 <p>
-<strong>仮説：</strong>十分に訓練された PINNs の近似誤差は，
-最大ギャップ \(h_{\max}\) によって上から抑えられる：
+<strong>仮説：</strong>十分に訓練されたPINNsの近似誤差は，
+最大ギャップ\(h_{\max}\)によって上から抑えられる：
 $$
 \| u - u_\theta \|_{L^2(0,1)}
 \leq C(\theta_*) \cdot h_{\max}^{\alpha}, \qquad \alpha > 0.
@@ -694,11 +679,9 @@ $$
 <ul>
   <li>「十分に訓練された」とは何を意味するか？
       損失がゼロになるほど訓練しても誤差が残る（spectral bias）ことが知られています．</li>
-  <li>\(\alpha\) の値は？ 問題の正則性（\(u\) の滑らかさ）に依存するはずです．</li>
-  <li>\(C(\theta_*)\) をどう評価するか？
-      FEM では \(|u|_{H^2}\) などのソボレフノルムが現れます．</li>
-  <li>2次元・3次元では，残差点の幾何はどう記述すべきか？
-      FEM における<a href="../../geo/">フラットネスパラメーター</a>のような量が必要になるでしょうか．</li>
+  <li>\(\alpha\)の値は？ 問題の正則性（\(u\)の滑らかさ）に依存するはずです．</li>
+  <li>\(C(\theta_*)\)をどう評価するか？FEMでは\(|u|_{H^2}\)などのソボレフノルムが現れます．</li>
+  <li>2次元・3次元では，残差点の幾何はどう記述すべきか？FEMにおける<a href="../../geo/">フラットネスパラメーター</a>のような量が必要になるでしょうか．</li>
 </ul>
 <p>
 これらが，この連載の先にある研究課題です
@@ -713,11 +696,11 @@ $$
 <article class="news-item">
 <p>3回の数値実験を通じて，次のことを確認しました：</p>
 <ul>
-  <li>PINNs の PDE 損失は，残差の積分の数値求積近似である（第1回・第2回）．</li>
-  <li>残差点の配置が変わると，同じ問題・同じネットワークでも誤差が 2 桁以上変化する（第2回）．</li>
-  <li>最大ギャップ \(h_{\max}\) とスター乖離度 \(D_N^*\) が，誤差と最も強い相関を示す（第3回）．</li>
+  <li>PINNsのPDE損失は，残差の積分の数値求積近似である（第1回・第2回）．</li>
+  <li>残差点の配置が変わると，同じ問題・同じネットワークでも誤差が2桁以上変化する（第2回）．</li>
+  <li>最大ギャップ\(h_{\max}\)とスター乖離度\(D_N^*\)が，誤差と最も強い相関を示す（第3回）．</li>
   <li>平均ギャップ（点数）だけでは配置の悪さを捉えられない（第3回）．</li>
-  <li>一様分布での収束次数は \(\approx 0.36\) で，最適化の収束不足か spectral bias が疑われる（第3回）．</li>
+  <li>一様分布での収束次数は\(\approx 0.36\)で，最適化の収束不足かspectral biasが疑われる（第3回）．</li>
 </ul>
 <p>
 1次元の最小例での探索は，ここで一区切りです．
@@ -727,7 +710,7 @@ $$
 </p>
 <p style="margin-top:2em;">
 ← <a href="./pinns-02.html">第2回：残差点の配置を変えると何が起きるか</a><br>
-→ <a href="../../blog/">Blog トップへ戻る</a>
+→ <a href="../../blog/">Blogトップへ戻る</a>
 → <a href="../../fem/">Research Visions（Vision 2, B1）</a>
 </p>
 </article>

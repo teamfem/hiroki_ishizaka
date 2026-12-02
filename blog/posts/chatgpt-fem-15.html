@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,Crouzeix-Raviart,Raviart-Thomas,CR,RT,discrete integration by parts,commuting property,consistency error,anisotropic mesh"/>
-<meta name="description" content="Season 2 第3回（通算第15回）として，Crouzeix–Raviart要素とRaviart–Thomas要素の相性を，離散部分積分，commuting property，CRのconsistency errorの分解から数学的に説明し，二三角形のPython testで検証します．"/>
+<meta name="description" content="Season 2第3回（通算第15回）として，Crouzeix–Raviart要素とRaviart–Thomas要素の相性を，離散部分積分，commuting property，CRのconsistency errorの分解から数学的に説明し，二三角形のPython testで検証します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,13 +77,13 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 2 第3回（通算第15回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 2第3回（通算第15回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第15回：CRとRTはなぜ相性がよいのか — 離散部分積分とcommuting property</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 2 第3回（通算第15回）</b><br/><time datetime="2026-08-29">29th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 2第3回（通算第15回）</b><br/><time datetime="2026-08-29">29th August 2026</time></p>
 
 <h2>はじめに――「どちらもedge-basedだから」では足りない</h2>
 <div class="news"><article class="news-item">
@@ -116,7 +116,7 @@ CRの
 <h2>1．二つのglobal continuityをもう一度確認する</h2>
 <div class="news"><article class="news-item">
 <p>
-homogeneous CR spaceでは，内部face \(F\) に対して
+homogeneous CR spaceでは，内部face \(F\)に対して
 \[
 \boxed{
 \int_F[\psi_h]\,ds=0,
@@ -147,7 +147,7 @@ homogeneous CR spaceでは，内部face \(F\) に対して
 つまりnormal componentは各face上でconstantです．
 </p>
 <p>
-式 (1)–(4) の組合せが重要です．
+式(1)–(4)の組合せが重要です．
 </p>
 </article></div>
 
@@ -160,7 +160,7 @@ homogeneous CR spaceでは，内部face \(F\) に対して
 \psi_h\in H_0^1(\Omega)+V_{h0}^{CR}
 \]
 とします．
-要素 \(T\) ごとには
+要素\(T\)ごとには
 \[
 \int_T
 \boldsymbol v_h\cdot\nabla\psi_h\,dx
@@ -195,7 +195,7 @@ homogeneous CR spaceでは，内部face \(F\) に対して
 <h2>3．interior-face termをjump / averageで見る</h2>
 <div class="news"><article class="news-item">
 <p>
-内部face \(F\) の寄与は
+内部face \(F\)の寄与は
 \[
 \int_F
 [[(\boldsymbol v_h\psi_h)\cdot\boldsymbol n_F]]
@@ -283,7 +283,7 @@ CRのmean continuityとRTのnormal continuityが正しく実装されていれ�
 <h2>5．ここで誤解してはいけないこと</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (9) から
+式(9)から
 \[
 \nabla_hV_h^{CR}
 \subset
@@ -307,8 +307,7 @@ CR functionのbroken gradientは各elementでconstantなので
 </p>
 <p>
 CR–RT compatibilityとは，
-「CR gradientそのものがglobal RT fieldになる」という意味ではなく，
-<b>RT fieldとCR test functionの間にexactな離散Green公式が成立する</b>
+「CR gradientそのものがglobal RT fieldになる」という意味ではなく，<b>RT fieldとCR test functionの間にexactな離散Green公式が成立する</b>
 という意味です．
 </p>
 </article></div>
@@ -365,7 +364,7 @@ C
 <h2>7．任意のRT fieldをconsistency termへ挿入する</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (9) を使うと，任意の
+式(9)を使うと，任意の
 \[
 \boldsymbol w_h\in V_h^{RT0}
 \]
@@ -393,18 +392,16 @@ a_h^{CR}(u,\phi_h)-(f,\phi_h)
 へ変換するidentityです．
 </p>
 <p>
-どの \(\boldsymbol w_h\) を選ぶかが次のポイントです．
+どの\(\boldsymbol w_h\)を選ぶかが次のポイントです．
 </p>
 </article></div>
 
-<h2>8．\(\boldsymbol w_h=I_h^{RT0}\nabla u\) を選ぶ</h2>
+<h2>8．\(\boldsymbol w_h=I_h^{RT0}\nabla u\)を選ぶ</h2>
 <div class="news"><article class="news-item">
 <p>
-exact flux-like field
-\[
+exact flux-like field\[
 \nabla u
-\]
-をlowest-order RT interpolationして
+\]をlowest-order RT interpolationして
 \[
 \boldsymbol w_h
 =
@@ -414,15 +411,13 @@ I_h^{RT0}\nabla u
 とします．
 </p>
 <p>
-第14回で見たcommuting property
-\[
+第14回で見たcommuting property\[
 \nabla\cdot
 I_h^{RT0}\boldsymbol v
 =
 \Pi_h^0(\nabla\cdot\boldsymbol v)
 \tag{15}
-\]
-を \(\boldsymbol v=\nabla u\) に使えば
+\]を\(\boldsymbol v=\nabla u\)に使えば
 \[
 \nabla\cdot
 I_h^{RT0}\nabla u
@@ -445,8 +440,7 @@ I_h^{RT0}\nabla u
 と書くためには，RT face momentsが定義できるregularityが必要です．
 </p>
 <p>
-第14回で確認したように，
-<b>standard RT interpolationは \(H(\mathrm{div})\) 全体にそのまま定義できるわけではありません</b>．
+第14回で確認したように，<b>standard RT interpolationは\(H(\mathrm{div})\)全体にそのまま定義できるわけではありません</b>．
 </p>
 <p>
 今回のPoisson settingでは，例えばconvex polygon / polyhedronで
@@ -478,7 +472,7 @@ I_h^{RT0}\nabla u
 <h2>10．consistency errorが二つのbulk errorに変わる</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (13)–(16) から
+式(13)–(16)から
 \[
 a_h^{CR}(u,\phi_h)-(f,\phi_h)
 =
@@ -489,7 +483,7 @@ a_h^{CR}(u,\phi_h)-(f,\phi_h)
 \]
 </p>
 <p>
-さらに \(L^2\)-projectionの直交性から
+さらに\(L^2\)-projectionの直交性から
 \[
 (f-\Pi_h^0f,\Pi_h^0\phi_h)=0
 \]
@@ -513,7 +507,7 @@ a_h^{CR}(u,\phi_h)-(f,\phi_h)
 <h2>11．Cauchy–Schwarzでconsistency boundへ</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (19) から
+式(19)から
 \[
 \begin{aligned}
 |a_h^{CR}(u,\phi_h)-(f,\phi_h)|
@@ -559,7 +553,7 @@ Ch\|f-\Pi_h^0f\|_{L^2(\Omega)}.
 \le
 \|f\|_{L^2}
 \]
-を使えば第二項は \(Ch\|f\|_{L^2}\) です．
+を使えば第二項は\(Ch\|f\|_{L^2}\)です．
 </p>
 </article></div>
 
@@ -580,7 +574,7 @@ classicalなconsistency analysisでは，element boundaryに残る
 期待するorderを失うことがあります．
 </p>
 <p>
-式 (19) はそのface termを
+式(19)はそのface termを
 \[
 \boxed{
 \|\nabla u-I_h^{RT0}\nabla u\|_{L^2}
@@ -589,8 +583,7 @@ classicalなconsistency analysisでは，element boundaryに残る
 という<b>RT interpolation error</b>へ置き換えます．
 </p>
 <p>
-従ってanisotropic RT interpolation estimateがあれば，
-CR consistency errorもdirectional geometryを保ったまま評価できます．
+従ってanisotropic RT interpolation estimateがあれば，CR consistency errorもdirectional geometryを保ったまま評価できます．
 これがCR–RT relationをanisotropic CR analysisに使う理由です．
 </p>
 </article></div>
@@ -598,7 +591,7 @@ CR consistency errorもdirectional geometryを保ったまま評価できます�
 <h2>13．二つのcommuting propertyを並べて見る</h2>
 <div class="news"><article class="news-item">
 <p>
-十分regularなscalar function \(u\) についてlocal CR interpolationは
+十分regularなscalar function \(u\)についてlocal CR interpolationは
 \[
 \boxed{
 \nabla I_T^{CR}u
@@ -609,7 +602,7 @@ CR consistency errorもdirectional geometryを保ったまま評価できます�
 \]
 </p>
 <p>
-十分regularなvector field \(\boldsymbol v\) についてRT interpolationは
+十分regularなvector field \(\boldsymbol v\)についてRT interpolationは
 \[
 \boxed{
 \nabla\cdot I_T^{RT0}\boldsymbol v
@@ -635,21 +628,18 @@ P_0
 という微分作用素との整合性を持っています．
 </p>
 <p>
-ただし式 (23) はlocal identityであり，
-\(\nabla_hI_h^{CR}u\) がglobal \(H(\mathrm{div})\)-conforming RT fieldになるという意味ではありません．
+ただし式(23)はlocal identityであり，\(\nabla_hI_h^{CR}u\)がglobal \(H(\mathrm{div})\)-conforming RT fieldになるという意味ではありません．
 </p>
 </article></div>
 
 <h2>14．CR interpolation identityの短い証明</h2>
 <div class="news"><article class="news-item">
 <p>
-\(\nabla I_T^{CR}u\) はconstantなので
-\[
+\(\nabla I_T^{CR}u\)はconstantなので\[
 |T|\nabla I_T^{CR}u
 =
 \int_T\nabla I_T^{CR}u\,dx.
-\]
-Gaussの公式とCR face-mean reproductionを使うと
+\]Gaussの公式とCR face-mean reproductionを使うと
 \[
 \begin{aligned}
 |T|\nabla I_T^{CR}u
@@ -684,9 +674,7 @@ Gaussの公式とCR face-mean reproductionを使うと
 <h2>15．二三角形で離散部分積分をexactにtestする</h2>
 <div class="news"><article class="news-item">
 <p>
-unit squareを対角線で二つの三角形に分けます．
-boundary CR DoFを0，interior diagonalのCR DoFを1とし，
-RT側にはglobal edge fluxとして例えば
+unit squareを対角線で二つの三角形に分けます．boundary CR DoFを0，interior diagonalのCR DoFを1とし，RT側にはglobal edge fluxとして例えば
 \[
 (0.7,-1.2,0.4,0.9,-0.3)
 \]
@@ -719,8 +707,7 @@ R_{T_1}+R_{T_2}=0.
 \]
 </p>
 <p>
-element residualはそれぞれ0ではありません．
-<b>shared faceを通じてexactにcancelする</b>ことがポイントです．
+element residualはそれぞれ0ではありません．<b>shared faceを通じてexactにcancelする</b>ことがポイントです．
 </p>
 </article></div>
 
@@ -780,22 +767,20 @@ C\varepsilon_{\mathrm{mach}}
 です．
 </p>
 <p>
-各element residualを0と要求してはいけません．
-global cancellationをtestします．
+各element residualを0と要求してはいけません．global cancellationをtestします．
 </p>
 </article></div>
 
 <h2>17．このtestはorientation bugにも敏感</h2>
 <div class="news"><article class="news-item">
 <p>
-第14回で扱ったRT edge signを一つ反転すると，
-shared edgeのnormal continuityが壊れます．
-すると式 (3) が成立せず，
-式 (9) のglobal residualも0ではなくなります．
+第14回で扱ったRT edge signを一つ反転すると，shared edgeのnormal continuityが壊れます．
+すると式(3)が成立せず，
+式(9)のglobal residualも0ではなくなります．
 </p>
 <p>
 逆にCR側で同じphysical edgeを別々のglobal DoFとして扱えば，
-式 (1) が壊れ，同じtestが失敗します．
+式(1)が壊れ，同じtestが失敗します．
 </p>
 <p>
 つまりdiscrete Green identityは
@@ -842,11 +827,10 @@ shared edgeのnormal continuityが壊れます．
 <h2>19．より強いCR–RT solution relationとは区別する</h2>
 <div class="news"><article class="news-item">
 <p>
-Poisson問題では，piecewise-constant loadやbubble enrichmentなど追加の条件の下で，
-CR solutionとRT mixed solutionの間にさらに強い関係式が得られる場合があります．
+Poisson問題では，piecewise-constant loadやbubble enrichmentなど追加の条件の下で，CR solutionとRT mixed solutionの間にさらに強い関係式が得られる場合があります．
 </p>
 <p>
-しかし今回の式 (9) はそれとは別です．
+しかし今回の式(9)はそれとは別です．
 </p>
 <p>
 \[
@@ -871,11 +855,11 @@ solution-levelのCR–RT relationは，後の回で必要になったところ�
 (2) CR0のboundary face meanがzeroか，<br/>
 (3) RT0のnormal componentが各face上でconstantか，<br/>
 (4) global RT normal componentがsingle-valuedか，<br/>
-(5) \((v_h,\nabla_h\psi_h)+(\operatorname{div}v_h,\psi_h)=0\) がglobalに成立するか，<br/>
+(5) \((v_h,\nabla_h\psi_h)+(\operatorname{div}v_h,\psi_h)=0\)がglobalに成立するか，<br/>
 (6) elementwise residualではなくglobal cancellationをtestしているか，<br/>
 (7) CR gradientを誤ってglobal RT fieldと仮定していないか，<br/>
-(8) \(I_h^{RT}\nabla u\) を使うときRT interpolationのdomain regularityを確認しているか，<br/>
-(9) \(\operatorname{div}I_h^{RT}\nabla u=-\Pi_h^0f\) を使っているか，<br/>
+(8) \(I_h^{RT}\nabla u\)を使うときRT interpolationのdomain regularityを確認しているか，<br/>
+(9) \(\operatorname{div}I_h^{RT}\nabla u=-\Pi_h^0f\)を使っているか，<br/>
 (10) CR consistency errorをRT interpolation errorと\(P_0\)-projection errorへ正しく変換しているか<br/>
 を順に確認してください．
 </div>
@@ -930,13 +914,12 @@ P_0\text{-projection error}
 へ変換されます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 2 第3回の原則</b><br/>
+<b>Season 2第3回の原則</b><br/>
 CR–RT relationの本質は，
 <b>nonconforming face errorを\(H(\mathrm{div})\)-conforming fluxのbulk errorへ移すこと</b>にある．
 </div>
 <p>
-次回はこのRT spaceを未知量として本当に使い，
-<b>mixed Poisson問題をRT0–P0で解き，局所保存を数値的に確認</b>します．
+次回はこのRT spaceを未知量として本当に使い，<b>mixed Poisson問題をRT0–P0で解き，局所保存を数値的に確認</b>します．
 </p>
 </article></div>
 
@@ -954,7 +937,7 @@ CR–RT relationの本質は，
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 2 前回：</b><a href="./chatgpt-fem-14.html">第14回：Raviart–Thomas要素を実装する — normal fluxとPiola変換</a></p>
+<p><b>Season 2前回：</b><a href="./chatgpt-fem-14.html">第14回：Raviart–Thomas要素を実装する — normal fluxとPiola変換</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-16.html">第16回：mixed Poisson問題を解く — RT0–P0と局所保存</a></p>
 <p><a href="../#chatgpt-fem-season2">Season 2一覧へ戻る</a></p>
 </div>

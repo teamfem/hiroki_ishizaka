@@ -85,8 +85,7 @@
 <h2>はじめに――「正しそうなコード」をどう疑うか</h2>
 <div class="news"><article class="news-item">
 <p>
-第3回では，2次元三角形P1要素について，
-reference triangleからphysical triangleへの写像
+第3回では，2次元三角形P1要素について，reference triangleからphysical triangleへの写像
 \[
 F_T(\widehat x)=p_0+J_T\widehat x
 \]
@@ -156,14 +155,12 @@ v_h|_T\in\mathbb P_1(T)
 <h2>2．監査は局所要素から始める</h2>
 <div class="news"><article class="news-item">
 <p>
-三角形 \(T\) の局所剛性行列は
-\[
+三角形\(T\)の局所剛性行列は\[
 K^{(T)}_{ij}
 =
 \int_T\nabla\phi_j\cdot\nabla\phi_i\,dx.
 \tag{6}
-\]
-P1要素では
+\]P1要素では
 \[
 K^{(T)}
 =
@@ -172,7 +169,7 @@ K^{(T)}
 |T|=\frac{|\det J_T|}{2},
 \tag{7}
 \]
-ただし \(G_T\) の第 \(i\) 行は \((\nabla\phi_i)^{\top}\) です．
+ただし\(G_T\)の第\(i\)行は\((\nabla\phi_i)^{\top}\)です．
 </p>
 <p>
 従って，正しい局所行列には少なくとも
@@ -187,7 +184,7 @@ K^{(T)}
 0
 \tag{9}
 \]
-が成立します．式 (9) は
+が成立します．式(9)は
 \[
 \phi_0+\phi_1+\phi_2=1
 \]
@@ -265,16 +262,16 @@ assert np.linalg.norm(
 <h2>4．assembly後の大域行列を監査する</h2>
 <div class="news"><article class="news-item">
 <p>
-Dirichlet境界条件をまだ課していない大域剛性行列を \(A_{\mathrm{full}}\) とします．
+Dirichlet境界条件をまだ課していない大域剛性行列を\(A_{\mathrm{full}}\)とします．
 各局所行列の行和が0なので，
 \[
 A_{\mathrm{full}}\mathbf 1=0.
 \tag{14}
 \]
-従って \(A_{\mathrm{full}}\) は正定値ではなく，定数ベクトルをkernelに持つ半正定値行列です．
+従って\(A_{\mathrm{full}}\)は正定値ではなく，定数ベクトルをkernelに持つ半正定値行列です．
 </p>
 <p>
-同次Dirichlet境界節点を除去し，内部自由度 \(I\) に制限した行列を
+同次Dirichlet境界節点を除去し，内部自由度\(I\)に制限した行列を
 \[
 A_{II}
 \tag{15}
@@ -308,7 +305,7 @@ print(row_sum_full)
 print(lam_min)
 </code></pre>
 <p>
-\(n=8\) のuniform triangulationでは，
+\(n=8\)のuniform triangulationでは，
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">quantity</th><th style="border:1px solid #777; padding:7px;">value</th></tr>
@@ -356,8 +353,7 @@ r_I
 A_{II}U_I-b_I
 \tag{18}
 \]
-を調べます．
-\(n=8\) では
+を調べます．\(n=8\)では
 \[
 \|r_I\|_{\infty}
 \approx
@@ -377,8 +373,8 @@ u_h\approx u
 </p>
 <div style="padding:12px; margin:14px 0; border:1px solid #999999;">
 <b>区別すべき二つの誤差</b><br/>
-solver error：\(A_{II}U_I=b_I\) をどれだけ正確に解いたか．<br/>
-discretisation / implementation error：その \(A_{II}\) と \(b_I\) が正しい有限要素問題を表しているか．
+solver error：\(A_{II}U_I=b_I\)をどれだけ正確に解いたか．<br/>
+discretisation / implementation error：その\(A_{II}\)と\(b_I\)が正しい有限要素問題を表しているか．
 </div>
 </article></div>
 
@@ -463,7 +459,7 @@ E_{H^1}^{\mathrm{rel}}
 </p>
 </article></div>
 
-<h2>9．わざとバグを入れる：\(J^{-\top}\) を \(J^{-1}\) に変える</h2>
+<h2>9．わざとバグを入れる：\(J^{-\top}\)を\(J^{-1}\)に変える</h2>
 <div class="news"><article class="news-item">
 <p>
 AI生成コードで起こりやすい誤りを意図的に入れてみます．
@@ -487,7 +483,7 @@ grads = (invJ @ grad_hat.T).T
 <div class="news"><article class="news-item">
 <p>
 このバグは意外に見つけにくいです．
-なぜなら，間違った \(G_T\) を使っても
+なぜなら，間違った\(G_T\)を使っても
 \[
 K^{(T)}=|T|G_TG_T^{\top}
 \]
@@ -498,7 +494,7 @@ K^{(T)}=|T|G_TG_T^{\top}
 なので，任意の線形変換を掛けても行和0という性質は残ります．
 </p>
 <p>
-さらに今回のstructured meshでは，この誤った実装でもlinear patch testがほぼ機械精度で通ります．例えば \(n=8\) で最大節点誤差は
+さらに今回のstructured meshでは，この誤った実装でもlinear patch testがほぼ機械精度で通ります．例えば\(n=8\)で最大節点誤差は
 \[
 2.22\times10^{-15}
 \]
@@ -553,7 +549,7 @@ u(x,y)=\sin(\pi x)\sin(\pi y)
 <tr><td style="border:1px solid #777; padding:7px;">local symmetry</td><td style="border:1px solid #777; padding:7px;">局所行列の非対称な実装ミス</td><td style="border:1px solid #777; padding:7px;">誤った対称行列も通る</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">row-sum test</td><td style="border:1px solid #777; padding:7px;">partition of unityの破壊</td><td style="border:1px solid #777; padding:7px;">誤った線形変換でも残る場合がある</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">boundary test</td><td style="border:1px solid #777; padding:7px;">Dirichlet処理</td><td style="border:1px solid #777; padding:7px;">内部作用素の誤りは分からない</td></tr>
-<tr><td style="border:1px solid #777; padding:7px;">linear patch test</td><td style="border:1px solid #777; padding:7px;">一次式再現性</td><td style="border:1px solid #777; padding:7px;">今回の \(J^{-1}\) bugを見逃す</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">linear patch test</td><td style="border:1px solid #777; padding:7px;">一次式再現性</td><td style="border:1px solid #777; padding:7px;">今回の\(J^{-1}\) bugを見逃す</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">solver residual</td><td style="border:1px solid #777; padding:7px;">線形solver</td><td style="border:1px solid #777; padding:7px;">離散問題自体の正しさを保証しない</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">convergence test</td><td style="border:1px solid #777; padding:7px;">漸近的な離散化・実装の整合性</td><td style="border:1px solid #777; padding:7px;">厳密解またはreference solutionが必要</td></tr>
 </table>
@@ -623,14 +619,14 @@ def audit_linear_system(A, b, uh, interior, boundary):
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 この2次元三角形P1有限要素コードを監査してください．<br/>
-(1) reference gradientからphysical gradientへの変換が \(J^{-\top}\) になっているか，<br/>
-(2) \(|\det J|\) と三角形面積の \(1/2\) が正しいか，<br/>
-(3) 各局所剛性行列が対称で行和0か，<br/>
+(1) reference gradientからphysical gradientへの変換が\(J^{-\top}\)になっているか，<br/>
+(2) \(|\det J|\)と三角形面積の\(1/2\)が正しいか，<br/>
+(3)各局所剛性行列が対称で行和0か，<br/>
 (4) assembly後のfull matrixが定数ベクトルをkernelに持つか，<br/>
 (5) Dirichlet自由度を除去した行列が対称正定値か，<br/>
 (6) linear patch testを通るか，<br/>
 (7) solver residualが十分小さいか，<br/>
-(8) smooth manufactured solutionで \(L^2\) 2次・\(H^1\) 1次の収束が得られるか，<br/>
+(8) smooth manufactured solutionで\(L^2\) 2次・\(H^1\) 1次の収束が得られるか，<br/>
 を数式とコードを対応させながら順に確認してください．
 </div>
 <p>
@@ -659,7 +655,7 @@ def audit_linear_system(A, b, uh, interior, boundary):
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>今回の最も重要な結果</b><br/>
-\(J^{-\top}\) を \(J^{-1}\) と誤って実装しても，
+\(J^{-\top}\)を\(J^{-1}\)と誤って実装しても，
 対称性やlinear patch testだけでは見抜けない場合がある．
 しかし，smooth solutionに対する収束試験では誤差がplateauし，実装の誤りが明確に現れる．
 </div>
@@ -680,8 +676,7 @@ def audit_linear_system(A, b, uh, interior, boundary):
 関連ページ：
 <a href="./chatgpt-fem-01.html">第1回：ChatGPTだけで有限要素プログラムは作れるか</a>，
 <a href="./chatgpt-fem-02.html">第2回：1次元Poisson方程式を有限要素法で解く</a>，
-<a href="./chatgpt-fem-03.html">第3回：2次元三角形P1要素 — reference elementとJacobian</a>，
-<a href="../">Blog一覧</a>
+<a href="./chatgpt-fem-03.html">第3回：2次元三角形P1要素 — reference elementとJacobian</a>，<a href="../">Blog一覧</a>
 </p>
 </article></div>
 

@@ -198,13 +198,11 @@
 <div class="news">
 <article class="news-item">
 <p>
-memory term
-\[
+memory term\[
   (k*u)(t)
   =
   \int_0^t k(t-s)u(s)\,ds
-\]
-を見ると，時間区間を分割して台形則や長方形則を適用したくなります．
+\]を見ると，時間区間を分割して台形則や長方形則を適用したくなります．
 しかし，convolution quadrature（CQ）の出発点は，この積分を直接近似することではありません．
 </p>
 <p>
@@ -217,8 +215,7 @@ CQが離散化するのは，Laplace領域における
   \widehat k(\partial_t)
 \]
 として表されるcausal operatorです．
-時間微分 \(\partial_t\) をBDF symbolで置き換えることにより，
-kernelの作用全体を離散化します．
+時間微分\(\partial_t\)をBDF symbolで置き換えることにより，kernelの作用全体を離散化します．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>今回の結論</b><br>
@@ -231,8 +228,7 @@ BDF convolution quadratureは，
 という置換をtransfer functionの内部で行う離散operational calculusである．
 </div>
 <p>
-この見方を採ると，CQ weights，内部変数，A-stability，G-stability，
-starting correction，kernel singularityが一つの構造として理解できます．
+この見方を採ると，CQ weights，内部変数，A-stability，G-stability，starting correction，kernel singularityが一つの構造として理解できます．
 </p>
 </article>
 </div>
@@ -247,7 +243,7 @@ starting correction，kernel singularityが一つの構造として理解でき�
 <div class="news">
 <article class="news-item">
 <p>
-causal kernel \(k\) のLaplace transformを
+causal kernel \(k\)のLaplace transformを
 \[
   \widehat k(z)
   :=
@@ -270,7 +266,7 @@ causal kernel \(k\) のLaplace transformを
   \widehat k(z)e^{zt}u_*
 \]
 と応答します．
-つまり \(\widehat k(z)\) は，時間周波数 \(z\) に対するmemory operatorの応答です．
+つまり\(\widehat k(z)\)は，時間周波数\(z\)に対するmemory operatorの応答です．
 </p>
 <p>
 このため，causal convolutionを
@@ -282,8 +278,7 @@ causal kernel \(k\) のLaplace transformを
   K(z):=\widehat k(z)
 \tag{2}
 \]
-と記述できます．
-CQはこのoperator-valued notationを離散化します．
+と記述できます．CQはこのoperator-valued notationを離散化します．
 </p>
 </article>
 </div>
@@ -300,8 +295,7 @@ CQはこのoperator-valued notationを離散化します．
 \[
   K(t)=Be^{-tC}D
 \]
-というmemory kernelが現れました．
-Laplace領域では
+というmemory kernelが現れました．Laplace領域では
 \[
   \widehat K(z)
   =
@@ -315,8 +309,7 @@ Laplace領域では
 \[
   B(zI+C)^{-1}D
 \]
-のようなoperator-valued transfer functionにも適用できます．
-CQが離散化しているのは，未解像generatorのresolventを含む縮約作用素全体です．
+のようなoperator-valued transfer functionにも適用できます．CQが離散化しているのは，未解像generatorのresolventを含む縮約作用素全体です．
 </p>
 </article>
 </div>
@@ -347,13 +340,12 @@ CQが離散化しているのは，未解像generatorのresolventを含む縮約
 \[
   u^n=e^{zt_n}u_*
 \]
-にBDFを作用させると，時間微分 \(z\) の代わりに
+にBDFを作用させると，時間微分\(z\)の代わりに
 \[
   \frac{\delta_q(e^{-z\Delta t})}{\Delta t}
 \tag{6}
 \]
-が現れます．
-\(\Delta t\downarrow0\) では
+が現れます．\(\Delta t\downarrow0\)では
 \[
   \frac{\delta_q(e^{-z\Delta t})}{\Delta t}
   =
@@ -365,11 +357,9 @@ CQが離散化しているのは，未解像generatorのresolventを含む縮約
 です．
 </p>
 <p>
-従ってBDF symbol
-\[
+従ってBDF symbol\[
   \frac{\delta_q(\xi)}{\Delta t}
-\]
-は，Laplace variable \(z\)，すなわち時間微分 \(\partial_t\) の離散版です．
+\]は，Laplace variable \(z\)，すなわち時間微分\(\partial_t\)の離散版です．
 </p>
 </article>
 </div>
@@ -378,13 +368,11 @@ CQが離散化しているのは，未解像generatorのresolventを含む縮約
 <div class="news">
 <article class="news-item">
 <p>
-BDF convolution quadratureのweights
-\[
+BDF convolution quadratureのweights\[
   \omega_n^{(q)},
   \qquad
   n\ge0
-\]
-は，生成関数
+\]は，生成関数
 \[
   \widehat k
   \left(
@@ -409,14 +397,13 @@ BDF convolution quadratureのweights
 </p>
 <div style="padding:12px; margin:14px 0; border:2px solid #666666;">
 <b>重要な点</b><br>
-\(\omega_n^{(q)}\) は一般に
-\(k(n\Delta t)\Delta t\) ではない．<br>
+\(\omega_n^{(q)}\)は一般に
+\(k(n\Delta t)\Delta t\)ではない．<br>
 kernel valuesを数値積分して作るのではなく，
 transfer functionへBDF symbolを代入した後のTaylor係数である．
 </div>
 <p>
-従って，kernelが弱特異でも，Laplace transformが扱えれば
-CQ weightsを定義できます．
+従って，kernelが弱特異でも，Laplace transformが扱えればCQ weightsを定義できます．
 </p>
 </article>
 </div>
@@ -438,7 +425,7 @@ CQ weightsを定義できます．
 \tag{10}
 \]
 と読むことができます．
-ここで \(\mathsf S\) は一step backward shiftです．
+ここで\(\mathsf S\)は一step backward shiftです．
 </p>
 <p>
 つまり，近似の順序は
@@ -472,14 +459,12 @@ CQ weightsを定義できます．
   \qquad
   \lambda\ge0
 \]
-なら
-\[
+なら\[
   \widehat k_\lambda(z)
   =
   \frac{1}{z+\lambda}.
 \tag{12}
-\]
-CQ generating functionは
+\]CQ generating functionは
 \[
   \frac{1}{
     \delta_q(\xi)/\Delta t+\lambda
@@ -517,10 +502,10 @@ CQ generating functionは
 \]
 </p>
 <p>
-式 (13) と式 (16) は同じです．ただし，生成関数の式 (16) では，負の添字の内部状態を0とし，\(n=0\) を含む離散列を同じBDF relationで定める開始規約を用いています．したがって，一つの指数kernelに対するBDF-CQは，<strong>開始規約が整合する場合</strong>に，relaxation ODEのBDF realisationと一致します．
+式(13)と式(16)は同じです．ただし，生成関数の式(16)では，負の添字の内部状態を0とし，\(n=0\)を含む離散列を同じBDF relationで定める開始規約を用いています．したがって，一つの指数kernelに対するBDF-CQは，<strong>開始規約が整合する場合</strong>に，relaxation ODEのBDF realisationと一致します．
 </p>
 <p>
-開始時刻の扱いは単なる細部ではありません．例えば \(\Delta t=1\)，\(\lambda=1\)，\(v^0=0,\ v^1=1\) とすると，内部変数を \(\zeta^0=0\) からBDF1で開始した値は \(\zeta^1=1/2\) です．一方，無補正BDF2-CQの初回の値は \(\omega_0v^1=(3/2+1)^{-1}=2/5\) です．したがってBDF1 startとBDF2-CQを無条件に同一視してはいけません．
+開始時刻の扱いは単なる細部ではありません．例えば\(\Delta t=1\)，\(\lambda=1\)，\(v^0=0,\ v^1=1\)とすると，内部変数を\(\zeta^0=0\)からBDF1で開始した値は\(\zeta^1=1/2\)です．一方，無補正BDF2-CQの初回の値は\(\omega_0v^1=(3/2+1)^{-1}=2/5\)です．したがってBDF1 startとBDF2-CQを無条件に同一視してはいけません．
 </p>
 </article>
 </div>
@@ -548,8 +533,7 @@ CQ generating functionは
 \]
 </p>
 <p>
-各mode
-\[
+各mode\[
   \overline\partial_{\Delta t}^{(q)}
   \zeta_\ell^n
   +
@@ -557,8 +541,7 @@ CQ generating functionは
   =
   v^n
 \tag{19}
-\]
-を更新すれば
+\]を更新すれば
 \[
   (K_{\Delta t,L}^{(q)}v)^n
   =
@@ -569,8 +552,7 @@ CQ generating functionは
 </p>
 <p>
 直接convolutionを計算するとhistory lengthとともにcostが増えますが，
-開始規約が整合したfinite Prony realisationでは各stepで \(L\) 個のlocal stateを更新すればよく，
-\(N\) stepsに対して基本costは \(O(LN)\) です．
+開始規約が整合したfinite Prony realisationでは各stepで\(L\)個のlocal stateを更新すればよく，\(N\) stepsに対して基本costは\(O(LN)\)です．
 </p>
 </article>
 </div>
@@ -597,12 +579,10 @@ completely monotone kernelは
 \]
 </p>
 <p>
-有限Bernstein mass
-\[
+有限Bernstein mass\[
   M_0:=\nu([0,\infty))&lt;\infty
 \tag{23}
-\]
-のもとで，式 (8) に式 (22) を代入すると
+\]のもとで，式(8)に式(22)を代入すると
 \[
 \begin{aligned}
   \widehat k
@@ -645,9 +625,8 @@ completely monotone kernelは
 \(\nu\)-連続個のBDF内部変数を重ね合わせたものと正確に一致する．
 </div>
 <p>
-implementationではCQ weightsを使い，
-energy proofではhidden internal variablesを使うことができます．
-これは有限 \(M_0\) と互換な開始規約のもとでのexact identityです．start-up correctionや異なる初回stepを加えた場合は，対応する補正項を別に含める必要があります．
+implementationではCQ weightsを使い，energy proofではhidden internal variablesを使うことができます．
+これは有限\(M_0\)と互換な開始規約のもとでのexact identityです．start-up correctionや異なる初回stepを加えた場合は，対応する補正項を別に含める必要があります．
 </p>
 </article>
 </div>
@@ -702,15 +681,12 @@ positive-type kernelだから
 \[
   \omega_n^{(2)}\ge0
 \]
-がすべての \(n\) で必要だと思うかもしれません．
-しかし，structure-preserving analysisは
-coefficientwise positivityを仮定しません．
+がすべての\(n\)で必要だと思うかもしれません．
+しかし，structure-preserving analysisはcoefficientwise positivityを仮定しません．
 </p>
 <p>
-必要なのは，weight列が作るquadratic formのpositivityです．
-hidden internal-variable representationとBDF2のG-stabilityにより，
-各weightの符号を個別に調べなくても，
-two-step memory graph energyを制御できます．
+必要なのは，weight列が作るquadratic formのpositivityです．hidden internal-variable representationとBDF2のG-stabilityにより，
+各weightの符号を個別に調べなくても，two-step memory graph energyを制御できます．
 </p>
 <div style="padding:12px; margin:14px 0; border:2px solid #666666;">
 <b>区別</b><br>
@@ -750,23 +726,22 @@ zeroth weightは
   \qquad
   \delta_2(0)=\frac32,
 \]
-かつ \(\nu\) は非負なので，非自明kernelに対して
+かつ\(\nu\)は非負なので，非自明kernelに対して
 \[
   \omega_0^{(q)}>0.
 \tag{28}
 \]
 </p>
 <p>
-memory equationをfully discrete化すると，現在値 \(u_h^n\) には
+memory equationをfully discrete化すると，現在値\(u_h^n\)には
 \[
   \omega_0^{(q)}a_{1,h}(u_h^n,v_h)
 \]
-が作用します．
-\(a_{1,h}\) がcoerciveなら，この正のzeroth weightが
+が作用します．\(a_{1,h}\)がcoerciveなら，この正のzeroth weightが
 各time stepの離散elliptic problemにcoercivityを与えます．
 </p>
 <p>
-従って，瞬時形式 \(a_{0,h}\) が非負に退化していても，
+従って，瞬時形式\(a_{0,h}\)が非負に退化していても，
 各stepのsolvabilityにその正のlower boundを使う必要はありません．
 </p>
 </article>
@@ -803,15 +778,13 @@ memory equationをfully discrete化すると，現在値 \(u_h^n\) には
 から生成されます．
 </p>
 <p>
-時間kernelは \(t=0\) で弱特異ですが，
-CQはkernel valueを直接積分せず，transfer functionのfractional powerを使うため，
+時間kernelは\(t=0\)で弱特異ですが，CQはkernel valueを直接積分せず，transfer functionのfractional powerを使うため，
 同じ定義が可能です．
 </p>
 <p>
-ただし，fractional kernelではBernstein mass \(M_0\) が無限大なので，
+ただし，fractional kernelではBernstein mass \(M_0\)が無限大なので，
 第6回・第8回で使ったfinite-mass memory graph spaceへ
-そのまま入るわけではありません．
-CQの定義可能性と，finite-\(M_0\) graph-energy certificateの成立は別問題です．
+そのまま入るわけではありません．CQの定義可能性と，finite-\(M_0\) graph-energy certificateの成立は別問題です．
 </p>
 </article>
 </div>
@@ -820,9 +793,7 @@ CQの定義可能性と，finite-\(M_0\) graph-energy certificateの成立は別
 <div class="news">
 <article class="news-item">
 <p>
-BDFのformal orderが \(q\) でも，
-non-smooth initial dataや \(t=0\) で特異なkernelに対して，
-uncorrected CQが常にglobal order \(q\) を達成するとは限りません．
+BDFのformal orderが\(q\)でも，non-smooth initial dataや\(t=0\)で特異なkernelに対して，uncorrected CQが常にglobal order \(q\)を達成するとは限りません．
 初期層によりorder reductionが起こり得ます．
 </p>
 <p>
@@ -846,8 +817,7 @@ uncorrected CQ：exact hidden-state identityとgraph energyを優先．<br>
 starting-corrected CQ：non-smooth dataに対する高次精度を優先するが，energy構造を再設計する必要がある．
 </div>
 <p>
-現在のstructure-preserving programmeでは，まずuncorrected BDF1・BDF2を用いて
-coercivity-robustな離散構造を確立し，corrected variantsは別問題として扱います．
+現在のstructure-preserving programmeでは，まずuncorrected BDF1・BDF2を用いてcoercivity-robustな離散構造を確立し，corrected variantsは別問題として扱います．
 </p>
 </article>
 </div>
@@ -863,13 +833,13 @@ coercivity-robustな離散構造を確立し，corrected variantsは別問題と
   </tr>
   <tr>
     <td style="border:1px solid #777; padding:7px;">出発点</td>
-    <td style="border:1px solid #777; padding:7px;">時間積分 \(\int_0^t k(t-s)u(s)\,ds\)</td>
+    <td style="border:1px solid #777; padding:7px;">時間積分\(\int_0^t k(t-s)u(s)\,ds\)</td>
     <td style="border:1px solid #777; padding:7px;">transfer function \(\widehat k(z)\)</td>
   </tr>
   <tr>
     <td style="border:1px solid #777; padding:7px;">weights</td>
     <td style="border:1px solid #777; padding:7px;">kernel valuesと積分公式から構成</td>
-    <td style="border:1px solid #777; padding:7px;">\(\widehat k(\delta_q(\xi)/\Delta t)\) の係数</td>
+    <td style="border:1px solid #777; padding:7px;">\(\widehat k(\delta_q(\xi)/\Delta t)\)の係数</td>
   </tr>
   <tr>
     <td style="border:1px solid #777; padding:7px;">弱特異kernel</td>
@@ -901,8 +871,7 @@ coercivity-robustな離散構造を確立し，corrected variantsは別問題と
   \sum_{j=0}^{n}
   \omega_{n-j}^{(q)}v^j
 \]
-を用いるのが直接的です．
-weightsはcontour integral，FFT-based coefficient extraction，
+を用いるのが直接的です．weightsはcontour integral，FFT-based coefficient extraction，
 または専用recursionで計算できます．
 </p>
 <p>
@@ -927,9 +896,7 @@ weightsはcontour integral，FFT-based coefficient extraction，
 \tag{32}
 \]
 <p>
-です．
-finite positive Prony approximationを採用する場合には，
-proofで使った内部状態をそのままimplementationにも使えます．
+です．finite positive Prony approximationを採用する場合には，proofで使った内部状態をそのままimplementationにも使えます．
 </p>
 </article>
 </div>
@@ -938,8 +905,7 @@ proofで使った内部状態をそのままimplementationにも使えます．
 <div class="news">
 <article class="news-item">
 <p>
-理論上のCQ weightsを数値的に計算する場合，
-fully discrete errorには
+理論上のCQ weightsを数値的に計算する場合，fully discrete errorには
 </p>
 \[
 \begin{aligned}
@@ -963,8 +929,7 @@ fully discrete errorには
 \]
 <p>
 が現れます．
-さらにpositive Prony realisationを用いるなら，
-relaxation-spectrum quadrature errorも加わります．
+さらにpositive Prony realisationを用いるなら，relaxation-spectrum quadrature errorも加わります．
 </p>
 <p>
 どのerrorをmodel-reduction errorと呼び，
@@ -980,23 +945,20 @@ relaxation-spectrum quadrature errorも加わります．
 <p>
 CQは時間方向のmemory operatorを離散化します．
 異方性Crouzeix–Raviart法は空間方向の非適合近似です．
-両者を結び付けるときには，同じbroken form
-\[
+両者を結び付けるときには，同じbroken form\[
   a_{1,h}
-\]
-をprincipal memory termとhidden internal-variable equationsに使います．
+\]をprincipal memory termとhidden internal-variable equationsに使います．
 </p>
 <p>
 すると要素形状にかかわらずcoupling cancellationは代数的に成立します．
-その後に，semi-regularity，CR–RT relation，離散Poincaré inequalityを用いて，
-nonconforming consistencyと異方性補間誤差を評価します．
+その後に，semi-regularity，CR–RT relation，離散Poincaré inequalityを用いて，nonconforming consistencyと異方性補間誤差を評価します．
 </p>
 <p>
 時間構造と空間幾何の役割は
 </p>
 <ul>
   <li>BDF-CQとG-stability：離散memory graph energyを作る．</li>
-  <li>共通の \(a_{1,h}\)：cross-term cancellationを保存する．</li>
+  <li>共通の\(a_{1,h}\)：cross-term cancellationを保存する．</li>
   <li>CR–RT anisotropic analysis：空間consistency errorを制御する．</li>
 </ul>
 <p>
@@ -1037,19 +999,15 @@ nonconforming consistencyと異方性補間誤差を評価します．
 </p>
 <ol>
   <li>
-    <b>operator level：</b>
-    causal convolution operator
-    \(\widehat k(\partial_t)\) を離散化している．
+    <b>operator level：</b>causal convolution operator
+    \(\widehat k(\partial_t)\)を離散化している．
   </li>
   <li>
-    <b>Laplace-domain level：</b>
-    transfer function
-    \(\widehat k(z)\) の \(z\) を
-    \(\delta_q(\xi)/\Delta t\) へ置き換えている．
+    <b>Laplace-domain level：</b>transfer function
+    \(\widehat k(z)\)の\(z\)を\(\delta_q(\xi)/\Delta t\)へ置き換えている．
   </li>
   <li>
-    <b>hidden-state level：</b>
-    completely monotone kernelを構成する各relaxation modeを
+    <b>hidden-state level：</b>completely monotone kernelを構成する各relaxation modeを
     同じBDF法で離散化し，それらをBernstein measureで重ね合わせている．
   </li>
 </ol>
@@ -1063,9 +1021,7 @@ nonconforming consistencyと異方性補間誤差を評価します．
 <div class="news">
 <article class="news-item">
 <p>
-BDF convolution quadratureは，履歴積分を格子点上で直接積分する方法ではありません．
-Laplace-domain transfer functionへBDF symbolを代入し，
-causal operator全体を離散化するoperational calculusです．
+BDF convolution quadratureは，履歴積分を格子点上で直接積分する方法ではありません．Laplace-domain transfer functionへBDF symbolを代入し，causal operator全体を離散化するoperational calculusです．
 </p>
 \[
   \widehat k(\partial_t)
@@ -1080,9 +1036,7 @@ completely monotone kernelでは，互換な開始規約を用いる限り，こ
 このidentityが，第8回のcross-term cancellationと離散graph-energy lawの根拠です．
 </p>
 <p>
-BDF1・BDF2が特別なのは，orders 1 and 2だからだけではありません．
-BDF familyの中でA-stable，従ってG-stableであり，
-unconditionalなgraph-energy identityを支えられる方法だからです．
+BDF1・BDF2が特別なのは，orders 1 and 2だからだけではありません．BDF familyの中でA-stable，従ってG-stableであり，unconditionalなgraph-energy identityを支えられる方法だからです．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>次回：</b>
@@ -1096,10 +1050,7 @@ space-time discretisation，solver toleranceを分離し，
 <a href="./unresolved-memory-08.html">第8回：離散内部変数でcross-term cancellationを保存する</a>
 </p>
 <p>
-関連ページ：
-<a href="../../publications/">Publications</a>（S3–S5，A3），
-<a href="../../fem/">Research Visions</a>（Vision 11，18），
-<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
+関連ページ：<a href="../../publications/">Publications</a>（S3–S5，A3），<a href="../../fem/">Research Visions</a>（Vision 11，18），<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
 </p>
 </article>
 </div>

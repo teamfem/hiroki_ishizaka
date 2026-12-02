@@ -232,10 +232,10 @@
 <b>今回の結論</b>
 <ul>
   <li>直方体を座標順序に従って6個に分けるKuhn型分割では，アスペクト比が発散しても準正則性を一様に保てます．</li>
-  <li>一方向だけが薄いface layerでは，典型的に \(Q_T\asymp\varepsilon^{-1}\) です．</li>
-  <li>二方向が薄いedge layerでは，典型的に \(Q_T\asymp\varepsilon^{-2}\) です．</li>
+  <li>一方向だけが薄いface layerでは，典型的に\(Q_T\asymp\varepsilon^{-1}\)です．</li>
+  <li>二方向が薄いedge layerでは，典型的に\(Q_T\asymp\varepsilon^{-2}\)です．</li>
   <li>三方向が同程度に細かいcorner layerは，小さくても形状は正則になり得ます．</li>
-  <li>任意の四面体分割ではsliverが混入し得るため，\(H_T/h_T\) またはそれと同値な量を要素ごとに確認する必要があります．</li>
+  <li>任意の四面体分割ではsliverが混入し得るため，\(H_T/h_T\)またはそれと同値な量を要素ごとに確認する必要があります．</li>
 </ul>
 </div>
 </article>
@@ -251,15 +251,12 @@
 正しく捉えられるかが変わるからです．
 </p>
 <p>
-筆者らの標準的な分類では，まず最短辺を \(e_2\)，
-\(e_2\) に接続する辺のうち最長のものを \(e_1\) とします．
-\(e_1\) の端点を \(P_1,P_2\) とし，\(e_2\) が
-\(F_4=\triangle P_1P_2P_3\) の辺となるように頂点を付けます．
-さらに，\(e_1\) の中点を通り \(e_1\) に垂直な平面を考えます．
+筆者らの標準的な分類では，まず最短辺を\(e_2\)，\(e_2\)に接続する辺のうち最長のものを\(e_1\)とします．\(e_1\)の端点を\(P_1,P_2\)とし，\(e_2\)が\(F_4=\triangle P_1P_2P_3\)の辺となるように頂点を付けます．
+さらに，\(e_1\)の中点を通り\(e_1\)に垂直な平面を考えます．
 </p>
 <ul>
-  <li>\(P_3,P_4\) が同じ半空間にあるとき，Type 1，</li>
-  <li>\(P_3,P_4\) が異なる半空間にあるとき，Type 2</li>
+  <li>\(P_3,P_4\)が同じ半空間にあるとき，Type 1，</li>
+  <li>\(P_3,P_4\)が異なる半空間にあるとき，Type 2</li>
 </ul>
 <p>
 と分類します．そして
@@ -268,8 +265,7 @@
   \qquad
   \alpha_3:=|P_1P_4|
 \]
-とし，\(\alpha_2\) はType 1では \(|P_1P_3|\)，
-Type 2では \(|P_2P_3|\) とします．このとき
+とし，\(\alpha_2\)はType 1では\(|P_1P_3|\)，Type 2では\(|P_2P_3|\)とします．このとき
 \[
   H_T
   :=\frac{\alpha_1\alpha_2\alpha_3}{|T|_3}\,h_T,
@@ -277,13 +273,12 @@ Type 2では \(|P_2P_3|\) とします．このとき
   \frac{H_T}{h_T}
   =\frac{\alpha_1\alpha_2\alpha_3}{|T|_3}
 \]
-です <a href="#ref2">[2]</a>．
+です<a href="#ref2">[2]</a>．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>三次元での要点</b>
 <p>
-\(\alpha_1,\alpha_2,\alpha_3\) は，単なる辺長の昇順ではありません．
-Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接続構造を同時に記録します．
+\(\alpha_1,\alpha_2,\alpha_3\)は，単なる辺長の昇順ではありません．Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接続構造を同時に記録します．
 </p>
 </div>
 </article>
@@ -312,12 +307,11 @@ Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接�
   \quad\Longleftrightarrow\quad
   \sup_T\frac{H_T}{h_T}\lt\infty.
 \]
-さらに，この有界性は四面体のmaximum-angle conditionと同値です
-<a href="#ref2">[2]</a>．
+さらに，この有界性は四面体のmaximum-angle conditionと同値です<a href="#ref2">[2]</a>．
 </p>
 <p>
-\(H_T/h_T\) はtwo-step affine mappingと方向別補間評価に自然な量です．
-一方，\(R_T/h_T\) は二本の最短辺，直径，体積だけで計算できるため，
+\(H_T/h_T\)はtwo-step affine mappingと方向別補間評価に自然な量です．
+一方，\(R_T/h_T\)は二本の最短辺，直径，体積だけで計算できるため，
 メッシュファイルを検査するcertificateとして便利です．
 </p>
 </article>
@@ -327,7 +321,7 @@ Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接�
 <div class="news">
 <article class="news-item">
 <p>
-辺長が \(a,b,c\) の直方体
+辺長が\(a,b,c\)の直方体
 \[
   K=[0,a]\times[0,b]\times[0,c]
 \]
@@ -345,7 +339,7 @@ Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接�
   p_3&=(a,b,c)^{\top}
 \end{aligned}
 \]
-です．残りの五つは，\(a,b,c\) に対応する座標の順序を入れ替えて得られます．
+です．残りの五つは，\(a,b,c\)に対応する座標の順序を入れ替えて得られます．
 </p>
 <p>
 この四面体では
@@ -358,9 +352,9 @@ Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接�
 \[
   0\lt a\le b\le c
 \]
-とします．四面体の辺には長さ \(a,b,c\) の三本が含まれ，
+とします．四面体の辺には長さ\(a,b,c\)の三本が含まれ，
 その他は座標方向を二つまたは三つ組み合わせた対角辺です．したがって，
-二本の最短辺は \(a,b\)，最長辺は直方体のbody diagonalである \(h_T\) です．
+二本の最短辺は\(a,b\)，最長辺は直方体のbody diagonalである\(h_T\)です．
 </p>
 </article>
 </div>
@@ -369,15 +363,13 @@ Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接�
 <div class="news">
 <article class="news-item">
 <p>
-前節の公式を \(R_T/h_T\) へ代入すると，
-\[
+前節の公式を\(R_T/h_T\)へ代入すると，\[
 \begin{aligned}
   \frac{R_T}{h_T}
   &=\frac{ab\sqrt{a^2+b^2+c^2}}{abc/6}\\
   &=6\frac{\sqrt{a^2+b^2+c^2}}{c}.
 \end{aligned}
-\]
-\(a\le b\le c\) より
+\]\(a\le b\le c\)より
 \[
   1\le
   \frac{\sqrt{a^2+b^2+c^2}}{c}
@@ -387,8 +379,7 @@ Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接�
 \[
   6\le\frac{R_T}{h_T}\le6\sqrt3.
 \]
-したがって，\(a:b:c\) がどれほど極端でも，この量は一様有界です．
-\(R_T\) と \(H_T\) の同値性から，例えば
+したがって，\(a:b:c\)がどれほど極端でも，この量は一様有界です．\(R_T\)と\(H_T\)の同値性から，例えば
 \[
   \frac{H_T}{h_T}
   \le 2\frac{R_T}{h_T}
@@ -405,7 +396,7 @@ Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接�
 </div>
 <p>
 同じ計算は，座標順序を入れ替えた残り五つの四面体にも適用できます．
-各四面体は体積 \(abc/6\) をもち，辺長 \(a,b,c\) とbody diagonalを含むためです．
+各四面体は体積\(abc/6\)をもち，辺長\(a,b,c\)とbody diagonalを含むためです．
 </p>
 </article>
 </div>
@@ -421,7 +412,7 @@ Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接�
   =6\frac{(a^2+b^2+c^2)^{3/2}}{abc}
 \]
 です．この量は三方向の比に強く依存します．
-代表的な層構造を，基準幅 \(h\) と小さいパラメータ \(\varepsilon\) で表します．
+代表的な層構造を，基準幅\(h\)と小さいパラメータ\(\varepsilon\)で表します．
 </p>
 <div style="overflow-x:auto;">
 <table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%; min-width: 850px;">
@@ -429,7 +420,7 @@ Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接�
     <tr>
       <th>局所構造</th>
       <th>代表的な辺長</th>
-      <th>\(Q_T\) の大きさ</th>
+      <th>\(Q_T\)の大きさ</th>
       <th>分類</th>
     </tr>
   </thead>
@@ -468,14 +459,14 @@ Type 1／Type 2の分類を通じて，異方的な三方向と四面体の接�
 <article class="news-item">
 <p>
 二次元の長方形では，どちらの対角線を選んでも，二つの三角形は合同であり，
-局所的には \(H_T/h_T=2\) でした．三次元の直方体では，
+局所的には\(H_T/h_T=2\)でした．三次元の直方体では，
 四面体分割の選択肢が多く，次を別々に確認する必要があります．
 </p>
 <ul>
   <li>各直方体内の四面体が固定された参照パターンの異方的伸縮として得られるか，</li>
   <li>隣接直方体が共有面上で同じ対角線を使い，適合的に接続しているか，</li>
   <li>局所的な再分割や節点移動によって，体積だけが極端に小さい四面体が生じていないか，</li>
-  <li>Type 1／Type 2のどちらについても \(H_T/h_T\) が一様に制御されているか．</li>
+  <li>Type 1／Type 2のどちらについても\(H_T/h_T\)が一様に制御されているか．</li>
 </ul>
 <p>
 Kuhn型分割は最初の条件を明確に満たします．ただし，
@@ -506,7 +497,7 @@ Kuhn型分割は最初の条件を明確に満たします．ただし，
   \qquad
   h_{S_\eta}=\sqrt2.
 \]
-一方，辺長はすべて \(O(1)\) であり，二本の最短辺は
+一方，辺長はすべて\(O(1)\)であり，二本の最短辺は
 \[
   \ell_{1}=\ell_{2}
   =\sqrt{\frac12+\eta^2}
@@ -518,20 +509,18 @@ Kuhn型分割は最初の条件を明確に満たします．ただし，
   =\frac{12\sqrt2}{\eta}
   \longrightarrow\infty,
 \]
-さらに
-\[
+さらに\[
   \frac{R_{S_\eta}}{h_{S_\eta}}
   =\frac{6\sqrt2\left(\frac12+\eta^2\right)}{\eta}
   \longrightarrow\infty.
-\]
-\(H_T\) と \(R_T\) は同値なので，\(H_{S_\eta}/h_{S_\eta}\) も発散します．
+\]\(H_T\)と\(R_T\)は同値なので，\(H_{S_\eta}/h_{S_\eta}\)も発散します．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <b>細長さだけを見てもsliverは検出できない</b>
 <p>
 この例では，すべての辺長が互いに同程度であるにもかかわらず，
 体積だけが0へ近づきます．したがって，三次元では辺の最大最小比だけでなく，
-体積を含む \(Q_T\)，\(R_T/h_T\)，\(H_T/h_T\) を確認する必要があります．
+体積を含む\(Q_T\)，\(R_T/h_T\)，\(H_T/h_T\)を確認する必要があります．
 </p>
 </div>
 </article>
@@ -540,13 +529,13 @@ Kuhn型分割は最初の条件を明確に満たします．ただし，
 <h2>8．三次元layer-adapted meshから何が保証されるか</h2>
 <div class="news">
 <article class="news-item">
-<h3>8.1 構造化Kuhn型分割から分かること</h3>
+<h3>8.1構造化Kuhn型分割から分かること</h3>
 <ul>
   <li>face layerやedge layerでshape regularityが失われても，maximum-angle conditionは一様に保てること，</li>
-  <li>\(H_T/h_T\) に依存する方向別補間評価を適用できる幾何学的基盤があること，</li>
+  <li>\(H_T/h_T\)に依存する方向別補間評価を適用できる幾何学的基盤があること，</li>
   <li>異方性Raviart–Thomas補間などへ接続する際，層パラメータに依存しない幾何定数を期待できること．</li>
 </ul>
-<h3>8.2 この条件だけでは分からないこと</h3>
+<h3>8.2この条件だけでは分からないこと</h3>
 <ul>
   <li>三次元layer problemに対するparameter-uniformな最終誤差次数，</li>
   <li>四面体の向きと拡散テンソルから決まるDMP・M-matrix条件，</li>
@@ -572,26 +561,26 @@ Kuhn型分割は最初の条件を明確に満たします．ただし，
 <div class="news">
 <article class="news-item">
 <p>
-三次元layer-adapted meshを生成したら，各四面体 \(T\) について少なくとも
+三次元layer-adapted meshを生成したら，各四面体\(T\)について少なくとも
 次を記録するとよいでしょう．
 </p>
 <ol>
-  <li>六本の辺長と直径 \(h_T\)，</li>
-  <li>体積 \(|T|_3\)，</li>
+  <li>六本の辺長と直径\(h_T\)，</li>
+  <li>体積\(|T|_3\)，</li>
   <li>shape indicator \(Q_T=h_T^3/|T|_3\)，</li>
   <li>semi-regularity certificate \(R_T/h_T=\ell_{T,1}\ell_{T,2}h_T/|T|_3\)，</li>
-  <li>必要に応じてType 1／Type 2の分類と \(H_T/h_T\)，</li>
+  <li>必要に応じてType 1／Type 2の分類と\(H_T/h_T\)，</li>
   <li>face layer，edge layer，corner layer，遷移領域ごとの最大値，</li>
   <li>隣接セル間の面対角線と四面体orientationの整合性．</li>
 </ol>
 <p>
-特に，メッシュ族 \(\mathcal T_{N,\varepsilon}\) では
+特に，メッシュ族\(\mathcal T_{N,\varepsilon}\)では
 \[
   \max_{T\in\mathcal T_{N,\varepsilon}}Q_T,
   \qquad
   \max_{T\in\mathcal T_{N,\varepsilon}}\frac{R_T}{h_T}
 \]
-を，\(N\) と \(\varepsilon\) の両方に対して追跡する必要があります．
+を，\(N\)と\(\varepsilon\)の両方に対して追跡する必要があります．
 </p>
 </article>
 </div>
@@ -600,13 +589,13 @@ Kuhn型分割は最初の条件を明確に満たします．ただし，
 <div class="news">
 <article class="news-item">
 <p>
-辺長 \(a\le b\le c\) の直方体をKuhn型に6四面体分割すると，各四面体で
+辺長\(a\le b\le c\)の直方体をKuhn型に6四面体分割すると，各四面体で
 \[
   \frac{R_T}{h_T}
   =6\frac{\sqrt{a^2+b^2+c^2}}{c}
   \le6\sqrt3
 \]
-です．したがって \(H_T/h_T\) も一様有界であり，
+です．したがって\(H_T/h_T\)も一様有界であり，
 直方体のアスペクト比に依存せず準正則です．
 </p>
 <p>
@@ -615,14 +604,10 @@ Kuhn型分割は最初の条件を明確に満たします．ただし，
   Q_T
   =6\frac{(a^2+b^2+c^2)^{3/2}}{abc}
 \]
-は，face layerで \(O(\varepsilon^{-1})\)，edge layerで
-\(O(\varepsilon^{-2})\) となり得ます．これに対し，三方向が同程度に縮小する
-corner layerでは正則性を保てます．
+は，face layerで\(O(\varepsilon^{-1})\)，edge layerで\(O(\varepsilon^{-2})\)となり得ます．これに対し，三方向が同程度に縮小するcorner layerでは正則性を保てます．
 </p>
 <p>
-ただし，この結論は構造化された四面体分割に対するものです．
-sliver型四面体が混入すると，辺長比が穏やかでも体積が消失し，
-\(H_T/h_T\) が発散します．三次元では，直方体の格子幅だけでなく，
+ただし，この結論は構造化された四面体分割に対するものです．sliver型四面体が混入すると，辺長比が穏やかでも体積が消失し，\(H_T/h_T\)が発散します．三次元では，直方体の格子幅だけでなく，
 <b>実際に生成された各四面体の接続と体積</b>を検査しなければなりません．
 </p>
 <p>
@@ -641,8 +626,7 @@ sliver型四面体が混入すると，辺長比が穏やかでも体積が消�
   <li id="ref1">
     H. Ishizaka,
     <i>Interpolation error analysis using a new geometric parameter</i>,
-    research note, 23 May 2026．特に四面体の標準位置，two-step affine mapping，
-    semi-regularity，good／bad elementsを参照．
+    research note, 23 May 2026．特に四面体の標準位置，two-step affine mapping，semi-regularity，good／bad elementsを参照．
   </li>
   <li id="ref2">
     H. Ishizaka, K. Kobayashi, R. Suzuki and T. Tsuchiya,
@@ -681,10 +665,7 @@ sliver型四面体が混入すると，辺長比が穏やかでも体積が消�
 <p>
 関連ページ：
 <a href="./anisotropic-geometry-02.html">第2回：正則性と準正則性を角度を使わずに表す</a>，
-<a href="./anisotropic-geometry-10.html">第10回：代表的なlayer-adapted meshの幾何条件を比較する</a>，
-<a href="../../publications/">Publications</a>，
-<a href="../../geo/">History of Geometric Conditions in FEM</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-10.html">第10回：代表的なlayer-adapted meshの幾何条件を比較する</a>，<a href="../../publications/">Publications</a>，<a href="../../geo/">History of Geometric Conditions in FEM</a>，<a href="../">Blog一覧</a>
 </p>
 </article>
 </div>

@@ -221,8 +221,7 @@
 <p>
 Bakhvalov meshは，指数境界層の減衰に合わせて格子点を滑らかに配置し，
 境界から離れるにつれて局所メッシュ幅を徐々に大きくするという別の考え方を取ります．
-ただし，「Bakhvalov mesh」という名称は，古典的な原型と，その後に導入された
-Bakhvalov-type meshの双方に使われることがあります．本記事では，最初にこの違いを整理します．
+ただし，「Bakhvalov mesh」という名称は，古典的な原型と，その後に導入されたBakhvalov-type meshの双方に使われることがあります．本記事では，最初にこの違いを整理します．
 </p>
 <p>
 第7回までの幾何指標
@@ -231,18 +230,16 @@ Bakhvalov-type meshの双方に使われることがあります．本記事で�
   \qquad
   \frac{H_T}{h_T}
 \]
-は，筆者の異方性補間理論と研究ノートに基づきます
-<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
-一方，本記事で使うBakhvalov型の格子生成関数は，layer-adapted meshの文献
-<a href="#ref3">[3]</a>–<a href="#ref6">[6]</a>を基礎にしています．
+は，筆者の異方性補間理論と研究ノートに基づきます<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
+一方，本記事で使うBakhvalov型の格子生成関数は，layer-adapted meshの文献<a href="#ref3">[3]</a>–<a href="#ref6">[6]</a>を基礎にしています．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <b>今回の結論</b>
 <ul>
-  <li>古典的Bakhvalov meshは，生成関数を接続点で \(C^1\) にするよう遷移点を決めます．</li>
-  <li>明示的なBakhvalov-type meshでは，境界層側の幅が概ね \(\varepsilon/N\) から \(1/N\) へ増加します．</li>
-  <li>長方形セルを対角線で二分すれば，局所幅が変化しても常に \(H_T/h_T=2\) です．</li>
-  <li>固定した \(\varepsilon\) に対しては正則ですが，\(\varepsilon\to0\) に一様な意味では準正則だが非正則です．</li>
+  <li>古典的Bakhvalov meshは，生成関数を接続点で\(C^1\)にするよう遷移点を決めます．</li>
+  <li>明示的なBakhvalov-type meshでは，境界層側の幅が概ね\(\varepsilon/N\)から\(1/N\)へ増加します．</li>
+  <li>長方形セルを対角線で二分すれば，局所幅が変化しても常に\(H_T/h_T=2\)です．</li>
+  <li>固定した\(\varepsilon\)に対しては正則ですが，\(\varepsilon\to0\)に一様な意味では準正則だが非正則です．</li>
   <li>Shishkin meshとの主な違いは準正則性ではなく，格子幅の分布と誤差解析の構造です．</li>
 </ul>
 </div>
@@ -252,26 +249,24 @@ Bakhvalov-type meshの双方に使われることがあります．本記事で�
 <h2>1．古典的Bakhvalov meshとBakhvalov-type mesh</h2>
 <div class="news">
 <article class="news-item">
-<h3>1.1 古典的Bakhvalov mesh</h3>
+<h3>1.1古典的Bakhvalov mesh</h3>
 <p>
 古典的Bakhvalov meshでは，境界層側の非線形な生成関数と，外側の線形な生成関数を接続し，
 関数値だけでなく一階微分も連続になるように遷移点を選びます．
-したがって生成関数はpiecewise-definedですが，接続後は \(C^1\) です．
-その代わり，遷移点は一般に非線形方程式から決まり，明示式では与えにくくなります
-<a href="#ref4">[4]</a>．
+したがって生成関数はpiecewise-definedですが，接続後は\(C^1\)です．
+その代わり，遷移点は一般に非線形方程式から決まり，明示式では与えにくくなります<a href="#ref4">[4]</a>．
 </p>
 <h3>1.2 Bakhvalov-type mesh</h3>
 <p>
 その後，遷移点を明示しやすくした複数のBakhvalov-type meshが提案されました．
 これらは境界層側で対数型のgradingを用い，外側では一様または線形な生成関数へ接続します．
-実装と解析は簡単になりますが，生成関数が接続点で \(C^1\) とは限りません
-<a href="#ref4">[4]</a>，<a href="#ref6">[6]</a>．
+実装と解析は簡単になりますが，生成関数が接続点で\(C^1\)とは限りません<a href="#ref4">[4]</a>，<a href="#ref6">[6]</a>．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>本記事での用語</b>
 <p>
 記事名では広く知られた「Bakhvalov mesh」を使いますが，具体計算には明示式を持つ
-代表的な<b>Bakhvalov-type mesh</b>を用います．古典的な \(C^1\) Bakhvalov meshと
+代表的な<b>Bakhvalov-type mesh</b>を用います．古典的な\(C^1\) Bakhvalov meshと
 同一視しないことが重要です．
 </p>
 </div>
@@ -282,22 +277,21 @@ Bakhvalov-type meshの双方に使われることがあります．本記事で�
 <div class="news">
 <article class="news-item">
 <p>
-境界 \(y=0\) の近くに，代表的に
+境界\(y=0\)の近くに，代表的に
 \[
   E(y)\approx \exp\!\left(-\frac{y}{\varepsilon}\right)
 \]
-という指数境界層があるとします．\(\varepsilon\) が小さいほど，解は境界近くで急激に変化します．
-したがって境界付近では \(O(\varepsilon/N)\) 程度の細かい幅を使い，
-層が減衰するにつれて幅を \(O(1/N)\) へ増やすことが自然です．
+という指数境界層があるとします．\(\varepsilon\)が小さいほど，解は境界近くで急激に変化します．
+したがって境界付近では\(O(\varepsilon/N)\)程度の細かい幅を使い，
+層が減衰するにつれて幅を\(O(1/N)\)へ増やすことが自然です．
 </p>
 <p>
-Shishkin meshでは，この役割を二種類の一定幅で実現しました．
-Bakhvalov型では，計算用座標 \(t\in[0,1]\) から物理座標 \(y\in[0,1]\) への
+Shishkin meshでは，この役割を二種類の一定幅で実現しました．Bakhvalov型では，計算用座標\(t\in[0,1]\)から物理座標\(y\in[0,1]\)への
 非線形写像
 \[
   y=\psi_\varepsilon(t)
 \]
-を使い，等間隔な \(t_j=j/N\) を写して
+を使い，等間隔な\(t_j=j/N\)を写して
 \[
   y_j=\psi_\varepsilon\!\left(\frac{j}{N}\right)
 \]
@@ -310,12 +304,12 @@ Bakhvalov型では，計算用座標 \(t\in[0,1]\) から物理座標 \(y\in[0,1
 <div class="news">
 <article class="news-item">
 <p>
-偶数 \(N\) とし，\(0\lt\varepsilon\lt1\) とします．
-多項式次数を \(k\) とするとき，層を十分に捕捉するための係数として
+偶数\(N\)とし，\(0\lt\varepsilon\lt1\)とします．
+多項式次数を\(k\)とするとき，層を十分に捕捉するための係数として
 \[
   \sigma\ge k+1
 \]
-を取る代表例があります <a href="#ref6">[6]</a>．
+を取る代表例があります<a href="#ref6">[6]</a>．
 境界層側を
 \[
   \psi_\varepsilon(t)
@@ -345,17 +339,15 @@ Bakhvalov型では，計算用座標 \(t\in[0,1]\) から物理座標 \(y\in[0,1
 \[
   \sigma\varepsilon\ln\!\frac1\varepsilon\le\frac12
 \]
-となる層状の場合を考えます．\(\varepsilon\) がメッシュ幅に比べて大きく，
-強い層分解が不要な場合には，一様メッシュへ切り替える定義も用いられます
-<a href="#ref6">[6]</a>．
+となる層状の場合を考えます．\(\varepsilon\)がメッシュ幅に比べて大きく，
+強い層分解が不要な場合には，一様メッシュへ切り替える定義も用いられます<a href="#ref6">[6]</a>．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>Shishkin meshとの遷移幅の違い</b>
 <p>
-Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例します．
-上のBakhvalov-type meshでは，中央点の位置が
-\(\sigma\varepsilon\ln(1/\varepsilon)\) に比例します．
-したがって，\(N\) と \(\varepsilon\) のどちらが遷移幅を支配するかが異なります．
+Shishkin meshの代表的な遷移点は\(\sigma\varepsilon\ln N\)に比例します．
+上のBakhvalov-type meshでは，中央点の位置が\(\sigma\varepsilon\ln(1/\varepsilon)\)に比例します．
+したがって，\(N\)と\(\varepsilon\)のどちらが遷移幅を支配するかが異なります．
 </p>
 </div>
 </article>
@@ -369,7 +361,7 @@ Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例し
 \[
   h_{y,j}:=y_{j+1}-y_j
 \]
-とします．境界層側 \(0\le j\le N/2-1\) では
+とします．境界層側\(0\le j\le N/2-1\)では
 \[
   h_{y,j}
   =\sigma\varepsilon
@@ -391,14 +383,14 @@ Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例し
 となります．
 </p>
 <p>
-分母は境界 \(t=0\) では \(O(1)\)，遷移側 \(t=1/2\) では \(O(\varepsilon)\) です．
+分母は境界\(t=0\)では\(O(1)\)，遷移側\(t=1/2\)では\(O(\varepsilon)\)です．
 したがって局所幅は，概念的に
 \[
   \frac{\varepsilon}{N}
   \quad\text{から}\quad
   \frac1N
 \]
-へ増加します．外側 \(j\ge N/2\) では
+へ増加します．外側\(j\ge N/2\)では
 \[
   h_{y,j}=\frac{d_\varepsilon}{N}
 \]
@@ -406,7 +398,7 @@ Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例し
 </p>
 <p>
 このように，Bakhvalov-type meshでは層領域の内部で幅が徐々に増加します．
-ただし，古典的Bakhvalov meshと違って，上の明示的生成関数は接続点で必ずしも \(C^1\) ではありません．
+ただし，古典的Bakhvalov meshと違って，上の明示的生成関数は接続点で必ずしも\(C^1\)ではありません．
 「滑らかなgrading」とは，主として層領域内での連続的な幅の変化を指します．
 </p>
 </article>
@@ -416,12 +408,12 @@ Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例し
 <div class="news">
 <article class="news-item">
 <p>
-単位正方形 \(\Omega=(0,1)^2\) を考え，\(x\) 方向は一様に
+単位正方形\(\Omega=(0,1)^2\)を考え，\(x\)方向は一様に
 \[
   x_i=\frac{i}{N},
   \qquad h_x=\frac1N
 \]
-とします．\(y\) 方向には上のBakhvalov-type格子点 \(y_j\) を使います．
+とします．\(y\)方向には上のBakhvalov-type格子点\(y_j\)を使います．
 各長方形
 \[
   R_{ij}=[x_i,x_{i+1}]\times[y_j,y_{j+1}]
@@ -469,16 +461,16 @@ Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例し
 <h2>6．Bakhvalov-type meshの正則性を判定する</h2>
 <div class="news">
 <article class="news-item">
-<h3>6.1 \(\varepsilon\) を固定する場合</h3>
+<h3>6.1 \(\varepsilon\)を固定する場合</h3>
 <p>
-固定した \(\varepsilon>0\) に対して，\(h_y/h_x\) は \(N\) に依存しない定数の範囲にあります．
+固定した\(\varepsilon>0\)に対して，\(h_y/h_x\)は\(N\)に依存しない定数の範囲にあります．
 したがって
 \[
   \sup_N Q_T\lt\infty
 \]
-となり，\(N\to\infty\) に関してshape regularです．
+となり，\(N\to\infty\)に関してshape regularです．
 </p>
-<h3>6.2 \(\varepsilon\to0\) に一様な場合</h3>
+<h3>6.2 \(\varepsilon\to0\)に一様な場合</h3>
 <p>
 境界に最も近い要素では
 \[
@@ -500,7 +492,7 @@ Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例し
 \[
   \frac{H_T}{h_T}=2
 \]
-です．よって二重パラメータ族 \(\{\mathcal T_{N,\varepsilon}\}\) は
+です．よって二重パラメータ族\(\{\mathcal T_{N,\varepsilon}\}\)は
 \[
   \boxed{
   \text{parameter-uniformには準正則だが非正則}
@@ -525,8 +517,8 @@ Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例し
   <tbody>
     <tr>
       <td>層領域の幅</td>
-      <td>代表的に \(\sigma\varepsilon\ln N\)</td>
-      <td>代表的に \(\sigma\varepsilon\ln(1/\varepsilon)\)</td>
+      <td>代表的に\(\sigma\varepsilon\ln N\)</td>
+      <td>代表的に\(\sigma\varepsilon\ln(1/\varepsilon)\)</td>
     </tr>
     <tr>
       <td>層領域内の幅</td>
@@ -536,7 +528,7 @@ Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例し
     <tr>
       <td>遷移</td>
       <td>幅が区分的に切り替わる</td>
-      <td>層領域内はgraded．明示型は接続点で非 \(C^1\) のことがある</td>
+      <td>層領域内はgraded．明示型は接続点で非\(C^1\)のことがある</td>
     </tr>
     <tr>
       <td>\(H_T/h_T\)</td>
@@ -544,13 +536,13 @@ Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例し
       <td>直角三角形分割なら2</td>
     </tr>
     <tr>
-      <td>parameter-uniformな \(Q_T\)</td>
+      <td>parameter-uniformな\(Q_T\)</td>
       <td>一般に非有界</td>
       <td>一般に非有界</td>
     </tr>
     <tr>
       <td>誤差評価</td>
-      <td>しばしば \(\ln N\) が現れる</td>
+      <td>しばしば\(\ln N\)が現れる</td>
       <td>問題・方法によっては対数因子を避けた最適評価が可能</td>
     </tr>
   </tbody>
@@ -561,26 +553,24 @@ Shishkin meshの代表的な遷移点は \(\sigma\varepsilon\ln N\) に比例し
 そして誤差評価に現れる対数因子です．
 </p>
 <p>
-Bakhvalov型は幅を滑らかに変化させますが，古典的Bakhvalov meshや単純なBakhvalov-type meshが
-\(\varepsilon\) に一様な意味でlocal quasi-uniformになるとは限りません
-<a href="#ref4">[4]</a>．したがって「滑らかに見える」ことと，隣接幅比が一様有界であることは別です．
+Bakhvalov型は幅を滑らかに変化させますが，古典的Bakhvalov meshや単純なBakhvalov-type meshが\(\varepsilon\)に一様な意味でlocal quasi-uniformになるとは限りません<a href="#ref4">[4]</a>．したがって「滑らかに見える」ことと，隣接幅比が一様有界であることは別です．
 </p>
 </article>
 </div>
 
-<h2>8．係数 \(\sigma\) は単なる飾りではない</h2>
+<h2>8．係数\(\sigma\)は単なる飾りではない</h2>
 <div class="news">
 <article class="news-item">
 <p>
-第7回のShishkin meshと同様，Bakhvalov型でも係数 \(\sigma\) は重要です．
+第7回のShishkin meshと同様，Bakhvalov型でも係数\(\sigma\)は重要です．
 高次有限要素に関する代表的な解析では
 \[
   \sigma\ge k+1
 \]
-が用いられます <a href="#ref6">[6]</a>．一次要素なら基準となる値は \(\sigma=2\) です．
+が用いられます<a href="#ref6">[6]</a>．一次要素なら基準となる値は\(\sigma=2\)です．
 </p>
 <p>
-\(\sigma\) を大きくすると，層に割り当てる領域が広がり，層関数の補間誤差を抑えやすくなります．
+\(\sigma\)を大きくすると，層に割り当てる領域が広がり，層関数の補間誤差を抑えやすくなります．
 一方で，粗い領域が狭くなり，格子配分も変化します．したがって，係数を変更するときは
 </p>
 <ul>
@@ -598,14 +588,14 @@ Bakhvalov型は幅を滑らかに変化させますが，古典的Bakhvalov mesh
 <h2>9．幾何条件から分かること・分からないこと</h2>
 <div class="news">
 <article class="news-item">
-<h3>9.1 分かること</h3>
+<h3>9.1分かること</h3>
 <ul>
   <li>tensor-product rectangleを直角三角形に分割した族は準正則であること，</li>
-  <li>固定 \(\varepsilon\) ではshape regularであること，</li>
-  <li>\(\varepsilon\to0\) ではshape-regular定数が劣化すること，</li>
+  <li>固定\(\varepsilon\)ではshape regularであること，</li>
+  <li>\(\varepsilon\to0\)ではshape-regular定数が劣化すること，</li>
   <li>筆者のsemi-regularityに基づく異方性補間・安定性理論を適用できる可能性があること．</li>
 </ul>
-<h3>9.2 この二指標だけでは分からないこと</h3>
+<h3>9.2この二指標だけでは分からないこと</h3>
 <ul>
   <li>Bakhvalov型がShishkin型より実際に高精度か，</li>
   <li>隣接要素幅比や行列条件数が一様に制御されるか，</li>
@@ -624,21 +614,18 @@ Bakhvalov型は幅を滑らかに変化させますが，古典的Bakhvalov mesh
 <article class="news-item">
 <p>
 Bakhvalov meshの基本思想は，指数境界層に合わせて局所メッシュ幅を連続的に増加させることです．
-古典的Bakhvalov meshでは生成関数を \(C^1\) に接続しますが，実装しやすい明示的な
-Bakhvalov-type meshでは，接続点で一階微分が連続とは限りません．
+古典的Bakhvalov meshでは生成関数を\(C^1\)に接続しますが，実装しやすい明示的なBakhvalov-type meshでは，接続点で一階微分が連続とは限りません．
 </p>
 <p>
 二次元tensor-product meshを直角三角形に分割すると，局所幅の変化によらず
 \[
   \frac{H_T}{h_T}=2
 \]
-です．一方，境界に近い要素ではアスペクト比が \(O(1/\varepsilon)\) となるため，
-\(Q_T\) はparameter-uniformには有界ではありません．したがって，Shishkin meshと同様に
+です．一方，境界に近い要素ではアスペクト比が\(O(1/\varepsilon)\)となるため，\(Q_T\)はparameter-uniformには有界ではありません．したがって，Shishkin meshと同様に
 準正則だが非正則と分類されます．
 </p>
 <p>
-次回は，BakhvalovのgradingとShishkinの明示的な遷移点を組み合わせた
-Bakhvalov–Shishkin mesh，およびそれを含むS-type meshを扱います．
+次回は，BakhvalovのgradingとShishkinの明示的な遷移点を組み合わせたBakhvalov–Shishkin mesh，およびそれを含むS-type meshを扱います．
 </p>
 </article>
 </div>
@@ -692,10 +679,7 @@ Bakhvalov–Shishkin mesh，およびそれを含むS-type meshを扱います�
 <p>
 関連ページ：
 <a href="./anisotropic-geometry-06.html">第6回：長方形の三角形分割を\(Q_T\)と\(H_T/h_T\)で調べる</a>，
-<a href="./anisotropic-geometry-07.html">第7回：Shishkin meshは正則か，準正則か</a>，
-<a href="../../publications/">Publications</a>，
-<a href="../../geo/">History of Geometric Conditions in FEM</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-07.html">第7回：Shishkin meshは正則か，準正則か</a>，<a href="../../publications/">Publications</a>，<a href="../../geo/">History of Geometric Conditions in FEM</a>，<a href="../">Blog一覧</a>
 </p>
 </article>
 </div>

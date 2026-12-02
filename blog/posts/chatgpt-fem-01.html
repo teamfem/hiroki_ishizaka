@@ -148,7 +148,7 @@ ChatGPTにコードを書かせること自体は難しくない．<br/>
 <article class="news-item">
 <p>
 最初は最も単純な境界値問題から始めます．
-区間 \(\Omega=(0,1)\) で
+区間\(\Omega=(0,1)\)で
 \[
  -u''(x)=f(x),\qquad 0&lt;x&lt;1,
 \tag{1}
@@ -173,8 +173,7 @@ ChatGPTにコードを書かせること自体は難しくない．<br/>
 です．
 </p>
 <p>
-厳密解が分かっている問題を使うのは，単なる練習のためではありません．
-AIが作ったプログラムの誤差を直接測れるからです．
+厳密解が分かっている問題を使うのは，単なる練習のためではありません．AIが作ったプログラムの誤差を直接測れるからです．
 </p>
 </article>
 </div>
@@ -186,10 +185,10 @@ AIが作ったプログラムの誤差を直接測れるからです．
 </p>
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Prompt</b><br/>
-1次元Poisson方程式 \(-u''=f\)，\(0&lt;x&lt;1\)，\(u(0)=u(1)=0\) を，
+1次元Poisson方程式\(-u''=f\)，\(0&lt;x&lt;1\)，\(u(0)=u(1)=0\)を，
 一様メッシュ上のP1有限要素法で解くPythonコードを書いてください．
 有限要素ライブラリは使わず，NumPyだけで要素行列，assembly，Dirichlet境界条件を実装してください．
-厳密解を \(u(x)=\sin(\pi x)\) とし，\(L^2\)相対誤差と \(H^1\)半ノルム相対誤差も計算してください．
+厳密解を\(u(x)=\sin(\pi x)\)とし，\(L^2\)相対誤差と\(H^1\)半ノルム相対誤差も計算してください．
 </div>
 <p>
 このpromptには重要な指定がいくつかあります．
@@ -207,7 +206,7 @@ AIが作ったプログラムの誤差を直接測れるからです．
 <div class="news">
 <article class="news-item">
 <p>
-境界条件を満たす試験関数 \(v\in H_0^1(0,1)\) を掛け，部分積分すると
+境界条件を満たす試験関数\(v\in H_0^1(0,1)\)を掛け，部分積分すると
 \[
  \int_0^1 u'(x)v'(x)\,dx
  =
@@ -236,7 +235,7 @@ AIが作ったプログラムの誤差を直接測れるからです．
 </p>
 <div style="padding:12px; margin:14px 0; border:2px solid #666666;">
 <b>最初の数学的監査</b><br/>
-生成コードに現れるstiffness matrixは，式 (7) の双線形形式 \(a(\cdot,\cdot)\) を離散化したものでなければならない．
+生成コードに現れるstiffness matrixは，式(7)の双線形形式\(a(\cdot,\cdot)\)を離散化したものでなければならない．
 </div>
 </article>
 </div>
@@ -271,7 +270,7 @@ P1有限要素空間を
  \qquad\forall v_h\in V_h
 \tag{11}
 \]
-を満たす \(u_h\in V_h\) を求める問題です．
+を満たす\(u_h\in V_h\)を求める問題です．
 </p>
 <p>
 ここまでの数式を確認してからコードを見ると，Pythonの各行が何をしているか追跡できます．
@@ -282,7 +281,7 @@ P1有限要素空間を
 <div class="news">
 <article class="news-item">
 <p>
-要素 \(T_e=[x_e,x_{e+1}]\) 上の局所基底を
+要素\(T_e=[x_e,x_{e+1}]\)上の局所基底を
 \[
  \phi_1(x)=\frac{x_{e+1}-x}{h},
  \qquad
@@ -311,10 +310,8 @@ P1有限要素空間を
 \]
 </p>
 <p>
-AIが
-<code>h * [[1,-1],[-1,1]]</code>
-のような行列を出したら，コードとしては実行できても有限要素法としては間違いです．
-この \(1/h\) は単なる実装上の係数ではなく，基底関数の微分と積分から出てきます．
+AIが<code>h * [[1,-1],[-1,1]]</code>のような行列を出したら，コードとしては実行できても有限要素法としては間違いです．
+この\(1/h\)は単なる実装上の係数ではなく，基底関数の微分と積分から出てきます．
 </p>
 </article>
 </div>
@@ -423,7 +420,7 @@ for N in [8, 16, 32, 64]:
 </tr>
 <tr>
 <td style="border:1px solid #777; padding:7px;"><code>nodes = np.linspace(...)</code></td>
-<td style="border:1px solid #777; padding:7px;">メッシュ \(\mathcal T_h\) の生成</td>
+<td style="border:1px solid #777; padding:7px;">メッシュ\(\mathcal T_h\)の生成</td>
 </tr>
 <tr>
 <td style="border:1px solid #777; padding:7px;"><code>Ke = (1/h) * ...</code></td>
@@ -439,7 +436,7 @@ for N in [8, 16, 32, 64]:
 </tr>
 <tr>
 <td style="border:1px solid #777; padding:7px;"><code>u[1:N] = solve(...)</code></td>
-<td style="border:1px solid #777; padding:7px;">\(u_h(0)=u_h(1)=0\) を課した離散問題の解法</td>
+<td style="border:1px solid #777; padding:7px;">\(u_h(0)=u_h(1)=0\)を課した離散問題の解法</td>
 </tr>
 </table>
 <p>
@@ -535,7 +532,7 @@ for N in [8, 16, 32, 64]:
 \[
  u(0)=u(1)=0
 \]
-という同次Dirichlet境界条件でした．この条件を満たす一次式は \(u\equiv0\) だけなので，
+という同次Dirichlet境界条件でした．この条件を満たす一次式は\(u\equiv0\)だけなので，
 非自明な確認問題として，次の非同次Dirichlet問題を使います：
 \[
  -u''(x)=0,\qquad 0&lt;x&lt;1,
@@ -553,7 +550,7 @@ for N in [8, 16, 32, 64]:
 です．
 </p>
 
-<h3>9.1 なぜ有限要素誤差が0になるのか</h3>
+<h3>9.1なぜ有限要素誤差が0になるのか</h3>
 <p>
 境界値を満たすP1有限要素空間を
 \[
@@ -567,7 +564,7 @@ for N in [8, 16, 32, 64]:
  =
  \{v_h\in C([0,1]):v_h|_T\in\mathbb P_1(T),\ v_h(0)=v_h(1)=0\}
 \]
-とします．有限要素解 \(u_h\in V_h^g\) は
+とします．有限要素解\(u_h\in V_h^g\)は
 \[
  \int_0^1 u_h'(x)v_h'(x)\,dx=0
  \qquad\forall v_h\in V_h^0
@@ -576,11 +573,11 @@ for N in [8, 16, 32, 64]:
 を満たします．
 </p>
 <p>
-一方，厳密解 \(u(x)=x\) は全区間で一次式なので，どの要素上でも一次式です．従って
+一方，厳密解\(u(x)=x\)は全区間で一次式なので，どの要素上でも一次式です．従って
 \[
  u\in V_h^g.
 \]
-また \(u'(x)=1\) なので，任意の \(v_h\in V_h^0\) に対して
+また\(u'(x)=1\)なので，任意の\(v_h\in V_h^0\)に対して
 \[
  \int_0^1 u'v_h'\,dx
  =
@@ -590,8 +587,7 @@ for N in [8, 16, 32, 64]:
  =
  0.
 \]
-従って厳密解 \(u\) 自身が離散問題 (20) を満たします．
-Poisson問題の離散解は一意なので，
+従って厳密解\(u\)自身が離散問題(20)を満たします．Poisson問題の離散解は一意なので，
 \[
  \boxed{u_h=u}
 \tag{21}
@@ -602,7 +598,7 @@ Poisson問題の離散解は一意なので，
  \qquad
  |u-u_h|_{H^1(0,1)}=0.
 \]
-同じ結論は，非同次Dirichlet条件を持ち上げて同次問題に直した上でCéaの補題を適用しても得られます．この場合，厳密解が離散アフィン空間 \(V_h^g\) に含まれるため，最良近似誤差は0です．
+同じ結論は，非同次Dirichlet条件を持ち上げて同次問題に直した上でCéaの補題を適用しても得られます．この場合，厳密解が離散アフィン空間\(V_h^g\)に含まれるため，最良近似誤差は0です．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>P1要素のlinear patch test</b><br/>
@@ -613,7 +609,7 @@ P1有限要素解は厳密解をそのまま再現する．<br/>
 
 <h3>9.2 Pythonで確認する</h3>
 <p>
-同じstiffness matrixを使い，非同次Dirichlet境界条件 \(u(0)=0\)，\(u(1)=1\) を正しく消去して計算します．
+同じstiffness matrixを使い，非同次Dirichlet境界条件\(u(0)=0\)，\(u(1)=1\)を正しく消去して計算します．
 </p>
 <pre style="overflow-x:auto; padding:12px; border:1px solid #aaa; background:#f7f7f7; color:#111;"><code style="color:#111;">def solve_linear_patch_test(N):
     nodes = np.linspace(0.0, 1.0, N + 1)
@@ -692,9 +688,9 @@ for N in [4, 8, 16, 32]:
     print(N, relL2, relH1, nodal)
 </code></pre>
 
-<h3>9.3 数値結果</h3>
+<h3>9.3数値結果</h3>
 <p>
-実際に計算すると，誤差は \(10^{-16}\) から \(10^{-15}\) 程度で，有限要素離散化誤差ではなく浮動小数点演算の丸め誤差の水準にあります．
+実際に計算すると，誤差は\(10^{-16}\)から\(10^{-15}\)程度で，有限要素離散化誤差ではなく浮動小数点演算の丸め誤差の水準にあります．
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr>
@@ -729,14 +725,13 @@ for N in [4, 8, 16, 32]:
 </tr>
 </table>
 <p>
-\(N\) を増やしても誤差が一定の収束次数で減るわけではありません．
+\(N\)を増やしても誤差が一定の収束次数で減るわけではありません．
 そもそも離散化誤差が0だからです．残っているのは丸め誤差なので，線形方程式のサイズや計算順序によって多少増減します．
-このテストで \(10^{-3}\) や \(10^{-6}\) 程度の系統的な誤差が出るなら，
+このテストで\(10^{-3}\)や\(10^{-6}\)程度の系統的な誤差が出るなら，
 境界条件，assembly，要素行列，あるいは誤差計算のどこかを疑うべきです．
 </p>
 <p>
-この<b>一次式再現性</b>は，今後2次元三角形P1要素を実装するときにもそのまま使えます．
-2次元では \(u(x,y)=a+bx+cy\) を厳密解に選び，三角形メッシュ上で同じlinear patch testを行うことができます．
+この<b>一次式再現性</b>は，今後2次元三角形P1要素を実装するときにもそのまま使えます．2次元では\(u(x,y)=a+bx+cy\)を厳密解に選び，三角形メッシュ上で同じlinear patch testを行うことができます．
 </p>
 </article>
 </div>
@@ -744,7 +739,7 @@ for N in [4, 8, 16, 32]:
 <div class="news">
 <article class="news-item">
 <p>
-有限要素解と厳密解を同じ図に描くと，\(N=20\) 程度でもほとんど重なって見えます．
+有限要素解と厳密解を同じ図に描くと，\(N=20\)程度でもほとんど重なって見えます．
 しかし，それだけでは次の誤りを見逃す可能性があります．
 </p>
 <ul>
@@ -769,8 +764,8 @@ for N in [4, 8, 16, 32]:
 特に注意したいのは次です．
 </p>
 <ol>
-<li><b>reference elementとphysical elementの変換：</b>Jacobian，\(J^{-1}\)，\(J^{-\top}\) の使い分け．</li>
-<li><b>積分measure：</b>変数変換に伴う \(|\det J|\)．</li>
+<li><b>reference elementとphysical elementの変換：</b>Jacobian，\(J^{-1}\)，\(J^{-\top}\)の使い分け．</li>
+<li><b>積分measure：</b>変数変換に伴う\(|\det J|\)．</li>
 <li><b>vector element：</b>Raviart–ThomasやNédélec要素でのPiola変換．</li>
 <li><b>nonconforming method：</b>自由度の連続性とconsistency term．</li>
 <li><b>anisotropic mesh：</b>通常のshape-regular scalingを無意識に使っていないか．</li>
@@ -795,8 +790,7 @@ for N in [4, 8, 16, 32]:
 3．その離散解が元の偏微分方程式の解へ期待された次数で収束する．
 </div>
 <p>
-ChatGPTが主に助けてくれるのは1と2の間です．
-2から3を確認するには，弱形式，有限要素空間，補間誤差，安定性，数値誤差の考え方が必要になります．
+ChatGPTが主に助けてくれるのは1と2の間です．2から3を確認するには，弱形式，有限要素空間，補間誤差，安定性，数値誤差の考え方が必要になります．
 </p>
 <p>
 従って，第1回の答えは次のようになります．
@@ -853,10 +847,7 @@ ChatGPTだけでも有限要素プログラムの形は作れる．<br/>
 </ol>
 <p>
 関連ページ：
-<a href="./anisotropic-geometry-01.html">有限要素法ではなぜメッシュの幾何条件が必要なのか</a>，
-<a href="../../publications/">Publications</a>，
-<a href="../../geo/">History of Geometric Conditions in FEM</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-01.html">有限要素法ではなぜメッシュの幾何条件が必要なのか</a>，<a href="../../publications/">Publications</a>，<a href="../../geo/">History of Geometric Conditions in FEM</a>，<a href="../">Blog一覧</a>
 </p>
 </article>
 </div>

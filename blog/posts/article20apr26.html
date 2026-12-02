@@ -223,30 +223,30 @@
 <div class="news">
 <article class="news-item">
 <p>
-    このスクリプトの役割は，6つの mesh family を FEniCSx 用の XDMF と CSV に整理して出力することです．流れは次の5つです．
+    このスクリプトの役割は，6つのmesh familyをFEniCSx用のXDMFとCSVに整理して出力することです．流れは次の5つです．
   </p>
   <ol>
-    <li>Section 9 の6つの mesh family のいずれかを生成する．</li>
-    <li>節点座標と要素接続から FEniCSx の mesh object を作る．</li>
-    <li>外部境界 facet を unit square の4辺に分けて，底辺=1，右辺=2，上辺=3，左辺=4 の boundary marker を付ける．</li>
-    <li>mesh と boundary tags を XDMF に書き出す．</li>
-    <li>必要なら <code>indicator_table_*.csv</code> と <code>manifest_*.csv</code> も書き出す．</li>
+    <li>Section 9の6つのmesh familyのいずれかを生成する．</li>
+    <li>節点座標と要素接続からFEniCSxのmesh objectを作る．</li>
+    <li>外部境界facetをunit squareの4辺に分けて，底辺=1，右辺=2，上辺=3，左辺=4のboundary markerを付ける．</li>
+    <li>meshとboundary tagsをXDMFに書き出す．</li>
+    <li>必要なら<code>indicator_table_*.csv</code>と<code>manifest_*.csv</code>も書き出す．</li>
   </ol>
 
   <div class="note">
     <strong>重要：</strong>
-    このスクリプトは export-only です．
-    Poisson solve は入れていません．
+    このスクリプトはexport-onlyです．
+    Poisson solveは入れていません．
     そこは別記事で扱います．
   </div>
 </article>
 </div>
 
-<h2>1．冒頭の global configuration</h2>
+<h2>1．冒頭のglobal configuration</h2>
 <div class="news">
 <article class="news-item">
 <p>
-このコードでは，設定値を冒頭にまとめています．一つの case は <code>(N, DELTA, EPSILON)</code> の組です．
+このコードでは，設定値を冒頭にまとめています．一つのcaseは<code>(N, DELTA, EPSILON)</code>の組です．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>EXPORT_ALL = True
@@ -271,23 +271,22 @@ LEFT_TAG_VALUE = 4</code></pre>
 </p>
   <ul>
     <li><code>N_DEFAULT</code>：分割数です．</li>
-    <li><code>DELTA</code>：Shishkin 型 family に使うパラメータです．</li>
-    <li><code>EPSILON</code>：graded mesh の指数です．</li>
-    <li><code>EXPORT_ALL</code>：<code>True</code> なら I から VI まで全部出します．</li>
-    <li><code>KIND_DEFAULT</code>：<code>EXPORT_ALL = False</code> のときに出す family です．</li>
+    <li><code>DELTA</code>：Shishkin型familyに使うパラメータです．</li>
+    <li><code>EPSILON</code>：graded meshの指数です．</li>
+    <li><code>EXPORT_ALL</code>：<code>True</code>ならIからVIまで全部出します．</li>
+    <li><code>KIND_DEFAULT</code>：<code>EXPORT_ALL = False</code>のときに出すfamilyです．</li>
     <li><code>OUTDIR</code>：出力先のディレクトリです．</li>
     <li><code>BOTTOM_TAG_VALUE</code>, <code>RIGHT_TAG_VALUE</code>, <code>TOP_TAG_VALUE</code>, <code>LEFT_TAG_VALUE</code>：底辺・右辺・上辺・左辺に対応する境界ラベルです．</li>
   </ul>
 </article>
 </div>
 
-<h2>2．6つの family をどう作っているか</h2>
+<h2>2．6つのfamilyをどう作っているか</h2>
 <div class="news">
 <article class="news-item">
 <p>
-good family 側の I–IV では，<code>section9_lines(...)</code> と <code>build_tri_mesh_from_tensor_grid(...)</code> により座標列から三角形分割を作ります．
-bad family 側の V，VI では，x 方向に <code>mesh1.h</code> 型の staggered row を用い，y 方向には Shishkin または graded の節点列を使います．
-これをまとめるのが <code>build_family_mesh(...)</code> です．
+good family側のI–IVでは，<code>section9_lines(...)</code>と<code>build_tri_mesh_from_tensor_grid(...)</code>により座標列から三角形分割を作ります．bad family側のV，VIでは，x方向に<code>mesh1.h</code>型のstaggered rowを用い，y方向にはShishkinまたはgradedの節点列を使います．
+これをまとめるのが<code>build_family_mesh(...)</code>です．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>def build_family_mesh(kind, N=None, delta=None, epsilon=None):
@@ -306,17 +305,17 @@ bad family 側の V，VI では，x 方向に <code>mesh1.h</code> 型の stagge
     return nodes, elements</code></pre>
 </div>
 <p>
-この段階では，まだ FEniCSx の object は作っていません．返ってくるのは，純粋な NumPy 配列としての <code>nodes</code> と <code>elements</code> です．
+この段階では，まだFEniCSxのobjectは作っていません．返ってくるのは，純粋なNumPy配列としての<code>nodes</code>と<code>elements</code>です．
 </p>
 </article>
 </div>
 
 
-<h2>3．FEniCSx の mesh object に変換する</h2>
+<h2>3．FEniCSxのmesh objectに変換する</h2>
 <div class="news">
 <article class="news-item">
 <p>
-次に，節点座標と要素接続を FEniCSx の mesh object に変換します．その役割を担うのが <code>build_fenicsx_mesh_object(...)</code> です．
+次に，節点座標と要素接続をFEniCSxのmesh objectに変換します．その役割を担うのが<code>build_fenicsx_mesh_object(...)</code>です．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>def build_fenicsx_mesh_object(nodes, elements):
@@ -332,18 +331,17 @@ bad family 側の V，VI では，x 方向に <code>mesh1.h</code> 型の stagge
     return msh</code></pre>
 </div>
 <p>
-ここでは，2次元三角形の1次幾何として mesh を作っています．今回の対象はすべて三角形分割なので，この形で十分です．
+ここでは，2次元三角形の1次幾何としてmeshを作っています．今回の対象はすべて三角形分割なので，この形で十分です．
 </p>
 </article>
 </div>
 
-<h2>4．外部境界 facet を4辺に分けて tag を付ける</h2>
+<h2>4．外部境界facetを4辺に分けてtagを付ける</h2>
 <div class="news">
 <article class="news-item">
 <p>
-境界条件を辺ごとに分けて与えられるように，外部境界 facet には
-底辺=1，右辺=2，上辺=3，左辺=4
-の tag を付けています．
+境界条件を辺ごとに分けて与えられるように，外部境界facetには
+底辺=1，右辺=2，上辺=3，左辺=4のtagを付けています．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>def build_boundary_facets_meshtags_square(msh, name=BOUNDARY_TAG_NAME, tol=1.0e-12):
@@ -379,17 +377,17 @@ bad family 側の V，VI では，x 方向に <code>mesh1.h</code> 型の stagge
     return tags</code></pre>
 </div>
 <p>
-<code>create_connectivity(fdim, tdim)</code> を先に呼ばないと，外部 facet を取り出すところでエラーになります．
-そのあとで，facet の中点を見て 1,2,3,4 を振っています．
+<code>create_connectivity(fdim, tdim)</code>を先に呼ばないと，外部facetを取り出すところでエラーになります．
+そのあとで，facetの中点を見て1,2,3,4を振っています．
 </p>
 </article>
 </div>
 
-<h2>5．XDMF に書き出す</h2>
+<h2>5．XDMFに書き出す</h2>
 <div class="news">
 <article class="news-item">
 <p>
-family ごとの出力は <code>export_family_xdmf(...)</code> が担当し，mesh と boundary tags を1つの XDMF に書き出します．
+familyごとの出力は<code>export_family_xdmf(...)</code>が担当し，meshとboundary tagsを1つのXDMFに書き出します．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>def export_family_xdmf(kind, case=None, outdir=None):
@@ -413,23 +411,23 @@ family ごとの出力は <code>export_family_xdmf(...)</code> が担当し，me
     return xdmf_path</code></pre>
 </div>
 <p>
-これにより，次の記事ではこの XDMF を読み込むだけで Poisson 問題へ進めます．
+これにより，次の記事ではこのXDMFを読み込むだけでPoisson問題へ進めます．
 </p>
 </article>
 </div>
 
-<h2>6．CSV は何のために出すのか</h2>
+<h2>6．CSVは何のために出すのか</h2>
 <div class="news">
 <article class="news-item">
 <p>
-XDMF が主役ですが，確認用として CSV も出しています．役割は二つです．
+XDMFが主役ですが，確認用としてCSVも出しています．役割は二つです．
 </p>
   <ul>
-    <li><code>indicator_table_*.csv</code>：その case に対する 6 family の <code>MinAngle</code> と <code>MaxAngle</code> を保存する．</li>
-    <li><code>manifest_*.csv</code>：どの family がどの XDMF ファイルに対応するかを一覧にする．</li>
+    <li><code>indicator_table_*.csv</code>：そのcaseに対する6 familyの<code>MinAngle</code>と<code>MaxAngle</code>を保存する．</li>
+    <li><code>manifest_*.csv</code>：どのfamilyがどのXDMFファイルに対応するかを一覧にする．</li>
   </ul>
 <p>
-つまり，XDMF は FEniCSx 用，CSV は人間が確認するための補助資料です．
+つまり，XDMFはFEniCSx用，CSVは人間が確認するための補助資料です．
 </p>
 </article>
 </div>
@@ -444,14 +442,14 @@ XDMF が主役ですが，確認用として CSV も出しています．役割�
 <pre class="code"><code>python ファイル名.py</code></pre>
 </div>
 <p>
-既定では <code>EXPORT_ALL = True</code> なので，I–VI の6つ全部が出ます．1つだけ出したいときは，たとえば
+既定では<code>EXPORT_ALL = True</code>なので，I–VIの6つ全部が出ます．1つだけ出したいときは，たとえば
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>EXPORT_ALL = False
 KIND_DEFAULT = "IV"</code></pre>
 </div>
 <p>
-のように変えれば，IV だけ出力できます．
+のように変えれば，IVだけ出力できます．
 </p>
 </article>
 </div>
@@ -474,24 +472,23 @@ KIND_DEFAULT = "IV"</code></pre>
   manifest_N16_delta0.0078125_eps2.csv</code></pre>
 </div>
 <p>
-この命名にしておくと，あとでどの case の結果かを見失いにくくなります．なお，XDMF に書かれる境界 facet の tag は，底辺=1，右辺=2，上辺=3，左辺=4 です．
+この命名にしておくと，あとでどのcaseの結果かを見失いにくくなります．なお，XDMFに書かれる境界facetのtagは，底辺=1，右辺=2，上辺=3，左辺=4です．
 </p>
 <p>
-次の記事では，ここで出力した XDMF を読み込み，P1 Lagrange 要素で Poisson 方程式を解きます．
+次の記事では，ここで出力したXDMFを読み込み，P1 Lagrange要素でPoisson方程式を解きます．
 </p>
 </article>
 </div>
 
-<h2>Appendix．完成版コード全文（HTML 版）</h2>
+<h2>Appendix．完成版コード全文（HTML版）</h2>
 <div class="news">
 <article class="news-item">
 <p>
-Appendix には，実際に使った完成版コード全文を載せます．
-このコードは，6つの mesh family を FEniCSx 用の XDMF と補助的な CSV に変換して出力するためのもので，Poisson solve は含みません．
-(個人メモ: mesh_section9_families_export_xdmf_v3.py)
+Appendixには，実際に使った完成版コード全文を載せます．
+このコードは，6つのmesh familyをFEniCSx用のXDMFと補助的なCSVに変換して出力するためのもので，Poisson solveは含みません．(個人メモ: mesh_section9_families_export_xdmf_v3.py)
 </p>
 <p>
-役割をメッシュ出力に限定することで，次の記事では XDMF を読み込む部分から Poisson 問題に集中できます．
+役割をメッシュ出力に限定することで，次の記事ではXDMFを読み込む部分からPoisson問題に集中できます．
 </p>
 
 <details open>

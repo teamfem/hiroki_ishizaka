@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,PINNs,corner singularity,graded sampling,reentrant corner,regularity,sampling geometry,Poisson equation,sector domain,collocation points,importance sampling,Deep Ritz"/>
-<meta name="description" content="Season 3 第6回（通算第30回）として，re-entrant cornerを持つPoisson問題を使い，PINNsが角特異性をどこまで捉えられるかを調べます．特異指数lambda，H^s regularity，radial graded sampling，importance weights，corner concentration，strong residualとweak formulationの違いを数学的に監査します．"/>
+<meta name="description" content="Season 3第6回（通算第30回）として，re-entrant cornerを持つPoisson問題を使い，PINNsが角特異性をどこまで捉えられるかを調べます．特異指数lambda，H^s regularity，radial graded sampling，importance weights，corner concentration，strong residualとweak formulationの違いを数学的に監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,13 +77,13 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第6回（通算第30回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第6回（通算第30回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第30回：角特異性をPINNsは捉えられるか — regularityとgraded sampling</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第6回（通算第30回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第6回（通算第30回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――smooth networkを使えばsolutionもsmoothになるわけではない</h2>
 <div class="news"><article class="news-item">
@@ -103,8 +103,7 @@ FEMではこのregularity lossが
 \tag{1}
 \]
 <p>
-を決めます．
-PINNsでも同じ問いが残ります．
+を決めます．PINNsでも同じ問いが残ります．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>第30回の問い</b><br/>
@@ -191,10 +190,10 @@ k=1,2,\ldots
 </p>
 </article></div>
 
-<h2>3．re-entrant angle \(3\pi/2\) では \(\lambda_1=2/3\)</h2>
+<h2>3．re-entrant angle \(3\pi/2\)では\(\lambda_1=2/3\)</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (5) から
+式(5)から
 </p>
 \[
 \boxed{
@@ -225,10 +224,10 @@ r^{2/3}
 </p>
 </article></div>
 
-<h2>4．このsolutionはharmonicだが \(H^2\) ではない</h2>
+<h2>4．このsolutionはharmonicだが\(H^2\)ではない</h2>
 <div class="news"><article class="news-item">
 <p>
-corner away from \(r=0\) では
+corner away from \(r=0\)では
 </p>
 \[
 \boxed{
@@ -246,8 +245,7 @@ r^{2/3-m}.
 \tag{9}
 \]
 <p>
-2次元のSobolev integrabilityから，
-genuine singular modeに対するthresholdは
+2次元のSobolev integrabilityから，genuine singular modeに対するthresholdは
 </p>
 \[
 \boxed{
@@ -260,7 +258,7 @@ s
 \tag{10}
 \]
 <p>
-従って任意の \(\varepsilon&gt;0\) に対して
+従って任意の\(\varepsilon&gt;0\)に対して
 </p>
 \[
 \boxed{
@@ -287,9 +285,7 @@ r_\theta
 -\Delta u_\theta-f
 \]
 <p>
-をpointwiseに評価します．
-network \(u_\theta\) はsmoothに作れても，
-target \(u^\ast\) は \(H^2\) に入りません．
+をpointwiseに評価します．network \(u_\theta\)はsmoothに作れても，target \(u^\ast\)は\(H^2\)に入りません．
 </p>
 <p>
 従って
@@ -355,16 +351,13 @@ r^{-4/3}.
 <h2>7．corner pointそのものをstrong residual pointにしてはいけない</h2>
 <div class="news"><article class="news-item">
 <p>
-\(r=0\) ではclassical second derivativesがsingularです．
-従ってcornerをinterior collocation pointとして
-automatic differentiationへ直接渡すのは適切ではありません．
+\(r=0\)ではclassical second derivativesがsingularです．
+従ってcornerをinterior collocation pointとしてautomatic differentiationへ直接渡すのは適切ではありません．
 </p>
 <p>
-corner value
-\[
+corner value\[
 u^\ast(0)=0
-\]
-をboundary informationとして使うことと，
+\]をboundary informationとして使うことと，
 </p>
 \[
 \boxed{
@@ -417,8 +410,7 @@ H^1\text{-solution regularityと整合しやすい}
 <h2>9．uniform-area samplingではcorner近傍の点が非常に少ない</h2>
 <div class="news"><article class="news-item">
 <p>
-sector内をarea-uniformにrandom samplingすると，
-radial variable \(r\) のdistributionは
+sector内をarea-uniformにrandom samplingすると，radial variable \(r\)のdistributionは
 </p>
 \[
 \boxed{
@@ -429,8 +421,7 @@ radial variable \(r\) のdistributionは
 \tag{19}
 \]
 <p>
-従って全 \(N\) pointsのうち
-\(r&lt;\rho\) に入るexpected countは
+従って全\(N\) pointsのうち\(r&lt;\rho\)に入るexpected countは
 </p>
 \[
 \boxed{
@@ -442,10 +433,10 @@ N\rho^2.
 \]
 </article></div>
 
-<h2>10．\(r&lt;0.1\) には全体の1%しか入らない</h2>
+<h2>10．\(r&lt;0.1\)には全体の1%しか入らない</h2>
 <div class="news"><article class="news-item">
 <p>
-例えば \(N=1000\) なら
+例えば\(N=1000\)なら
 </p>
 \[
 N_{0.1}^{\rm area}
@@ -455,19 +446,17 @@ N_{0.1}^{\rm area}
 10.
 \]
 <p>
-つまりre-entrant cornerから距離0.1以内には
-expected 10 pointsしかありません．
+つまりre-entrant cornerから距離0.1以内にはexpected 10 pointsしかありません．
 </p>
 <p>
-corner singularityが最も強い場所ほど，
-area-uniform samplingでは点数が少なくなります．
+corner singularityが最も強い場所ほど，area-uniform samplingでは点数が少なくなります．
 </p>
 </article></div>
 
 <h2>11．radial graded samplingを導入する</h2>
 <div class="news"><article class="news-item">
 <p>
-\(U,V\sim U(0,1)\) を独立に取り，
+\(U,V\sim U(0,1)\)を独立に取り，
 </p>
 \[
 \boxed{
@@ -485,7 +474,7 @@ U^\gamma,
 とします．
 </p>
 <p>
-\(\gamma=1/2\) ならarea-uniformです．
+\(\gamma=1/2\)ならarea-uniformです．
 </p>
 <p>
 \[
@@ -502,7 +491,7 @@ U^\gamma,
 <h2>12．graded familyのcorner point fractionはexactに計算できる</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (21) から
+式(21)から
 </p>
 \[
 \boxed{
@@ -513,7 +502,7 @@ U^\gamma,
 \tag{23}
 \]
 <p>
-従って \(\rho=0.1\) なら
+従って\(\rho=0.1\)なら
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr>
@@ -532,7 +521,7 @@ U^\gamma,
 <h2>13．regularity exponentからgradingを考える一つのheuristic</h2>
 <div class="news"><article class="news-item">
 <p>
-singular mode \(u_s=r^\lambda\Phi(\theta)\) では
+singular mode \(u_s=r^\lambda\Phi(\theta)\)では
 </p>
 \[
 |\nabla u_s|^2
@@ -540,8 +529,7 @@ singular mode \(u_s=r^\lambda\Phi(\theta)\) では
 r^{2\lambda-2}.
 \]
 <p>
-area element \(r\,dr\,d\theta\) を含めると，
-corner近傍のenergy densityのradial scalingは
+area element \(r\,dr\,d\theta\)を含めると，corner近傍のenergy densityのradial scalingは
 </p>
 \[
 \boxed{
@@ -550,7 +538,7 @@ r^{2\lambda-1}\,dr.
 \tag{24}
 \]
 <p>
-従ってradius \(\rho\) までのenergy fractionは
+従ってradius \(\rho\)までのenergy fractionは
 </p>
 \[
 \boxed{
@@ -560,7 +548,7 @@ O(\rho^{2\lambda}).
 \]
 </article></div>
 
-<h2>14．\(\lambda=2/3\) ならenergy-aware gradingは \(\gamma=3/4\) が一つの目安になる</h2>
+<h2>14．\(\lambda=2/3\)ならenergy-aware gradingは\(\gamma=3/4\)が一つの目安になる</h2>
 <div class="news"><article class="news-item">
 <p>
 graded samplerは
@@ -569,11 +557,9 @@ graded samplerは
 \mathbb P(r&lt;\rho)=\rho^{1/\gamma}.
 \]
 <p>
-これを式 (25) のenergy fraction
-\[
+これを式(25)のenergy fraction\[
 \rho^{2\lambda}
-\]
-に合わせるheuristicを取ると
+\]に合わせるheuristicを取ると
 </p>
 \[
 \boxed{
@@ -588,7 +574,7 @@ graded samplerは
 \tag{26}
 \]
 <p>
-今回 \(\lambda=2/3\) なので
+今回\(\lambda=2/3\)なので
 </p>
 \[
 \boxed{
@@ -599,15 +585,14 @@ graded samplerは
 \tag{27}
 \]
 <p>
-これはPINN errorのoptimal grading theoremではありません．
-<b>solution energyの局在度からpoint densityを設計する一つのdiagnostic rule</b>です．
+これはPINN errorのoptimal grading theoremではありません．<b>solution energyの局在度からpoint densityを設計する一つのdiagnostic rule</b>です．
 </p>
 </article></div>
 
 <h2>15．strong residual用gradingをHessian magnitudeから決めるのは危険</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (14) から
+式(14)から
 </p>
 \[
 |D^2u^\ast|^2
@@ -621,7 +606,7 @@ area elementを掛けると
 r^{-5/3}\,dr
 \]
 <p>
-となり，\(r=0\) でintegrableではありません．
+となり，\(r=0\)でintegrableではありません．
 </p>
 <p>
 従って
@@ -648,8 +633,7 @@ r^{-5/3}\,dr
 <h2>16．graded points + equal weightsはcontinuous lossそのものを変える</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (21) のgraded samplerにequal weightsを付けると，
-Cartesian area measureではなく別のsampling densityを見ます．
+式(21)のgraded samplerにequal weightsを付けると，Cartesian area measureではなく別のsampling densityを見ます．
 </p>
 <p>
 そのdensityは
@@ -664,7 +648,7 @@ r^{1/\gamma-2}.
 \tag{29}
 \]
 <p>
-\(\gamma&gt;1/2\) ではcornerへweightが集中します．
+\(\gamma&gt;1/2\)ではcornerへweightが集中します．
 </p>
 <p>
 従って
@@ -690,13 +674,10 @@ normalised area average
 |r_\theta|^2\,dx
 \]
 <p>
-をtargetのまま保ち，
-graded distribution \(q_\gamma\) からsampleするなら
-importance correctionを使えます．
+をtargetのまま保ち，graded distribution \(q_\gamma\)からsampleするならimportance correctionを使えます．
 </p>
 <p>
-\(|\Omega_\omega|=\omega/2\) なので，
-normalised area densityは \(2/\omega\) です．
+\(|\Omega_\omega|=\omega/2\)なので，normalised area densityは\(2/\omega\)です．
 </p>
 <p>
 従ってimportance weightは
@@ -734,8 +715,7 @@ graded sampling studyでは少なくとも
 を分けるべきです．
 </p>
 <p>
-Aは同じcontinuous residual normをよりcorner-resolvedなsamplesで近似するexperiment，
-Bは意図的にcornerを重視した別objectiveを学習するexperimentです．
+Aは同じcontinuous residual normをよりcorner-resolvedなsamplesで近似するexperiment，Bは意図的にcornerを重視した別objectiveを学習するexperimentです．
 </p>
 </article></div>
 
@@ -765,8 +745,7 @@ Bは意図的にcornerを重視した別objectiveを学習するexperimentです
     return pts, r
 </code></pre>
 <p>
-\(\gamma=0.5\) ならarea-uniform，
-\(\gamma&gt;0.5\) ならcorner-biasedです．
+\(\gamma=0.5\)ならarea-uniform，\(\gamma&gt;0.5\)ならcorner-biasedです．
 </p>
 </article></div>
 
@@ -781,7 +760,7 @@ Bは意図的にcornerを重視した別objectiveを学習するexperimentです
     )
 </code></pre>
 <p>
-\(\gamma=0.5\) なら
+\(\gamma=0.5\)なら
 </p>
 \[
 W_{1/2}(r)=1
@@ -816,8 +795,7 @@ W_{1/2}(r)=1
     )
 </code></pre>
 <p>
-実装ではsectorの角度rangeと
-<code>atan2</code> のbranch conventionを一致させます．
+実装ではsectorの角度rangeと<code>atan2</code>のbranch conventionを一致させます．
 </p>
 </article></div>
 
@@ -847,11 +825,10 @@ X_{\partial},
 </p>
 </article></div>
 
-<h2>23．training lossより \(H^1\) errorを見る</h2>
+<h2>23．training lossより\(H^1\) errorを見る</h2>
 <div class="news"><article class="news-item">
 <p>
-exact solutionが \(H^2\) でないので，
-solution accuracyの中心metricはenergy scale
+exact solutionが\(H^2\)でないので，solution accuracyの中心metricはenergy scale
 </p>
 \[
 \boxed{
@@ -945,15 +922,14 @@ e_k
 \tag{38}
 \]
 <p>
-を並べると，
-networkがどのscaleからsingularityを解像できなくなるか見えます．
+を並べると，networkがどのscaleからsingularityを解像できなくなるか見えます．
 </p>
 </article></div>
 
 <h2>26．random seedだけでなくcorner countを記録する</h2>
 <div class="news"><article class="news-item">
 <p>
-graded random samplingでは同じ \(\gamma\) でも realised cloudは毎回違います．
+graded random samplingでは同じ\(\gamma\)でもrealised cloudは毎回違います．
 </p>
 <p>
 従って各runで
@@ -965,10 +941,10 @@ N(r&lt;\rho)
 \tag{39}
 \]
 <p>
-を複数の \(\rho\) について記録します．
+を複数の\(\rho\)について記録します．
 </p>
 <p>
-単に「\(\gamma=1\) を使った」と書くより，
+単に「\(\gamma=1\)を使った」と書くより，
 実際にcornerへ何点入ったかを保存した方が再現性があります．
 </p>
 </article></div>
@@ -1078,9 +1054,8 @@ v_\theta
 <h2>30．regularityを知らずにadaptive residualだけを見る危険</h2>
 <div class="news"><article class="news-item">
 <p>
-exact singular modeはcorner away from \(r=0\) でharmonicです．
-従ってstrong residual peakだけを見ても，
-solution gradient singularityの場所を十分に反映しないことがあります．
+exact singular modeはcorner away from \(r=0\)でharmonicです．
+従ってstrong residual peakだけを見ても，solution gradient singularityの場所を十分に反映しないことがあります．
 </p>
 <p>
 つまり
@@ -1105,10 +1080,10 @@ solution gradient singularityの場所を十分に反映しないことがあり
 <div class="news"><article class="news-item">
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">mistake</th><th style="border:1px solid #777; padding:7px;">何が壊れるか</th></tr>
-<tr><td style="border:1px solid #777; padding:7px;">smooth networkだからexact solutionも \(H^2\) とする</td><td style="border:1px solid #777; padding:7px;">corner regularityを無視する</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">smooth networkだからexact solutionも\(H^2\)とする</td><td style="border:1px solid #777; padding:7px;">corner regularityを無視する</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">corner pointでclassical strong residualを評価</td><td style="border:1px solid #777; padding:7px;">singular derivativeを誤って扱う</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">graded pointsにequal weightsを付けて同じlossと呼ぶ</td><td style="border:1px solid #777; padding:7px;">target measureを変えてしまう</td></tr>
-<tr><td style="border:1px solid #777; padding:7px;">\(\lambda\) だけからoptimal \(\gamma\) を断定</td><td style="border:1px solid #777; padding:7px;">network・loss・target norm依存性を無視する</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">\(\lambda\)だけからoptimal \(\gamma\)を断定</td><td style="border:1px solid #777; padding:7px;">network・loss・target norm依存性を無視する</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">global \(L^2\) errorだけを見る</td><td style="border:1px solid #777; padding:7px;">corner-local failureを見落とす</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">graded collocationをgraded FEMと同一視</td><td style="border:1px solid #777; padding:7px;">trial-space refinementとsampling refinementを混同する</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">residual peakだけからsingularity位置を推定</td><td style="border:1px solid #777; padding:7px;">harmonic singular modeを見落とす</td></tr>
@@ -1120,13 +1095,13 @@ solution gradient singularityの場所を十分に反映しないことがあり
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 このPINN corner-singularity experimentを数学的に監査してください．<br/>
-(1) corner opening angle \(\omega\) とsingular exponent \(\lambda\) をPDE・boundary conditionから導出しているか，<br/>
+(1) corner opening angle \(\omega\)とsingular exponent \(\lambda\)をPDE・boundary conditionから導出しているか，<br/>
 (2) exact solutionのSobolev regularityをnetwork smoothnessと混同していないか，<br/>
 (3) corner pointそのものでclassical strong residualを評価していないか，<br/>
 (4) uniform-area samplingでcorner近傍に何点入るかを記録しているか，<br/>
-(5) graded sampling parameter \(\gamma\) と realised corner countを記録しているか，<br/>
+(5) graded sampling parameter \(\gamma\)とrealised corner countを記録しているか，<br/>
 (6) graded points + equal weightsとimportance-weighted samplingを区別しているか，<br/>
-(7) \(\lambda\) から導いたgrading ruleをheuristicと定理に分けて説明しているか，<br/>
+(7) \(\lambda\)から導いたgrading ruleをheuristicと定理に分けて説明しているか，<br/>
 (8) global \(L^2\) errorだけでなくglobal / local \(H^1\) errorを評価しているか，<br/>
 (9) boundary samplesとboundary loss weightを全sampling comparisonで固定しているか，<br/>
 (10) graded collocationをgraded mesh refinementと同一視していないか，<br/>
@@ -1139,11 +1114,9 @@ solution gradient singularityの場所を十分に反映しないことがあり
 <h2>33．第30回の結論</h2>
 <div class="news"><article class="news-item">
 <p>
-re-entrant corner
-\[
+re-entrant corner\[
 \omega=\frac{3\pi}{2}
-\]
-では
+\]では
 </p>
 \[
 \boxed{
@@ -1157,8 +1130,7 @@ H^{5/3-\varepsilon}
 \tag{45}
 \]
 <p>
-PINNsで重要なのは，
-networkをsmoothにすることだけではありません．
+PINNsで重要なのは，networkをsmoothにすることだけではありません．
 </p>
 <p>
 solution regularityに応じて
@@ -1177,24 +1149,20 @@ solution regularityに応じて
 を決める必要があります．
 </p>
 <p>
-graded sampling
-\[
+graded sampling\[
 r=U^\gamma
-\]
-はcorner resolutionを増やせますが，
-equal weightsならtraining objective自体をcorner-weightedに変えます．
+\]はcorner resolutionを増やせますが，equal weightsならtraining objective自体をcorner-weightedに変えます．
 同じcontinuous residual normを保ちたいならimportance correctionが必要です．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 第6回の原則</b><br/>
+<b>Season 3第6回の原則</b><br/>
 <b>低regularity solutionに対しては，
 点を「多く」置くのではなく，
 regularityが失われるscaleを理解して点を配置する．</b>
 </div>
 <p>
 次回はcorner-local gradingからさらに進み，
-<b>第31回：boundary layerでは点をどこに置くか — anisotropic sampling</b>
-へ進みます．
+<b>第31回：boundary layerでは点をどこに置くか — anisotropic sampling</b>へ進みます．
 </p>
 </article></div>
 
@@ -1213,7 +1181,7 @@ regularityが失われるscaleを理解して点を配置する．</b>
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 3 前回：</b><a href="./chatgpt-fem-29.html">第29回：境界点は何点必要か — interior lossとboundary loss</a></p>
+<p><b>Season 3前回：</b><a href="./chatgpt-fem-29.html">第29回：境界点は何点必要か — interior lossとboundary loss</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-31.html">第31回：boundary layerでは点をどこに置くか — anisotropic sampling</a></p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

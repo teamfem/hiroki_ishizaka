@@ -223,29 +223,29 @@
 <div class="news">
 <article class="news-item">
 <p>
-このスクリプトの役割は，6つの mesh family を FreeFEM 用の <code>.msh</code> と CSV に整理して出力することです．流れは次の4つです．
+このスクリプトの役割は，6つのmesh familyをFreeFEM用の<code>.msh</code>とCSVに整理して出力することです．流れは次の4つです．
 </p>
 <ol>
-  <li>Section 9 の6つの mesh family のいずれかを生成する．</li>
+  <li>Section 9の6つのmesh familyのいずれかを生成する．</li>
   <li>節点座標・要素接続・境界辺を取り出す．</li>
-  <li>正方形の4辺に応じて，底辺=1，右辺=2，上辺=3，左辺=4 の境界ラベルを付ける．</li>
-  <li>FreeFEM の <code>.msh</code> と，必要なら <code>indicator_table_*.csv</code>，<code>manifest_*.csv</code> を出力する．</li>
+  <li>正方形の4辺に応じて，底辺=1，右辺=2，上辺=3，左辺=4の境界ラベルを付ける．</li>
+  <li>FreeFEMの<code>.msh</code>と，必要なら<code>indicator_table_*.csv</code>，<code>manifest_*.csv</code>を出力する．</li>
 </ol>
 
 <div class="note">
 <strong>重要：</strong>
-このスクリプトは export-only です．
-Poisson solve は入れていません．
+このスクリプトはexport-onlyです．
+Poisson solveは入れていません．
 そこは別記事で扱います．
 </div>
 </article>
 </div>
 
-<h2>1．冒頭の global configuration</h2>
+<h2>1．冒頭のglobal configuration</h2>
 <div class="news">
 <article class="news-item">
 <p>
-このコードでは，設定値を冒頭にまとめています．一つの case は <code>(N, DELTA, EPSILON)</code> の組です．
+このコードでは，設定値を冒頭にまとめています．一つのcaseは<code>(N, DELTA, EPSILON)</code>の組です．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>EXPORT_ALL = True
@@ -272,24 +272,23 @@ LEFT_LABEL = 4</code></pre>
 </p>
 <ul>
   <li><code>N_DEFAULT</code>：分割数です．</li>
-  <li><code>DELTA</code>：Shishkin 型 family に使うパラメータです．</li>
-  <li><code>EPSILON</code>：graded mesh の指数です．</li>
-  <li><code>EXPORT_ALL</code>：<code>True</code> なら I から VI まで全部出します．</li>
-  <li><code>KIND_DEFAULT</code>：<code>EXPORT_ALL = False</code> のときに出す family です．</li>
+  <li><code>DELTA</code>：Shishkin型familyに使うパラメータです．</li>
+  <li><code>EPSILON</code>：graded meshの指数です．</li>
+  <li><code>EXPORT_ALL</code>：<code>True</code>ならIからVIまで全部出します．</li>
+  <li><code>KIND_DEFAULT</code>：<code>EXPORT_ALL = False</code>のときに出すfamilyです．</li>
   <li><code>OUTDIR</code>：出力先のディレクトリです．</li>
-  <li><code>VERTEX_LABEL</code> と <code>TRIANGLE_REGION_LABEL</code>：頂点ラベルと三角形の領域ラベルです．</li>
+  <li><code>VERTEX_LABEL</code>と<code>TRIANGLE_REGION_LABEL</code>：頂点ラベルと三角形の領域ラベルです．</li>
   <li><code>BOTTOM_LABEL</code>，<code>RIGHT_LABEL</code>，<code>TOP_LABEL</code>，<code>LEFT_LABEL</code>：底辺・右辺・上辺・左辺に対応する境界ラベルです．</li>
 </ul>
 </article>
 </div>
 
-<h2>2．6つの family をどう作っているか</h2>
+<h2>2．6つのfamilyをどう作っているか</h2>
 <div class="news">
 <article class="news-item">
 <p>
-good family 側の I–IV では，<code>section9_lines(...)</code> と <code>build_tri_mesh_from_tensor_grid(...)</code> により座標列から三角形分割を作ります．
-bad family 側の V，VI では，x 方向に <code>mesh1.h</code> 型の staggered row を用い，y 方向には Shishkin または graded の節点列を使います．
-これをまとめるのが <code>build_family_mesh(...)</code> です．
+good family側のI–IVでは，<code>section9_lines(...)</code>と<code>build_tri_mesh_from_tensor_grid(...)</code>により座標列から三角形分割を作ります．bad family側のV，VIでは，x方向に<code>mesh1.h</code>型のstaggered rowを用い，y方向にはShishkinまたはgradedの節点列を使います．
+これをまとめるのが<code>build_family_mesh(...)</code>です．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>def build_family_mesh(kind, N=None, delta=None, epsilon=None):
@@ -308,7 +307,7 @@ bad family 側の V，VI では，x 方向に <code>mesh1.h</code> 型の stagge
     return nodes, elements</code></pre>
 </div>
 <p>
-この段階では，まだ FreeFEM 用ファイルは作っていません．返ってくるのは，NumPy 配列としての <code>nodes</code> と <code>elements</code> です．
+この段階では，まだFreeFEM用ファイルは作っていません．返ってくるのは，NumPy配列としての<code>nodes</code>と<code>elements</code>です．
 </p>
 </article>
 </div>
@@ -317,11 +316,9 @@ bad family 側の V，VI では，x 方向に <code>mesh1.h</code> 型の stagge
 <div class="news">
 <article class="news-item">
 <p>
-FreeFEM 側で境界条件を辺ごとに分けられるようにするためには，境界辺の情報が必要です．
-このコードではまず <code>boundary_edges_from_elements(...)</code> により外周の辺だけを抜き出し，次に
-<code>label_boundary_edges_square(...)</code> で中点を見て，
-底辺=1，右辺=2，上辺=3，左辺=4
-のラベルを付けます．
+FreeFEM側で境界条件を辺ごとに分けられるようにするためには，境界辺の情報が必要です．
+このコードではまず<code>boundary_edges_from_elements(...)</code>により外周の辺だけを抜き出し，次に<code>label_boundary_edges_square(...)</code>で中点を見て，
+底辺=1，右辺=2，上辺=3，左辺=4のラベルを付けます．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>def label_boundary_edges_square(nodes, boundary_edges, tol=1.0e-12):
@@ -351,26 +348,26 @@ FreeFEM 側で境界条件を辺ごとに分けられるようにするために
     return labels</code></pre>
 </div>
 <p>
-つまり，この段階で FreeFEM に渡したい境界ラベル情報がそろいます．
+つまり，この段階でFreeFEMに渡したい境界ラベル情報がそろいます．
 </p>
 </article>
 </div>
 
-<h2>4．FreeFEM の <code>.msh</code> に書き出す</h2>
+<h2>4．FreeFEMの<code>.msh</code>に書き出す</h2>
 <div class="news">
 <article class="news-item">
 <p>
-FreeFEM 用ファイルの出力は <code>write_freefem_msh(...)</code> が担当します．
+FreeFEM用ファイルの出力は<code>write_freefem_msh(...)</code>が担当します．
 この関数は，
 </p>
 <ul>
-  <li>先頭行に <code>nv nt ne</code></li>
-  <li>続いて頂点行 <code>x y label</code></li>
-  <li>続いて三角形行 <code>i j k region</code></li>
-  <li>最後に境界辺行 <code>i j boundary_label</code></li>
+  <li>先頭行に<code>nv nt ne</code></li>
+  <li>続いて頂点行<code>x y label</code></li>
+  <li>続いて三角形行<code>i j k region</code></li>
+  <li>最後に境界辺行<code>i j boundary_label</code></li>
 </ul>
 <p>
-という形で <code>.msh</code> を書き出します．頂点番号・要素番号は FreeFEM 用に 1 始まりへ直しています．
+という形で<code>.msh</code>を書き出します．頂点番号・要素番号はFreeFEM用に1始まりへ直しています．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>def write_freefem_msh(path, nodes, elements, boundary_edges, boundary_edge_labels,
@@ -400,23 +397,23 @@ FreeFEM 用ファイルの出力は <code>write_freefem_msh(...)</code> が担�
     return path</code></pre>
 </div>
 <p>
-この形にしておけば，次の記事では <code>readmesh(...)</code> でそのまま読み込めます．
+この形にしておけば，次の記事では<code>readmesh(...)</code>でそのまま読み込めます．
 </p>
 </article>
 </div>
 
-<h2>5．CSV は何のために出すのか</h2>
+<h2>5．CSVは何のために出すのか</h2>
 <div class="news">
 <article class="news-item">
 <p>
-主役は <code>.msh</code> ですが，確認用として CSV も出しています．役割は二つです．
+主役は<code>.msh</code>ですが，確認用としてCSVも出しています．役割は二つです．
 </p>
 <ul>
-  <li><code>indicator_table_*.csv</code>：その case に対する 6 family の <code>MinAngle</code> と <code>MaxAngle</code> を保存する．</li>
-  <li><code>manifest_*.csv</code>：どの family がどの <code>.msh</code> に対応するかを一覧にする．</li>
+  <li><code>indicator_table_*.csv</code>：そのcaseに対する6 familyの<code>MinAngle</code>と<code>MaxAngle</code>を保存する．</li>
+  <li><code>manifest_*.csv</code>：どのfamilyがどの<code>.msh</code>に対応するかを一覧にする．</li>
 </ul>
 <p>
-つまり，<code>.msh</code> は FreeFEM 用，CSV は人間が確認するための補助資料です．
+つまり，<code>.msh</code>はFreeFEM用，CSVは人間が確認するための補助資料です．
 </p>
 </article>
 </div>
@@ -431,14 +428,14 @@ FreeFEM 用ファイルの出力は <code>write_freefem_msh(...)</code> が担�
 <pre class="code"><code>python ファイル名.py</code></pre>
 </div>
 <p>
-既定では <code>EXPORT_ALL = True</code> なので，I–VI の6つ全部が出ます．1つだけ出したいときは，たとえば
+既定では<code>EXPORT_ALL = True</code>なので，I–VIの6つ全部が出ます．1つだけ出したいときは，たとえば
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre class="code"><code>EXPORT_ALL = False
 KIND_DEFAULT = "IV"</code></pre>
 </div>
 <p>
-のように変えれば，IV だけ出力できます．
+のように変えれば，IVだけ出力できます．
 </p>
 </article>
 </div>
@@ -461,24 +458,23 @@ KIND_DEFAULT = "IV"</code></pre>
   manifest_N16_delta0.0078125_eps2.csv</code></pre>
 </div>
 <p>
-この命名にしておくと，あとでどの case の結果かを見失いにくくなります．なお，境界ラベルは，底辺=1，右辺=2，上辺=3，左辺=4 です．
+この命名にしておくと，あとでどのcaseの結果かを見失いにくくなります．なお，境界ラベルは，底辺=1，右辺=2，上辺=3，左辺=4です．
 </p>
 <p>
-次の記事では，ここで出力した <code>.msh</code> を FreeFEM で読み込み，Poisson 方程式を解きます．
+次の記事では，ここで出力した<code>.msh</code>をFreeFEMで読み込み，Poisson方程式を解きます．
 </p>
 </article>
 </div>
 
-<h2>Appendix．完成版コード全文（HTML 版）</h2>
+<h2>Appendix．完成版コード全文（HTML版）</h2>
 <div class="news">
 <article class="news-item">
 <p>
-Appendix には，実際に使った完成版コード全文を載せます．
-このコードは，6つの mesh family を FreeFEM 用の <code>.msh</code> と補助的な CSV に変換して出力するためのもので，Poisson solve は含みません．
-(個人メモ: mesh_section9_families_export_freefem_msh_clean_v2.py)
+Appendixには，実際に使った完成版コード全文を載せます．
+このコードは，6つのmesh familyをFreeFEM用の<code>.msh</code>と補助的なCSVに変換して出力するためのもので，Poisson solveは含みません．(個人メモ: mesh_section9_families_export_freefem_msh_clean_v2.py)
 </p>
 <p>
-役割をメッシュ出力に限定することで，次の記事では <code>readmesh(...)</code> から Poisson 問題に集中できます．
+役割をメッシュ出力に限定することで，次の記事では<code>readmesh(...)</code>からPoisson問題に集中できます．
 </p>
 
 <details open>

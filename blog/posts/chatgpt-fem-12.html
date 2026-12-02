@@ -124,7 +124,7 @@ J_T^{-1}
 <h2>1．最初に「どの誤差を測るか」を決める</h2>
 <div class="news"><article class="news-item">
 <p>
-有限要素解を \(u_h\)，厳密解を \(u\) と書いても，
+有限要素解を\(u_h\)，厳密解を\(u\)と書いても，
 「誤差」
 という言葉だけでは不十分です．
 </p>
@@ -159,15 +159,12 @@ Poisson問題でも，
 <h2>2．Céaの補題は「有限要素法の誤差を近似論へ変換する」</h2>
 <div class="news"><article class="news-item">
 <p>
-Hilbert空間 \(V\) 上のvariational problem
-\[
+Hilbert空間\(V\)上のvariational problem\[
 a(u,v)=\ell(v)
 \qquad
 \forall v\in V
 \tag{3}
-\]
-を考えます．
-bilinear formが
+\]を考えます．bilinear formが
 \[
 |a(w,v)|
 \le
@@ -182,14 +179,12 @@ a(v,v)
 \alpha&gt;0
 \tag{5}
 \]
-を満たし，conforming finite-element space
-\[
+を満たし，conforming finite-element space\[
 V_h\subset V
-\]
-を使うとします．
+\]を使うとします．
 </p>
 <p>
-Galerkin solution \(u_h\in V_h\) は
+Galerkin solution \(u_h\in V_h\)は
 \[
 a(u_h,v_h)=\ell(v_h)
 \qquad
@@ -225,19 +220,17 @@ a(u_h,v_h)=\ell(v_h)
 <h2>3．対称問題ではenergy normでbest approximationそのものになる</h2>
 <div class="news"><article class="news-item">
 <p>
-さらに \(a\) が対称かつ正定値で，
+さらに\(a\)が対称かつ正定値で，
 \[
 \|v\|_a:=a(v,v)^{1/2}
 \tag{8}
 \]
-をenergy normとすると，Galerkin orthogonality
-\[
+をenergy normとすると，Galerkin orthogonality\[
 a(u-u_h,v_h)=0
 \qquad
 \forall v_h\in V_h
 \tag{9}
-\]
-から
+\]から
 \[
 \boxed{
 \|u-u_h\|_a
@@ -276,8 +269,7 @@ I_hu\in V_h
 と評価します．
 </p>
 <p>
-shape-regularなsimplicial P1 meshで
-\(u\in H^2(\Omega)\) なら，標準的に
+shape-regularなsimplicial P1 meshで\(u\in H^2(\Omega)\)なら，標準的に
 \[
 |u-I_hu|_{H^1(\Omega)}
 \le
@@ -316,12 +308,9 @@ O(h^2)
 が得られるのは，単にP1だからではありません．
 </p>
 <p>
-典型的にはAubin–Nitsche duality argumentを使い，
-adjoint problemに
-\[
+典型的にはAubin–Nitsche duality argumentを使い，adjoint problemに\[
 H^2
-\]
-regularityがあることを仮定します．
+\]regularityがあることを仮定します．
 例えばconvex polygonでPoisson problemを考える場合などです．
 </p>
 <p>
@@ -333,13 +322,11 @@ L^2\text{ 2次収束}
 }
 \]
 <p>
-という一行の背後には，
-approximation propertyだけでなく
-<b>dual problemのregularity</b>が入っています．
+という一行の背後には，approximation propertyだけでなく<b>dual problemのregularity</b>が入っています．
 </p>
 <div style="padding:12px; margin:14px 0; border:1px solid #999999;">
 <b>数学監査上の注意</b><br/>
-「P1だから \(L^2\) 2次」と無条件に書いてはいけない．
+「P1だから\(L^2\) 2次」と無条件に書いてはいけない．
 domain regularity，solution regularity，mesh assumptionsなどを確認する必要がある．
 </div>
 </article></div>
@@ -390,9 +377,7 @@ rateは
 だけからコードの正しさを証明することもできません．
 </p>
 <p>
-pre-asymptotic regimeではrateが揺れますし，
-quadrature error，round-off error，superconvergence，
-reference solutionの誤りなどがrateを見かけ上よくすることもあります．
+pre-asymptotic regimeではrateが揺れますし，quadrature error，round-off error，superconvergence，reference solutionの誤りなどがrateを見かけ上よくすることもあります．
 </p>
 <p>
 従って第10回でまとめたように，
@@ -422,9 +407,7 @@ V_h\not\subset H_0^1(\Omega)
 なので，conforming Galerkin法に対するCéaの補題をそのまま適用することはできません．
 </p>
 <p>
-discrete energy normを \(\|\cdot\|_h\)，
-broken bilinear formを \(a_h\) とすると，
-\(a_h\) が必要な拡張空間上で定義され，右辺もdiscrete test functionに対して意味を持ち，適切なboundedness・discrete coercivityが成立する下でStrang型評価
+discrete energy normを\(\|\cdot\|_h\)，broken bilinear formを\(a_h\)とすると，\(a_h\)が必要な拡張空間上で定義され，右辺もdiscrete test functionに対して意味を持ち，適切なboundedness・discrete coercivityが成立する下でStrang型評価
 \[
 \boxed{
 \|u-u_h\|_h
@@ -453,8 +436,7 @@ C
 <p>
 つまりnonconforming methodでは，
 「離散空間がよく近似できる」
-だけでなく，
-<b>continuous problemとdiscrete test functionのずれ</b>
+だけでなく，<b>continuous problemとdiscrete test functionのずれ</b>
 も評価しなければなりません．
 </p>
 </article></div>
@@ -462,10 +444,8 @@ C
 <h2>9．mixed FEMではstabilityそのものが誤差解析の一部になる</h2>
 <div class="news"><article class="news-item">
 <p>
-Raviart–Thomas mixed FEMでは，
-fluxとscalar variableを同時に近似します．
-このときerror analysisには
-Babuška–Brezzi型inf-sup stabilityが必要です．
+Raviart–Thomas mixed FEMでは，fluxとscalar variableを同時に近似します．
+このときerror analysisにはBabuška–Brezzi型inf-sup stabilityが必要です．
 </p>
 <p>
 また第11回で見た
@@ -475,8 +455,7 @@ Babuška–Brezzi型inf-sup stabilityが必要です．
 \Pi_0(\nabla\cdot q)
 \tag{19}
 \]
-というcommuting propertyは，
-divergence errorとpressure / scalar errorを整理する重要な構造になります．
+というcommuting propertyは，divergence errorとpressure / scalar errorを整理する重要な構造になります．
 </p>
 <p>
 つまりmethodを変えれば，
@@ -500,7 +479,7 @@ divergence errorとpressure / scalar errorを整理する重要な構造にな�
 \]
 </article></div>
 
-<h2>10．異方性meshでは一個の \(h\) だけでは情報が消える</h2>
+<h2>10．異方性meshでは一個の\(h\)だけでは情報が消える</h2>
 <div class="news"><article class="news-item">
 <p>
 第6–9回で見たように，
@@ -573,8 +552,7 @@ Q_T=\frac{h_T^2}{|T|}
 です．
 </p>
 <p>
-つまりclassical shape regularityを失っても，
-maximum-angle-based / semi-regular analysisは可能です．
+つまりclassical shape regularityを失っても，maximum-angle-based / semi-regular analysisは可能です．
 </p>
 <p>
 一方でsliver tetrahedronのように，
@@ -590,8 +568,8 @@ maximum-angle-based / semi-regular analysisは可能です．
 <h2>12．discretisation errorとsolver errorを分ける</h2>
 <div class="news"><article class="news-item">
 <p>
-数学的に定義されたfinite-element solutionを \(u_h\) とし，
-数値linear solverが返した近似を \(\widetilde u_h\) とします．
+数学的に定義されたfinite-element solutionを\(u_h\)とし，
+数値linear solverが返した近似を\(\widetilde u_h\)とします．
 すると
 \[
 u-\widetilde u_h
@@ -615,9 +593,7 @@ solver residualが小さいことは主として第二項の管理に関係し�
 <h2>13．quadrature errorまで入れるとerror budgetが見える</h2>
 <div class="news"><article class="news-item">
 <p>
-\(u_h\) をexact integrationで定義されるGalerkin solution，
-\(u_h^Q\) をnumerical quadratureを使ったdiscrete solution，
-\(\widetilde u_h\) をlinear solverで得た計算解とします．
+\(u_h\)をexact integrationで定義されるGalerkin solution，\(u_h^Q\)をnumerical quadratureを使ったdiscrete solution，\(\widetilde u_h\)をlinear solverで得た計算解とします．
 同じfinite-element space上で定義されているなら，代数的恒等式として
 \[
 \boxed{
@@ -655,8 +631,7 @@ error analysisによって，
 <h2>14．曲領域ではgeometry errorを安易に足してはいけない</h2>
 <div class="news"><article class="news-item">
 <p>
-curved domain \(\Omega\) をpolygonal domain \(\Omega_h\) で近似すると，
-continuous solutionとdiscrete solutionが
+curved domain \(\Omega\)をpolygonal domain \(\Omega_h\)で近似すると，continuous solutionとdiscrete solutionが
 <b>異なるdomain上の関数</b>
 になることがあります．
 </p>
@@ -665,15 +640,14 @@ continuous solutionとdiscrete solutionが
 \[
 u-u_h
 \]
-とそのまま引き算する前に，
-liftやdomain mapを使って同じdomainへ移す必要があります．
+とそのまま引き算する前に，liftやdomain mapを使って同じdomainへ移す必要があります．
 </p>
 <p>
 従って
 \[
 \text{geometry error}
 \]
-を式 (23) に形式的に一項追加するだけでは十分ではありません．
+を式(23)に形式的に一項追加するだけでは十分ではありません．
 この点はExact-curved FEMやisoparametric FEMを比較するときに特に重要です．
 </p>
 </article></div>
@@ -690,23 +664,19 @@ C h^p |u|_{H^{p+1}}
 \tag{24}
 \]
 <p>
-のような形で，
-methodのorderやmesh dependenceを説明します．
+のような形で，methodのorderやmesh dependenceを説明します．
 </p>
 <p>
 一方a posteriori estimateは，
-実際に得られた \(u_h\) から計算できるestimator \(\eta_h\) を使います．
-典型的にはreliability
-\[
+実際に得られた\(u_h\)から計算できるestimator \(\eta_h\)を使います．
+典型的にはreliability\[
 \boxed{
 \|u-u_h\|
 \le
 C_{\mathrm{rel}}\eta_h
 }
 \tag{25}
-\]
-と，data oscillationを含むefficiency
-\[
+\]と，data oscillationを含むefficiency\[
 \boxed{
 \eta_h
 \le
@@ -716,48 +686,39 @@ C_{\mathrm{eff}}
 \right)
 }
 \tag{26}
-\]
-を調べます．
+\]を調べます．
 </p>
 <p>
-a priori analysisはmethod designと収束理論，
-a posteriori analysisはcomputed solutionのadaptivityやerror controlに向いています．
+a priori analysisはmethod designと収束理論，a posteriori analysisはcomputed solutionのadaptivityやerror controlに向いています．
 </p>
 </article></div>
 
 <h2>16．a posteriori estimatorとrigorous certificateも同じではない</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (25) に未知または非常に粗い
+式(25)に未知または非常に粗い
 \[
 C_{\mathrm{rel}}
 \]
-が残る場合，
-estimatorは有用でも，そのままrigorous numerical certificateとは限りません．
+が残る場合，estimatorは有用でも，そのままrigorous numerical certificateとは限りません．
 </p>
 <p>
-例えばPoisson problem
-\[
+例えばPoisson problem\[
 -\Delta u=f,
 \qquad
 u|_{\partial\Omega}=0
-\]
-について，ここではgradient-like fluxの符号規約
+\]について，ここではgradient-like fluxの符号規約
 \[
 \sigma=\nabla u,
 \qquad
 \nabla\cdot\sigma+f=0
 \]
-を採用します．
-conforming approximation \(v_h\in H_0^1(\Omega)\) と，
-equilibrated flux
-\[
+を採用します．conforming approximation \(v_h\in H_0^1(\Omega)\)と，equilibrated flux\[
 \sigma_h\in H(\mathrm{div};\Omega),
 \qquad
 \nabla\cdot\sigma_h+f=0
 \tag{27}
-\]
-が得られれば，hypercircle identityから
+\]が得られれば，hypercircle identityから
 \[
 \boxed{
 \|\nabla(u-v_h)\|_{L^2(\Omega)}
@@ -779,8 +740,7 @@ equilibrated flux
 <h2>17．目的量が重要ならenergy errorだけでは足りない</h2>
 <div class="news"><article class="news-item">
 <p>
-工学・科学計算では，
-solution全体より
+工学・科学計算では，solution全体より
 \[
 J(u)
 \]
@@ -800,8 +760,7 @@ J(u)
 の評価です．
 </p>
 <p>
-Dual-Weighted Residual (DWR)では，
-primal residualをdual solutionによって重み付けし，
+Dual-Weighted Residual (DWR)では，primal residualをdual solutionによって重み付けし，
 どのelementのresidualがoutput errorに効いているかを評価します．
 </p>
 <p>
@@ -829,8 +788,7 @@ ChatGPTが書いたFEMコードに対して，
 <tr><td style="border:1px solid #777; padding:7px;">anisotropic estimate</td><td style="border:1px solid #777; padding:7px;">directional mesh stress test</td></tr>
 </table>
 <p>
-つまり論文に書かれたtheoremを，
-software verificationのacceptance criteriaへ変換できます．
+つまり論文に書かれたtheoremを，software verificationのacceptance criteriaへ変換できます．
 </p>
 </article></div>
 
@@ -918,9 +876,7 @@ print(
 \]
 <p>
 です．
-ただし，この数字を自動的に
-<code>PASS</code>
-へ変換する前に，
+ただし，この数字を自動的に<code>PASS</code>へ変換する前に，
 理論が要求するregularityとmesh assumptionsを確認する必要があります．
 </p>
 </article></div>
@@ -958,7 +914,7 @@ AIがtheoremの結論だけを拾って
 と言っても，仮定が満たされていなければ意味がありません．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>数学監査 = theorem + assumptions の監査</b><br/>
+<b>数学監査 = theorem + assumptionsの監査</b><br/>
 結論だけではなく，
 <b>その評価が適用できる条件をコードとmeshが満たしているか</b>
 を確認する．
@@ -968,8 +924,7 @@ AIがtheoremの結論だけを拾って
 <h2>21．第4回のbugを誤差解析の言葉で読み直す</h2>
 <div class="news"><article class="news-item">
 <p>
-誤った \(J^{-1}\) gradient codeでは，
-symmetryやrow-sumといった局所algebraic invariantsは残りました．
+誤った\(J^{-1}\) gradient codeでは，symmetryやrow-sumといった局所algebraic invariantsは残りました．
 しかし実際に実装されたbilinear formは，
 意図したPoisson Galerkin formとは一致していません．
 </p>
@@ -983,8 +938,7 @@ L^2:O(h^2)
 という誤差理論をtest specificationとして適用すると，失敗が見えます．
 </p>
 <p>
-つまりtheoryは，
-<b>bugの場所を直接教えなくても，「このコードは目的のmethodではない」と検出する</b>
+つまりtheoryは，<b>bugの場所を直接教えなくても，「このコードは目的のmethodではない」と検出する</b>
 ことができます．
 </p>
 </article></div>
@@ -1012,16 +966,13 @@ C h^p
 \[
 p
 \]
-と，
-constant \(C\) が何に依存するかです．
+と，constant \(C\)が何に依存するかです．
 </p>
 <p>
-異方性meshなら \(C\) がaspect ratioに依存して発散するのか，
-semi-regular parameterで一様に抑えられるのかも重要です．
+異方性meshなら\(C\)がaspect ratioに依存して発散するのか，semi-regular parameterで一様に抑えられるのかも重要です．
 </p>
 <p>
-誤差解析によって初めて，
-refinementが<b>何を改善しているのか</b>を説明できます．
+誤差解析によって初めて，refinementが<b>何を改善しているのか</b>を説明できます．
 </p>
 </article></div>
 
@@ -1057,11 +1008,7 @@ O(h),\qquad O(h^2)
 </p>
 <p>
 Céaの補題はdiscrete errorをbest approximationへ変換し，
-補間理論はrateを与え，
-Strang型評価はnonconformityを分離し，
-inf-sup theoryはmixed methodのstabilityを保証し，
-anisotropic analysisは方向別mesh designを可能にし，
-a posteriori / equilibrated-flux analysisはcomputed solutionのerror controlへ進みます．
+補間理論はrateを与え，Strang型評価はnonconformityを分離し，inf-sup theoryはmixed methodのstabilityを保証し，anisotropic analysisは方向別mesh designを可能にし，a posteriori / equilibrated-flux analysisはcomputed solutionのerror controlへ進みます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>この連載の結論</b><br/>
@@ -1070,9 +1017,7 @@ ChatGPTは有限要素コードを書くことができる．<br/>
 <b>そのコードを信用してよい理由を与えるのは数値解析である．</b>
 </div>
 <p>
-AIに有限要素法を教えてもらうだけではなく，
-AIと有限要素法を作りながら，
-<b>AIが作った近似・実装・説明そのものを数学で監査する</b>．
+AIに有限要素法を教えてもらうだけではなく，AIと有限要素法を作りながら，<b>AIが作った近似・実装・説明そのものを数学で監査する</b>．
 それがこの連載で扱ってきたComputational FEM with AIの基本姿勢です．
 </p>
 </article></div>

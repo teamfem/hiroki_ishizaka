@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,PINNs,boundary loss,interior loss,boundary sampling,collocation points,Dirichlet boundary condition,hard constraint,soft constraint,penalty method,sampling geometry,trace,PyTorch"/>
-<meta name="description" content="Season 3 第5回（通算第29回）として，PINNsのinterior lossとboundary lossを分離して設計します．境界点数の幾何学的スケーリング，境界samplingのfill distance，raw sumとmean lossの違い，有限個の境界点ではDirichlet traceを保証できない明示的harmonic counterexample，hard constraintとの違いを実装・監査します．"/>
+<meta name="description" content="Season 3第5回（通算第29回）として，PINNsのinterior lossとboundary lossを分離して設計します．境界点数の幾何学的スケーリング，境界samplingのfill distance，raw sumとmean lossの違い，有限個の境界点ではDirichlet traceを保証できない明示的harmonic counterexample，hard constraintとの違いを実装・監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,13 +77,13 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第5回（通算第29回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第5回（通算第29回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第29回：境界点は何点必要か — interior lossとboundary loss</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第5回（通算第29回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第5回（通算第29回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――境界条件はPDE residualとは別の情報である</h2>
 <div class="news"><article class="news-item">
@@ -185,11 +185,9 @@ f(x,y)
 <h2>2．interior lossとboundary lossを分ける</h2>
 <div class="news"><article class="news-item">
 <p>
-interior collocation pointsを
-\[
+interior collocation pointsを\[
 X_\Omega=\{x_i\}_{i=1}^{N_\Omega}
-\]
-boundary pointsを
+\]boundary pointsを
 \[
 X_{\partial}=\{z_j\}_{j=1}^{N_{\partial}}
 \]
@@ -287,8 +285,7 @@ sampled lossesを
 \tag{10}
 \]
 <p>
-とすると，
-\(N_{\partial}\) を2倍にしただけでboundary termのrelative weightもほぼ2倍になります．
+とすると，\(N_{\partial}\)を2倍にしただけでboundary termのrelative weightもほぼ2倍になります．
 </p>
 <p>
 つまり
@@ -305,8 +302,7 @@ sampled lossesを
 です．
 </p>
 <p>
-sampling strategyとloss weightingを分離したいなら，
-mean lossまたは適切なquadrature weightsを使う方が透明です．
+sampling strategyとloss weightingを分離したいなら，mean lossまたは適切なquadrature weightsを使う方が透明です．
 </p>
 </article></div>
 
@@ -331,8 +327,7 @@ continuous analogueをnormalised averageで書けば
 \tag{12}
 \]
 <p>
-interiorは\(d\)-dimensional measure，
-boundaryは\((d-1)\)-dimensional measureです．
+interiorは\(d\)-dimensional measure，boundaryは\((d-1)\)-dimensional measureです．
 </p>
 <p>
 従って
@@ -351,8 +346,7 @@ N_{\partial}
 <h2>6．同じgeometric resolutionなら点数のscalingが違う</h2>
 <div class="news"><article class="news-item">
 <p>
-quasi-uniform sampling scaleを \(h\) とすると，
-\(d\) 次元domain内では概ね
+quasi-uniform sampling scaleを\(h\)とすると，\(d\)次元domain内では概ね
 </p>
 \[
 \boxed{
@@ -404,8 +398,7 @@ N_\Omega^{1/2}.
 <h2>7．2次元squareならedgewise spacingを見る</h2>
 <div class="news"><article class="news-item">
 <p>
-各edge \(F\subset\partial\Omega\) に
-\(N_F\) pointsを置くなら
+各edge \(F\subset\partial\Omega\)に\(N_F\) pointsを置くなら
 </p>
 \[
 \boxed{
@@ -479,11 +472,9 @@ prototype ratioは
 これは単なる注意ではなく，明示的に示せます．
 </p>
 <p>
-top edge
-\[
+top edge\[
 y=1
-\]
-に
+\]に
 </p>
 \[
 \boxed{
@@ -560,7 +551,7 @@ u^\ast+c\,h_m
 <h2>11．sampled boundary lossもzeroにできる</h2>
 <div class="news"><article class="news-item">
 <p>
-\(h_m\) は
+\(h_m\)は
 </p>
 \[
 h_m(0,y)=h_m(1,y)=h_m(x,0)=0.
@@ -572,7 +563,7 @@ top edgeでは
 h_m(x,1)=\sin(m\pi x).
 \]
 <p>
-従って式 (22) のsamplesでは
+従って式(22)のsamplesでは
 </p>
 \[
 \boxed{
@@ -607,10 +598,10 @@ top edgeのsample間では
 c\sin(m\pi x),
 \]
 <p>
-なので \(c\ne0\) ならzero boundary conditionを満たしません．
+なので\(c\ne0\)ならzero boundary conditionを満たしません．
 </p>
 <p>
-しかも式 (26) と (28) から
+しかも式(26)と(28)から
 </p>
 \[
 \boxed{
@@ -633,8 +624,7 @@ finite boundary observationsだけでは正しいDirichlet traceを決められ�
 <h2>13．「境界点を何点置けば十分か」に普遍的な答えはない</h2>
 <div class="news"><article class="news-item">
 <p>
-上のcounterexampleでは
-\(m\) をboundary point数に合わせて大きくできます．
+上のcounterexampleでは\(m\)をboundary point数に合わせて大きくできます．
 </p>
 <p>
 従ってunrestricted smooth trial classに対して
@@ -702,15 +692,14 @@ N_{\partial}=0
 でもDirichlet condition自体は満たされます．
 </p>
 <p>
-つまり「必要なboundary point数」は
-<b>boundary conditionのenforcement method</b>にも依存します．
+つまり「必要なboundary point数」は<b>boundary conditionのenforcement method</b>にも依存します．
 </p>
 </article></div>
 
 <h2>15．nonzero Dirichlet dataもextensionでhardにできる</h2>
 <div class="news"><article class="news-item">
 <p>
-boundary extension \(G\) とvanishing factor \(\rho\) を使い
+boundary extension \(G\)とvanishing factor \(\rho\)を使い
 </p>
 \[
 \boxed{
@@ -730,8 +719,7 @@ G|_{\partial\Omega}=g,
 とすればhard enforcementできます．
 </p>
 <p>
-ただし複雑geometry，mixed boundary conditions，corner，distance-function regularityでは
-\(G\) や \(\rho\) の構成自体が新しい問題になります．
+ただし複雑geometry，mixed boundary conditions，corner，distance-function regularityでは\(G\)や\(\rho\)の構成自体が新しい問題になります．
 </p>
 </article></div>
 
@@ -781,8 +769,7 @@ PINNの
 はpenalty型です．
 </p>
 <p>
-しかしsymmetric Nitsche methodには
-normal fluxとのconsistency termsも入ります．
+しかしsymmetric Nitsche methodにはnormal fluxとのconsistency termsも入ります．
 </p>
 <p>
 従って
@@ -800,12 +787,11 @@ normal fluxとのconsistency termsも入ります．
 </p>
 </article></div>
 
-<h2>18．\(\lambda_{\partial}\) を大きくすればよいわけでもない</h2>
+<h2>18．\(\lambda_{\partial}\)を大きくすればよいわけでもない</h2>
 <div class="news"><article class="news-item">
 <p>
-\(\lambda_{\partial}\) が小さすぎればboundary errorを許し，
-大きすぎればoptimizerがboundary termを優先しすぎて
-interior residualの改善が遅くなる可能性があります．
+\(\lambda_{\partial}\)が小さすぎればboundary errorを許し，
+大きすぎればoptimizerがboundary termを優先しすぎてinterior residualの改善が遅くなる可能性があります．
 </p>
 <p>
 schematically
@@ -832,9 +818,7 @@ schematically
 <h2>19．boundary point数とboundary weightを混同しない</h2>
 <div class="news"><article class="news-item">
 <p>
-mean lossを使えば，
-\(N_{\partial}\) を増やしても
-boundary termのaverage scaleは自動では増えません．
+mean lossを使えば，\(N_{\partial}\)を増やしてもboundary termのaverage scaleは自動では増えません．
 </p>
 <p>
 従って
@@ -865,8 +849,7 @@ raw sumsを使うとこの二つが混ざります．
 polygonではedge interiorだけでなくcornerも重要です．
 </p>
 <p>
-特にDirichlet / Neumannが切り替わるpointやre-entrant cornerでは，
-trace regularityとsolution regularityの両方が変わり得ます．
+特にDirichlet / Neumannが切り替わるpointやre-entrant cornerでは，trace regularityとsolution regularityの両方が変わり得ます．
 </p>
 <p>
 従って
@@ -926,8 +909,7 @@ corner pointsを別途含める場合はduplicate countingを避けます．
     return x
 </code></pre>
 <p>
-interior seedとboundary seedを別々に管理できるようにしておくと，
-sampling effectを切り分けやすくなります．
+interior seedとboundary seedを別々に管理できるようにしておくと，sampling effectを切り分けやすくなります．
 </p>
 </article></div>
 
@@ -1039,23 +1021,19 @@ totalだけでなく
 \tag{39}
 \]
 <p>
-を固定し，
-\(N_{\partial}\) だけを変えます．
+を固定し，\(N_{\partial}\)だけを変えます．
 </p>
 <p>
-\(\lambda_{\partial}\) と \(N_{\partial}\) を同時に変えると，
-boundary resolutionとloss balanceのどちらが効いたか分からなくなります．
+\(\lambda_{\partial}\)と\(N_{\partial}\)を同時に変えると，boundary resolutionとloss balanceのどちらが効いたか分からなくなります．
 </p>
 </article></div>
 
 <h2>26．training boundary lossだけで評価してはいけない</h2>
 <div class="news"><article class="news-item">
 <p>
-training pointsとは独立なdense boundary quadrature
-\[
+training pointsとは独立なdense boundary quadrature\[
 Z_{\rm ref}
-\]
-を用意して
+\]を用意して
 </p>
 \[
 \boxed{
@@ -1091,8 +1069,7 @@ E_{\partial,\infty}
 <h2>27．interior errorも同じreference measureで測る</h2>
 <div class="news"><article class="news-item">
 <p>
-boundary enforcementを強くしても，
-interior solutionが正しいとは限りません．
+boundary enforcementを強くしても，interior solutionが正しいとは限りません．
 </p>
 <p>
 従って
@@ -1140,11 +1117,9 @@ N_{\partial}
 \tag{44}
 \]
 <p>
-としてedgewise allocation
-\[
+としてedgewise allocation\[
 N_F
-\]
-を変える方が自然です．
+\]を変える方が自然です．
 </p>
 <p>
 これは2次元boundary上のanisotropic / graded samplingへつながります．
@@ -1154,7 +1129,7 @@ N_F
 <h2>29．境界点数を決める最低限の考え方</h2>
 <div class="news"><article class="news-item">
 <p>
-普遍的な「\(N_{\partial}=100\) なら十分」という答えはありません．
+普遍的な「\(N_{\partial}=100\)なら十分」という答えはありません．
 代わりに
 </p>
 \[
@@ -1179,11 +1154,11 @@ N_F
 <div class="news"><article class="news-item">
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">mistake</th><th style="border:1px solid #777; padding:7px;">何が壊れるか</th></tr>
-<tr><td style="border:1px solid #777; padding:7px;">\(N_\Omega=N_{\partial}\) を当然とする</td><td style="border:1px solid #777; padding:7px;">dimension scalingを無視する</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">\(N_\Omega=N_{\partial}\)を当然とする</td><td style="border:1px solid #777; padding:7px;">dimension scalingを無視する</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">raw sumで点数比較</td><td style="border:1px solid #777; padding:7px;">point countとloss weightが混ざる</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">sampled boundary MSEがzeroならBCを満たしたと主張</td><td style="border:1px solid #777; padding:7px;">sample間のtrace oscillationを見落とす</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">boundary MSEをNitsche法と呼ぶ</td><td style="border:1px solid #777; padding:7px;">consistency flux termsを落とす</td></tr>
-<tr><td style="border:1px solid #777; padding:7px;">\(\lambda_{\partial}\) と \(N_{\partial}\) を同時に変更</td><td style="border:1px solid #777; padding:7px;">原因を切り分けられない</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">\(\lambda_{\partial}\)と\(N_{\partial}\)を同時に変更</td><td style="border:1px solid #777; padding:7px;">原因を切り分けられない</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">hard constraintなら問題が全て消えるとする</td><td style="border:1px solid #777; padding:7px;">parameterisation / geometry issuesを無視する</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">boundary training pointsでboundary errorも測る</td><td style="border:1px solid #777; padding:7px;">finite observation biasを検出できない</td></tr>
 </table>
@@ -1196,10 +1171,10 @@ N_F
 このPINN boundary-condition implementationを数学的に監査してください．<br/>
 (1) interior lossとboundary lossを別々に定義しているか，<br/>
 (2) raw sumかmean / quadrature lossかを明示しているか，<br/>
-(3) \(N_\Omega\) と \(N_{\partial}\) のdimension scalingを考慮しているか，<br/>
+(3) \(N_\Omega\)と\(N_{\partial}\)のdimension scalingを考慮しているか，<br/>
 (4) boundary pointsのedgewise coordinatesを保存しているか，<br/>
 (5) boundary fill distanceとclusteringを記録しているか，<br/>
-(6) \(\lambda_{\partial}\) と \(N_{\partial}\) の役割を分離しているか，<br/>
+(6) \(\lambda_{\partial}\)と\(N_{\partial}\)の役割を分離しているか，<br/>
 (7) finite boundary samplesだけでcontinuous Dirichlet traceを保証していないか，<br/>
 (8) trainingとは独立なdense boundary quadratureでtrace errorを評価しているか，<br/>
 (9) hard constraintの場合，boundary extensionとvanishing factorのregularityを確認しているか，<br/>
@@ -1213,8 +1188,7 @@ N_F
 <h2>32．第29回の結論</h2>
 <div class="news"><article class="news-item">
 <p>
-PINNsでDirichlet conditionをsoftに課すとき，
-boundary pointsは単なる補助dataではありません．
+PINNsでDirichlet conditionをsoftに課すとき，boundary pointsは単なる補助dataではありません．
 </p>
 \[
 \boxed{
@@ -1259,14 +1233,13 @@ u_\theta\ne u^\ast
 が可能であることを見ました．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 第5回の原則</b><br/>
+<b>Season 3第5回の原則</b><br/>
 <b>境界点数を決める前に，境界を何のmeasureで，どのresolutionで，
 どのloss weightで観測するかを決める．</b>
 </div>
 <p>
 次回はsolution regularityそのものがsampling designを変える例として，
-<b>第30回：角特異性をPINNsは捉えられるか — regularityとgraded sampling</b>
-へ進みます．
+<b>第30回：角特異性をPINNsは捉えられるか — regularityとgraded sampling</b>へ進みます．
 </p>
 </article></div>
 
@@ -1283,7 +1256,7 @@ u_\theta\ne u^\ast
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 3 前回：</b><a href="./chatgpt-fem-28.html">第28回：PINNsでは点配置で答えが変わるか — uniform・random・adaptive sampling</a></p>
+<p><b>Season 3前回：</b><a href="./chatgpt-fem-28.html">第28回：PINNsでは点配置で答えが変わるか — uniform・random・adaptive sampling</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-30.html">第30回：角特異性をPINNsは捉えられるか — regularityとgraded sampling</a></p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

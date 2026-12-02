@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,solution operator,operator learning,DeepONet,neural operator,Fourier neural operator,finite observations,sensor points,function space,Poisson equation"/>
-<meta name="description" content="Season 3 第10回（通算第34回）として，PDEを一つのright-hand sideに対する解ではなくsolution operatorとして捉えます．FEMの離散解作用素をload map・stiffness inverse・reconstructionに分解し，operator learning，有限観測，input reconstruction，stability，training distributionを数値解析の立場から監査します．"/>
+<meta name="description" content="Season 3第10回（通算第34回）として，PDEを一つのright-hand sideに対する解ではなくsolution operatorとして捉えます．FEMの離散解作用素をload map・stiffness inverse・reconstructionに分解し，operator learning，有限観測，input reconstruction，stability，training distributionを数値解析の立場から監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,23 +77,22 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第10回（通算第34回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第10回（通算第34回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第34回：解を学ぶのではなくsolution operatorを学ぶ</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第10回（通算第34回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第10回（通算第34回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――PDE solverからfunction-space mapへ</h2>
 <div class="news"><article class="news-item">
 <p>
-第25–33回では，一つのPDE problemに対して
-Deep Ritz，PINNs，mixed neural formulationを作ってきました．
+第25–33回では，一つのPDE problemに対してDeep Ritz，PINNs，mixed neural formulationを作ってきました．
 </p>
 <p>
-しかしright-hand side \(f\) が変わるたびに新しいsolutionを求めるなら，
-本当に扱っている対象は一つの関数 \(u\) ではありません．
+しかしright-hand side \(f\)が変わるたびに新しいsolutionを求めるなら，
+本当に扱っている対象は一つの関数\(u\)ではありません．
 </p>
 <p>
 PDEが定める
@@ -141,7 +140,7 @@ u=0
 を考えます．
 </p>
 <p>
-\(V=H_0^1(\Omega)\) とし，
+\(V=H_0^1(\Omega)\)とし，
 </p>
 \[
 \boxed{
@@ -165,7 +164,7 @@ a(u,v)
 \]
 </article></div>
 
-<h2>2．solution operatorは \(V^\ast\to V\) の写像である</h2>
+<h2>2．solution operatorは\(V^\ast\to V\)の写像である</h2>
 <div class="news"><article class="news-item">
 <p>
 operator
@@ -270,8 +269,7 @@ S(\lambda f+\mu g)
 \tag{11}
 \]
 <p>
-従って一つのfixed \(f\) に対するsolution approximationより，
-\(S\) 全体を近似する方がはるかに多くの構造を含んでいます．
+従って一つのfixed \(f\)に対するsolution approximationより，\(S\)全体を近似する方がはるかに多くの構造を含んでいます．
 </p>
 <p>
 nonlinear PDEではsolution mapもnonlinearになりますが，
@@ -319,15 +317,14 @@ V_h
 </p>
 <p>
 通常は一つのload vectorをsolveしますが，
-数学的には \(S_h\) はすべてのright-hand sideに作用する
-<b>discrete solution operator</b>です．
+数学的には\(S_h\)はすべてのright-hand sideに作用する<b>discrete solution operator</b>です．
 </p>
 </article></div>
 
 <h2>6．Céa estimateもoperator approximationとして読める</h2>
 <div class="news"><article class="news-item">
 <p>
-bilinear formのcontinuity constantを \(M\) とすると
+bilinear formのcontinuity constantを\(M\)とすると
 </p>
 \[
 \boxed{
@@ -340,7 +337,7 @@ bilinear formのcontinuity constantを \(M\) とすると
 \tag{14}
 \]
 <p>
-入力class \(\mathcal K\subset V^\ast\) に対して
+入力class \(\mathcal K\subset V^\ast\)に対して
 </p>
 \[
 \boxed{
@@ -358,11 +355,9 @@ bilinear formのcontinuity constantを \(M\) とすると
 <h2>7．FEMのdiscrete operatorを三段階に分解する</h2>
 <div class="news"><article class="news-item">
 <p>
-basis
-\[
+basis\[
 \{\phi_1,\ldots,\phi_n\}
-\]
-を取り，
+\]を取り，
 </p>
 \[
 \boxed{
@@ -391,7 +386,7 @@ B_hf
 \tag{17}
 \]
 <p>
-とし，coefficient vectorを \(\boldsymbol a\) とすれば
+とし，coefficient vectorを\(\boldsymbol a\)とすれば
 </p>
 \[
 K\boldsymbol a
@@ -451,7 +446,7 @@ FEM自身が既にfinite-dimensional operator pipelineを持っています．
 <h2>9．ここでの「観測」はpoint valueではなくweak momentである</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (17) に現れる情報は
+式(17)に現れる情報は
 </p>
 \[
 \boxed{
@@ -470,16 +465,14 @@ f(x_i)
 というpoint sampleではありません．
 </p>
 <p>
-FEMはtest functionsを通して
-<b>right-hand sideのweak moments</b>を有限個取り出しています．
+FEMはtest functionsを通して<b>right-hand sideのweak moments</b>を有限個取り出しています．
 </p>
 </article></div>
 
 <h2>10．1次元P1 FEMではoperator matrixを直接書ける</h2>
 <div class="news"><article class="news-item">
 <p>
-\(\Omega=(0,1)\) の一様P1 meshで，
-\(f_h\) もinterior hat basisで
+\(\Omega=(0,1)\)の一様P1 meshで，\(f_h\)もinterior hat basisで
 </p>
 \[
 f_h
@@ -499,7 +492,7 @@ M\boldsymbol c,
 \tag{22}
 \]
 <p>
-ここで \(M\) はmass matrixです．
+ここで\(M\)はmass matrixです．
 </p>
 <p>
 solution coefficientsは
@@ -528,8 +521,7 @@ K^{-1}M.
 \tag{24}
 \]
 <p>
-一つの \(f_h\) をsolveする代わりに，
-matrix \(T_h\) 全体を考えれば
+一つの\(f_h\)をsolveする代わりに，matrix \(T_h\)全体を考えれば
 </p>
 \[
 \boxed{
@@ -665,7 +657,7 @@ for step in range(5000):
 <h2>15．operator learningのabstract form</h2>
 <div class="news"><article class="news-item">
 <p>
-input function spaceを \(X\)，output spaceを \(Y\) として
+input function spaceを\(X\)，output spaceを\(Y\)として
 </p>
 \[
 \boxed{
@@ -703,7 +695,7 @@ S
 です．
 </p>
 <p>
-これはfixed \(f\) に対する
+これはfixed \(f\)に対する
 \[
 u_\theta\approx Sf
 \]
@@ -714,7 +706,7 @@ u_\theta\approx Sf
 <h2>16．実装ではinput functionを有限情報へ落とす</h2>
 <div class="news"><article class="news-item">
 <p>
-実際のcomputerへfunction \(f\) をそのまま渡すことはできません．
+実際のcomputerへfunction \(f\)をそのまま渡すことはできません．
 そこでobservation map
 </p>
 \[
@@ -745,8 +737,7 @@ X
 とします．
 </p>
 <p>
-\(\ell_j\) はpoint evaluationでもmomentでも構いませんが，
-input space上でwell-definedである必要があります．
+\(\ell_j\)はpoint evaluationでもmomentでも構いませんが，input space上でwell-definedである必要があります．
 </p>
 </article></div>
 
@@ -768,11 +759,10 @@ f(x_j)
 \tag{33}
 \]
 <p>
-は一般の \(L^2\) equivalence class上ではwell-definedではありません．
+は一般の\(L^2\) equivalence class上ではwell-definedではありません．
 </p>
 <p>
-point sensorsを使うなら，
-continuous input classや
+point sensorsを使うなら，continuous input classや
 \[
 H^s(\Omega),
 \qquad
@@ -796,16 +786,12 @@ s&gt;d/2
 \tag{34}
 \]
 <p>
-というmoment observationなら，
-\(\psi_j\) を適切に選ぶことで
-\(V^\ast\) inputにも自然に使えます．
+というmoment observationなら，\(\psi_j\)を適切に選ぶことで\(V^\ast\) inputにも自然に使えます．
 </p>
 <p>
-FEMのload map
-\[
+FEMのload map\[
 B_h
-\]
-はまさにこの形でした．
+\]はまさにこの形でした．
 </p>
 </article></div>
 
@@ -840,8 +826,7 @@ G_\theta(\mathcal O_mf)
 を実行します．
 </p>
 <p>
-つまりoperator learningには最初から
-<b>finite observation bottleneck</b>が入っています．
+つまりoperator learningには最初から<b>finite observation bottleneck</b>が入っています．
 </p>
 </article></div>
 
@@ -909,7 +894,7 @@ C_S
 \|f-g\|_X
 \]
 <p>
-を満たすなら，式 (38) から
+を満たすなら，式(38)から
 </p>
 \[
 \boxed{
@@ -934,11 +919,9 @@ C_S
 <h2>22．point placementがoperator errorへ入る場所</h2>
 <div class="news"><article class="news-item">
 <p>
-sensor points
-\[
+sensor points\[
 x_1,\ldots,x_m
-\]
-を変えると，
+\]を変えると，
 </p>
 \[
 \mathcal O_m
@@ -973,7 +956,7 @@ Season 3前半のcollocation-point geometryが，
 <h2>23．outputも有限次元へ落とす必要がある</h2>
 <div class="news"><article class="news-item">
 <p>
-output function \(u\in Y\) もcomputer上では
+output function \(u\in Y\)もcomputer上では
 </p>
 \[
 \boxed{
@@ -1034,8 +1017,7 @@ E_h
 とする方法です．
 </p>
 <p>
-この場合output spaceとbasisが明示されるので，
-\(L^2\)・\(H^1\) errorをFEM matricesで評価しやすくなります．
+この場合output spaceとbasisが明示されるので，\(L^2\)・\(H^1\) errorをFEM matricesで評価しやすくなります．
 </p>
 </article></div>
 
@@ -1056,24 +1038,20 @@ x
 \tag{44}
 \]
 <p>
-としてquery point \(x\) ごとにsolution valueを返します．
+としてquery point \(x\)ごとにsolution valueを返します．
 </p>
 <p>
 DeepONetのbranch / trunk構造はこの考え方の代表例です．
 </p>
 <p>
-この場合は
-<b>input sensor geometry</b>と
-<b>output query geometry</b>
-の両方を記録する必要があります．
+この場合は<b>input sensor geometry</b>と<b>output query geometry</b>の両方を記録する必要があります．
 </p>
 </article></div>
 
 <h2>26．neural operatorという言葉だけでmesh-freeとは言えない</h2>
 <div class="news"><article class="news-item">
 <p>
-architectureがfunction-space mapを意図していても，
-training dataは有限gridや有限sensorsから作られます．
+architectureがfunction-space mapを意図していても，training dataは有限gridや有限sensorsから作られます．
 </p>
 <p>
 従って
@@ -1095,7 +1073,7 @@ discretisation independenceを主張するなら，
 <h2>27．training objectiveはinput distributionに依存する</h2>
 <div class="news"><article class="news-item">
 <p>
-training functionsをprobability measure \(\mu\) から取るなら
+training functionsをprobability measure \(\mu\)から取るなら
 </p>
 \[
 \boxed{
@@ -1122,15 +1100,14 @@ G_\theta(\mathcal O_mf)-Sf
 です．
 </p>
 <p>
-\(\mu\) の外にあるforcingへ精度が保たれることは，
-training lossだけからは言えません．
+\(\mu\)の外にあるforcingへ精度が保たれることは，training lossだけからは言えません．
 </p>
 </article></div>
 
 <h2>28．worst-case operator approximationは別の問題である</h2>
 <div class="news"><article class="news-item">
 <p>
-input class \(\mathcal K\subset X\) に対して
+input class \(\mathcal K\subset X\)に対して
 </p>
 \[
 \boxed{
@@ -1144,12 +1121,10 @@ G_\theta(\mathcal O_mf)-Sf
 \tag{48}
 \]
 <p>
-を考えると，
-distribution averageより強い評価になります．
+を考えると，distribution averageより強い評価になります．
 </p>
 <p>
-operator learningの性能を論じるときは
-<b>average-case</b>と<b>worst-case</b>を区別します．
+operator learningの性能を論じるときは<b>average-case</b>と<b>worst-case</b>を区別します．
 </p>
 </article></div>
 
@@ -1167,8 +1142,7 @@ c_k
 \tag{49}
 \]
 <p>
-だけから作れば，
-modelはこのlow-dimensional familyに非常に強くなれます．
+だけから作れば，modelはこのlow-dimensional familyに非常に強くなれます．
 </p>
 <p>
 しかしそれは
@@ -1190,12 +1164,10 @@ testではfrequency range，regularity，localisationを変えます．
 <h2>30．operator stabilityとdataset difficultyを混同しない</h2>
 <div class="news"><article class="news-item">
 <p>
-PDE operatorがstableでも，
-observation mapがill-conditionedならinput reconstructionは不安定になります．
+PDE operatorがstableでも，observation mapがill-conditionedならinput reconstructionは不安定になります．
 </p>
 <p>
-逆にsensor mapがよくても，
-PDE itselfがparameterに対してsensitiveならsolution mapが大きく変化します．
+逆にsensor mapがよくても，PDE itselfがparameterに対してsensitiveならsolution mapが大きく変化します．
 </p>
 <p>
 従って
@@ -1282,16 +1254,14 @@ S:f\mapsto u
 というsingle-valued operatorを無条件に置いてはいけません．
 </p>
 <p>
-uniqueness regimeを制限するか，
-solution branchを追加情報で指定する必要があります．
+uniqueness regimeを制限するか，solution branchを追加情報で指定する必要があります．
 </p>
 </article></div>
 
 <h2>33．physics-informed operator learningも作れる</h2>
 <div class="news"><article class="news-item">
 <p>
-training pair \((f,u)\) を大量に用意する代わりに，
-operator output
+training pair \((f,u)\)を大量に用意する代わりに，operator output
 </p>
 \[
 u_\theta(f)
@@ -1334,7 +1304,7 @@ a\bigl(G_\theta(\mathcal O_mf),v\bigr)
 }
 \]
 <p>
-と課すこともできます．有限個のtest functions \(v_1,\ldots,v_M\) を使うなら，例えば
+と課すこともできます．有限個のtest functions \(v_1,\ldots,v_M\)を使うなら，例えば
 </p>
 \[
 \boxed{
@@ -1375,7 +1345,7 @@ u_\theta(f),
 というoperatorを学べます．
 </p>
 <p>
-すると各input \(f\) に対して
+すると各input \(f\)に対して
 </p>
 \[
 \boldsymbol q_\theta(f)
@@ -1396,7 +1366,7 @@ A\nabla u_\theta(f),
 <h2>35．many-query problemでoperator approximationが意味を持つ</h2>
 <div class="news"><article class="news-item">
 <p>
-一つの \(f\) しか解かないなら，
+一つの\(f\)しか解かないなら，
 高精度FEM solveを直接行う方が単純な場合があります．
 </p>
 <p>
@@ -1507,10 +1477,10 @@ Sf_1\ne Sf_2
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 このPDE operator-learning implementationを数学的に監査してください．<br/>
-(1) input space \(X\)，output space \(Y\)，solution operator \(S:X\to Y\) を明示しているか，<br/>
+(1) input space \(X\)，output space \(Y\)，solution operator \(S:X\to Y\)を明示しているか，<br/>
 (2) PDE well-posednessからoperator stability constantを確認しているか，<br/>
-(3) FEM baselineを \(S_h=E_hK^{-1}B_h\) というoperatorとして比較しているか，<br/>
-(4) input observation functionals \(\ell_j\) がinput space上でwell-definedか，<br/>
+(3) FEM baselineを\(S_h=E_hK^{-1}B_h\)というoperatorとして比較しているか，<br/>
+(4) input observation functionals \(\ell_j\)がinput space上でwell-definedか，<br/>
 (5) point sensorsを使う場合，必要なinput regularityを明示しているか，<br/>
 (6) observation / reconstruction errorとlearned-operator errorを分離しているか，<br/>
 (7) input sensor geometryとoutput representation geometryを保存しているか，<br/>
@@ -1600,7 +1570,7 @@ G_\theta(\mathcal O_mf)
 が重なります．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 第10回の原則</b><br/>
+<b>Season 3第10回の原則</b><br/>
 <b>operator learningでは「何を学ぶか」だけでなく，
 functionをどの有限情報へ落とし，どのfunction spaceのnormでmapを比較するかを先に決める．</b>
 </div>
@@ -1625,7 +1595,7 @@ functionをどの有限情報へ落とし，どのfunction spaceのnormでmapを
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 3 前回：</b><a href="./chatgpt-fem-33.html">第33回：保存則をニューラルPDEへ入れる — mixed formulationとflux</a></p>
+<p><b>Season 3前回：</b><a href="./chatgpt-fem-33.html">第33回：保存則をニューラルPDEへ入れる — mixed formulationとflux</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-35.html">第35回：sensor pointsをどこに置くか — 有限観測の限界</a></p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

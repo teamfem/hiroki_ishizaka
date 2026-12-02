@@ -214,18 +214,13 @@
 <div class="news">
 <article class="news-item">
 <p>
-第7回ではpiecewise-uniformなShishkin meshを，第8回では
-
-discrete layerに合わせて幅を徐々に増加させるBakhvalov-type meshを扱いました．
+第7回ではpiecewise-uniformなShishkin meshを，第8回ではdiscrete layerに合わせて幅を徐々に増加させるBakhvalov-type meshを扱いました．
 今回は，この二つの考え方を結び付けるBakhvalov–Shishkin meshと，
 それを含むS-type meshの一般的な枠組みを整理します．
 </p>
 <p>
-S-type meshでは，遷移点をShishkin型の
-\(O(\varepsilon\ln N)\) に保ちながら，層領域内部の格子点を
-一般のmesh-generating functionで配置します．したがって，Shishkin meshも
-Bakhvalov–Shishkin meshも，同じS-type meshの構成に含められます
-<a href="#ref3">[3]</a>–<a href="#ref6">[6]</a>．
+S-type meshでは，遷移点をShishkin型の\(O(\varepsilon\ln N)\)に保ちながら，層領域内部の格子点を
+一般のmesh-generating functionで配置します．したがって，Shishkin meshもBakhvalov–Shishkin meshも，同じS-type meshの構成に含められます<a href="#ref3">[3]</a>–<a href="#ref6">[6]</a>．
 </p>
 <p>
 一方，本連載で用いている
@@ -234,17 +229,15 @@ Bakhvalov–Shishkin meshも，同じS-type meshの構成に含められます
   \qquad
   \frac{H_T}{h_T}
 \]
-は，要素形状とsemi-regularityを測る指標です
-<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．
-S-type meshの「最適性」と，この幾何学的な正則性・準正則性は別概念です．
+は，要素形状とsemi-regularityを測る指標です<a href="#ref1">[1]</a>，<a href="#ref2">[2]</a>．S-type meshの「最適性」と，この幾何学的な正則性・準正則性は別概念です．
 今回は，この違いを明確にします．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <b>今回の結論</b>
 <ul>
   <li>S-type meshは，一つのメッシュではなく，生成関数によって定義されるlayer-adapted meshのクラスです．</li>
-  <li>mesh-characterizing function \(\psi=e^{-\varphi}\) を使うと，多くの誤差評価に \(\max|\psi'|\) が現れます．</li>
-  <li>Shishkin meshでは \(\max|\psi'|=O(\ln N)\) ですが，Bakhvalov–Shishkin meshでは一様有界です．</li>
+  <li>mesh-characterizing function \(\psi=e^{-\varphi}\)を使うと，多くの誤差評価に\(\max|\psi'|\)が現れます．</li>
+  <li>Shishkin meshでは\(\max|\psi'|=O(\ln N)\)ですが，Bakhvalov–Shishkin meshでは一様有界です．</li>
   <li>この意味でBakhvalov–Shishkin meshは「optimal S-type mesh」と呼ばれます．</li>
   <li>しかし二次元の直角三角形分割では，両者ともparameter-uniformには準正則だが非正則です．</li>
 </ul>
@@ -260,8 +253,7 @@ S-type meshの「最適性」と，この幾何学的な正則性・準正則性
 \[
   O\!\left(\varepsilon\ln\frac1\varepsilon\right)
 \]
-に置かれます．生成関数は主として \(\varepsilon\) に依存し，境界付近の
-\(O(\varepsilon/N)\) の幅から外側の幅へgradingします．
+に置かれます．生成関数は主として\(\varepsilon\)に依存し，境界付近の\(O(\varepsilon/N)\)の幅から外側の幅へgradingします．
 </p>
 <p>
 これに対してBakhvalov–Shishkin meshでは，Shishkin meshと同様に遷移点を
@@ -273,7 +265,7 @@ S-type meshの「最適性」と，この幾何学的な正則性・準正則性
 </p>
 <ul>
   <li><b>Bakhvalov：</b>層領域内部を指数層に合わせてgradingする，</li>
-  <li><b>Shishkin：</b>遷移点を \(\varepsilon\ln N\) 型にする，</li>
+  <li><b>Shishkin：</b>遷移点を\(\varepsilon\ln N\)型にする，</li>
 </ul>
 <p>
 という二つの特徴を併せ持ちます．Bakhvalov–Shishkin meshはBakhvalov-type mesh一般と
@@ -286,9 +278,7 @@ S-type meshの「最適性」と，この幾何学的な正則性・準正則性
 <div class="news">
 <article class="news-item">
 <p>
-区間 \([0,1]\) の左端 \(x=0\) に指数境界層があり，その減衰率を
-\(\beta>0\) とします．分割数 \(N\) は偶数とし，多項式次数などに応じた定数を
-\(\sigma>0\) とします．遷移点を
+区間\([0,1]\)の左端\(x=0\)に指数境界層があり，その減衰率を\(\beta>0\)とします．分割数\(N\)は偶数とし，多項式次数などに応じた定数を\(\sigma>0\)とします．遷移点を
 \[
   \lambda
   :=\min\left\{
@@ -308,7 +298,7 @@ S-type meshの「最適性」と，この幾何学的な正則性・準正則性
 \[
   \varphi:[0,1/2]\longrightarrow[0,\ln N]
 \]
-とし，\(\varphi\) は単調増加で
+とし，\(\varphi\)は単調増加で
 \[
   \varphi(0)=0,
   \qquad
@@ -334,9 +324,9 @@ S-type meshの「最適性」と，この幾何学的な正則性・準正則性
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>遷移点の係数</b>
 <p>
-\(\sigma\) は飾りではありません．多項式次数，層の減衰率，対象とするノルムに応じて
-選ぶ必要があります．代表的には次数 \(k\) に対して \(\sigma\ge k+1\) が現れます．
-一次要素なら基準値は \(\sigma=2\) です．
+\(\sigma\)は飾りではありません．多項式次数，層の減衰率，対象とするノルムに応じて
+選ぶ必要があります．代表的には次数\(k\)に対して\(\sigma\ge k+1\)が現れます．
+一次要素なら基準値は\(\sigma=2\)です．
 </p>
 </div>
 </article>
@@ -346,7 +336,7 @@ S-type meshの「最適性」と，この幾何学的な正則性・準正則性
 <div class="news">
 <article class="news-item">
 <p>
-S-type meshでは，生成関数 \(\varphi\) そのものに加えて
+S-type meshでは，生成関数\(\varphi\)そのものに加えて
 \[
   \boxed{
   \psi(t):=e^{-\varphi(t)}
@@ -370,18 +360,14 @@ S-type mesh上の有限要素法では，多くの場合，誤差評価が模式
     \max_{0\le t\le1/2}|\psi'(t)|
   \right)^k
 \]
-という形になります．ここでノルム，次数，追加因子は問題と数値手法によって異なりますが，
-\(N^{-1}\max|\psi'|\) がメッシュの精度を特徴付けるという点が重要です
-<a href="#ref3">[3]</a>，<a href="#ref6">[6]</a>．
+という形になります．ここでノルム，次数，追加因子は問題と数値手法によって異なりますが，\(N^{-1}\max|\psi'|\)がメッシュの精度を特徴付けるという点が重要です<a href="#ref3">[3]</a>，<a href="#ref6">[6]</a>．
 </p>
 <p>
 この枠組みでは
 \[
   \max_{0\le t\le1/2}|\psi'(t)|\le C
 \]
-を \(N\) と \(\varepsilon\) に一様な定数で満たすメッシュを，
-<b>optimal S-type mesh</b>と呼びます．ここでのoptimalは，
-shape regularityやsemi-regularityの意味ではありません．
+を\(N\)と\(\varepsilon\)に一様な定数で満たすメッシュを，<b>optimal S-type mesh</b>と呼びます．ここでのoptimalは，shape regularityやsemi-regularityの意味ではありません．
 </p>
 </article>
 </div>
@@ -416,8 +402,7 @@ shape regularityやsemi-regularityの意味ではありません．
 となります．
 </p>
 <p>
-このため，Shishkin mesh上の高次法の誤差評価には，しばしば
-\((\ln N)^k\) 型の因子が現れます．Shishkin meshはS-type meshですが，
+このため，Shishkin mesh上の高次法の誤差評価には，しばしば\((\ln N)^k\)型の因子が現れます．Shishkin meshはS-type meshですが，
 上の意味でoptimal S-type meshではありません．
 </p>
 </article>
@@ -478,8 +463,7 @@ Bakhvalov–Shishkin meshでは，mesh-characterizing functionを
   \le2
   }
 \]
-です．したがってBakhvalov–Shishkin meshはoptimal S-type meshです
-<a href="#ref4">[4]</a>–<a href="#ref6">[6]</a>．
+です．したがってBakhvalov–Shishkin meshはoptimal S-type meshです<a href="#ref4">[4]</a>–<a href="#ref6">[6]</a>．
 </p>
 </article>
 </div>
@@ -503,7 +487,7 @@ Bakhvalov–Shishkin meshでは，mesh-characterizing functionを
     -\varphi\!\left(\frac{i}{N}\right)
    \right]
 \]
-です．\(\psi=e^{-\varphi}\) を用いれば
+です．\(\psi=e^{-\varphi}\)を用いれば
 \[
   h_i
   =\frac{\sigma\varepsilon}{\beta}
@@ -537,8 +521,7 @@ Bakhvalov–Shishkin meshでは
     \ln\!\left(3-\frac2N\right)
   \asymp\varepsilon.
 \]
-したがって，層領域内の幅は \(O(\varepsilon/N)\) から
-\(O(\varepsilon)\) へ増加します．
+したがって，層領域内の幅は\(O(\varepsilon/N)\)から\(O(\varepsilon)\)へ増加します．
 </p>
 <p>
 粗い領域の幅は
@@ -546,15 +529,12 @@ Bakhvalov–Shishkin meshでは
   h_{\mathrm c}=\frac{2(1-\lambda)}{N}
   \asymp\frac1N
 \]
-です．遷移点の隣接幅比を一様に保つには，例えば
-\(\varepsilon N=O(1)\) のような追加関係が有効です．実際，
-Bakhvalov–Shishkin mesh上の解析では \(\varepsilon\lesssim N^{-1}\) を仮定する場合があります
-<a href="#ref5">[5]</a>．
+です．遷移点の隣接幅比を一様に保つには，例えば\(\varepsilon N=O(1)\)のような追加関係が有効です．実際，Bakhvalov–Shishkin mesh上の解析では\(\varepsilon\lesssim N^{-1}\)を仮定する場合があります<a href="#ref5">[5]</a>．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>重要</b>
 <p>
-\(\max|\psi'|\) が一様有界であることと，すべての隣接要素幅比が一様有界であることは
+\(\max|\psi'|\)が一様有界であることと，すべての隣接要素幅比が一様有界であることは
 同じ条件ではありません．S-typeとしてのoptimalityだけからlocal quasi-uniformityは従いません．
 </p>
 </div>
@@ -565,8 +545,7 @@ Bakhvalov–Shishkin mesh上の解析では \(\varepsilon\lesssim N^{-1}\) を�
 <div class="news">
 <article class="news-item">
 <p>
-単位正方形で，\(x\) 方向に上のS-type格子点 \(x_i\) を使い，
-\(y\) 方向は一様に
+単位正方形で，\(x\)方向に上のS-type格子点\(x_i\)を使い，\(y\)方向は一様に
 \[
   y_j=\frac{j}{N}
 \]
@@ -603,7 +582,7 @@ Bakhvalov–Shishkin mesh上の解析では \(\varepsilon\lesssim N^{-1}\) を�
   \frac{H_T}{h_T}=2
   }
 \]
-となります．これは生成関数 \(\varphi\) の選び方に依存しません．
+となります．これは生成関数\(\varphi\)の選び方に依存しません．
 </p>
 <p>
 Bakhvalov–Shishkin meshの境界付近では
@@ -618,7 +597,7 @@ Bakhvalov–Shishkin meshの境界付近では
   \longrightarrow\infty
   \qquad(\varepsilon\to0).
 \]
-一方で \(H_T/h_T=2\) は保たれます．したがって
+一方で\(H_T/h_T=2\)は保たれます．したがって
 \[
   \boxed{
   \text{parameter-uniformには準正則だが非正則}
@@ -664,8 +643,7 @@ Bakhvalov–Shishkin meshの境界付近では
   </tbody>
 </table>
 <p>
-Bakhvalov–Shishkin meshはoptimal S-type meshですが，\(\varepsilon\to0\) に一様な
-shape regularityは満たしません．逆に，shape-regularなメッシュであっても，
+Bakhvalov–Shishkin meshはoptimal S-type meshですが，\(\varepsilon\to0\)に一様なshape regularityは満たしません．逆に，shape-regularなメッシュであっても，
 境界層に格子点を適切に配分しなければparameter-uniformな精度は得られません．
 </p>
 <p>
@@ -699,7 +677,7 @@ shape regularityは満たしません．逆に，shape-regularなメッシュで
       <td>遷移点</td>
       <td>\(O(\varepsilon\ln N)\)</td>
       <td>\(O(\varepsilon\ln N)\)</td>
-      <td>代表的に \(O(\varepsilon\ln(1/\varepsilon))\)</td>
+      <td>代表的に\(O(\varepsilon\ln(1/\varepsilon))\)</td>
     </tr>
     <tr>
       <td>層領域</td>
@@ -720,7 +698,7 @@ shape regularityは満たしません．逆に，shape-regularなメッシュで
       <td>S-typeの量としては通常評価しない</td>
     </tr>
     <tr>
-      <td>直角三角形分割の \(H_T/h_T\)</td>
+      <td>直角三角形分割の\(H_T/h_T\)</td>
       <td>2</td>
       <td>2</td>
       <td>2</td>
@@ -751,23 +729,21 @@ shape regularityは満たしません．逆に，shape-regularなメッシュで
 <h2>10．幾何条件から分かること・分からないこと</h2>
 <div class="news">
 <article class="news-item">
-<h3>10.1 分かること</h3>
+<h3>10.1分かること</h3>
 <ul>
   <li>tensor-product rectangleを直角三角形に分割すれば，S-type生成関数によらず準正則であること，</li>
   <li>境界付近の最小幅によってparameter-uniformなshape regularityが失われること，</li>
   <li>筆者のsemi-regularityに基づく異方性補間・安定性理論へ接続できること．</li>
 </ul>
-<h3>10.2 この二指標だけでは分からないこと</h3>
+<h3>10.2この二指標だけでは分からないこと</h3>
 <ul>
-  <li>\(\max|\psi'|\) が有界か，</li>
-  <li>誤差評価から \(\ln N\) 因子を除けるか，</li>
+  <li>\(\max|\psi'|\)が有界か，</li>
+  <li>誤差評価から\(\ln N\)因子を除けるか，</li>
   <li>遷移点でlocal quasi-uniformityが成立するか，</li>
   <li>DMP，M-matrix性，無振動性，maximum-norm評価が成立するか．</li>
 </ul>
 <p>
-特に，\(H_T/h_T=2\) という結果だけでは，Shishkin meshと
-Bakhvalov–Shishkin meshの精度差を説明できません．その差は生成関数と
-mesh-characterizing functionに現れます．
+特に，\(H_T/h_T=2\)という結果だけでは，Shishkin meshとBakhvalov–Shishkin meshの精度差を説明できません．その差は生成関数とmesh-characterizing functionに現れます．
 </p>
 </article>
 </div>
@@ -781,17 +757,12 @@ S-type meshは，Shishkin型の遷移点
   \lambda
   =\frac{\sigma\varepsilon}{\beta}\ln N
 \]
-と，一般のmesh-generating function \(\varphi\) によって定義される
-layer-adapted meshのクラスです．mesh-characterizing function
-\(\psi=e^{-\varphi}\) を使うと，Shishkin meshでは
-\(\max|\psi'|=O(\ln N)\)，Bakhvalov–Shishkin meshでは
-\(\max|\psi'|=O(1)\) となります．
+と，一般のmesh-generating function \(\varphi\)によって定義されるlayer-adapted meshのクラスです．mesh-characterizing function
+\(\psi=e^{-\varphi}\)を使うと，Shishkin meshでは\(\max|\psi'|=O(\ln N)\)，Bakhvalov–Shishkin meshでは\(\max|\psi'|=O(1)\)となります．
 </p>
 <p>
 したがってBakhvalov–Shishkin meshはoptimal S-type meshです．しかし，
-二次元tensor-product meshを直角三角形に分割した場合，境界付近のアスペクト比は
-\(O(1/\varepsilon)\) となります．よってparameter-uniformには非正則ですが，
-\(H_T/h_T=2\) により準正則です．
+二次元tensor-product meshを直角三角形に分割した場合，境界付近のアスペクト比は\(O(1/\varepsilon)\)となります．よってparameter-uniformには非正則ですが，\(H_T/h_T=2\)により準正則です．
 </p>
 <p>
 次回は，Shishkin，Bakhvalov，Bakhvalov–Shishkin，S-type meshを同じ表にまとめ，
@@ -855,10 +826,7 @@ layer-adapted meshのクラスです．mesh-characterizing function
 <p>
 関連ページ：
 <a href="./anisotropic-geometry-07.html">第7回：Shishkin meshは正則か，準正則か</a>，
-<a href="./anisotropic-geometry-08.html">第8回：Bakhvalov meshの滑らかなgradingと幾何条件</a>，
-<a href="../../publications/">Publications</a>，
-<a href="../../geo/">History of Geometric Conditions in FEM</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-08.html">第8回：Bakhvalov meshの滑らかなgradingと幾何条件</a>，<a href="../../publications/">Publications</a>，<a href="../../geo/">History of Geometric Conditions in FEM</a>，<a href="../">Blog一覧</a>
 </p>
 </article>
 </div>

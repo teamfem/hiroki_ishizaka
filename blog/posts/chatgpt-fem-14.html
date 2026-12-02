@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,Raviart-Thomas,RT0,H(div),normal flux,Piola transform,commuting property,mixed finite element,Python"/>
-<meta name="description" content="Season 2 第2回（通算第14回）として，lowest-order Raviart–Thomas要素をnormal-flux DoF，reference basis，global edge orientation，contravariant Piola変換，H(div) conformity，divergence commuting propertyまで実装し，数学的に監査します．"/>
+<meta name="description" content="Season 2第2回（通算第14回）として，lowest-order Raviart–Thomas要素をnormal-flux DoF，reference basis，global edge orientation，contravariant Piola変換，H(div) conformity，divergence commuting propertyまで実装し，数学的に監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,23 +77,21 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 2 第2回（通算第14回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 2第2回（通算第14回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第14回：Raviart–Thomas要素を実装する — normal fluxとPiola変換</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 2 第2回（通算第14回）</b><br/><time datetime="2026-08-29">29th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 2第2回（通算第14回）</b><br/><time datetime="2026-08-29">29th August 2026</time></p>
 
 <h2>はじめに――RT要素では「vector value」をつながない</h2>
 <div class="news"><article class="news-item">
 <p>
-第13回ではCR要素を実装し，global DoFがvertex valueからedge meanへ変わることを見ました．
-Raviart–Thomas（RT）要素では，さらに考え方が変わります．
+第13回ではCR要素を実装し，global DoFがvertex valueからedge meanへ変わることを見ました．Raviart–Thomas（RT）要素では，さらに考え方が変わります．
 </p>
 <p>
-RT要素がglobalに整合させるのはvector fieldそのものではなく，
-<b>face上のnormal flux</b>です．
+RT要素がglobalに整合させるのはvector fieldそのものではなく，<b>face上のnormal flux</b>です．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>CRからRTへ</b><br/>
@@ -109,15 +107,14 @@ RT：
 を共有する．
 </div>
 <p>
-この違いにより，mappingもscalar pullbackではなく
-<b>contravariant Piola transform</b>になります．
+この違いにより，mappingもscalar pullbackではなく<b>contravariant Piola transform</b>になります．
 </p>
 </article></div>
 
 <h2>1．lowest-order Raviart–Thomas space</h2>
 <div class="news"><article class="news-item">
 <p>
-\(d\)-simplex \(T\subset\mathbb R^d\) 上のlowest-order Raviart–Thomas spaceは
+\(d\)-simplex \(T\subset\mathbb R^d\)上のlowest-order Raviart–Thomas spaceは
 \[
 \boxed{
 RT_0(T)
@@ -130,7 +127,7 @@ P_0(T)^d
 \]
 </p>
 <p>
-従って任意の \(\boldsymbol q_h\in RT_0(T)\) は
+従って任意の\(\boldsymbol q_h\in RT_0(T)\)は
 \[
 \boldsymbol q_h(\boldsymbol x)
 =
@@ -158,9 +155,7 @@ b\in\mathbb R
 <h2>2．自由度はnormal flux integral</h2>
 <div class="news"><article class="news-item">
 <p>
-頂点 \(p_i\) の反対edgeを \(E_i\)，
-\(T\) から見たoutward unit normalを \(\boldsymbol n_i\) とします．
-RT0のlocal DoFは
+頂点\(p_i\)の反対edgeを\(E_i\)，\(T\)から見たoutward unit normalを\(\boldsymbol n_i\)とします．RT0のlocal DoFは
 \[
 \boxed{
 \chi_i(\boldsymbol q)
@@ -172,15 +167,13 @@ RT0のlocal DoFは
 \]
 </p>
 <p>
-higher-order RTではface polynomialとのmomentやinterior momentが現れますが，
-\(RT_0\) ではface fluxだけです．
+higher-order RTではface polynomialとのmomentやinterior momentが現れますが，\(RT_0\)ではface fluxだけです．
 </p>
 <p>
-ここには重要な注意があります．
-<b>standardなRT interpolation operatorは，そのままでは \(H(\mathrm{div};T)\) 全体には定義できません．</b>
+ここには重要な注意があります．<b>standardなRT interpolation operatorは，そのままでは\(H(\mathrm{div};T)\)全体には定義できません．</b>
 </p>
 <p>
-\(\boldsymbol v\in H(\mathrm{div};T)\) ならnormal traceは
+\(\boldsymbol v\in H(\mathrm{div};T)\)ならnormal traceは
 \[
 \gamma_n(\boldsymbol v)
 \in
@@ -199,7 +192,7 @@ H^{-1/2}(\partial T)
 \psi\in H^{1/2}(\partial T)
 \]
 に対して意味を持ちます．
-しかしRTのlocal DoFでは，一つのface \(E\subset\partial T\) だけに局所化した
+しかしRTのlocal DoFでは，一つのface \(E\subset\partial T\)だけに局所化した
 \[
 \int_E
 \boldsymbol v\cdot\boldsymbol n_E\,\varphi\,ds
@@ -208,21 +201,18 @@ H^{-1/2}(\partial T)
 を定義したいわけです．
 </p>
 <p>
-ここで \(\varphi\) を \(E\) 上で与え，\(\partial T\setminus E\) では0に延長して
-normal traceとのdual pairingを取ろうとしても，
+ここで\(\varphi\)を\(E\)上で与え，\(\partial T\setminus E\)では0に延長してnormal traceとのdual pairingを取ろうとしても，
 そのzero extensionは一般に
 \[
 H^{1/2}(\partial T)
 \]
 には入りません．
-特に「\(E\) 上で1，残りのboundaryで0」という関数さえ
-\(H^{1/2}(\partial T)\) に属さないため，
+特に「\(E\)上で1，残りのboundaryで0」という関数さえ\(H^{1/2}(\partial T)\)に属さないため，
 \[
 \int_E
 \boldsymbol v\cdot\boldsymbol n_E\,ds
 \]
-を一般の \(H(\mathrm{div};T)\) functionに対して
-face-by-faceに定義することはできません．
+を一般の\(H(\mathrm{div};T)\) functionに対してface-by-faceに定義することはできません．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>RT interpolationのdomainに注意</b><br/>
@@ -248,8 +238,7 @@ q&gt;2
 \tag{3c}
 \]
 などへRT interpolationをcontinuityによって拡張できます．
-一方，本サイトで扱うanisotropic RT interpolation estimateでは，
-directional derivativeとPiola scalingを追うため，
+一方，本サイトで扱うanisotropic RT interpolation estimateでは，directional derivativeとPiola scalingを追うため，
 よりregularな
 \[
 \boldsymbol v\in W^{1,p}(T)^d
@@ -276,7 +265,7 @@ reference triangleを
 とします．
 </p>
 <p>
-一般の \(d\)-simplexでは
+一般の\(d\)-simplexでは
 \[
 \boxed{
 \widehat{\boldsymbol\theta}_i(\widehat{\boldsymbol x})
@@ -367,8 +356,7 @@ def rt0_basis(x):
     ])
 </code></pre>
 <p>
-RT0のnormal componentは各edge上で定数なので，
-midpoint value×edge lengthでflux integralを厳密に評価できます．
+RT0のnormal componentは各edge上で定数なので，midpoint value×edge lengthでflux integralを厳密に評価できます．
 </p>
 </article></div>
 
@@ -437,7 +425,7 @@ reference basisは
 =
 1,
 \]
-これは式 (6) のtotal boundary fluxと一致します．
+これは式(6)のtotal boundary fluxと一致します．
 </p>
 <p>
 RTでは
@@ -455,8 +443,7 @@ RTでは
 <h2>7．physical triangleへはPiola transformで写す</h2>
 <div class="news"><article class="news-item">
 <p>
-orientationを正に揃えたaffine map
-\[
+orientationを正に揃えたaffine map\[
 \boldsymbol x
 =
 F_T(\widehat{\boldsymbol x})
@@ -467,13 +454,10 @@ J_T\widehat{\boldsymbol x},
 \qquad
 \det J_T&gt;0
 \tag{9}
-\]
-を考えます．
+\]を考えます．
 </p>
 <p>
-RT fieldはscalar P1のように単純compositionでは写しません．
-contravariant Piola transform
-\[
+RT fieldはscalar P1のように単純compositionでは写しません．contravariant Piola transform\[
 \boxed{
 \boldsymbol q(\boldsymbol x)
 =
@@ -484,8 +468,7 @@ J_T
 )
 }
 \tag{10}
-\]
-を使います．
+\]を使います．
 </p>
 <p>
 この変換は
@@ -505,7 +488,7 @@ J_T
 </p>
 </article></div>
 
-<h2>8．なぜ \(J^{-\top}\) ではないのか</h2>
+<h2>8．なぜ\(J^{-\top}\)ではないのか</h2>
 <div class="news"><article class="news-item">
 <p>
 P1 / CRのgradientでは
@@ -518,8 +501,7 @@ J_T^{-\top}
 でした．
 </p>
 <p>
-RTに必要なのはgradientの変換ではなく，
-<b>vector fieldのnormal fluxを保存する変換</b>です．
+RTに必要なのはgradientの変換ではなく，<b>vector fieldのnormal fluxを保存する変換</b>です．
 そのため
 \[
 \frac{1}{\det J_T}J_T
@@ -540,8 +522,7 @@ function spaceが変わればmapping lawも変わる．
 <h2>9．physical RT0 basisには直接公式もある</h2>
 <div class="news"><article class="news-item">
 <p>
-positive orientationの2次元三角形では，
-Piola transformから
+positive orientationの2次元三角形では，Piola transformから
 \[
 \boxed{
 \boldsymbol\theta_i^{T}(\boldsymbol x)
@@ -584,14 +565,14 @@ Piola transformから
 </p>
 <p>
 実装ではreference-to-physical Piolaを使う方法と，
-式 (12) を直接使う方法を相互監査できます．
+式(12)を直接使う方法を相互監査できます．
 </p>
 </article></div>
 
 <h2>10．Piola transformはdivergenceも保存構造を持つ</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (10) に対して
+式(10)に対して
 \[
 \boxed{
 \nabla\cdot\boldsymbol q
@@ -607,8 +588,7 @@ Piola transformから
 したがってRT0 fieldのdivergenceはelementwise constantです．
 </p>
 <p>
-これは単なる便利な公式ではなく，
-mixed FEMで
+これは単なる便利な公式ではなく，mixed FEMで
 \[
 RT_0
 \xrightarrow{\nabla\cdot}
@@ -621,8 +601,7 @@ P_0
 <h2>11．RT interpolationはface fluxを再現する</h2>
 <div class="news"><article class="news-item">
 <p>
-十分smoothなvector field \(\boldsymbol v\) に対し，
-local RT0 interpolation \(I_T^{RT}\boldsymbol v\) を
+十分smoothなvector field \(\boldsymbol v\)に対し，local RT0 interpolation \(I_T^{RT}\boldsymbol v\)を
 \[
 \boxed{
 \int_{E_i}
@@ -640,7 +619,7 @@ i=0,1,2
 で定めます．
 </p>
 <p>
-式 (12) のbasisを使えば
+式(12)のbasisを使えば
 \[
 I_T^{RT}\boldsymbol v
 =
@@ -672,7 +651,7 @@ I_T^{RT}\boldsymbol v
 \tag{18}
 \]
 というcommuting propertyがあります．
-ここで \(\Pi_T^0\) はelementwise constantsへの \(L^2\)-projectionです．
+ここで\(\Pi_T^0\)はelementwise constantsへの\(L^2\)-projectionです．
 </p>
 <p>
 RT0では左辺はconstantなので，これは
@@ -716,16 +695,14 @@ V_h^{RT}\subset H(\mathrm{div};\Omega).
 </p>
 <p>
 RT0ではnormal componentは各edge上でconstantです．
-したがってshared edgeでnormal flux integralを一致させれば，
-normal componentそのものも一致します．
+したがってshared edgeでnormal flux integralを一致させれば，normal componentそのものも一致します．
 </p>
 </article></div>
 
 <h2>14．ここでglobal edge orientationが必要になる</h2>
 <div class="news"><article class="news-item">
 <p>
-CRのscalar edge meanではedge orientationの符号は不要でした．
-RTではnormal directionを反転すると
+CRのscalar edge meanではedge orientationの符号は不要でした．RTではnormal directionを反転すると
 \[
 \int_E
 \boldsymbol q\cdot(-\boldsymbol n_E)\,ds
@@ -737,11 +714,9 @@ RTではnormal directionを反転すると
 なので，符号管理が必要です．
 </p>
 <p>
-各global edge \(E\) に一つのglobal unit normal
-\[
+各global edge \(E\)に一つのglobal unit normal\[
 \boldsymbol n_E
-\]
-を固定し，各elementのoutward normal \(\boldsymbol n_{T,E}\) に対して
+\]を固定し，各elementのoutward normal \(\boldsymbol n_{T,E}\)に対して
 \[
 \boxed{
 s_{T,E}
@@ -866,18 +841,16 @@ def build_rt_edges(nodes, triangles):
 \det J_T&gt;0
 \]
 となる頂点順序に統一していることを前提としています．
-そのときlocal edge
-\[
+そのときlocal edge\[
 (v_1,v_2),\ (v_2,v_0),\ (v_0,v_1)
-\]
-に対するright normalがoutward normalになります．
+\]に対するright normalがoutward normalになります．
 </p>
 </article></div>
 
 <h2>16．signを忘れると何が壊れるか</h2>
 <div class="news"><article class="news-item">
 <p>
-隣接二要素 \(T^+,T^-\) のoutward normalsは
+隣接二要素\(T^+,T^-\)のoutward normalsは
 \[
 \boldsymbol n_{T^+,E}
 =
@@ -946,8 +919,7 @@ I_T^{RT}\boldsymbol v
 \]
 </p>
 <p>
-実装したinterpolantの \(L^2\) relative errorは，
-uniform mesh上で概ねmachine precisionでした．
+実装したinterpolantの\(L^2\) relative errorは，uniform mesh上で概ねmachine precisionでした．
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">\(n\)</th><th style="border:1px solid #777; padding:7px;">relative \(L^2\) error</th></tr>
@@ -994,8 +966,7 @@ D_T
 \nabla\cdot\boldsymbol v\,dx
 \tag{28}
 \]
-を計算すると，
-mesh refinement \(n=2,4,8,16,32\) で
+を計算すると，mesh refinement \(n=2,4,8,16,32\)で
 \[
 \max_T|D_T|
 \]
@@ -1008,15 +979,14 @@ mesh refinement \(n=2,4,8,16,32\) で
 の範囲でした．
 </p>
 <p>
-つまり式 (18) がfloating-point accuracyで確認できます．
+つまり式(18)がfloating-point accuracyで確認できます．
 </p>
 </article></div>
 
 <h2>19．RT0 interpolation errorの収束</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (26) のsmooth vector fieldに対して，
-relative \(L^2\) interpolation errorとdivergence errorを測ると次の結果になります．
+式(26)のsmooth vector fieldに対して，relative \(L^2\) interpolation errorとdivergence errorを測ると次の結果になります．
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr>
@@ -1071,15 +1041,14 @@ O(h)
 これはCR nonconforming solution errorの二分割とは別の問題です．
 </p>
 <p>
-次のmixed Poissonでは，RT finite-element approximationとして
-inf-sup stability，flux approximation，scalar approximationを組み合わせる必要があります．
+次のmixed Poissonでは，RT finite-element approximationとしてinf-sup stability，flux approximation，scalar approximationを組み合わせる必要があります．
 </p>
 </article></div>
 
 <h2>21．異方性meshではcommuting propertyだけでは足りない</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (18) のcommuting propertyはmesh shapeに依存しない代数的構造です．
+式(18)のcommuting propertyはmesh shapeに依存しない代数的構造です．
 しかしそれだけから
 \[
 \|I_T^{RT}\boldsymbol v\|
@@ -1087,8 +1056,7 @@ inf-sup stability，flux approximation，scalar approximationを組み合わせ�
 が強い異方性に対して一様に安定とは言えません．
 </p>
 <p>
-異方性RT interpolationでは，
-Piola transformに
+異方性RT interpolationでは，Piola transformに
 \[
 J_T,
 \qquad
@@ -1099,8 +1067,7 @@ J_T^{-1},
 が入り，vector componentごとのscalingを追う必要があります．
 </p>
 <p>
-そのためsemi-regularityとtwo-step affine mappingを使った
-geometry-aware stability / error analysisが必要になります．
+そのためsemi-regularityとtwo-step affine mappingを使ったgeometry-aware stability / error analysisが必要になります．
 この詳細はanisotropic Raviart–Thomas interpolationの理論へ進んだときに扱います．
 </p>
 </article></div>
@@ -1115,7 +1082,7 @@ geometry-aware stability / error analysisが必要になります．
 <tr><td style="border:1px solid #777; padding:7px;">global interior edge</td><td style="border:1px solid #777; padding:7px;">normal component continuous</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">RT0 patch test</td><td style="border:1px solid #777; padding:7px;">machine precision</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">commuting test</td><td style="border:1px solid #777; padding:7px;">\(\operatorname{div}I_h^{RT}=\Pi_h^0\operatorname{div}\)</td></tr>
-<tr><td style="border:1px solid #777; padding:7px;">smooth interpolation</td><td style="border:1px solid #777; padding:7px;">regular meshで \(L^2\) 1次</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">smooth interpolation</td><td style="border:1px solid #777; padding:7px;">regular meshで\(L^2\) 1次</td></tr>
 </table>
 </article></div>
 
@@ -1124,15 +1091,15 @@ geometry-aware stability / error analysisが必要になります．
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 この2次元lowest-order Raviart–Thomas codeを監査してください．<br/>
-(1) local spaceが \(RT_0(T)=P_0(T)^2+\boldsymbol xP_0(T)\) か，<br/>
+(1) local spaceが\(RT_0(T)=P_0(T)^2+\boldsymbol xP_0(T)\)か，<br/>
 (2) DoFが各edgeのnormal flux integralか，<br/>
 (3) reference basisがflux Kronecker propertyを満たすか，<br/>
-(4) physical fieldへのmappingがcontravariant Piola \((\det J)^{-1}J\) か，<br/>
-(5) triangle orientationを \(\det J&gt;0\) に統一しているか，<br/>
+(4) physical fieldへのmappingがcontravariant Piola \((\det J)^{-1}J\)か，<br/>
+(5) triangle orientationを\(\det J&gt;0\)に統一しているか，<br/>
 (6) global edge normalとlocal outward normalのsignを管理しているか，<br/>
 (7) shared edgeでnormal componentが連続か，<br/>
 (8) RT0 fieldをexactly reproduceするか，<br/>
-(9) \(\operatorname{div}I_h^{RT}\boldsymbol v=\Pi_h^0\operatorname{div}\boldsymbol v\) を満たすか，<br/>
+(9) \(\operatorname{div}I_h^{RT}\boldsymbol v=\Pi_h^0\operatorname{div}\boldsymbol v\)を満たすか，<br/>
 (10) smooth fieldで期待するinterpolation orderが出るか<br/>
 を順に確認してください．
 scalar P1 / CRのmapping formulaをRT vector fieldへ流用しないでください．
@@ -1142,8 +1109,7 @@ scalar P1 / CRのmapping formulaをRT vector fieldへ流用しないでくださ
 <h2>24．第14回の結論</h2>
 <div class="news"><article class="news-item">
 <p>
-RT0実装で最も重要なのは，
-vector-valued polynomialの式そのものではありません．
+RT0実装で最も重要なのは，vector-valued polynomialの式そのものではありません．
 </p>
 \[
 \boxed{
@@ -1177,7 +1143,7 @@ J\widehat{\boldsymbol q}
 はdivergenceとの整合性を保証します．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 2 第2回の原則</b><br/>
+<b>Season 2第2回の原則</b><br/>
 RTを実装するときは，
 <b>basis coefficientではなく，保存すべきfluxとdivergenceをunit testする</b>．
 </div>
@@ -1200,7 +1166,7 @@ RTを実装するときは，
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 2 前回：</b><a href="./chatgpt-fem-13.html">第13回：Crouzeix–Raviart要素を本当に実装する — edge DoF・assembly・broken gradient</a></p>
+<p><b>Season 2前回：</b><a href="./chatgpt-fem-13.html">第13回：Crouzeix–Raviart要素を本当に実装する — edge DoF・assembly・broken gradient</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-15.html">第15回：CRとRTはなぜ相性がよいのか — 離散部分積分とcommuting property</a></p>
 <p><a href="../#chatgpt-fem-season2">Season 2一覧へ戻る</a></p>
 </div>

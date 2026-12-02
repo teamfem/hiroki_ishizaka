@@ -199,7 +199,7 @@ outward normal．
 <h2>3．補題列その1：affine mapping</h2>
 <div class="news"><article class="news-item">
 <p>
-reference simplex \(\widehat T\) からphysical simplex \(T\) への写像を
+reference simplex \(\widehat T\)からphysical simplex \(T\)への写像を
 \[
 F_T(\widehat x)
 =
@@ -211,8 +211,8 @@ B_T\widehat x+b_T
 ここで最初に必要になるのは，
 </p>
 <p>
-\(B_T\) が可逆であること．<br>
-\(F_T(\widehat T)=T\) であること．<br>
+\(B_T\)が可逆であること．<br>
+\(F_T(\widehat T)=T\)であること．<br>
 Jacobianが一定であること．<br>
 volume scalingが成立すること．
 </p>
@@ -309,14 +309,12 @@ Lean側では，
 <h2>6．補題列その4：P0 projection</h2>
 <div class="news"><article class="news-item">
 <p>
-cell average
-\[
+cell average\[
 \Pi_T^0 v
 :=
 \frac{1}{|T|_d}
 \int_T v\,dx
-\]
-も，低次FEMでは何度も現れる．
+\]も，低次FEMでは何度も現れる．
 </p>
 <p>
 ここで必要な性質は，
@@ -329,11 +327,9 @@ cell average
 というmean-zero propertyである．
 </p>
 <p>
-さらに
-\[
+さらに\[
 \Pi_T^0 c=c
-\]
-for constants，linearity，idempotenceなどを独立した補題にしておけば，CR，RT，residual estimateで再利用できる．
+\]for constants，linearity，idempotenceなどを独立した補題にしておけば，CR，RT，residual estimateで再利用できる．
 </p>
 <p>
 一つ一つは簡単でも，証明全体の部品としては重要である．
@@ -346,17 +342,14 @@ for constants，linearity，idempotenceなどを独立した補題にしてお�
 Crouzeix–Raviart interpolationでは，face averageが自由度になる．
 </p>
 <p>
-局所補間 \(I_T^{\mathrm{CR}}v\) について，
-\[
+局所補間\(I_T^{\mathrm{CR}}v\)について，\[
 \int_F
 \left(
 v-I_T^{\mathrm{CR}}v
 \right),ds
 =
 0
-\]
-for every face \(F\subset\partial T\)
-という性質が基本になる．
+\]for every face \(F\subset\partial T\)という性質が基本になる．
 </p>
 <p>
 ここから，elementwise integration by partsで現れるface termを消したり，RTとの関係を作ったりできる．
@@ -421,9 +414,9 @@ q\cdot\nabla v\,dx
 しかしFEMで使うときには，
 </p>
 <p>
-\(q\) がRT polynomialである．<br>
+\(q\)がRT polynomialである．<br>
 normal fluxがface上で扱いやすい．<br>
-\(v\) がCR functionである．<br>
+\(v\)がCR functionである．<br>
 face averageが一致する．
 </p>
 <p>

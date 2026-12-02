@@ -141,7 +141,7 @@ semi-regular condition．
 <h2>1．理論では「仮定する」で終わる</h2>
 <div class="news"><article class="news-item">
 <p>
-例えばmaximum angle conditionでは，三角形なら最大内角が \(\pi\) へ近づかないことを要求する．
+例えばmaximum angle conditionでは，三角形なら最大内角が\(\pi\)へ近づかないことを要求する．
 </p>
 <p>
 三次元ではさらに，各faceの角度だけでなくdihedral angleも制御しなければならない．
@@ -184,7 +184,7 @@ H_T
 </p>
 </article></div>
 
-<h2>3．幾何パラメータ H_T</h2>
+<h2>3．幾何パラメータH_T</h2>
 <div class="news"><article class="news-item">
 <p>
 単体
@@ -215,13 +215,13 @@ H_T
 を使う．
 </p>
 <p>
-ここで \(|T|_d\) は \(d\)-dimensional measureである．
+ここで\(|T|_d\)は\(d\)-dimensional measureである．
 </p>
 <p>
-重要なのは，\(h_i\) を単に任意の \(d\) 本のedge lengthとして選んでいるわけではないことである．standard elementを作る幾何学的な選択と対応している．
+重要なのは，\(h_i\)を単に任意の\(d\)本のedge lengthとして選んでいるわけではないことである．standard elementを作る幾何学的な選択と対応している．
 </p>
 <p>
-この \(H_T\) は，単体がどれだけflatになっているかを反映する．
+この\(H_T\)は，単体がどれだけflatになっているかを反映する．
 </p>
 </article></div>
 
@@ -239,13 +239,13 @@ semi-regular conditionは，
 という形で書ける．
 </p>
 <p>
-mesh family \(\{\mathcal T_h\}\) について，同じ \(\gamma_0>0\) がすべてのmesh，すべてのelementで使えることを要求する．
+mesh family \(\{\mathcal T_h\}\)について，同じ\(\gamma_0>0\)がすべてのmesh，すべてのelementで使えることを要求する．
 </p>
 <p>
 この条件はmaximum angle conditionと同値である．
 </p>
 <p>
-二次元では関係が特に分かりやすい．最大角を \(\theta_{T,\max}\) とすると，
+二次元では関係が特に分かりやすい．最大角を\(\theta_{T,\max}\)とすると，
 \[
 \frac{H_T}{h_T}
 =
@@ -288,10 +288,10 @@ T_\varepsilon
 を考える．
 </p>
 <p>
-これは非常に細長い三角形で，aspect ratioは \(\varepsilon\to0\) とともに大きくなる．
+これは非常に細長い三角形で，aspect ratioは\(\varepsilon\to0\)とともに大きくなる．
 </p>
 <p>
-しかし最大角は \(\pi/2\) なので，
+しかし最大角は\(\pi/2\)なので，
 \[
 \frac{H_{T_\varepsilon}}{h_{T_\varepsilon}}
 =
@@ -307,16 +307,16 @@ shape-regularityだけを見ると捨ててしまうelementでも，semi-regular
 </p>
 </article></div>
 
-<h2>6．実装では H_T より直接計算しやすい量も使える</h2>
+<h2>6．実装ではH_Tより直接計算しやすい量も使える</h2>
 <div class="news"><article class="news-item">
 <p>
-\(H_T\) を定義するにはstandard elementの構成が入る．
+\(H_T\)を定義するにはstandard elementの構成が入る．
 </p>
 <p>
 mesh checkerとしては，頂点座標からもっと直接計算できる量の方が便利である．
 </p>
 <p>
-そこで，全edgeを \(L_i\) として
+そこで，全edgeを\(L_i\)として
 \[
 H_T^*
 :=
@@ -339,7 +339,7 @@ H_T^*
 と置ける．
 </p>
 <p>
-この量と \(H_T\) には
+この量と\(H_T\)には
 \[
 \frac12 H_T^*
 <
@@ -350,14 +350,14 @@ H_T
 という比較がある．
 </p>
 <p>
-したがって，機械的なgeometry checkでは \(H_T^*\) を使い，必要なら定数を調整して \(H_T\) の条件へ戻すことができる．
+したがって，機械的なgeometry checkでは\(H_T^*\)を使い，必要なら定数を調整して\(H_T\)の条件へ戻すことができる．
 </p>
 </article></div>
 
 <h2>7．elementごとのcertificateを作る</h2>
 <div class="news"><article class="news-item">
 <p>
-各element \(T\) について，
+各element \(T\)について，
 \[
 \eta_T
 :=
@@ -381,7 +381,7 @@ element ID．<br>
 \(|T|_d\)．<br>
 \(H_T^*\)．<br>
 \(\eta_T^*\)．<br>
-採用した閾値 \(\gamma_0\)．
+採用した閾値\(\gamma_0\)．
 </p>
 <p>
 である．
@@ -400,10 +400,10 @@ element ID．<br>
 </p>
 </article></div>
 
-<h2>8．mesh全体では max を取ればよい</h2>
+<h2>8．mesh全体ではmaxを取ればよい</h2>
 <div class="news"><article class="news-item">
 <p>
-一つのmesh \(\mathcal T_h\) について，
+一つのmesh \(\mathcal T_h\)について，
 \[
 \eta_h^*
 :=
@@ -413,14 +413,12 @@ element ID．<br>
 とすれば，mesh全体のgeometry diagnosticになる．
 </p>
 <p>
-さらに最悪のelement
-\[
+さらに最悪のelement\[
 T_{\mathrm{worst}}
 \in
 \operatorname*{arg\,max}_{T\in\mathcal T_h}
 \eta_T^*
-\]
-を保存すれば，mesh generatorへfeedbackすることもできる．
+\]を保存すれば，mesh generatorへfeedbackすることもできる．
 </p>
 <p>
 ただし，ここで注意したいことがある．
@@ -437,7 +435,7 @@ semi-regularityは
 というfamily-levelの条件である．
 </p>
 <p>
-したがって実際には，あらかじめ閾値 \(\gamma_0\) を決め，同じ閾値がrefinementを通して維持されるかを監視する必要がある．
+したがって実際には，あらかじめ閾値\(\gamma_0\)を決め，同じ閾値がrefinementを通して維持されるかを監視する必要がある．
 </p>
 </article></div>
 
@@ -456,9 +454,9 @@ m_T
 を残しておけば，
 </p>
 <p>
-\(m_T>0\) なら条件内．<br>
-\(m_T\approx0\) なら境界に近い．<br>
-\(m_T<0\) なら設定した閾値を越えた．
+\(m_T>0\)なら条件内．<br>
+\(m_T\approx0\)なら境界に近い．<br>
+\(m_T<0\)なら設定した閾値を越えた．
 </p>
 <p>
 と分かる．
@@ -480,7 +478,7 @@ m_T
 edge lengthが互いに大きく違わなくても，四点がほとんど同一平面上に並べばtetrahedronのvolumeは非常に小さくなる．いわゆるsliver型の劣化である．
 </p>
 <p>
-\(H_T^*\) には
+\(H_T^*\)には
 \[
 \frac{1}{|T|_3}
 \]

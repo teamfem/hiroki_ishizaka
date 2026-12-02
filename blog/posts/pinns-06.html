@@ -218,7 +218,7 @@
 
 
 <h1 class="section-title">第6回：私の研究との接続：PINNsはなぜ失敗するのか - 1次元から探る幾何条件の役割</h1>
-<p style="color:#666; font-size:0.95em;">第6回：私の研究との接続 ― 新しい幾何的パラメーター \(H_T\)</p>
+<p style="color:#666; font-size:0.95em;">第6回：私の研究との接続 ― 新しい幾何的パラメーター\(H_T\)</p>
 
 <div class="news">
 <article class="news-item">
@@ -227,7 +227,7 @@
 <h2>1. 前回までの整理</h2>
 
 <p>
-第1回から第5回では，1次元Poisson問題 \(-u'' = \pi^2\sin(\pi x)\) を題材に，PINNsの誤差を三つの源から分解してきた：
+第1回から第5回では，1次元Poisson問題\(-u'' = \pi^2\sin(\pi x)\)を題材に，PINNsの誤差を三つの源から分解してきた：
 </p>
 <ul>
   <li>① 近似誤差（approximation error）：ネットワークで関数を近似する際の限界</li>
@@ -239,24 +239,23 @@ Koksma–Hlawka不等式は，③の上界を与える：
 \[
   \left|\frac{1}{N}\sum_{i=1}^N g(x_i) - \int_0^1 g(x)\,dx\right| \leq D_N^* \cdot V(g),
 \]
-ここで \(D_N^*\) は点配置の食い違い度（discrepancy）であり，
-\(\frac{h_{\max}}{2} \leq D_N^* \leq h_{\max}\) が成り立つ（\(h_{\max}\) は最大セル幅）．
+ここで\(D_N^*\)は点配置の食い違い度（discrepancy）であり，\(\frac{h_{\max}}{2} \leq D_N^* \leq h_{\max}\)が成り立つ（\(h_{\max}\)は最大セル幅）．
 </p>
 <p>
 この「点配置が収束品質を決める」という構造は，FEMの誤差評価における幾何条件と本質的に同型である．
-ここでは，私の研究が提案した<strong>新しい幾何的パラメーター \(H_T\)</strong> と，その条件が何を意味するかを説明する．
+ここでは，私の研究が提案した<strong>新しい幾何的パラメーター\(H_T\)</strong>と，その条件が何を意味するかを説明する．
 </p>
 
 <!-- ─────────────────────────────────────────── -->
 <h2>2. FEM補間誤差の幾何依存性</h2>
 
 <p>
-FEMで \(-\Delta u = f\) を \(P_1\) 要素で離散化したとき，補間誤差の大きさは要素の形状に依存する．
+FEMで\(-\Delta u = f\)を\(P_1\)要素で離散化したとき，補間誤差の大きさは要素の形状に依存する．
 標準的な推定（形状正則条件のもと）は
 \[
   \|u - u_h\|_{H^1(\Omega)} \leq C\, h\, |u|_{H^2(\Omega)}
 \]
-と書けるが，この \(C\) は要素の「つぶれ具合」で悪化しうる．
+と書けるが，この\(C\)は要素の「つぶれ具合」で悪化しうる．
 </p>
 <p>
 つぶれた要素（anisotropic mesh）が現れる場合，二つの量が誤差を増大させることが知られていた：
@@ -265,38 +264,37 @@ FEMで \(-\Delta u = f\) を \(P_1\) 要素で離散化したとき，補間誤�
 <div class="def-box">
 <div class="def-title">Theorem A（先行研究の枠組み）</div>
 <p>
-各要素 \(T\) に対し，要素径 \(h_T\) と anisotropy パラメーター \(\alpha_{\max}/\alpha_{\min}\)（長軸・短軸比）を用いると，
+各要素\(T\)に対し，要素径\(h_T\)とanisotropyパラメーター\(\alpha_{\max}/\alpha_{\min}\)（長軸・短軸比）を用いると，
 \[
   |\varphi - I_T\varphi|_{H^1(T)} \leq C\,
   \frac{\alpha_{\max}}{\alpha_{\min}}
   \cdot \frac{H_T}{h_T}
   \cdot h_T\, |\varphi|_{H^2(T)}.
 \]
-長細い要素では \(\alpha_{\max}/\alpha_{\min} \gg 1\) となり，右辺が爆発する．
+長細い要素では\(\alpha_{\max}/\alpha_{\min} \gg 1\)となり，右辺が爆発する．
 </p>
 </div>
 
 <p>
-私の研究（Ishizaka–Kobayashi–Tsuchiya, Japan J. Indust. Appl. Math. 2023）の主眼は，
-<strong>\(\alpha_{\max}/\alpha_{\min}\) を消去した推定</strong>を導くことにあった．
+私の研究（Ishizaka–Kobayashi–Tsuchiya, Japan J. Indust. Appl. Math. 2023）の主眼は，<strong>\(\alpha_{\max}/\alpha_{\min}\)を消去した推定</strong>を導くことにあった．
 </p>
 
 <!-- ─────────────────────────────────────────── -->
-<h2>3. 新しい幾何的パラメーター \(H_T\)</h2>
+<h2>3. 新しい幾何的パラメーター\(H_T\)</h2>
 
 <p>
 以下の定義は，Ishizaka（Exact-curved Lagrange FEs, Section 2.9, (2.23)）に基づく．
 </p>
 
 <div class="def-box">
-<div class="def-title">定義（幾何的パラメーター \(H_T\)）</div>
+<div class="def-title">定義（幾何的パラメーター\(H_T\)）</div>
 <p>
-三角形 \(T\) の頂点を \(p_1, p_2, p_3\) とし，辺 \(p_2 p_3\) を最長辺とする（\(h_T := |p_2 - p_3|\)）．
+三角形\(T\)の頂点を\(p_1, p_2, p_3\)とし，辺\(p_2 p_3\)を最長辺とする（\(h_T := |p_2 - p_3|\)）．
 残りの二辺の長さを
 \[
   h_1 := |p_1 - p_2|, \quad h_2 := |p_1 - p_3|
 \]
-とし，\(|T|\) を \(T\) の面積とする．このとき，
+とし，\(|T|\)を\(T\)の面積とする．このとき，
 \[
   \boxed{H_T := \frac{h_1 h_2}{|T|}\, h_T.}
 \]
@@ -305,27 +303,27 @@ FEMで \(-\Delta u = f\) を \(P_1\) 要素で離散化したとき，補間誤�
 
 <p>
 この量は計算が容易である：辺長と面積のみで定まる．
-先行研究の \(\alpha_1, \alpha_2\) 記法では \(H_T = \frac{\alpha_1 \alpha_2}{|T|} h_T\) と一致する
+先行研究の\(\alpha_1, \alpha_2\)記法では\(H_T = \frac{\alpha_1 \alpha_2}{|T|} h_T\)と一致する
 （\(\alpha_1 = h_1\)，\(\alpha_2 = h_2\)）．
 </p>
 
-<h3>3.1 幾何的意味</h3>
+<h3>3.1幾何的意味</h3>
 
 <p>
-三角形の面積は \(|T| = \frac{1}{2} h_1 h_2 \sin\theta_1\)（\(\theta_1\) は \(p_1\) の内角）だから，
+三角形の面積は\(|T| = \frac{1}{2} h_1 h_2 \sin\theta_1\)（\(\theta_1\)は\(p_1\)の内角）だから，
 \[
   \frac{H_T}{h_T} = \frac{h_1 h_2}{|T|} = \frac{2}{\sin\theta_1}.
 \]
 </p>
 
 <p>
-\(p_2 p_3\) が最長辺であるとき，\(\theta_1\)（最長辺の対角）は三角形の<strong>最大角</strong>である．
+\(p_2 p_3\)が最長辺であるとき，\(\theta_1\)（最長辺の対角）は三角形の<strong>最大角</strong>である．
 したがって：
 </p>
 
 <ul>
-  <li>\(\theta_1 \to \pi\) （要素がつぶれる）\(\Rightarrow\) \(\sin\theta_1 \to 0\) \(\Rightarrow\) \(H_T/h_T \to \infty\)</li>
-  <li>\(\theta_1\) が \(\pi\) から離れている \(\Rightarrow\) \(\sin\theta_1\) が正から離れる \(\Rightarrow\) \(H_T/h_T\) が有界</li>
+  <li>\(\theta_1 \to \pi\)（要素がつぶれる）\(\Rightarrow\) \(\sin\theta_1 \to 0\) \(\Rightarrow\) \(H_T/h_T \to \infty\)</li>
+  <li>\(\theta_1\)が\(\pi\)から離れている\(\Rightarrow\) \(\sin\theta_1\)が正から離れる\(\Rightarrow\) \(H_T/h_T\)が有界</li>
 </ul>
 
 <div class="thm-box">
@@ -334,30 +332,28 @@ FEMで \(-\Delta u = f\) を \(P_1\) 要素で離散化したとき，補間誤�
 次の条件は同値（Ishizaka–Kobayashi–Tsuchiya 2023, Theorem 1）：
 </p>
 <ul>
-  <li><strong>新しいメッシュ条件：</strong>
-    \(\displaystyle\frac{H_T}{h_T} \leq \gamma_0 \quad \forall T \in \mathbb{T}_h\)
+  <li><strong>新しいメッシュ条件：</strong>\(\displaystyle\frac{H_T}{h_T} \leq \gamma_0 \quad \forall T \in \mathbb{T}_h\)
   </li>
-  <li><strong>最大角条件（maximum-angle condition）：</strong>
-    \(\theta_{T,\max} \leq \gamma_1 < \pi \quad \forall T \in \mathbb{T}_h\)
+  <li><strong>最大角条件（maximum-angle condition）：</strong>\(\theta_{T,\max} \leq \gamma_1 < \pi \quad \forall T \in \mathbb{T}_h\)
   </li>
 </ul>
 <p>
-また \(d = 2\) では，\(H_T\) は三角形の外接円半径 \(R_T\) と同値（\(H_T \sim 2R_T\)）である．
+また\(d = 2\)では，\(H_T\)は三角形の外接円半径\(R_T\)と同値（\(H_T \sim 2R_T\)）である．
 </p>
 </div>
 
 <p>
-最大角条件は，形状正則条件（minimum-angle condition：全角が \(0\) から離れる）より緩い条件である．
-長細い三角形も，最大角が \(\pi\) に近くなければ収束に問題はないことを意味する．
+最大角条件は，形状正則条件（minimum-angle condition：全角が\(0\)から離れる）より緩い条件である．
+長細い三角形も，最大角が\(\pi\)に近くなければ収束に問題はないことを意味する．
 </p>
 
 <!-- ─────────────────────────────────────────── -->
-<h2>4. 二段階アフィン変換と \(H_T/h_T\) の役割</h2>
+<h2>4. 二段階アフィン変換と\(H_T/h_T\)の役割</h2>
 
 <p>
-標準的な FEM 誤差解析は，参照要素 \(\hat{T}\) から物理要素 \(T\) への一つのアフィン写像を使う．
+標準的なFEM誤差解析は，参照要素\(\hat{T}\)から物理要素\(T\)への一つのアフィン写像を使う．
 しかしこれでは異方性要素でのスケーリングが適切に分離されない．
-私の研究（および Exact-curved paper）では，写像を<strong>二段階</strong>に分解する：
+私の研究（およびExact-curved paper）では，写像を<strong>二段階</strong>に分解する：
 </p>
 
 <div class="def-box">
@@ -369,35 +365,35 @@ FEMで \(-\Delta u = f\) を \(P_1\) 要素で離散化したとき，補間誤�
 </p>
 <ul>
   <li>
-    <strong>第1段階 \(\Phi_{\tilde{T}} = \tilde{A}\hat{A}\)：</strong>
-    対角スケーリング \(\hat{A} = \mathrm{diag}(h_1, h_2)\) でそれぞれの方向を個別にスケーリングし，
-    せん断行列 \(\tilde{A} = \begin{pmatrix}1 & s \\ 0 & t\end{pmatrix}\)（\(s^2+t^2=1\)）でせん断を加える．
-    中間要素 \(\tilde{T}\) が生成される．
+    <strong>第1段階\(\Phi_{\tilde{T}} = \tilde{A}\hat{A}\)：</strong>
+    対角スケーリング\(\hat{A} = \mathrm{diag}(h_1, h_2)\)でそれぞれの方向を個別にスケーリングし，
+    せん断行列\(\tilde{A} = \begin{pmatrix}1 & s \\ 0 & t\end{pmatrix}\)（\(s^2+t^2=1\)）でせん断を加える．
+    中間要素\(\tilde{T}\)が生成される．
   </li>
   <li>
-    <strong>第2段階 \(\Phi_T\)：</strong>
-    直交変換（回転・鏡映）\(A_T \in O(2)\) で物理要素 \(T\) へ送る．
+    <strong>第2段階\(\Phi_T\)：</strong>
+    直交変換（回転・鏡映）\(A_T \in O(2)\)で物理要素\(T\)へ送る．
     このステップは等長なので，ノルムに影響しない（\(\|A_T\|_2 = \|A_T^{-1}\|_2 = 1\)）．
   </li>
 </ul>
 </div>
 
 <p>
-<strong>鍵となる量は \(\tilde{A}\) の条件数である：</strong>
+<strong>鍵となる量は\(\tilde{A}\)の条件数である：</strong>
 \[
   \|\tilde{A}\|_2 \|\tilde{A}^{-1}\|_2 = \frac{h_1 h_2}{|T|} = \frac{H_T}{h_T}.
 \]
 </p>
 <p>
-\(H_T/h_T\) は，せん断変換の「歪み量」を正確に計測している．
-この分解により，\(\alpha_{\max}/\alpha_{\min}\) の消去が可能になる．
+\(H_T/h_T\)は，せん断変換の「歪み量」を正確に計測している．
+この分解により，\(\alpha_{\max}/\alpha_{\min}\)の消去が可能になる．
 </p>
 
 <!-- ─────────────────────────────────────────── -->
 <h2>5. 改善された補間誤差評価（Theorem B）</h2>
 
 <div class="thm-box">
-<div class="thm-title">Theorem B / Corollary 1（正しい誤差評価，\(P_1\) 要素の場合）</div>
+<div class="thm-title">Theorem B / Corollary 1（正しい誤差評価，\(P_1\)要素の場合）</div>
 <p>
 Assumption 1（\(H_T/h_T \leq \gamma_0\)）のもとで，
 \[
@@ -407,8 +403,8 @@ Assumption 1（\(H_T/h_T \leq \gamma_0\)）のもとで，
     + h_2\, \left|\frac{\partial v}{\partial r_2}\right|_{H^1(T)}
   \right),
 \]
-ここで \(r_1 = (p_2 - p_1)/h_1\)，\(r_2 = (p_3 - p_1)/h_2\) は要素の二辺方向の単位ベクトル，
-定数 \(C\) は要素の形状に依存しない．
+ここで\(r_1 = (p_2 - p_1)/h_1\)，\(r_2 = (p_3 - p_1)/h_2\)は要素の二辺方向の単位ベクトル，
+定数\(C\)は要素の形状に依存しない．
 </p>
 </div>
 
@@ -425,80 +421,77 @@ Assumption 1（\(H_T/h_T \leq \gamma_0\)）のもとで，
   </tr>
   <tr>
     <td>Theorem B（本研究）</td>
-    <td>\(\dfrac{H_T}{h_T}\) のみ</td>
+    <td>\(\dfrac{H_T}{h_T}\)のみ</td>
     <td>最大角条件のみ（Assumption 1）</td>
   </tr>
 </table>
 
 <p>
-\(\alpha_{\max}/\alpha_{\min}\) の消去が本研究の核心的貢献であり，
-先行論文 [16]（Theorem 2）に存在した誤りの修正でもある．
+\(\alpha_{\max}/\alpha_{\min}\)の消去が本研究の核心的貢献であり，
+先行論文[16]（Theorem 2）に存在した誤りの修正でもある．
 </p>
 
 <!-- ─────────────────────────────────────────── -->
-<h2>6. PINNs・VPINN との接続</h2>
+<h2>6. PINNs・VPINNとの接続</h2>
 
 <h3>6.1 1次元での対応</h3>
 
 <p>
-1次元区間 \([x_i, x_{i+1}]\) では，三角形の「二辺」はない（区間の端点のみ）．
-したがって \(H_T/h_T = 1\)（退化）であり，幾何的条件は \(h_{\max}\) のみが支配する．
-これが第3回の実験で \(h_{\max}\) と損失の間に相関（Pearson \(\approx 0.68\)）が見られた理由と整合する：
-1次元では \(H_T\) は追加の情報を持たない．
+1次元区間\([x_i, x_{i+1}]\)では，三角形の「二辺」はない（区間の端点のみ）．
+したがって\(H_T/h_T = 1\)（退化）であり，幾何的条件は\(h_{\max}\)のみが支配する．
+これが第3回の実験で\(h_{\max}\)と損失の間に相関（Pearson \(\approx 0.68\)）が見られた理由と整合する：1次元では\(H_T\)は追加の情報を持たない．
 </p>
 
-<h3>6.2 2次元への拡張：Delaunay 三角分割と \(H_T/h_T\) の診断的利用</h3>
+<h3>6.2 2次元への拡張：Delaunay三角分割と\(H_T/h_T\)の診断的利用</h3>
 
 <p>
-2次元のPINNs / VPINNでは，コロケーション点 \(\{p_i\}_{i=1}^N \subset \Omega\) の配置が幾何誤差を決める．
-これらの点に対して Delaunay 三角分割 \(\mathbb{T}_h^{\mathrm{Del}}\) を構成すれば，各三角形 \(T\) に対して \(H_T/h_T\) が計算できる．
+2次元のPINNs / VPINNでは，コロケーション点\(\{p_i\}_{i=1}^N \subset \Omega\)の配置が幾何誤差を決める．
+これらの点に対してDelaunay三角分割\(\mathbb{T}_h^{\mathrm{Del}}\)を構成すれば，各三角形\(T\)に対して\(H_T/h_T\)が計算できる．
 </p>
 
 <div class="note-box">
-<div class="note-title">注意：Delaunay 三角分割は最大角条件を保証しない</div>
+<div class="note-title">注意：Delaunay三角分割は最大角条件を保証しない</div>
 <p>
-Delaunay 三角分割が満たすのは<strong>最大最小角（max-min angle）性質</strong>である：
+Delaunay三角分割が満たすのは<strong>最大最小角（max-min angle）性質</strong>である：
 同じ点集合の全三角分割の中で，最小角を最大化する．
 </p>
 <p>
 これは最小角条件（形状正則条件：\(\rho_T \geq \gamma h_T\)）でも，最大角条件（\(H_T/h_T \leq \gamma_0\)）でもない．
 </p>
 <p>
-<strong>反例：</strong> 横に細長い長方形の4頂点．Delaunay 三角分割は最長辺に沿った2三角形になるが，
-どちらも最大角が \(\pi\) に近く，\(H_T/h_T \to \infty\) となる．
-点配置が悪ければ，Delaunay でも \(H_T/h_T\) は大きくなる．
+<strong>反例：</strong> 横に細長い長方形の4頂点．Delaunay三角分割は最長辺に沿った2三角形になるが，
+どちらも最大角が\(\pi\)に近く，\(H_T/h_T \to \infty\)となる．
+点配置が悪ければ，Delaunayでも\(H_T/h_T\)は大きくなる．
 </p>
 </div>
 
 <p>
-しかし，だからこそ Delaunay 三角分割は<strong>診断ツール</strong>として有効である：
+しかし，だからこそDelaunay三角分割は<strong>診断ツール</strong>として有効である：
 </p>
 
 <ul>
-  <li>Delaunay は同じ点集合における「最良の三角分割」である</li>
-  <li>その Delaunay 三角分割でさえ \(\max_T(H_T/h_T)\) が大きければ，<strong>点配置そのものが悪い</strong>と判断できる</li>
-  <li>逆に，\(\max_T(H_T/h_T)\) が小さければ，その点集合は幾何的に良い配置である</li>
+  <li>Delaunayは同じ点集合における「最良の三角分割」である</li>
+  <li>そのDelaunay三角分割でさえ\(\max_T(H_T/h_T)\)が大きければ，<strong>点配置そのものが悪い</strong>と判断できる</li>
+  <li>逆に，\(\max_T(H_T/h_T)\)が小さければ，その点集合は幾何的に良い配置である</li>
 </ul>
 
 <div class="def-box">
 <div class="def-title">研究上の問い（修正版）</div>
 <p>
-VPINNのコロケーション点から Delaunay 三角分割を構成したとき，
-\(\max_T (H_T / h_T)\) と VPINN の近似誤差の間に，定量的な相関があるか？
+VPINNのコロケーション点からDelaunay三角分割を構成したとき，\(\max_T (H_T / h_T)\)とVPINNの近似誤差の間に，定量的な相関があるか？
 </p>
 <p>
-この量は点配置の幾何的品質を測る指標として，最良の三角分割（Delaunay）の上で評価する．
-\(\max_T(H_T/h_T)\) が大きい点配置は，いかなる三角分割を使っても幾何的に劣ると言える．
+この量は点配置の幾何的品質を測る指標として，最良の三角分割（Delaunay）の上で評価する．\(\max_T(H_T/h_T)\)が大きい点配置は，いかなる三角分割を使っても幾何的に劣ると言える．
 </p>
 </div>
 
-<h3>6.3 三つの誤差源とパラメーターの対応</h3>
+<h3>6.3三つの誤差源とパラメーターの対応</h3>
 
 <table class="param-table">
   <tr>
     <th>誤差の種類</th>
-    <th>FEM での量</th>
-    <th>VPINN/PINNs での候補</th>
+    <th>FEMでの量</th>
+    <th>VPINN/PINNsでの候補</th>
   </tr>
   <tr>
     <td>① 近似誤差</td>
@@ -513,7 +506,7 @@ VPINNのコロケーション点から Delaunay 三角分割を構成したと�
   <tr>
     <td>③ 幾何誤差</td>
     <td>\(\max_T (H_T/h_T)\)（最大角条件と同値）</td>
-    <td>Delaunay 上の \(\max_T (H_T/h_T)\)（点配置の幾何的品質指標）</td>
+    <td>Delaunay上の\(\max_T (H_T/h_T)\)（点配置の幾何的品質指標）</td>
   </tr>
 </table>
 
@@ -528,18 +521,18 @@ VPINNのコロケーション点から Delaunay 三角分割を構成したと�
   </tr>
   <tr>
     <td><strong>B1（完了）</strong></td>
-    <td>アフィン三角形上の異方性補間誤差評価（\(H_T\) の導入）</td>
-    <td>Theorem B，\(\alpha_{\max}/\alpha_{\min}\) の消去</td>
+    <td>アフィン三角形上の異方性補間誤差評価（\(H_T\)の導入）</td>
+    <td>Theorem B，\(\alpha_{\max}/\alpha_{\min}\)の消去</td>
   </tr>
   <tr>
     <td><strong>B2（進行中）</strong></td>
-    <td>Exact-curved 要素への \(H_T\) の移植</td>
-    <td>\(F_K = \Psi_K \circ \Phi_{T_K}\) の分解，Theorem 1 &amp; 2</td>
+    <td>Exact-curved要素への\(H_T\)の移植</td>
+    <td>\(F_K = \Psi_K \circ \Phi_{T_K}\)の分解，Theorem 1 &amp; 2</td>
   </tr>
   <tr>
     <td><strong>B3（計画）</strong></td>
-    <td>PINNs / VPINN の幾何誤差に \(H_T\) を適用</td>
-    <td>2次元コロケーション点配置の Delaunay 上での \(H_T/h_T\) 評価</td>
+    <td>PINNs / VPINNの幾何誤差に\(H_T\)を適用</td>
+    <td>2次元コロケーション点配置のDelaunay上での\(H_T/h_T\)評価</td>
   </tr>
 </table>
 
@@ -550,25 +543,20 @@ VPINNのコロケーション点から Delaunay 三角分割を構成したと�
 <div class="correct-title">第6回のポイント</div>
 <ul>
   <li>
-    <strong>\(H_T\) の正しい定義：</strong>
-    \(H_T = \dfrac{h_1 h_2}{|T|} h_T\)（最長辺に接する2辺の長さ × 最長辺 ÷ 面積）．条件数や固有値比ではない．
+    <strong>\(H_T\)の正しい定義：</strong>\(H_T = \dfrac{h_1 h_2}{|T|} h_T\)（最長辺に接する2辺の長さ × 最長辺 ÷ 面積）．条件数や固有値比ではない．
   </li>
   <li>
-    <strong>幾何的意味：</strong>
-    \(H_T/h_T = 2/\sin\theta_1\) であり，最大角を直接計測する．
+    <strong>幾何的意味：</strong>\(H_T/h_T = 2/\sin\theta_1\)であり，最大角を直接計測する．
   </li>
   <li>
-    <strong>メッシュ条件の同値：</strong>
-    \(H_T/h_T \leq \gamma_0 \Leftrightarrow\) 最大角条件（Theorem 1）．
+    <strong>メッシュ条件の同値：</strong>\(H_T/h_T \leq \gamma_0 \Leftrightarrow\)最大角条件（Theorem 1）．
   </li>
   <li>
-    <strong>主要な改善（Theorem B）：</strong>
-    \(\alpha_{\max}/\alpha_{\min}\) を消去し，\(H_T/h_T\) のみで誤差を支配できる．
+    <strong>主要な改善（Theorem B）：</strong>\(\alpha_{\max}/\alpha_{\min}\)を消去し，\(H_T/h_T\)のみで誤差を支配できる．
   </li>
   <li>
-    <strong>Delaunay の役割：</strong>
-    Delaunay 三角分割は最大角条件を保証しない（max-min angle 性質のみ）．
-    しかし「最良の三角分割」として，\(\max_T(H_T/h_T)\) を点配置の幾何的品質指標として評価するために使う．
+    <strong>Delaunayの役割：</strong>Delaunay三角分割は最大角条件を保証しない（max-min angle性質のみ）．
+    しかし「最良の三角分割」として，\(\max_T(H_T/h_T)\)を点配置の幾何的品質指標として評価するために使う．
   </li>
 </ul>
 </div>

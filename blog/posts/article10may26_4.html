@@ -223,7 +223,7 @@
 <div class="news">
 <article class="news-item">
 <p>
-第5回では FEM 外挿の理論，第6回では defect correction，第7回では特異性がある場合の外挿を整理しました．第8回では，これらを数値実験として確認します．ただし，Rannacher 型の 2次元 FEM defect correction を完全に実装するには，高次補間，macro mesh，補正方程式の設計が必要です．そこで本記事では，第一段階として，1次元模型で defect correction の効果を確認し，2次元 P1 FEM では，滑らかな問題と角特異性を持つ問題に対する点値外挿と defect の集中を比較します．
+第5回ではFEM外挿の理論，第6回ではdefect correction，第7回では特異性がある場合の外挿を整理しました．第8回では，これらを数値実験として確認します．ただし，Rannacher型の2次元FEM defect correctionを完全に実装するには，高次補間，macro mesh，補正方程式の設計が必要です．そこで本記事では，第一段階として，1次元模型でdefect correctionの効果を確認し，2次元P1 FEMでは，滑らかな問題と角特異性を持つ問題に対する点値外挿とdefectの集中を比較します．
 </p>
 
 </article>
@@ -233,34 +233,34 @@
 <div class="news">
 <article class="news-item">
 <p>
-これまでの理論から，外挿法や defect correction が効くためには，
+これまでの理論から，外挿法やdefect correctionが効くためには，
 近似誤差が単に小さいだけではなく，安定した誤差展開を持つ必要があることが分かりました．
 滑らかな場合には，典型的に
 \[
   u_h(P)=u(P)+C(P)h^2+O(h^4)
 \]
 のような形が期待されます．
-このとき，通常の Richardson 外挿
+このとき，通常のRichardson外挿
 \[
   u_h^{\mathrm{ext}}(P)
   =
   \frac{4u_{h/2}(P)-u_h(P)}{3}
 \]
-によって \(h^2\) の主誤差を消すことができます．
+によって\(h^2\)の主誤差を消すことができます．
 </p>
 
 <p>
-一方，再入角を持つ領域では，解に corner singularity が生じます．
-角の開き角を \(\omega\)，特異指数を
+一方，再入角を持つ領域では，解にcorner singularityが生じます．
+角の開き角を\(\omega\)，特異指数を
 \[
   \alpha=\frac{\pi}{\omega}
 \]
-とすると，内部点でも pollution effect により
+とすると，内部点でもpollution effectにより
 \[
   u_h(P)=u(P)+A(P)h^{2\alpha}+O(h^2)
 \]
 のような誤差構造が現れることがあります．
-この場合，通常の \(h^2\) 外挿ではなく，
+この場合，通常の\(h^2\)外挿ではなく，
 \[
   u_h^{\mathrm{sing}}(P)
   =
@@ -273,10 +273,10 @@
 <div class="box">
   今回の実験では，
   <ul>
-    <li>滑らかな問題では通常の Richardson 外挿が効くこと，</li>
+    <li>滑らかな問題では通常のRichardson外挿が効くこと，</li>
     <li>特異性がある場合には通常の外挿がそのままでは危ないこと，</li>
-    <li>defect correction は「高次情報で residual を測り，低次作用素で補正する」方法であること，</li>
-    <li>特異性があると defect が局所的に集中すること，</li>
+    <li>defect correctionは「高次情報でresidualを測り，低次作用素で補正する」方法であること，</li>
+    <li>特異性があるとdefectが局所的に集中すること，</li>
   </ul>
   を確認します．
 </div>
@@ -284,11 +284,11 @@
 </article>
 </div>
 
-<h2>2．実験A：1次元模型で defect correction を見る</h2>
+<h2>2．実験A：1次元模型でdefect correctionを見る</h2>
 <div class="news">
 <article class="news-item">
 <p>
-まず，defect correction の原型を，1次元の周期問題で確認します．
+まず，defect correctionの原型を，1次元の周期問題で確認します．
 問題は
 \[
   -u''+u=f \quad \text{on } [0,1]
@@ -302,17 +302,15 @@
 </p>
 
 <p>
-2次精度の差分作用素を \(A_2\)，4次精度の差分作用素を \(A_4\) とします．
+2次精度の差分作用素を\(A_2\)，4次精度の差分作用素を\(A_4\)とします．
 まず低次解
 \[
   A_2u^{(0)}=f
 \]
 を求めます．
-次に，高次作用素から見た defect
-\[
+次に，高次作用素から見たdefect\[
   d=A_4u^{(0)}-f
-\]
-を計算します．
+\]を計算します．
 そして，低次作用素で補正方程式
 \[
   A_2\delta u=-d
@@ -325,15 +323,15 @@
 </p>
 
 <p>
-  ここで重要なのは，高次作用素 \(A_4\) を直接解くのではなく，
-  高次作用素は defect の計算に使い，補正方程式は低次作用素 \(A_2\) で解くことです．
-  これは第6回で説明した defect correction の基本構造です．
+  ここで重要なのは，高次作用素\(A_4\)を直接解くのではなく，
+  高次作用素はdefectの計算に使い，補正方程式は低次作用素\(A_2\)で解くことです．
+  これは第6回で説明したdefect correctionの基本構造です．
 </p>
 
 </article>
 </div>
 
-<h2>3．実験B：滑らかな Poisson 問題で点値外挿を見る</h2>
+<h2>3．実験B：滑らかなPoisson問題で点値外挿を見る</h2>
 <div class="news">
 <article class="news-item">
 <p>
@@ -341,7 +339,7 @@
 \[
   \Omega=(0,1)^2
 \]
-で Poisson 問題
+でPoisson問題
 \[
   -\Delta u=f,\quad u=0\ \text{on }\partial\Omega
 \]
@@ -359,12 +357,12 @@
 </p>
 
 <p>
-一次 Lagrange 有限要素法で \(u_h\) と \(u_{h/2}\) を計算し，
+一次Lagrange有限要素法で\(u_h\)と\(u_{h/2}\)を計算し，
 内部節点
 \[
   P=\left(\frac12,\frac12\right)
 \]
-で通常の Richardson 外挿
+で通常のRichardson外挿
 \[
   \frac{4u_{h/2}(P)-u_h(P)}{3}
 \]
@@ -374,15 +372,13 @@
 </article>
 </div>
 
-<h2>4．実験C：L-shaped domain で特異性を見る</h2>
+<h2>4．実験C：L-shaped domainで特異性を見る</h2>
 <div class="news">
 <article class="news-item">
 <p>
-次に，L-shaped domain
-\[
+次に，L-shaped domain\[
   \Omega=(-1,1)^2\setminus([0,1]\times[-1,0])
-\]
-を考えます．
+\]を考えます．
 原点が再入角であり，開き角は
 \[
   \omega=\frac{3\pi}{2}
@@ -403,8 +399,7 @@
   \alpha=\frac23
 \]
 を用います．
-この関数は角点近くで特異性を持ちます．
-Poisson 方程式としては
+この関数は角点近くで特異性を持ちます．Poisson方程式としては
 \[
   -\Delta u=0
 \]
@@ -416,7 +411,7 @@ Poisson 方程式としては
 \[
   P=\left(-\frac12,\frac12\right)
 \]
-で，通常の Richardson 外挿と，特異指数に合わせた外挿
+で，通常のRichardson外挿と，特異指数に合わせた外挿
 \[
   \frac{2^{2\alpha}u_{h/2}(P)-u_h(P)}
        {2^{2\alpha}-1}
@@ -426,59 +421,55 @@ Poisson 方程式としては
 </article>
 </div>
 
-<h2>5．実験D：defect の集中を可視化する</h2>
+<h2>5．実験D：defectの集中を可視化する</h2>
 <div class="news">
 <article class="news-item">
 <p>
-最後に，2次元 P1 FEM 解に対して，簡単な residual/defect indicator を計算します．
-P1 要素では各要素内で \(\Delta u_h=0\) なので，内部 residual と辺をまたぐ法線微分のジャンプを用いて，
-どこに defect が集中しているかを可視化します．
+最後に，2次元P1 FEM解に対して，簡単なresidual/defect indicatorを計算します．P1要素では各要素内で\(\Delta u_h=0\)なので，内部residualと辺をまたぐ法線微分のジャンプを用いて，
+どこにdefectが集中しているかを可視化します．
 </p>
 
 <p>
-ここで用いている residual / defect indicator は，
-各三角形上の方程式残差と，内部辺をまたぐ法線微分のジャンプを組み合わせた簡易指標である．
-P1 要素では \(u_h\) は各要素上で一次関数なので，
+ここで用いているresidual / defect indicatorは，
+各三角形上の方程式残差と，内部辺をまたぐ法線微分のジャンプを組み合わせた簡易指標である．P1要素では\(u_h\)は各要素上で一次関数なので，
 \[
   \Delta u_h=0
 \]
 である．
-したがって，要素内部の residual は主に \(f\) によって決まる．
-一方，勾配 \(\nabla u_h\) は要素ごとに定数であり，隣接要素間で一般に不連続である．
-そのため，内部辺 \(E\) 上で
+したがって，要素内部のresidualは主に\(f\)によって決まる．
+一方，勾配\(\nabla u_h\)は要素ごとに定数であり，隣接要素間で一般に不連続である．
+そのため，内部辺\(E\)上で
 \[
   \left[\frac{\partial u_h}{\partial n}\right]
 \]
-を計算し，その大きさを defect の指標として用いる．
+を計算し，その大きさをdefectの指標として用いる．
 </p>
 
 <p>
-L-shaped domain の特異解の例では \(f=0\) なので，
-この indicator は主に辺をまたぐ勾配ジャンプを見ている．
+L-shaped domainの特異解の例では\(f=0\)なので，
+このindicatorは主に辺をまたぐ勾配ジャンプを見ている．
 再入角付近では解の勾配が特異的に振る舞うため，
 有限要素解の勾配ジャンプも大きくなりやすい．
-そのため，defect indicator は再入角近くに集中する．
+そのため，defect indicatorは再入角近くに集中する．
 </p>
 
   <p>
-  これは完全な a posteriori error estimator ではなく，
-  defect がどこに集まっているかを見るための簡易的な可視化である．
-  第6回で扱った defect correction の補正量そのものではないが，
-  「どこに residual が残っているか」を見るという意味で，
-  defect collection の第一歩として使える．
+  これは完全なa posteriori error estimatorではなく，defectがどこに集まっているかを見るための簡易的な可視化である．
+  第6回で扱ったdefect correctionの補正量そのものではないが，
+  「どこにresidualが残っているか」を見るという意味で，defect collectionの第一歩として使える．
   </p>
 
 <p>
-これは完全な Rannacher 型 defect correction ではありません．
-しかし，特異性があると residual や defect が角点近くに集まりやすいことを確認するには十分です．
-第6回の defect correction と Vision 9 の defect collection をつなぐための第一歩として位置づけます．
+これは完全なRannacher型defect correctionではありません．
+しかし，特異性があるとresidualやdefectが角点近くに集まりやすいことを確認するには十分です．
+第6回のdefect correctionとVision 9のdefect collectionをつなぐための第一歩として位置づけます．
 </p>
 
 <div class="warning">
-  本記事の 2次元 FEM 部分では，Rannacher 型の完全な defect correction はまだ実装していません．
-  ここでは，1次元模型で defect correction の原型を確認し，
-  2次元では外挿と defect 分布の可視化を行います．
-  完全な 2次元 FEM defect correction は，高次補間と macro mesh の設計を含むため，次の発展課題とします．
+  本記事の2次元FEM部分では，Rannacher型の完全なdefect correctionはまだ実装していません．
+  ここでは，1次元模型でdefect correctionの原型を確認し，
+  2次元では外挿とdefect分布の可視化を行います．
+  完全な2次元FEM defect correctionは，高次補間とmacro meshの設計を含むため，次の発展課題とします．
 </div>
 </article>
 </div>
@@ -493,14 +484,14 @@ L-shaped domain の特異解の例では \(f=0\) なので，
 <pre><code>extrapolation_defect_singularity_experiments.py</code></pre>
 
 <p>
-として保存し，Python で実行します．
+として保存し，Pythonで実行します．
 必要なパッケージは
 </p>
 
 <pre><code>numpy scipy matplotlib</code></pre>
 
 <p>
-です．Google Colab では通常そのまま使えます．ローカル環境では，必要に応じて
+です．Google Colabでは通常そのまま使えます．ローカル環境では，必要に応じて
 </p>
 
 <pre><code>pip install numpy scipy matplotlib</code></pre>
@@ -510,7 +501,7 @@ L-shaped domain の特異解の例では \(f=0\) なので，
 </p>
 
 <details open>
-<summary>完全な Python コードを表示</summary>
+<summary>完全なPythonコードを表示</summary>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <pre><code class="language-python">#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
@@ -1140,35 +1131,35 @@ if __name__ == &quot;__main__&quot;:
 <h2>7．出力結果の読み方</h2>
 <div class="news">
 <article class="news-item">
-<h3>7.1．1次元 defect correction</h3>
+<h3>7.1．1次元defect correction</h3>
 
 <p>
-最初の表では，低次解 \(u^{(0)}\) の誤差と，defect correction 後の \(u^{(1)}\) の誤差が表示されます．
+最初の表では，低次解\(u^{(0)}\)の誤差と，defect correction後の\(u^{(1)}\)の誤差が表示されます．
 期待される挙動は，
 </p>
 
 <ul>
   <li>低次解：おおよそ2次精度，</li>
-  <li>defect correction 後：おおよそ4次精度，</li>
+  <li>defect correction後：おおよそ4次精度，</li>
 </ul>
 
 <p>
 です．
-この実験は，defect correction が「低次作用素を使いながら高次情報を取り込む」方法であることを示すためのものです．
+この実験は，defect correctionが「低次作用素を使いながら高次情報を取り込む」方法であることを示すためのものです．
 </p>
 
 <h3>7.2．滑らかな正方形領域</h3>
 
 <p>
-滑らかな問題では，点値誤差に \(h^2\) 型の主誤差が現れやすいため，
-通常の Richardson 外挿が有効に働くことが期待されます．
-表では，P1 FEM の節点値誤差と，外挿後の誤差を比較します．
+滑らかな問題では，点値誤差に\(h^2\)型の主誤差が現れやすいため，
+通常のRichardson外挿が有効に働くことが期待されます．
+表では，P1 FEMの節点値誤差と，外挿後の誤差を比較します．
 </p>
 
 <h3>7.3．L-shaped domain</h3>
 
 <p>
-L-shaped domain では，再入角による特異性があるため，通常の \(h^2\) 外挿が必ずしも最適ではありません．
+L-shaped domainでは，再入角による特異性があるため，通常の\(h^2\)外挿が必ずしも最適ではありません．
 特異指数
 \[
   \alpha=\frac23
@@ -1199,20 +1190,18 @@ L-shaped domain では，再入角による特異性があるため，通常の 
 
 <p>
 という画像が出力されます．
-この図では，P1 FEM 解に対する簡単な residual/defect indicator を表示しています．
-L-shaped domain では，再入角近くに defect が集中しやすいはずです．
-これは Vision 9 の defect collection とつながる観察です．
+この図では，P1 FEM解に対する簡単なresidual/defect indicatorを表示しています．L-shaped domainでは，再入角近くにdefectが集中しやすいはずです．
+これはVision 9のdefect collectionとつながる観察です．
 </p>
 </article>
 </div>
 
-<h2>8．Vision 8 への接続</h2>
+<h2>8．Vision 8への接続</h2>
 <div class="news">
 <article class="news-item">
 <p>
-Vision 8 では，Richardson 外挿法を幾何条件と結びつけることを考えています．
-今回の実験では，滑らかな正方形領域では通常の \(h^2\) 外挿が自然ですが，
-L-shaped domain では外挿係数が
+Vision 8では，Richardson外挿法を幾何条件と結びつけることを考えています．
+今回の実験では，滑らかな正方形領域では通常の\(h^2\)外挿が自然ですが，L-shaped domainでは外挿係数が
 \[
   4
 \]
@@ -1227,29 +1216,27 @@ L-shaped domain では外挿係数が
 <div class="box">
   外挿法は単なる後処理ではありません．
   特異性がある場合，外挿法は幾何条件を読んで係数を変える必要があります．
-  ここに Vision 8「Richardson外挿法と幾何条件」への自然な接続があります．
+  ここにVision 8「Richardson外挿法と幾何条件」への自然な接続があります．
 </div>
 </article>
 </div>
 
-<h2>9．Vision 9 への接続</h2>
+<h2>9．Vision 9への接続</h2>
 <div class="news">
 <article class="news-item">
 <p>
-Vision 9 では，defect を単に補正するだけでなく，
-どこに集まっているかを読み，数値解法を横断的に改善する視点を考えています．
-L-shaped domain のような角特異性を持つ問題では，
-defect は領域全体に一様に分布するのではなく，再入角近くに集中します．
+Vision 9では，defectを単に補正するだけでなく，
+どこに集まっているかを読み，数値解法を横断的に改善する視点を考えています．L-shaped domainのような角特異性を持つ問題では，defectは領域全体に一様に分布するのではなく，再入角近くに集中します．
 </p>
 
 <p>
-この視点は，FEM だけでなく，PINNs や Deep Ritz 法にもつながります．
-損失関数が全体として小さくても，特異点近くの誤差や residual が取り残される可能性があります．
-その意味で，corner singularity は defect collection の試験問題として非常に重要です．
+この視点は，FEMだけでなく，PINNsやDeep Ritz法にもつながります．
+損失関数が全体として小さくても，特異点近くの誤差やresidualが取り残される可能性があります．
+その意味で，corner singularityはdefect collectionの試験問題として非常に重要です．
 </p>
 
 <div class="box">
-  Vision 9 への接続は，
+  Vision 9への接続は，
   \[
     \text{defect はどこに集まるのか}
   \]
@@ -1262,17 +1249,17 @@ defect は領域全体に一様に分布するのではなく，再入角近く�
 <div class="news">
 <article class="news-item">
 <ul>
-  <li>1次元模型では，defect correction により2次精度の解を4次精度に改善できることを確認します．</li>
-  <li>滑らかな正方形領域では，通常の \(h^2\) Richardson 外挿が自然に働きます．</li>
-  <li>L-shaped domain では角特異性により，通常の \(h^2\) 外挿だけでは不十分なことがあります．</li>
-  <li>特異指数 \(\alpha\) に応じて，外挿係数を \(2^{2\alpha}\) に変える必要があります．</li>
-  <li>defect indicator により，再入角近くに defect が集中する様子を可視化できます．</li>
-  <li>この実験は，Vision 8 の幾何条件付き外挿と，Vision 9 の defect collection へ自然につながります．</li>
+  <li>1次元模型では，defect correctionにより2次精度の解を4次精度に改善できることを確認します．</li>
+  <li>滑らかな正方形領域では，通常の\(h^2\) Richardson外挿が自然に働きます．</li>
+  <li>L-shaped domainでは角特異性により，通常の\(h^2\)外挿だけでは不十分なことがあります．</li>
+  <li>特異指数\(\alpha\)に応じて，外挿係数を\(2^{2\alpha}\)に変える必要があります．</li>
+  <li>defect indicatorにより，再入角近くにdefectが集中する様子を可視化できます．</li>
+  <li>この実験は，Vision 8の幾何条件付き外挿と，Vision 9のdefect collectionへ自然につながります．</li>
 </ul>
 
 <p>
   第8回の位置づけは，「完全な最終実装」ではなく，「理論が予言する現象を見える形にする第一段階」です．
-  完全な 2次元 FEM defect correction，異方性メッシュ上の外挿，PINNs/Deep Ritz との比較は，
+  完全な2次元FEM defect correction，異方性メッシュ上の外挿，PINNs/Deep Ritzとの比較は，
   この先の発展課題として扱います．
 </p>
 

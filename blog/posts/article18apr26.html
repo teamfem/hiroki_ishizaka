@@ -223,10 +223,10 @@
 <div class="news">
 <article class="news-item">
 <p>
-このページでは，<a href="https://arxiv.org/abs/2504.16012">Interpolation error analysis using a new geometric parameter</a> Section 9 で与えられている異方性メッシュ族をコードに沿って解説します．
+このページでは，<a href="https://arxiv.org/abs/2504.16012">Interpolation error analysis using a new geometric parameter</a> Section 9で与えられている異方性メッシュ族をコードに沿って解説します．
 </p>
 <p>
-方針は単純です．まず 1 本の完成版コード (Appendix)で，節点座標対応表，要素接点対応表，境界辺接点対応表，メッシュ図，そして <code>MinAngle</code> / <code>MaxAngle</code> 型の比較表までまとめて出せるようにします．そのうえで，Section 9.1 の good family，Section 9.2 の指標，Section 9.3 の bad family を順に読み解きます．
+方針は単純です．まず1本の完成版コード(Appendix)で，節点座標対応表，要素接点対応表，境界辺接点対応表，メッシュ図，そして<code>MinAngle</code> / <code>MaxAngle</code>型の比較表までまとめて出せるようにします．そのうえで，Section 9.1のgood family，Section 9.2の指標，Section 9.3のbad familyを順に読み解きます．
 </p>
 </article>
 </div>
@@ -234,29 +234,29 @@
 <h2>1．このページで何を解説するのか</h2>
 <div class="news"><article class="news-item">
 <p>
-ここでは，<strong>記事本文は「Section 9 の意味を説明すること」に集中</strong>し，詳細な実装は完成版コード (Appendix)にまとめました．これにより，読者はまず「何を再現したいのか」を理解し，そのあとで「どの関数が何を担当しているのか」を追えるようになります．
+ここでは，<strong>記事本文は「Section 9の意味を説明すること」に集中</strong>し，詳細な実装は完成版コード(Appendix)にまとめました．これにより，読者はまず「何を再現したいのか」を理解し，そのあとで「どの関数が何を担当しているのか」を追えるようになります．
 </p>
 <p>
-特に Section 9 では，9.1 に (I) Standard，(II) Shishkin，(III) anisotropic mesh from [25]，(IV) graded mesh が与えられ，9.2 では <code>MinAngle</code> と <code>MaxAngle</code> 型の量が導入され，9.3 では bad family として (V) Shishkin mesh，(VI) Graded mesh が挙げられています．この記事では，この流れそのものを崩さないことを優先します．注意: (V)は bad と分類していますが，古典的意味で収束はします．理論に係数が悪くなる可能性があるという意味で bad に分類しています．
+特にSection 9では，9.1に(I) Standard，(II) Shishkin，(III) anisotropic mesh from [25]，(IV) graded meshが与えられ，9.2では<code>MinAngle</code>と<code>MaxAngle</code>型の量が導入され，9.3ではbad familyとして(V) Shishkin mesh，(VI) Graded meshが挙げられています．この記事では，この流れそのものを崩さないことを優先します．注意: (V)はbadと分類していますが，古典的意味で収束はします．理論に係数が悪くなる可能性があるという意味でbadに分類しています．
 </p>
 </article>
 </div>
 
-<h2>2．完成版コード (Appendix)の役割</h2>
+<h2>2．完成版コード(Appendix)の役割</h2>
 <div class="news"><article class="news-item">
 <p>
 完成版コードの役割は次の6点です．
 </p>
 <ol>
-<li>Section 9.1 の (I)–(IV) の節点列を生成すること．</li>
-<li>Section 9.3 の (V)，(VI) を，x 方向は staggered row，y 方向は Shishkin/graded で構成すること．</li>
+<li>Section 9.1の(I)–(IV)の節点列を生成すること．</li>
+<li>Section 9.3の(V)，(VI)を，x方向はstaggered row，y方向はShishkin/gradedで構成すること．</li>
 <li>節点座標対応表を出すこと．</li>
 <li>要素接点対応表と境界辺接点対応表を出すこと．</li>
 <li>メッシュ図を描き，必要なら節点番号・要素番号・境界辺番号を重ねること．</li>
-<li><code>MinAngle</code> と <code>MaxAngle</code> 型の量を計算し，6つの family を一つの表で比較すること．</li>
+<li><code>MinAngle</code>と<code>MaxAngle</code>型の量を計算し，6つのfamilyを一つの表で比較すること．</li>
 </ol>
 <p>
-つまり，このファイル 1 本を見れば，Section 9 の mesh family を「図」と「表」と「指標」の三つの視点からまとめて確認できます．
+つまり，このファイル1本を見れば，Section 9のmesh familyを「図」と「表」と「指標」の三つの視点からまとめて確認できます．
 </p>
 </article>
 </div>
@@ -264,23 +264,23 @@
 <h2>3．Section 9.1：good family (I)–(IV)</h2>
 <div class="news"><article class="news-item">
 <p>
-Section 9.1 の (I)–(IV) は，まず節点列 \((x_1^i, x_2^i)\) を与え，その tensor-product grid を三角形に分割することで得られます．完成版コードでは，この部分を <code>section9_lines(kind, N, ...)</code> が担当しています．
+Section 9.1の(I)–(IV)は，まず節点列\((x_1^i, x_2^i)\)を与え，そのtensor-product gridを三角形に分割することで得られます．完成版コードでは，この部分を<code>section9_lines(kind, N, ...)</code>が担当しています．
 </p>
 <ul>
-<li><strong>(I)</strong> Standard mesh：x 方向・y 方向ともに一様分割です．</li>
-<li><strong>(II)</strong> Shishkin mesh：x 方向は一様，y 方向のみ Shishkin 型に分割します．</li>
-<li><strong>(III)</strong> Anisotropic mesh from [25]：x 方向・y 方向とも cosine clustering を使います．</li>
-<li><strong>(IV)</strong> Graded mesh：x 方向は一様，y 方向は \((i/N)^2\) とします．</li>
+<li><strong>(I)</strong> Standard mesh：x方向・y方向ともに一様分割です．</li>
+<li><strong>(II)</strong> Shishkin mesh：x方向は一様，y方向のみShishkin型に分割します．</li>
+<li><strong>(III)</strong> Anisotropic mesh from [25]：x方向・y方向ともcosine clusteringを使います．</li>
+<li><strong>(IV)</strong> Graded mesh：x方向は一様，y方向は\((i/N)^2\)とします．</li>
 </ul>
 <p>
-この4つは good family 側の導入例として使いやすく，節点座標対応表と要素接点対応表を出すだけでも，異方性の入り方の違いがかなりよく見えます．
+この4つはgood family側の導入例として使いやすく，節点座標対応表と要素接点対応表を出すだけでも，異方性の入り方の違いがかなりよく見えます．
 </p>
 </article></div>
 
-<h2>4．Section 9.2：<code>MinAngle</code> と <code>MaxAngle</code> をどう読むか</h2>
+<h2>4．Section 9.2：<code>MinAngle</code>と<code>MaxAngle</code>をどう読むか</h2>
 <div class="news"><article class="news-item">
 <p>
-Section 9.2 では，各三角形の 3 辺長を \(|L_1| \le |L_2| \le |L_3|\) の順に並べたうえで，
+Section 9.2では，各三角形の3辺長を\(|L_1| \le |L_2| \le |L_3|\)の順に並べたうえで，
 </p>
 <p>
 \[
@@ -290,50 +290,50 @@ Section 9.2 では，各三角形の 3 辺長を \(|L_1| \le |L_2| \le |L_3|\) �
 \]
 </p>
 <p>
-を計算しています．完成版コードでは，<code>tri_edge_lengths</code>，<code>tri_area</code>，<code>section9_indicators</code> がこの部分を担当します．
+を計算しています．完成版コードでは，<code>tri_edge_lengths</code>，<code>tri_area</code>，<code>section9_indicators</code>がこの部分を担当します．
 </p>
 <p>
-ここで大事なのは，<strong>辺長は厳密に <code>L1 &lt; L2 &lt; L3</code> ではなく，<code>L1 &lt;= L2 &lt;= L3</code></strong> と並べることです．等辺や二等辺の要素では辺長が一致することがあるからです．完成版コードでも，<code>np.sort(...)</code> によりこの順序を保証しています．
+ここで大事なのは，<strong>辺長は厳密に<code>L1 &lt; L2 &lt; L3</code>ではなく，<code>L1 &lt;= L2 &lt;= L3</code></strong>と並べることです．等辺や二等辺の要素では辺長が一致することがあるからです．完成版コードでも，<code>np.sort(...)</code>によりこの順序を保証しています．
 </p>
 </article></div>
 
 <h2>5．Section 9.3：bad family (V), (VI)</h2>
 <div class="news"><article class="news-item">
 <p>
-Section 9.3 では (V) Shishkin mesh と (VI) Graded mesh が bad family として現れます．ここで注意すべきなのは，(V)，(VI) を「別の y 方向節点列」として考えるだけでは不十分で，<strong>x 方向の切り方そのものが 9.1 と異なる</strong>ことです．
+Section 9.3では(V) Shishkin meshと(VI) Graded meshがbad familyとして現れます．ここで注意すべきなのは，(V)，(VI)を「別のy方向節点列」として考えるだけでは不十分で，<strong>x方向の切り方そのものが9.1と異なる</strong>ことです．
 </p>
 <p>
-このコードでは，odd row は通常格子，even row は半ステップずれた格子になっており，さらに odd strip/even strip ごとに三角形の貼り方を変えています．完成版コードでは，この考え方を <code>mesh1_style_rows</code> と <code>build_mesh1_style_mesh</code> に移しました．
+このコードでは，odd rowは通常格子，even rowは半ステップずれた格子になっており，さらにodd strip/even stripごとに三角形の貼り方を変えています．完成版コードでは，この考え方を<code>mesh1_style_rows</code>と<code>build_mesh1_style_mesh</code>に移しました．
 </p>
 <p>
-したがって，(V)，(VI) の構成は次のように読むのが自然です．
+したがって，(V)，(VI)の構成は次のように読むのが自然です．
 </p>
 <ul>
-<li><strong>(V)</strong>：y 方向は Shishkin，x 方向は staggered row．</li>
-<li><strong>(VI)</strong>：y 方向は graded，x 方向は staggered row．</li>
+<li><strong>(V)</strong>：y方向はShishkin，x方向はstaggered row．</li>
+<li><strong>(VI)</strong>：y方向はgraded，x方向はstaggered row．</li>
 </ul>
 <p>
-これにより，図だけでは分かりにくかった「どこが 9.1 の family と違うのか」が，節点列と要素接続の両方から読めるようになります．
+これにより，図だけでは分かりにくかった「どこが9.1のfamilyと違うのか」が，節点列と要素接続の両方から読めるようになります．
 </p>
 </article></div>
 
-<h2>6．A型/B型と good/bad の見方</h2>
+<h2>6．A型/B型とgood/badの見方</h2>
 <div class="news"><article class="news-item">
 <p>
 本ページでは，メッシュ退化を二つに分けて読みます．
 </p>
 <ul>
 <li><strong>A型</strong>：形状パラメータが一様有界な相似縮小型．</li>
-<li><strong>B型</strong>：精密化と同時に形状パラメータが発散する graded 退化型．</li>
+<li><strong>B型</strong>：精密化と同時に形状パラメータが発散するgraded退化型．</li>
 </ul>
 <p>
-A型では古典理論によって収束次数自体は既知であり，本質は誤差係数の退化依存性にあります．一方，B型では shape-regularity が壊れていても new geometric condition 側では still good になり得るかどうかが中心問題になります．Section 9 を family ごとに表と図で並べる意義は，まさにここにあります．
+A型では古典理論によって収束次数自体は既知であり，本質は誤差係数の退化依存性にあります．一方，B型ではshape-regularityが壊れていてもnew geometric condition側ではstill goodになり得るかどうかが中心問題になります．Section 9をfamilyごとに表と図で並べる意義は，まさにここにあります．
 </p>
 <p>
-Section 9.3 では Mesh <strong>(V)</strong> を Bad にしています．(V) は　shape-regularity　を満たしますが，誤差係数が退化依存します．これにより，Bad に分類しています．しかしながら，収束次数自体は古典理論によって保証されます．
+Section 9.3ではMesh <strong>(V)</strong>をBadにしています．(V)は　shape-regularity　を満たしますが，誤差係数が退化依存します．これにより，Badに分類しています．しかしながら，収束次数自体は古典理論によって保証されます．
 </p>
 <p>
-完成版コードは，この good/bad の違いを <code>indicator_table_all</code> という比較表にまとめます．したがって，読者は6つの family を一つの表で見たあとに，その背後にある mesh data を節点表・要素表・境界辺表へ戻って確認できます．
+完成版コードは，このgood/badの違いを<code>indicator_table_all</code>という比較表にまとめます．したがって，読者は6つのfamilyを一つの表で見たあとに，その背後にあるmesh dataを節点表・要素表・境界辺表へ戻って確認できます．
 </p>
 </article></div>
 
@@ -343,22 +343,22 @@ Section 9.3 では Mesh <strong>(V)</strong> を Bad にしています．(V) �
 完成版コードは，次の順番で読むと分かりやすいです．
 </p>
 <ol>
-<li><code>section9_lines</code>：9.1 の (I)–(IV) を作る．</li>
-<li><code>build_tri_mesh_from_tensor_grid</code>：tensor-product grid を三角形化する．</li>
-<li><code>tables_from_mesh</code> と <code>show_tables</code>：三つの表を出す．</li>
-<li><code>section9_indicators</code>：Section 9.2 の指標を計算する．</li>
-<li><code>section93_lines</code>，<code>mesh1_style_rows</code>，<code>build_mesh1_style_mesh</code>：9.3 の (V)，(VI) を作る．</li>
-<li>最後の demo 部分：family ごとの図や比較表を出す．</li>
+<li><code>section9_lines</code>：9.1の(I)–(IV)を作る．</li>
+<li><code>build_tri_mesh_from_tensor_grid</code>：tensor-product gridを三角形化する．</li>
+<li><code>tables_from_mesh</code>と<code>show_tables</code>：三つの表を出す．</li>
+<li><code>section9_indicators</code>：Section 9.2の指標を計算する．</li>
+<li><code>section93_lines</code>，<code>mesh1_style_rows</code>，<code>build_mesh1_style_mesh</code>：9.3の(V)，(VI)を作る．</li>
+<li>最後のdemo部分：familyごとの図や比較表を出す．</li>
 </ol>
 <p>
-この構成にしておくと，記事本文では個々の関数を必要なときだけ参照すればよく，HTML の中に長大なコードを何度も埋め込まずに済みます．
+この構成にしておくと，記事本文では個々の関数を必要なときだけ参照すればよく，HTMLの中に長大なコードを何度も埋め込まずに済みます．
 </p>
 </article></div>
 
 <h2>8．実行のしかた</h2>
 <div class="news"><article class="news-item">
 <p>
-この整理版では，まず完成版コードを Colab または Jupyter へ貼り付けて実行し，その出力を見ながら本文を読むことを想定しています．最初の example では <code>N=4</code> の小さい例で節点表・要素表・境界辺表を確認し，その後で6つの family の比較表へ進みます．
+この整理版では，まず完成版コードをColabまたはJupyterへ貼り付けて実行し，その出力を見ながら本文を読むことを想定しています．最初のexampleでは<code>N=4</code>の小さい例で節点表・要素表・境界辺表を確認し，その後で6つのfamilyの比較表へ進みます．
 </p>
 <p>
 記事を読む順番としては，
@@ -366,7 +366,7 @@ Section 9.3 では Mesh <strong>(V)</strong> を Bad にしています．(V) �
 <ol>
 <li>まず節点座標対応表・要素接点対応表・境界辺接点対応表を見る．</li>
 <li>次にメッシュ図で節点番号・要素番号・境界辺番号の対応を確認する．</li>
-<li>最後に <code>MinAngle</code> / <code>MaxAngle</code> 型の量で family 全体を比較する．</li>
+<li>最後に<code>MinAngle</code> / <code>MaxAngle</code>型の量でfamily全体を比較する．</li>
 </ol>
 <p>
 と進むのが一番分かりやすいです．
@@ -376,24 +376,24 @@ Section 9.3 では Mesh <strong>(V)</strong> を Bad にしています．(V) �
 <h2>9．まとめ</h2>
 <div class="news"><article class="news-item">
 <p>
-完成版コードを1本に固定し，本文は Section 9 の意味を説明することに集中させました．その結果，
+完成版コードを1本に固定し，本文はSection 9の意味を説明することに集中させました．その結果，
 </p>
 <ul>
-<li>Section 9.1 の good family，</li>
-<li>Section 9.2 の指標，</li>
-<li>Section 9.3 の bad family，</li>
-<li>A型 / B型と good / bad の見方，</li>
+<li>Section 9.1のgood family，</li>
+<li>Section 9.2の指標，</li>
+<li>Section 9.3のbad family，</li>
+<li>A型 / B型とgood / badの見方，</li>
 <li>staggered rowの役割，</li>
 </ul>
 <p>
-がそれぞれ整理しやすくなりました．今後は，この整理版を土台にして，FEniCSx や Gmsh 側の mesh data とどう対応づけるかを次段階として書いていく方針です．
+がそれぞれ整理しやすくなりました．今後は，この整理版を土台にして，FEniCSxやGmsh側のmesh dataとどう対応づけるかを次段階として書いていく方針です．
 </p>
 </article></div>
 
-<h2>Appendix 1．完成版コード全文（HTML 版）</h2>
+<h2>Appendix 1．完成版コード全文（HTML版）</h2>
 <div class="news"><article class="news-item">
 <p>
-以下に，コードの全文を掲載します．この版では，(I) から (VI) までの 6 つの family を 2×3 の図としてまとめて表示する <code>plot_all_six_families</code> も含めています．<code>DELTA</code> をコード冒頭で定義し，Shishkin 型 family では，<code>delta</code> を省略した呼び出しでも自動的に <code>DELTA</code> が使われるようにしてあります．
+以下に，コードの全文を掲載します．この版では，(I)から(VI)までの6つのfamilyを2×3の図としてまとめて表示する<code>plot_all_six_families</code>も含めています．<code>DELTA</code>をコード冒頭で定義し，Shishkin型familyでは，<code>delta</code>を省略した呼び出しでも自動的に<code>DELTA</code>が使われるようにしてあります．
 </p>
 <details open>
 <summary><strong>コード全文を開く/閉じる</strong></summary>
@@ -867,10 +867,10 @@ plot_all_six_families(N=16)
 </div>
 
 
-<h2>Appendix 2．完成版コード全文（HTML 版）</h2>
+<h2>Appendix 2．完成版コード全文（HTML版）</h2>
 <div class="news"><article class="news-item">
-<p>この版では，<code>N</code>，<code>DELTA</code>，<code>EPSILON</code> を global configuration としてまとめ，それ以外の箇所では数値を直書きしないように整理しています．<code>CASE = make_case(...)</code> を1回与えれば，1 family の結果，6 family の比較表，6 family の図を同じ設定で再利用できます．</p>
-<p>以下に，現時点の完成版コード全文を HTML 表示用に埋め込みます．この版では，<code>DELTA</code> をコード冒頭で定義し，Shishkin 型 family では，<code>delta</code> を省略した呼び出しでも自動的に <code>DELTA</code> が使われるようにしてあります．</p>
+<p>この版では，<code>N</code>，<code>DELTA</code>，<code>EPSILON</code>をglobal configurationとしてまとめ，それ以外の箇所では数値を直書きしないように整理しています．<code>CASE = make_case(...)</code>を1回与えれば，1 familyの結果，6 familyの比較表，6 familyの図を同じ設定で再利用できます．</p>
+<p>以下に，現時点の完成版コード全文をHTML表示用に埋め込みます．この版では，<code>DELTA</code>をコード冒頭で定義し，Shishkin型familyでは，<code>delta</code>を省略した呼び出しでも自動的に<code>DELTA</code>が使われるようにしてあります．</p>
 <details open>
 <summary><strong>コード全文を開く/閉じる</strong></summary>
 <div style="margin-top:12px;">

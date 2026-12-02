@@ -221,16 +221,12 @@
 さらに，必要な定数をメッシュ族全体で一様に選べるかを確認する必要があります．
 </p>
 <p>
-本連載では，正則メッシュ，準正則メッシュ，異方性メッシュ，graded mesh，
-Shishkin mesh，Bakhvalov meshなどを，共通の幾何指標を使って順に調べます．
+本連載では，正則メッシュ，準正則メッシュ，異方性メッシュ，graded mesh，Shishkin mesh，Bakhvalov meshなどを，共通の幾何指標を使って順に調べます．
 第1回では，具体的な条件を導入する前に，
 <b>なぜ有限要素法の誤差評価と安定性に要素の幾何が現れるのか</b>を整理します．
 </p>
 <p>
-本連載の直接の基礎資料は，筆者の研究ノート
-<i>Interpolation error analysis using a new geometric parameter</i>（2026年5月23日版）です
-<a href="#ref1">[1]</a>．このノートは，等方・異方要素，古典的幾何条件，semi-regularity，
-two-step affine mapping，新しい幾何パラメータ，good/bad elements，数値計算で用いられる
+本連載の直接の基礎資料は，筆者の研究ノート<i>Interpolation error analysis using a new geometric parameter</i>（2026年5月23日版）です<a href="#ref1">[1]</a>．このノートは，等方・異方要素，古典的幾何条件，semi-regularity，two-step affine mapping，新しい幾何パラメータ，good/bad elements，数値計算で用いられる
 異方性メッシュ例を一つの流れにまとめ，関連する原著論文の訂正事項も反映することを目的としています．
 本ブログでは，その内容を短い記事に分解し，幾何条件の意味と有限要素解析への接続を丁寧に説明します．
 </p>
@@ -258,26 +254,19 @@ two-step affine mapping，新しい幾何パラメータ，good/bad elements，�
 <p>
 本記事は一般的な有限要素法の入門解説であると同時に，筆者が進めてきた
 異方性有限要素解析の入口でもあります．研究の出発点では，単体の直径だけでなく，
-その扁平さを表す幾何パラメータを補間誤差評価に組み込む一般理論を構成しました
-<a href="#ref2">[2]</a>．その後，Crouzeix–Raviart（CR）要素とRaviart–Thomas（RT）要素の
-誤差解析 <a href="#ref3">[3]</a>，四面体に対する新しい幾何条件とmaximum-angle conditionとの同値性
-<a href="#ref4">[4]</a>，RT補間 <a href="#ref5">[5]</a>，より精密な異方性補間・逆不等式
-<a href="#ref6">[6]</a>へと展開しました．
+その扁平さを表す幾何パラメータを補間誤差評価に組み込む一般理論を構成しました<a href="#ref2">[2]</a>．その後，Crouzeix–Raviart（CR）要素とRaviart–Thomas（RT）要素の
+誤差解析<a href="#ref3">[3]</a>，四面体に対する新しい幾何条件とmaximum-angle conditionとの同値性<a href="#ref4">[4]</a>，RT補間<a href="#ref5">[5]</a>，より精密な異方性補間・逆不等式<a href="#ref6">[6]</a>へと展開しました．
 </p>
 <p>
-さらに，この幾何条件とCR–RT構造は，Morley要素 <a href="#ref7">[7]</a>，
-Stokes方程式に対するWOPSIP法 <a href="#ref8">[8]</a>，hybrid WOPSIP法
-<a href="#ref9">[9]</a>，Nitsche法 <a href="#ref10">[10]</a>，
-Navier–Stokes方程式に対するmodified CR法 <a href="#ref11">[11]</a>，
-非適合要素の離散Sobolev不等式 <a href="#ref12">[12]</a>へ応用されています．
+さらに，この幾何条件とCR–RT構造は，Morley要素<a href="#ref7">[7]</a>，Stokes方程式に対するWOPSIP法<a href="#ref8">[8]</a>，hybrid WOPSIP法<a href="#ref9">[9]</a>，Nitsche法<a href="#ref10">[10]</a>，Navier–Stokes方程式に対するmodified CR法<a href="#ref11">[11]</a>，
+非適合要素の離散Sobolev不等式<a href="#ref12">[12]</a>へ応用されています．
 したがって，本連載で扱う幾何条件は一つの補間定理だけのための仮定ではなく，
 筆者の異方性FEM研究を横断する共通基盤です．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>この連載の読み方</b>
 <p>
-第1回では「なぜ幾何が必要か」を説明し，第2回以降で
-shape-regularity，semi-regularity，幾何パラメータ，maximum-angle conditionとの関係を定義します．
+第1回では「なぜ幾何が必要か」を説明し，第2回以降でshape-regularity，semi-regularity，幾何パラメータ，maximum-angle conditionとの関係を定義します．
 その後に相似縮小，graded mesh，Shishkin mesh，Bakhvalov meshなどを，同じ条件で実際に確認します．
 </p>
 </div>
@@ -288,7 +277,7 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
 <div class="news">
 <article class="news-item">
 <p>
-有限要素法では，領域 \(\Omega\) を要素の集合
+有限要素法では，領域\(\Omega\)を要素の集合
 \[
   \mathcal T_h=\{T\}
 \]
@@ -308,7 +297,7 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
 </article>
 </div>
 
-<h2>2．\(h\to0\) だけでは足りない</h2>
+<h2>2．\(h\to0\)だけでは足りない</h2>
 <div class="news">
 <article class="news-item">
 <p>
@@ -320,10 +309,10 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
 \[
   h:=\max_{T\in\mathcal T_h}h_T
 \]
-とします．通常，収束解析では \(h\to0\) となるメッシュ族を考えます．
-しかし，\(h\to0\) は要素の大きさについての条件であり，形状については何も述べていません．
-直径 \(h_T\) と要素の扁平さを表す量を分離して評価することが，
-筆者らの異方性補間理論の出発点です <a href="#ref2">[2]</a>，<a href="#ref6">[6]</a>．
+とします．通常，収束解析では\(h\to0\)となるメッシュ族を考えます．
+しかし，\(h\to0\)は要素の大きさについての条件であり，形状については何も述べていません．
+直径\(h_T\)と要素の扁平さを表す量を分離して評価することが，
+筆者らの異方性補間理論の出発点です<a href="#ref2">[2]</a>，<a href="#ref6">[6]</a>．
 </p>
 <p>
 例えば，二次元で
@@ -331,20 +320,20 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
   T_h=\operatorname{conv}\{(0,0)^{\top},(h,0)^{\top},(0,h^{1+\alpha})^{\top}\},
   \qquad \alpha>0,
 \]
-という三角形を考えます．このとき \(h_T\) は \(h\) と同程度でゼロに近づきますが，
-高さは \(h^{1+\alpha}\) なので，三角形は細分化とともにますます扁平になります．面積は
+という三角形を考えます．このとき\(h_T\)は\(h\)と同程度でゼロに近づきますが，
+高さは\(h^{1+\alpha}\)なので，三角形は細分化とともにますます扁平になります．面積は
 \[
   |T_h|=\frac12 h^{2+\alpha}
 \]
 であり，直径の二乗に比べて急速に小さくなります．
 </p>
 <p>
-一方，固定された三角形 \(\widehat T\) を
+一方，固定された三角形\(\widehat T\)を
 \[
   T_h=h\widehat T
 \]
 と相似縮小した場合には，大きさは変わっても形状は変わりません．
-両方とも \(h_T\to0\) ですが，幾何学的には全く異なるメッシュ族です．
+両方とも\(h_T\to0\)ですが，幾何学的には全く異なるメッシュ族です．
 </p>
 </article>
 </div>
@@ -355,11 +344,11 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
 <p>
 有限要素解析で要素の形状が現れる最も基本的な理由は，
 参照要素から実要素への変換にあります．
-単体要素 \(T\) が参照単体 \(\widehat T\) からアフィン写像
+単体要素\(T\)が参照単体\(\widehat T\)からアフィン写像
 \[
   F_T(\widehat x)=B_T\widehat x+b_T
 \]
-で得られるとします．参照要素上の関数 \(\widehat v\) と実要素上の関数 \(v\) を
+で得られるとします．参照要素上の関数\(\widehat v\)と実要素上の関数\(v\)を
 \[
   v=\widehat v\circ F_T^{-1}
 \]
@@ -383,17 +372,15 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
   \qquad
   |\det B_T|
 \]
-に依存する係数が現れます．要素が一方向につぶれると，\(B_T^{-1}\) の大きさが増大し，
+に依存する係数が現れます．要素が一方向につぶれると，\(B_T^{-1}\)の大きさが増大し，
 参照要素上の一様な評価をそのまま実要素へ移せなくなる可能性があります．
-古典的な一段の写像では，この依存性は行列のEuclidean condition numberや
-\(h_T/\rho_T\) に現れます <a href="#ref5">[5]</a>．
+古典的な一段の写像では，この依存性は行列のEuclidean condition numberや\(h_T/\rho_T\)に現れます<a href="#ref5">[5]</a>．
 </p>
 <p>
 つまり，幾何条件は解析に後から付け足される技術的仮定ではありません．
 <b>座標変換を通じて，有限要素空間の微分と積分そのものに組み込まれています．</b>
 筆者の異方性補間理論では，異方的な方向別伸縮と，形状を制御する残りの変形を分離する
-中間単体とtwo-step affine mappingを用いて，この依存性を追跡します
-<a href="#ref1">[1]</a>，<a href="#ref5">[5]</a>，<a href="#ref6">[6]</a>．
+中間単体とtwo-step affine mappingを用いて，この依存性を追跡します<a href="#ref1">[1]</a>，<a href="#ref5">[5]</a>，<a href="#ref6">[6]</a>．
 </p>
 </article>
 </div>
@@ -404,18 +391,18 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
 <p>
 メッシュを調べるときには，少なくとも次の三つを分ける必要があります．
 </p>
-<h3>4.1 要素の大きさ</h3>
+<h3>4.1要素の大きさ</h3>
 <p>
-\(h_T\) は局所的な解像度を表します．特異点や境界層の近くで \(h_T\) を小さくすることは，
+\(h_T\)は局所的な解像度を表します．特異点や境界層の近くで\(h_T\)を小さくすることは，
 解の急激な変化を捉えるために重要です．
 </p>
-<h3>4.2 要素の形状</h3>
+<h3>4.2要素の形状</h3>
 <p>
 辺長の比，面積・体積に対する直径の比，標準辺の方向などが要素形状を表します．
 同じ直径を持つ二つの要素でも，一方がほぼ正三角形で，もう一方が極端に扁平なら，
 変換行列の性質は大きく異なります．
 </p>
-<h3>4.3 要素の配置と接続</h3>
+<h3>4.3要素の配置と接続</h3>
 <p>
 局所要素がそれぞれ許容可能でも，それらの向きや接続の仕方によって，
 大域的な単調性，離散Green関数，patch上の評価などが変わる場合があります．
@@ -432,22 +419,22 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
 \[
   \{\mathcal T_\ell\}_{\ell\ge0}
 \]
-というメッシュ族を考えます．必要なのは，各 \(\mathcal T_\ell\) に対して有限な定数が存在することではなく，
-細分化レベル \(\ell\) に依存しない定数を選べることです．
+というメッシュ族を考えます．必要なのは，各\(\mathcal T_\ell\)に対して有限な定数が存在することではなく，
+細分化レベル\(\ell\)に依存しない定数を選べることです．
 </p>
 <p>
 例えば，各レベルの要素が非退化なら，そのレベルだけを見れば多くの量は有限です．
-しかし，最悪要素の形状が \(\ell\) とともに悪化すれば，誤差評価の定数も増大し，
-形式上の \(h\) の収束率が実際の収束を表さなくなる可能性があります．
+しかし，最悪要素の形状が\(\ell\)とともに悪化すれば，誤差評価の定数も増大し，
+形式上の\(h\)の収束率が実際の収束を表さなくなる可能性があります．
 </p>
 <p>
-さらに，layer-adapted meshでは，分割数 \(N\) だけでなく特異摂動パラメータ \(\varepsilon\) も現れます．
+さらに，layer-adapted meshでは，分割数\(N\)だけでなく特異摂動パラメータ\(\varepsilon\)も現れます．
 この場合，
 \[
   \mathcal T_{N,\varepsilon}
 \]
-という二重パラメータ族について，定数が \(N\) と \(\varepsilon\) の双方に一様かを区別する必要があります．
-固定した \(\varepsilon\) に対して安定であることと，\(\varepsilon\to0\) に対してロバストであることは同じではありません．
+という二重パラメータ族について，定数が\(N\)と\(\varepsilon\)の双方に一様かを区別する必要があります．
+固定した\(\varepsilon\)に対して安定であることと，\(\varepsilon\to0\)に対してロバストであることは同じではありません．
 </p>
 </article>
 </div>
@@ -473,8 +460,7 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
 <p>
 という点です．通常の等方的なshape-regularityを満たさなくても，
 方向別補間評価に必要なsemi-regularityを満たすメッシュがあります．
-二次元・三次元におけるこの条件は，maximum-angle conditionと結びつきます
-<a href="#ref4">[4]</a>，<a href="#ref5">[5]</a>．
+二次元・三次元におけるこの条件は，maximum-angle conditionと結びつきます<a href="#ref4">[4]</a>，<a href="#ref5">[5]</a>．
 この違いが，本連載の中心課題です．
 </p>
 </article>
@@ -483,15 +469,14 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
 <h2>7．幾何条件から何が分かり，何が分からないか</h2>
 <div class="news">
 <article class="news-item">
-<h3>7.1 幾何条件から期待できること</h3>
+<h3>7.1幾何条件から期待できること</h3>
 <p>
 適切な幾何条件は，局所補間誤差，逆不等式，有限要素空間の安定性などの定数を制御するために使われます．
-異方性解析では，単一の直径だけでなく，方向別の辺長や要素写像の構造を使って評価します
-<a href="#ref2">[2]</a>，<a href="#ref5">[5]</a>，<a href="#ref6">[6]</a>．
+異方性解析では，単一の直径だけでなく，方向別の辺長や要素写像の構造を使って評価します<a href="#ref2">[2]</a>，<a href="#ref5">[5]</a>，<a href="#ref6">[6]</a>．
 また，semi-regularityに依存する定数を用いることで，aspect ratioや内角の変化に対して
-ロバストな離散Sobolev評価を得られることも示されています <a href="#ref12">[12]</a>．
+ロバストな離散Sobolev評価を得られることも示されています<a href="#ref12">[12]</a>．
 </p>
-<h3>7.2 同じ条件だけでは保証されないこと</h3>
+<h3>7.2同じ条件だけでは保証されないこと</h3>
 <p>
 補間評価に適した条件が，次の性質を自動的に保証するとは限りません．
 </p>
@@ -516,8 +501,7 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
 <p>
 次回以降は，三角形と四面体に対して角度を直接使わず，
 辺長，直径，面積・体積から構成される幾何指標を導入します．
-これは研究ノート <a href="#ref1">[1]</a> の第2節から第9節，および原著論文
-<a href="#ref2">[2]</a>，<a href="#ref4">[4]</a>，<a href="#ref6">[6]</a>を
+これは研究ノート<a href="#ref1">[1]</a>の第2節から第9節，および原著論文<a href="#ref2">[2]</a>，<a href="#ref4">[4]</a>，<a href="#ref6">[6]</a>を
 ブログ向けに再構成する部分です．
 その後，次のメッシュを同じ手順で調べます．
 </p>
@@ -668,11 +652,7 @@ shape-regularity，semi-regularity，幾何パラメータ，maximum-angle condi
   </li>
 </ol>
 <p>
-関連ページ：
-<a href="../../publications/">Publications</a>，
-<a href="../../geo/">History of Geometric Conditions in FEM</a>，
-<a href="../">Blog一覧</a>，
-<a href="./article16apr26.html">FEniCSxで学ぶメッシュ分割入門</a>，
+関連ページ：<a href="../../publications/">Publications</a>，<a href="../../geo/">History of Geometric Conditions in FEM</a>，<a href="../">Blog一覧</a>，<a href="./article16apr26.html">FEniCSxで学ぶメッシュ分割入門</a>，
 <a href="./article18apr26.html">異方性メッシュ族をPythonで再構成する</a>
 </p>
 </article>

@@ -144,7 +144,7 @@
 \]
 </p>
 <p>
-ここで \(u\) を観測したいresolved variable，\(v\) を直接は追わないunresolved variableとする．
+ここで\(u\)を観測したいresolved variable，\(v\)を直接は追わないunresolved variableとする．
 </p>
 <p>
 第二式を形式的に解けば，
@@ -170,7 +170,7 @@ Be^{(t-s)D}C u(s)\,ds.
 \]
 </p>
 <p>
-\(v\) は式から消えた．しかし，情報まで消えたわけではない．
+\(v\)は式から消えた．しかし，情報まで消えたわけではない．
 </p>
 <p>
 未解像自由度の影響は，
@@ -198,7 +198,7 @@ K(t):=Be^{tD}C
 である．
 </p>
 <p>
-変数 \(v\) を消したからといって，その時点で近似誤差が生じたわけではない．
+変数\(v\)を消したからといって，その時点で近似誤差が生じたわけではない．
 </p>
 <p>
 誤差が入るのは，例えば，
@@ -221,18 +221,16 @@ reconstructionを近似する．
 <h2>3．kernelを近似した瞬間に，新しい誤差が生まれる</h2>
 <div class="news"><article class="news-item">
 <p>
-exact kernelを \(K\) とし，実際には
+exact kernelを\(K\)とし，実際には
 \[
 K_N
 \]
 で近似するとする．
 </p>
 <p>
-すると，元のmemory term
-\[
+すると，元のmemory term\[
 \int_0^t K(t-s)u(s)\,ds
-\]
-と，計算に使う
+\]と，計算に使う
 \[
 \int_0^t K_N(t-s)u_N(s)\,ds
 \]
@@ -264,7 +262,7 @@ kernelの違いによって生じるstate error．<br>
 <h2>4．model-reduction errorを直接certificateできるか</h2>
 <div class="news"><article class="news-item">
 <p>
-元のfull systemのresolved componentを \(u_{\mathrm{full}}\)，縮約モデルの解を \(u_{\mathrm{red}}\) とする．
+元のfull systemのresolved componentを\(u_{\mathrm{full}}\)，縮約モデルの解を\(u_{\mathrm{red}}\)とする．
 </p>
 <p>
 まず欲しくなるのは，
@@ -278,7 +276,7 @@ kernelの違いによって生じるstate error．<br>
 という上界である．
 </p>
 <p>
-この \(\Delta_{\mathrm{red}}\) が計算可能なら，model reductionそのものにcertificateを付けられる．
+この\(\Delta_{\mathrm{red}}\)が計算可能なら，model reductionそのものにcertificateを付けられる．
 </p>
 <p>
 ただし，この上界には，
@@ -438,7 +436,7 @@ DWRの発想は，離散化誤差だけのものではない．
 私はここが一番気になっている．
 </p>
 <p>
-未解像変数 \(v\) を消去すると，resolved equationだけを見ることができる．
+未解像変数\(v\)を消去すると，resolved equationだけを見ることができる．
 </p>
 <p>
 しかし，未解像成分の情報は
@@ -486,7 +484,7 @@ T_{\mathrm{full}}^*
 もしreductionがexactで，reconstructionまで含めてfull systemと本当に同値であるなら，その爆発機構だけが縮約によって勝手に消えることはないはずである．
 </p>
 <p>
-ただし，爆発がresolved variable \(u\) に直接見えるとは限らない．
+ただし，爆発がresolved variable \(u\)に直接見えるとは限らない．
 </p>
 <p>
 例えば
@@ -549,7 +547,7 @@ T_{\mathrm{red}}^*
 しかし，blow-up timeそのものを厳密に囲うのは難しい．まずは，
 </p>
 <p>
-<b>「少なくとも時刻 \(T\) まではfull solutionが存在し，reduced modelとの誤差もこの範囲にある」</b>
+<b>「少なくとも時刻\(T\)まではfull solutionが存在し，reduced modelとの誤差もこの範囲にある」</b>
 </p>
 <p>
 というno-blow-up certificateから考える方が現実的かもしれない．
@@ -579,7 +577,7 @@ e^{tD}v_0
 \leq
 \Delta_{\mathrm{rec}}(T)
 \]
-を有限時間区間 \([0,T]\) で保証できれば，resolved componentが穏やかなだけなのか，full state全体も本当に制御されているのかを区別できる．
+を有限時間区間\([0,T]\)で保証できれば，resolved componentが穏やかなだけなのか，full state全体も本当に制御されているのかを区別できる．
 </p>
 <p>
 私は，未解像ダイナミクスのcertificateには，このreconstruction側の監視が必要だと思う．
@@ -600,7 +598,7 @@ e^{tD}v_0
 だった．
 </p>
 <p>
-縮約モデルから得た \(u_{\mathrm{red}}\) を使えば，
+縮約モデルから得た\(u_{\mathrm{red}}\)を使えば，
 \[
 v_{\mathrm{rec}}(t)
 =
@@ -640,7 +638,7 @@ unresolved variableのreconstructionまでcertificateするのか．
 \leq
 \varepsilon_K
 \]
-というkernel errorを，ある適切なkernel norm \(\mathcal K\) で保証する．
+というkernel errorを，ある適切なkernel norm \(\mathcal K\)で保証する．
 </p>
 <p>
 その上でsolution mapの安定性を使って，
@@ -674,7 +672,7 @@ model-reduction errorは，時間区間にも依存する．
 \[
 0\leq t\leq T
 \]
-では小さなkernel perturbationに対して安定でも，\(T\) を大きくすると誤差が蓄積することがある．
+では小さなkernel perturbationに対して安定でも，\(T\)を大きくすると誤差が蓄積することがある．
 </p>
 <p>
 したがって，

@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,maximum norm,pointwise error,pointwise certificate,Green function,adjoint,DWR,verified output,finite element method,FEM">
-<meta name="description" content="一点の値 u(x0) をverified outputとして保証できるか．H1誤差評価だけでは足りない理由，point evaluationとSobolev embedding，Green関数として現れるadjoint，maximum-norm certificate，local averageによる正則化まで整理します．">
+<meta name="description" content="一点の値u(x0)をverified outputとして保証できるか．H1誤差評価だけでは足りない理由，point evaluationとSobolev embedding，Green関数として現れるadjoint，maximum-norm certificate，local averageによる正則化まで整理します．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-11.html">
 
 <link rel="stylesheet" href="../../css/modern.css">
@@ -119,7 +119,7 @@
 のような<b>一点の値</b>だったらどうなるのか．
 </p>
 <p>
-一見すると，前回の \(\mathcal J\) にこれを代入するだけに見える．
+一見すると，前回の\(\mathcal J\)にこれを代入するだけに見える．
 </p>
 <p>
 しかし，ここで問題の性質が変わる．
@@ -149,7 +149,7 @@ C\Delta_h
 とすぐに言えれば簡単である．
 </p>
 <p>
-しかし，空間次元 \(d\geq2\) では，一般に
+しかし，空間次元\(d\geq2\)では，一般に
 \[
 H^1(\Omega)
 \not\hookrightarrow
@@ -186,7 +186,7 @@ D\mathcal J(u)v
 =
 \int_\Omega \psi v\,dx
 \]
-なので，\(H^1\) から \(L^2\) へのembeddingを使って比較的自然に評価できる．
+なので，\(H^1\)から\(L^2\)へのembeddingを使って比較的自然に評価できる．
 </p>
 <p>
 一方，
@@ -215,11 +215,9 @@ D\mathcal J(u)v
 Poisson問題を例に取る．
 </p>
 <p>
-point value
-\[
+point value\[
 \mathcal J(v)=v(x_0)
-\]
-に対応するadjointは，形式的には
+\]に対応するadjointは，形式的には
 \[
 -\Delta z
 =
@@ -231,7 +229,7 @@ point value
 これはGreen関数の問題である．
 </p>
 <p>
-第10回ではadjointを「目的量への感度を運ぶもの」と書いた．一点評価では，その感度が \(x_0\) に集中するため，adjointに特異性が現れる．
+第10回ではadjointを「目的量への感度を運ぶもの」と書いた．一点評価では，その感度が\(x_0\)に集中するため，adjointに特異性が現れる．
 </p>
 <p>
 したがって，
@@ -251,7 +249,7 @@ point value
 という上界を作ることである．
 </p>
 <p>
-そうすれば任意の \(x_0\in\Omega\) に対して
+そうすれば任意の\(x_0\in\Omega\)に対して
 \[
 |u(x_0)-u_h(x_0)|
 \leq
@@ -297,7 +295,7 @@ maximum-norm error estimateが理論上得られていても，そこに未知�
 \leq
 C,\Xi_h(u)
 \]
-という評価があっても，\(C\) や \(\Xi_h(u)\) が実際には計算できなければ，
+という評価があっても，\(C\)や\(\Xi_h(u)\)が実際には計算できなければ，
 </p>
 <p><b>「一点の誤差はこの値以下です」</b></p>
 <p>
@@ -310,7 +308,7 @@ C,\Xi_h(u)
 \leq
 \widehat\Delta_\infty
 \]
-で，\(\widehat\Delta_\infty\) のすべての成分が計算可能であることだと思う．
+で，\(\widehat\Delta_\infty\)のすべての成分が計算可能であることだと思う．
 </p>
 </article></div>
 
@@ -331,7 +329,7 @@ V=H_0^1(\Omega)
 これはexistenceやvolume-type QoIには非常に使いやすい．
 </p>
 <p>
-しかし \(d\geq2\) では，このballだけから
+しかし\(d\geq2\)では，このballだけから
 \[
 |u(x_0)-\tilde u_h(x_0)|
 \]
@@ -376,7 +374,7 @@ C_X\rho_X
 とできる．
 </p>
 <p>
-例えば十分大きい \(p\) に対する \(W^{1,p}\) や，十分高いSobolev regularityを持つ空間では，連続関数へのembeddingが使える．
+例えば十分大きい\(p\)に対する\(W^{1,p}\)や，十分高いSobolev regularityを持つ空間では，連続関数へのembeddingが使える．
 </p>
 <p>
 ただし，verified computationではembedding constantまで計算可能にしなければならない．
@@ -398,13 +396,13 @@ u(x_0)-u_h(x_0)
 =
 R(u_h)(G_{x_0})
 \]
-のように，\(x_0\) に対応するGreen function \(G_{x_0}\) でresidualを重み付けする．
+のように，\(x_0\)に対応するGreen function \(G_{x_0}\)でresidualを重み付けする．
 </p>
 <p>
 これは第10回のDWRと同じ構造に見える．
 </p>
 <p>
-違うのは，weightが滑らかなadjointではなく，点 \(x_0\) に特異性を持つGreen関数になることである．
+違うのは，weightが滑らかなadjointではなく，点\(x_0\)に特異性を持つGreen関数になることである．
 </p>
 <p>
 そのため，Green関数自身の評価，特異点近傍のmesh，離散Green関数，定数の明示化などが問題になる．
@@ -417,7 +415,7 @@ R(u_h)(G_{x_0})
 <h2>9．local averageに置き換えると，第10回の枠組みに戻れる</h2>
 <div class="news"><article class="news-item">
 <p>
-一点の値そのものが難しいなら，まず小さな領域 \(\omega_\varepsilon(x_0)\) で平均を取る方法もある．
+一点の値そのものが難しいなら，まず小さな領域\(\omega_\varepsilon(x_0)\)で平均を取る方法もある．
 </p>
 <p>
 \[
@@ -437,7 +435,7 @@ u\,dx
 \frac{1}{|\omega_\varepsilon|_d}
 \chi_{\omega_\varepsilon(x_0)}
 \]
-を使ったvolume-type QoIなので，固定した \(\varepsilon>0\) に対しては第10回の枠組みに戻せる．
+を使ったvolume-type QoIなので，固定した\(\varepsilon>0\)に対しては第10回の枠組みに戻せる．
 </p>
 <p>
 つまり，
@@ -447,7 +445,7 @@ u\,dx
 という考え方である．
 </p>
 <p>
-ただし \(\varepsilon\to0\) とすると，\(\psi_\varepsilon\) のnormは大きくなり，certificateも厳しくなる．
+ただし\(\varepsilon\to0\)とすると，\(\psi_\varepsilon\)のnormは大きくなり，certificateも厳しくなる．
 </p>
 <p>
 一点評価が難しいことが，この正則化からも見えてくる．
@@ -458,8 +456,7 @@ u\,dx
 <div class="news"><article class="news-item">
 <p>
 私のpreprint
-<a href="https://arxiv.org/abs/2602.01636">Low-order CR–RT equilibrated-flux certification for semilinear problems on anisotropic meshes</a>
-では，verified outputを，微分が \(L^2(\Omega)\)-densityを持つvolume-typeのQoIに絞っている．
+<a href="https://arxiv.org/abs/2602.01636">Low-order CR–RT equilibrated-flux certification for semilinear problems on anisotropic meshes</a>では，verified outputを，微分が\(L^2(\Omega)\)-densityを持つvolume-typeのQoIに絞っている．
 </p>
 <p>
 局所平均はこの範囲に入るが，point evaluationはそのままでは入らない．
@@ -475,7 +472,7 @@ u\,dx
 <h2>11．異方性メッシュではさらに面白くなる</h2>
 <div class="news"><article class="news-item">
 <p>
-Green関数は \(x_0\) の近くで特異な構造を持つ．
+Green関数は\(x_0\)の近くで特異な構造を持つ．
 </p>
 <p>
 すると，目的量が一点に集中するほど，meshもその場所の構造を強く意識する必要が出てくる．

@@ -245,13 +245,11 @@ window.MathJax = {
 </p>
 </blockquote>
 <p>
-このシリーズでは，この問いを出発点として，exact-curved finite element method の理論と実装を少しずつ整理していく．
-第1期では，二次元の Poisson 問題を題材に，曲線境界をもつ領域上の Lagrange 有限要素法を考える．
+このシリーズでは，この問いを出発点として，exact-curved finite element methodの理論と実装を少しずつ整理していく．
+第1期では，二次元のPoisson問題を題材に，曲線境界をもつ領域上のLagrange有限要素法を考える．
 </p>
 <p>
-この記事は，投稿中の論文
-<em>Exact-curved Lagrange finite elements for the Poisson problem in two dimensions</em>
-の数値実験部分を，実装ノートとして補足するシリーズの第1回である．論文本文では理論と結果を中心にまとめたため，ブログでは，Gmsh/FEniCSx で曲線幾何をどう扱うか，geometry order と有限要素次数の違いは何か，UFL の <code>grad</code> と <code>dx</code> の内部で何が起きているかを，できるだけ丁寧に記録していく．
+この記事は，投稿中の論文<em>Exact-curved Lagrange finite elements for the Poisson problem in two dimensions</em>の数値実験部分を，実装ノートとして補足するシリーズの第1回である．論文本文では理論と結果を中心にまとめたため，ブログでは，Gmsh/FEniCSxで曲線幾何をどう扱うか，geometry orderと有限要素次数の違いは何か，UFLの<code>grad</code>と<code>dx</code>の内部で何が起きているかを，できるだけ丁寧に記録していく．
 </p>
 </article>
 </div>
@@ -259,7 +257,7 @@ window.MathJax = {
 <!-- curved-search-entry-related -->
 <div style="padding:12px 15px;margin:14px 0 22px;border:1px solid #dfe6ef;border-radius:14px;background:#f7f9fc;">
 <b>関連して読む</b>
-<ul><li><a href="exact-curved-fem-02.html">曲線要素写像を affine core と curved correction に分ける</a></li><li><a href="exact-curved-fem-03.html">Gmsh の geometry order は有限要素次数ではない</a></li><li><a href="../../publications/#preprints">Current preprints</a></li><li><a href="../../fem/#vision10">Vision 10：Exact-curved geometry programme</a></li></ul>
+<ul><li><a href="exact-curved-fem-02.html">曲線要素写像をaffine coreとcurved correctionに分ける</a></li><li><a href="exact-curved-fem-03.html">Gmshのgeometry orderは有限要素次数ではない</a></li><li><a href="../../publications/#preprints">Current preprints</a></li><li><a href="../../fem/#vision10">Vision 10：Exact-curved geometry programme</a></li></ul>
 </div>
 
 <h2>直線メッシュと曲線メッシュ</h2>
@@ -281,11 +279,11 @@ window.MathJax = {
 </article>
 </div>
 
-<h2>geometry order と finite element degree は違う</h2>
+<h2>geometry orderとfinite element degreeは違う</h2>
 <div class="news">
 <article class="news-item">
 <p>
-今回の数値実験では，有限要素空間は常に一次 Lagrange 要素，つまり \(P^1\) 要素に固定する．その上で，幾何表現の次数だけを変える．
+今回の数値実験では，有限要素空間は常に一次Lagrange要素，つまり\(P^1\)要素に固定する．その上で，幾何表現の次数だけを変える．
 </p>
 <p>
 記号で書けば，有限要素次数は
@@ -299,10 +297,10 @@ q_{\rm geo}=1,2,3
 と変える．
 </p>
 <p>
-\(q_{\rm geo}=1\) の場合，境界は直線辺で表される．これは通常の polygonal mesh に対応する．一方，\(q_{\rm geo}=2,3\) とすると，境界や要素の幾何表現が曲線的になり，単位円をより正確に表すことができる．
+\(q_{\rm geo}=1\)の場合，境界は直線辺で表される．これは通常のpolygonal meshに対応する．一方，\(q_{\rm geo}=2,3\)とすると，境界や要素の幾何表現が曲線的になり，単位円をより正確に表すことができる．
 </p>
 <p>
-ただし，未知関数の近似空間は \(P^1\) のままである．したがって，幾何表現を高次にしても，有限要素近似そのものが自動的に高次になるわけではない．この点は，数値結果を読むときに非常に重要である．
+ただし，未知関数の近似空間は\(P^1\)のままである．したがって，幾何表現を高次にしても，有限要素近似そのものが自動的に高次になるわけではない．この点は，数値結果を読むときに非常に重要である．
 </p>
 </article>
 </div>
@@ -311,18 +309,18 @@ q_{\rm geo}=1,2,3
 <div class="news">
 <article class="news-item">
 <p>
-曲線要素上の有限要素法には，Ciarlet--Raviart，Zlámal，Scott，Lenoir らによる古典的研究がある．また，Bernardi は曲線領域に正確に適合する有限要素補間理論を展開している．このシリーズで扱う exact-curved FEM は，これらの流れを背景にしつつ，要素写像を affine core と curved correction に分けて見直す立場から出発する．
+曲線要素上の有限要素法には，Ciarlet--Raviart，Zlámal，Scott，Lenoirらによる古典的研究がある．また，Bernardiは曲線領域に正確に適合する有限要素補間理論を展開している．このシリーズで扱うexact-curved FEMは，これらの流れを背景にしつつ，要素写像をaffine coreとcurved correctionに分けて見直す立場から出発する．
 </p>
 
 <p>
-このシリーズの中心になるのは，要素写像の分解である．曲がった要素 \(K\) を扱うために，参照三角形 \(\widehat T\) から物理要素 \(K\) への写像を
+このシリーズの中心になるのは，要素写像の分解である．曲がった要素\(K\)を扱うために，参照三角形\(\widehat T\)から物理要素\(K\)への写像を
 \[
 F_K=\Psi_K\circ\Phi_{T_K}
 \]
 と書く．
 </p>
 <p>
-ここで，\(\Phi_{T_K}\) は参照三角形から直線三角形である affine core \(T_K\) への写像である．一方，\(\Psi_K\) は affine core \(T_K\) を曲要素 \(K\) へ移す曲線補正である．
+ここで，\(\Phi_{T_K}\)は参照三角形から直線三角形であるaffine core \(T_K\)への写像である．一方，\(\Psi_K\)はaffine core \(T_K\)を曲要素\(K\)へ移す曲線補正である．
 </p>
 <p>
 つまり，
@@ -333,7 +331,7 @@ F_K=\Psi_K\circ\Phi_{T_K}
 </ul>
 <p>
 と分けて考える．
-この分解により，有限要素補間の誤差を，まず affine core 上で評価し，その後，曲線写像 \(\Psi_K\) を通じて物理要素へ移すことができる．
+この分解により，有限要素補間の誤差を，まずaffine core上で評価し，その後，曲線写像\(\Psi_K\)を通じて物理要素へ移すことができる．
 </p>
 </article>
 </div>
@@ -342,17 +340,17 @@ F_K=\Psi_K\circ\Phi_{T_K}
 <div class="news">
 <article class="news-item">
 <p>
-実装では，解析的な \(\Psi_K\) を自分で完全に書き下しているわけではない．Gmsh で曲線メッシュを作り，それを FEniCSx に読み込むと，メッシュの中に coordinate map が保存される．この coordinate map が，数値積分や基底関数の評価の段階で，要素写像 \(F_K\) の役割を果たす．
+実装では，解析的な\(\Psi_K\)を自分で完全に書き下しているわけではない．Gmshで曲線メッシュを作り，それをFEniCSxに読み込むと，メッシュの中にcoordinate mapが保存される．このcoordinate mapが，数値積分や基底関数の評価の段階で，要素写像\(F_K\)の役割を果たす．
 </p>
 <p>
-FEniCSx/UFL では，弱形式を物理座標で書く．たとえば Poisson 問題なら，
+FEniCSx/UFLでは，弱形式を物理座標で書く．たとえばPoisson問題なら，
 \[
 \int_{\Omega_h}\nabla u_h\cdot\nabla v_h\,dx
 \]
-のように書く．しかし，実際の要素積分は参照要素上で行われる．そのとき，勾配には \(DF_K^{-\top}\)，積分測度には \(|\det DF_K|\) が内部的に現れる．
+のように書く．しかし，実際の要素積分は参照要素上で行われる．そのとき，勾配には\(DF_K^{-\top}\)，積分測度には\(|\det DF_K|\)が内部的に現れる．
 </p>
 <p>
-つまり，コード上で明示的に Jacobian を書いていなくても，UFL の <code>grad</code> と <code>dx</code> の内部で，参照要素から物理要素への変換が処理されている．この点は，後の回で詳しく見る．
+つまり，コード上で明示的にJacobianを書いていなくても，UFLの<code>grad</code>と<code>dx</code>の内部で，参照要素から物理要素への変換が処理されている．この点は，後の回で詳しく見る．
 </p>
 </article>
 </div>
@@ -365,13 +363,13 @@ FEniCSx/UFL では，弱形式を物理座標で書く．たとえば Poisson �
 </p>
 <ol>
 <li>有限要素法で「丸い領域」を丸いまま扱いたい</li>
-<li>曲線要素写像 \(F_K=\Psi_K\circ\Phi_{T_K}\) の意味</li>
-<li>Gmsh の geometry order と finite element degree の違い</li>
-<li>FEniCSx/UFL における Jacobian，<code>grad</code>，<code>dx</code> の意味</li>
-<li>単位円上の Poisson 問題で，直線メッシュと曲線メッシュを比較する</li>
+<li>曲線要素写像\(F_K=\Psi_K\circ\Phi_{T_K}\)の意味</li>
+<li>Gmshのgeometry orderとfinite element degreeの違い</li>
+<li>FEniCSx/UFLにおけるJacobian，<code>grad</code>，<code>dx</code>の意味</li>
+<li>単位円上のPoisson問題で，直線メッシュと曲線メッシュを比較する</li>
 </ol>
 <p>
-その後，高次 Lagrange 要素，三次元の曲四面体，非適合要素，混合型要素，さらに Stokes 問題への拡張を考えていく．特に，Crouzeix--Raviart 要素や Raviart--Thomas 要素を曲単体上でどう定義するかは，今後の大きなテーマになる．
+その後，高次Lagrange要素，三次元の曲四面体，非適合要素，混合型要素，さらにStokes問題への拡張を考えていく．特に，Crouzeix--Raviart要素やRaviart--Thomas要素を曲単体上でどう定義するかは，今後の大きなテーマになる．
 </p>
 </article>
 </div>
@@ -380,7 +378,7 @@ FEniCSx/UFL では，弱形式を物理座標で書く．たとえば Poisson �
 <div class="news">
 <article class="news-item">
 <p>
-この第1回では，曲線領域を有限要素法で扱うときの基本的な問題意識を整理した．通常の polygonal mesh では，円領域は多角形として近似される．一方，exact-curved FEM の立場では，曲線境界を曲線として扱い，物理領域により忠実な有限要素空間を構成することを目指す．
+この第1回では，曲線領域を有限要素法で扱うときの基本的な問題意識を整理した．通常のpolygonal meshでは，円領域は多角形として近似される．一方，exact-curved FEMの立場では，曲線境界を曲線として扱い，物理領域により忠実な有限要素空間を構成することを目指す．
 </p>
 <p>
 ただし，曲線幾何を高次にすることと，未知関数の近似次数を高次にすることは同じではない．この区別が，今回の数値実験を理解する鍵である．
@@ -390,7 +388,7 @@ FEniCSx/UFL では，弱形式を物理座標で書く．たとえば Poisson �
 \[
 F_K=\Psi_K\circ\Phi_{T_K}
 \]
-の意味をもう少し丁寧に見ていく．特に，affine core と curved correction を分けることで，何が見通しやすくなるのかを説明する．
+の意味をもう少し丁寧に見ていく．特に，affine coreとcurved correctionを分けることで，何が見通しやすくなるのかを説明する．
 </p>
 </article>
 </div>
@@ -399,7 +397,7 @@ F_K=\Psi_K\circ\Phi_{T_K}
 <div class="news">
 <article class="news-item">
 <p>
-このシリーズの理論的背景として，曲線要素上の有限要素補間，曲線境界をもつ領域での有限要素法，異方性補間誤差評価，および筆者の関連研究を挙げておく．第1期では，特に Bernardi の exact curved element の考え方と，Ciarlet--Raviart，Zlámal，Scott，Lenoir らの曲線要素に関する古典的研究を意識している．また，本シリーズは，筆者の異方性メッシュ上の補間誤差解析，新しい幾何パラメータ，および投稿中の exact-curved Lagrange FEM 論文へ接続する研究ノートでもある．
+このシリーズの理論的背景として，曲線要素上の有限要素補間，曲線境界をもつ領域での有限要素法，異方性補間誤差評価，および筆者の関連研究を挙げておく．第1期では，特にBernardiのexact curved elementの考え方と，Ciarlet--Raviart，Zlámal，Scott，Lenoirらの曲線要素に関する古典的研究を意識している．また，本シリーズは，筆者の異方性メッシュ上の補間誤差解析，新しい幾何パラメータ，および投稿中のexact-curved Lagrange FEM論文へ接続する研究ノートでもある．
 </p>
 
 <ol>

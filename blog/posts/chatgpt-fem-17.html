@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,Stokes equation,Crouzeix-Raviart,CR,P0,inf-sup,LBB,velocity pressure,nonconforming,Python"/>
-<meta name="description" content="Season 2 第5回（通算第17回）として，Stokes方程式をCR–P0要素で実装し，velocity–pressure saddle point，mean-zero pressure，discrete inf-sup条件，elementwise divergence-free性，収束を数学的に監査します．"/>
+<meta name="description" content="Season 2第5回（通算第17回）として，Stokes方程式をCR–P0要素で実装し，velocity–pressure saddle point，mean-zero pressure，discrete inf-sup条件，elementwise divergence-free性，収束を数学的に監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,20 +77,18 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 2 第5回（通算第17回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 2第5回（通算第17回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第17回：Stokes方程式を有限要素法で解く — velocity・pressure・inf-sup条件</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 2 第5回（通算第17回）</b><br/><time datetime="2026-08-29">29th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 2第5回（通算第17回）</b><br/><time datetime="2026-08-29">29th August 2026</time></p>
 
 <h2>はじめに――Poissonにはなかった「組合せの安定性」</h2>
 <div class="news"><article class="news-item">
 <p>
-第16回のmixed Poissonでは，RT0–P0というstable pairを使い，
-fluxとscalarを同時に求めました．
-Stokes方程式でも未知量は二種類です．
+第16回のmixed Poissonでは，RT0–P0というstable pairを使い，fluxとscalarを同時に求めました．Stokes方程式でも未知量は二種類です．
 </p>
 \[
 \boxed{
@@ -100,8 +98,7 @@ Stokes方程式でも未知量は二種類です．
 }
 \]
 <p>
-しかしStokes FEMでは，
-velocity spaceとpressure spaceを別々に選べばよいわけではありません．
+しかしStokes FEMでは，velocity spaceとpressure spaceを別々に選べばよいわけではありません．
 <b>二つのspaceの組合せがinf-sup stableであること</b>が必要です．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
@@ -122,7 +119,7 @@ polynomial degreeだけを見るのではなく，
 <h2>1．Stokes problem</h2>
 <div class="news"><article class="news-item">
 <p>
-\(\Omega\subset\mathbb R^d\)，\(d\in\{2,3\}\) で
+\(\Omega\subset\mathbb R^d\)，\(d\in\{2,3\}\)で
 \[
 -\nu\Delta\boldsymbol u+\nabla p
 =
@@ -205,19 +202,18 @@ b(\boldsymbol u,q)=0
 \tag{9}
 \]
 <p>
-for all \(q\in Q\) です．
+for all \(q\in Q\)です．
 </p>
 </article></div>
 
 <h2>3．pressureはLagrange multiplier</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (9) は
+式(9)は
 \[
 \nabla\cdot\boldsymbol u=0
 \]
-というincompressibility constraintです．
-pressure \(p\) はこのconstraintを課すLagrange multiplierとして現れます．
+というincompressibility constraintです．pressure \(p\)はこのconstraintを課すLagrange multiplierとして現れます．
 </p>
 <p>
 従ってStokes systemはPoissonのような単純なSPD problemではなく，
@@ -283,8 +279,7 @@ P_0(\mathcal T_h)\cap L_0^2(\Omega)
 を使います．
 </p>
 <p>
-velocityはcomponentwise CR function，
-pressureはelementwise constantです．
+velocityはcomponentwise CR function，pressureはelementwise constantです．
 </p>
 <p>
 velocityは
@@ -346,8 +341,7 @@ b_h(\boldsymbol v_h,q_h)
 \[
 (\boldsymbol u_h,p_h)\in V_h\times Q_h
 \]
-で，
-\[
+で，\[
 \boxed{
 a_h(\boldsymbol u_h,\boldsymbol v_h)
 +
@@ -356,23 +350,19 @@ b_h(\boldsymbol v_h,p_h)
 (\boldsymbol f,\boldsymbol v_h)
 }
 \tag{14}
-\]
-for all \(\boldsymbol v_h\in V_h\)，
-\[
+\]for all \(\boldsymbol v_h\in V_h\)，\[
 \boxed{
 b_h(\boldsymbol u_h,q_h)=0
 }
 \tag{15}
-\]
-for all \(q_h\in Q_h\) です．
+\]for all \(q_h\in Q_h\)です．
 </p>
 </article></div>
 
 <h2>8．vector CR DoF</h2>
 <div class="news"><article class="news-item">
 <p>
-scalar CRのglobal DoFは各edge meanでした．
-Stokes velocityでは各componentについて
+scalar CRのglobal DoFは各edge meanでした．Stokes velocityでは各componentについて
 \[
 \frac1{|E|}
 \int_E
@@ -424,15 +414,14 @@ p_h|_T=P_T.
 \text{one pressure DoF elimination}
 \]
 <p>
-でもよいですし，
-mean-zero constraint用のLagrange multiplierを一つ追加しても構いません．
+でもよいですし，mean-zero constraint用のLagrange multiplierを一つ追加しても構いません．
 </p>
 </article></div>
 
 <h2>10．block matrix</h2>
 <div class="news"><article class="news-item">
 <p>
-velocity stiffness matrixを \(A\)，divergence matrixを \(B\) とすると
+velocity stiffness matrixを\(A\)，divergence matrixを\(B\)とすると
 \[
 \boxed{
 \begin{pmatrix}
@@ -453,7 +442,7 @@ F\\
 \]
 </p>
 <p>
-pressure mean-zero constraintをLagrange multiplier \(\lambda\) で入れるなら
+pressure mean-zero constraintをLagrange multiplier \(\lambda\)で入れるなら
 \[
 \boxed{
 \begin{pmatrix}
@@ -488,12 +477,9 @@ m_T=|T|.
 <h2>11．CR–P0 divergence matrix</h2>
 <div class="news"><article class="news-item">
 <p>
-scalar CR basisを \(\psi_{T,i}\) とします．
-velocity basis
-\[
+scalar CR basisを\(\psi_{T,i}\)とします．velocity basis\[
 \psi_{T,i}\boldsymbol e_k
-\]
-に対し，
+\]に対し，
 \[
 \nabla\cdot
 (
@@ -623,8 +609,7 @@ CR–P0 pairでは
 というmesh-independentなboundが必要です．
 </p>
 <p>
-一つのmeshでmatrix rankがfullだったことと，
-family of meshesで \(\beta_0\) がuniformに正であることは別です．
+一つのmeshでmatrix rankがfullだったことと，family of meshesで\(\beta_0\)がuniformに正であることは別です．
 </p>
 </article></div>
 
@@ -635,8 +620,7 @@ family of meshesで \(\beta_0\) がuniformに正であることは別です．
 \[
 \boldsymbol v\in H_0^1(\Omega)^d
 \]
-にcomponentwise CR interpolation \(I_h^{CR}\boldsymbol v\) を適用すると，
-\(q_h\in Q_h\) がelementwise constantであることから
+にcomponentwise CR interpolation \(I_h^{CR}\boldsymbol v\)を適用すると，\(q_h\in Q_h\)がelementwise constantであることから
 \[
 \boxed{
 b_h(
@@ -664,8 +648,7 @@ C
 |\boldsymbol v|_{H^1(\Omega)^d}
 \tag{24}
 \]
-というstabilityがあれば，
-continuous inf-sup conditionをdiscrete spaceへ移せます．
+というstabilityがあれば，continuous inf-sup conditionをdiscrete spaceへ移せます．
 </p>
 <p>
 semi-regularなanisotropic meshを扱う場合にも，
@@ -699,7 +682,7 @@ P_0(T).
 \]
 </p>
 <p>
-式 (15) で
+式(15)で
 \[
 q_h=
 \nabla_h\cdot\boldsymbol u_h
@@ -726,38 +709,31 @@ incompressibilityはglobal averageだけではなく，
 <h2>16．ただし「elementwise divergence-free = pressure robust」ではない</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (26) は非常に強い性質ですが，
-standard CR methodが自動的にpressure robustになるという意味ではありません．
+式(26)は非常に強い性質ですが，standard CR methodが自動的にpressure robustになるという意味ではありません．
 </p>
 <p>
 CR velocity spaceは
 \[
 V_h\not\subset H_0^1(\Omega)^d
 \]
-なので，discrete divergence-free test functionにgradient forceを作用させたとき，
-nonconforming face termが残り得ます．
+なので，discrete divergence-free test functionにgradient forceを作用させたとき，nonconforming face termが残り得ます．
 </p>
 <p>
-従ってstandard CR velocity errorはpressure approximationや
-\(\boldsymbol f\) のgradient componentの影響を受けることがあります．
+従ってstandard CR velocity errorはpressure approximationや\(\boldsymbol f\)のgradient componentの影響を受けることがあります．
 </p>
 </article></div>
 
 <h2>17．pressure-robust CR scheme――RT liftingで右辺を変える</h2>
 <div class="news"><article class="news-item">
 <p>
-pressure robustnessを得る基本的な考え方は，
-CR test function \(\boldsymbol v_h\) をそのまま右辺に使わず，
-\(H(\operatorname{div};\Omega)\)-conformingなlifting
-\[
+pressure robustnessを得る基本的な考え方は，CR test function \(\boldsymbol v_h\)をそのまま右辺に使わず，\(H(\operatorname{div};\Omega)\)-conformingなlifting\[
 \mathcal L_h:
 V_h
 \longrightarrow
 V_h^{RT0}
 \subset
 H(\operatorname{div};\Omega)
-\]
-へ写してからforcingとpairingすることです．
+\]へ写してからforcingとpairingすることです．
 </p>
 <p>
 CR–P0ではlowest-order RT reconstructionを使い，
@@ -807,9 +783,7 @@ q_h
 }
 \]
 <p>
-for all \(q_h\in Q_h\) とします．
-stiffness matrixとdivergence matrixを変えるのではなく，
-<b>forcingを受け取るtest functionだけを(H(\operatorname{div}))-conforming reconstructionへ置き換える</b>
+for all \(q_h\in Q_h\)とします．stiffness matrixとdivergence matrixを変えるのではなく，<b>forcingを受け取るtest functionだけを(H(\operatorname{div}))-conforming reconstructionへ置き換える</b>
 のがlinear Stokesでの基本形です．
 </p>
 </article></div>
@@ -825,20 +799,16 @@ forceをHelmholtz decompositionで
 +
 \nabla\phi
 \]
-と分けます．
-continuous divergence-free velocityに効くのは
+と分けます．continuous divergence-free velocityに効くのは
 \[
 \mathbb P\boldsymbol f
 \]
 だけです．
 </p>
 <p>
-standard CRではdiscrete divergence-free
-\[
+standard CRではdiscrete divergence-free\[
 \boldsymbol v_h\in V_{h,\operatorname{div}}
-\]
-であっても，
-\(\boldsymbol v_h\) 自身はglobal \(H(\operatorname{div})\)-conformingではないため，
+\]であっても，\(\boldsymbol v_h\)自身はglobal \(H(\operatorname{div})\)-conformingではないため，
 \[
 (\nabla\phi,\boldsymbol v_h)
 \]
@@ -865,16 +835,14 @@ standard CRではdiscrete divergence-free
 \]
 </p>
 <p>
-従ってmodified methodでは，discrete velocityが
-irrotational forcingに汚染されにくくなります．
+従ってmodified methodでは，discrete velocityがirrotational forcingに汚染されにくくなります．
 </p>
 </article></div>
 
 <h2>19．pressure-independent velocity estimateが目標</h2>
 <div class="news"><article class="news-item">
 <p>
-standard mixed methodではschematically
-\[
+standard mixed methodではschematically\[
 |\boldsymbol u-\boldsymbol u_h|_{1,h}
 \lesssim
 \text{velocity approximation}
@@ -883,12 +851,10 @@ standard mixed methodではschematically
 \text{pressure approximation}
 +
 \text{consistency}
-\]
-となり，\(\nu\) が小さいとpressure errorの影響が強く現れます．
+\]となり，\(\nu\)が小さいとpressure errorの影響が強く現れます．
 </p>
 <p>
-pressure-robust modificationの目標は，
-velocity estimateからpressure approximation termを切り離し，
+pressure-robust modificationの目標は，velocity estimateからpressure approximation termを切り離し，
 概念的に
 \[
 \boxed{
@@ -902,10 +868,8 @@ velocity estimateからpressure approximation termを切り離し，
 とすることです．
 </p>
 <p>
-CR velocityをlowest-order RT spaceへliftingする方法では，
-shape-regular mesh上でpressure-independentなvelocity estimateが得られます．
-さらにanisotropic meshでは，
-RT liftingのstabilityとCR–RT structureをsemi-regular geometryの下で追うことが重要になります．
+CR velocityをlowest-order RT spaceへliftingする方法では，shape-regular mesh上でpressure-independentなvelocity estimateが得られます．
+さらにanisotropic meshでは，RT liftingのstabilityとCR–RT structureをsemi-regular geometryの下で追うことが重要になります．
 </p>
 </article></div>
 
@@ -913,8 +877,7 @@ RT liftingのstabilityとCR–RT structureをsemi-regular geometryの下で追�
 <div class="news"><article class="news-item">
 <p>
 最も分かりやすいverificationは，
-同じdivergence-free velocityを保ったまま
-forceへ大きなgradient componentを加えることです．
+同じdivergence-free velocityを保ったままforceへ大きなgradient componentを加えることです．
 </p>
 \[
 \boldsymbol f_{\alpha}
@@ -926,7 +889,7 @@ forceへ大きなgradient componentを加えることです．
 \alpha\gg1.
 \]
 <p>
-continuous velocityは \(\alpha\) に依存しません．
+continuous velocityは\(\alpha\)に依存しません．
 従って，
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
@@ -936,11 +899,10 @@ standard CRとmodified CRで
 \alpha=1,10^2,10^4,\ldots
 \]
 を比較し，
-velocity errorが \(\alpha\) に対して増大するかを調べる．
+velocity errorが\(\alpha\)に対して増大するかを調べる．
 </div>
 <p>
-standard CRではvelocity errorがgradient forcingの影響を受け得ますが，
-pressure-robust schemeではvelocity errorがほぼ不変であることを期待します．
+standard CRではvelocity errorがgradient forcingの影響を受け得ますが，pressure-robust schemeではvelocity errorがほぼ不変であることを期待します．
 </p>
 </article></div>
 
@@ -953,11 +915,10 @@ Poisson CRでは
 +
 \text{consistency}
 \]
-に分けました．
-Stokes CR–P0ではさらにpressureとinf-sup stabilityが加わります．
+に分けました．Stokes CR–P0ではさらにpressureとinf-sup stabilityが加わります．
 </p>
 <p>
-fixed \(\nu&gt;0\) の下でschematically，
+fixed \(\nu&gt;0\)の下でschematically，
 \[
 \begin{aligned}
 |\boldsymbol u-\boldsymbol u_h|_{1,h}
@@ -1005,11 +966,9 @@ b_h(\boldsymbol w_h,p)
 <h2>22．manufactured solution</h2>
 <div class="news"><article class="news-item">
 <p>
-unit square
-\[
+unit square\[
 \Omega=(0,1)^2
-\]
-で
+\]で
 \[
 \varphi(x,y)
 =
@@ -1034,20 +993,18 @@ p=x^2-y^2.
 \]
 </p>
 <p>
-このvelocityは
-\[
+このvelocityは\[
 \nabla\cdot\boldsymbol u=0,
 \qquad
 \boldsymbol u|_{\partial\Omega}=0,
-\]
-pressureは
+\]pressureは
 \[
 \int_\Omega p\,dx=0
 \]
 を満たします．
 </p>
 <p>
-\(\nu=1\) とし，
+\(\nu=1\)とし，
 \[
 \boldsymbol f
 =
@@ -1061,8 +1018,7 @@ pressureは
 <h2>23．数値結果</h2>
 <div class="news"><article class="news-item">
 <p>
-uniform triangulationでCR–P0を解きました．
-error integralは高次quadratureで評価しています．
+uniform triangulationでCR–P0を解きました．error integralは高次quadratureで評価しています．
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr>
@@ -1080,8 +1036,7 @@ error integralは高次quadratureで評価しています．
 <tr><td style="border:1px solid #777; padding:7px;">32</td><td style="border:1px solid #777; padding:7px;">1.5353e-2</td><td style="border:1px solid #777; padding:7px;">1.967</td><td style="border:1px solid #777; padding:7px;">1.8552e-1</td><td style="border:1px solid #777; padding:7px;">0.985</td><td style="border:1px solid #777; padding:7px;">2.2803e-2</td><td style="border:1px solid #777; padding:7px;">1.013</td></tr>
 </table>
 <p>
-asymptotically
-\[
+asymptotically\[
 \boxed{
 |\boldsymbol u-\boldsymbol u_h|_{1,h}
 =
@@ -1092,8 +1047,7 @@ O(h),
 O(h),
 }
 \tag{32}
-\]
-そしてこのsmooth solution / regular meshでは
+\]そしてこのsmooth solution / regular meshでは
 \[
 \|\boldsymbol u-\boldsymbol u_h\|_{L^2}
 \approx
@@ -1133,8 +1087,7 @@ theoretical valueは0であり，
 <h2>25．pressure meanを必ず監査する</h2>
 <div class="news"><article class="news-item">
 <p>
-pressureは定数分だけ不定なので，
-comparisonの前に
+pressureは定数分だけ不定なので，comparisonの前に
 \[
 \int_\Omega p_h\,dx=0
 \tag{34}
@@ -1165,8 +1118,7 @@ pressure constant modeを除いたsaddle matrixがnonsingularなら，
 そのmesh上ではdiscrete problemを解けます．
 </p>
 <p>
-しかしfinite-element methodとして必要なのは，
-mesh familyに対して
+しかしfinite-element methodとして必要なのは，mesh familyに対して
 \[
 \beta_h\ge\beta_0&gt;0
 \]
@@ -1190,17 +1142,13 @@ mesh familyに対して
 <h2>27．anisotropic meshでは何を追加監査するか</h2>
 <div class="news"><article class="news-item">
 <p>
-強いanisotropyを許す場合は，
-CR interpolationのstabilityとdiscrete inf-sup constantが
-mesh geometryに対して一様かを確認する必要があります．
+強いanisotropyを許す場合は，CR interpolationのstabilityとdiscrete inf-sup constantがmesh geometryに対して一様かを確認する必要があります．
 </p>
 <p>
-semi-regularity condition
-\[
+semi-regularity condition\[
 \frac{H_T}{h_T}\le C
 \tag{35}
-\]
-の下では，shape regularityを要求せずに扱えるanisotropic mesh familyがあります．
+\]の下では，shape regularityを要求せずに扱えるanisotropic mesh familyがあります．
 </p>
 <p>
 このときも
@@ -1224,18 +1172,18 @@ semi-regularity condition
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 このCR–P0 Stokes codeを数学的に監査してください．<br/>
-(1) velocity spaceがvector-valued CR0，pressure spaceがmean-zero \(P_0\) か，<br/>
-(2) bilinear formが \(a_h(u_h,v_h)=\nu(\nabla_hu_h,\nabla_hv_h)\) か，<br/>
-(3) \(b_h(v_h,q_h)=-(\operatorname{div}_hv_h,q_h)\) のsignが一貫しているか，<br/>
+(1) velocity spaceがvector-valued CR0，pressure spaceがmean-zero \(P_0\)か，<br/>
+(2) bilinear formが\(a_h(u_h,v_h)=\nu(\nabla_hu_h,\nabla_hv_h)\)か，<br/>
+(3) \(b_h(v_h,q_h)=-(\operatorname{div}_hv_h,q_h)\)のsignが一貫しているか，<br/>
 (4) pressure constant null modeを正しく除いているか，<br/>
 (5) saddle matrixをSPDと誤認していないか，<br/>
 (6) unstabilised P1–P1などinf-sup unstable pairを使っていないか，<br/>
 (7) CR interpolationがpressure pairingを保存するFortin propertyを持つか，<br/>
 (8) discrete inf-supを一つのmatrix rankだけで判断していないか，<br/>
-(9) \(\operatorname{div}_hu_h=0\) がelementwiseに成立するか，<br/>
+(9) \(\operatorname{div}_hu_h=0\)がelementwiseに成立するか，<br/>
 (10) elementwise divergence-free性とpressure robustnessを混同していないか，<br/>
-(11) pressure-robust版では右辺を \((f,\mathcal L_hv_h)\) に置き換えているか，<br/>
-(12) \(\mathcal L_hv_h\) が \(H(\operatorname{div})\)-conformingで，discrete divergence-free fieldをexactly divergence-free fieldへ送るか，<br/>
+(11) pressure-robust版では右辺を\((f,\mathcal L_hv_h)\)に置き換えているか，<br/>
+(12) \(\mathcal L_hv_h\)が\(H(\operatorname{div})\)-conformingで，discrete divergence-free fieldをexactly divergence-free fieldへ送るか，<br/>
 (13) gradient forcingを増幅したtestでvelocity errorがpressureに汚染されないか，<br/>
 (14) broken \(H^1\) velocity errorとpressure \(L^2\) errorが期待orderで収束するか<br/>
 を順に確認してください．
@@ -1245,8 +1193,7 @@ semi-regularity condition
 <h2>29．第17回の結論</h2>
 <div class="news"><article class="news-item">
 <p>
-Stokes FEMでは，
-velocity spaceとpressure spaceを別々に実装するだけでは不十分です．
+Stokes FEMでは，velocity spaceとpressure spaceを別々に実装するだけでは不十分です．
 </p>
 \[
 \boxed{
@@ -1274,22 +1221,17 @@ CR–P0では
 \]
 がelementwiseに成立し，
 同時にstable velocity–pressure couplingを得られます．
-ただしこれだけでpressure robustではありません．
-RT lifting
-\[
+ただしこれだけでpressure robustではありません．RT lifting\[
 \mathcal L_h:V_h\to V_h^{RT0}\subset H(\operatorname{div};\Omega)
-\]
-を使ってforcing termを修正すると，
-gradient forceをvelocity equationから除くpressure-robust schemeへ進めます．
+\]を使ってforcing termを修正すると，gradient forceをvelocity equationから除くpressure-robust schemeへ進めます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 2 第5回の原則</b><br/>
+<b>Season 2第5回の原則</b><br/>
 Stokes elementを選ぶときは，
 <b>polynomial degreeではなくinf-sup structureを見る</b>．
 </div>
 <p>
-次回はDirichlet conditionをstrongly imposeせず，
-<b>Nitsche法で弱く課す</b>方法へ進みます．
+次回はDirichlet conditionをstrongly imposeせず，<b>Nitsche法で弱く課す</b>方法へ進みます．
 </p>
 </article></div>
 
@@ -1308,7 +1250,7 @@ Stokes elementを選ぶときは，
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 2 前回：</b><a href="./chatgpt-fem-16.html">第16回：mixed Poisson問題を解く — RT0–P0と局所保存</a></p>
+<p><b>Season 2前回：</b><a href="./chatgpt-fem-16.html">第16回：mixed Poisson問題を解く — RT0–P0と局所保存</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-18.html">第18回：Nitsche法とは何か — Dirichlet境界条件を弱く課す</a></p>
 <p><a href="../#chatgpt-fem-season2">Season 2一覧へ戻る</a></p>
 </div>

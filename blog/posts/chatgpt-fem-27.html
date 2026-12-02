@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,PINNs,Physics-Informed Neural Networks,strong residual,collocation points,sampling geometry,residual norm,Deep Ritz,PyTorch,automatic differentiation"/>
-<meta name="description" content="Season 3 第3回（通算第27回）として，1次元Poisson問題のPINNsをPyTorchで実装します．strong-form residualをcollocation pointsで最小化し，continuous residualとsampled residualの違い，Deep Ritzとのnormの違い，finite samplingによる見落としを数学的に監査します．"/>
+<meta name="description" content="Season 3第3回（通算第27回）として，1次元Poisson問題のPINNsをPyTorchで実装します．strong-form residualをcollocation pointsで最小化し，continuous residualとsampled residualの違い，Deep Ritzとのnormの違い，finite samplingによる見落としを数学的に監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,25 +77,22 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第3回（通算第27回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第3回（通算第27回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第27回：PINNsを作る — strong residualを点で最小化する</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第3回（通算第27回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第3回（通算第27回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――「PDEを点で満たす」とは何を意味するのか</h2>
 <div class="news"><article class="news-item">
 <p>
-第25・26回ではDeep Ritz法を
-energy minimisationとして見ました．
-今回は同じPoisson problemを
-Physics-Informed Neural Networks（PINNs）で解きます．
+第25・26回ではDeep Ritz法をenergy minimisationとして見ました．
+今回は同じPoisson problemをPhysics-Informed Neural Networks（PINNs）で解きます．
 </p>
 <p>
-PINNsの基本形は非常に単純です．
-PDE residual
+PINNsの基本形は非常に単純です．PDE residual
 </p>
 \[
 r_\theta(x)
@@ -104,11 +101,9 @@ r_\theta(x)
 \tag{1}
 \]
 <p>
-をcollocation points
-\[
+をcollocation points\[
 X_N=\{x_1,\ldots,x_N\}
-\]
-で評価し，
+\]で評価し，
 </p>
 \[
 \boxed{
@@ -162,19 +157,16 @@ f(x)=\pi^2\sin(\pi x)
 \tag{5}
 \]
 <p>
-とします．
-Deep RitzとPINNsを同じproblemで比較できるようにします．
+とします．Deep RitzとPINNsを同じproblemで比較できるようにします．
 </p>
 </article></div>
 
 <h2>2．PINNsはstrong formを直接使う</h2>
 <div class="news"><article class="news-item">
 <p>
-Poisson operator
-\[
+Poisson operator\[
 \mathcal N u=-u''
-\]
-に対してPINN residualは
+\]に対してPINN residualは
 </p>
 \[
 \boxed{
@@ -187,8 +179,7 @@ f(x).
 \tag{6}
 \]
 <p>
-Deep Ritzがfirst derivativeを使ったenergyを最小化したのに対し，
-PINNsではsecond derivativeをpointwiseに評価します．
+Deep Ritzがfirst derivativeを使ったenergyを最小化したのに対し，PINNsではsecond derivativeをpointwiseに評価します．
 </p>
 </article></div>
 
@@ -242,9 +233,7 @@ u_\theta''(x)
 という点です．
 </p>
 <p>
-weak solutionが自然には \(H_0^1\) にしか属さないproblemで，
-pointwise second derivative residualを主役にすることは，
-variational formulationより強いregularityを暗に要求する場合があります．
+weak solutionが自然には\(H_0^1\)にしか属さないproblemで，pointwise second derivative residualを主役にすることは，variational formulationより強いregularityを暗に要求する場合があります．
 </p>
 </article></div>
 
@@ -299,11 +288,9 @@ w_i|r_\theta(x_i)|^2
 <h2>6．continuous residualならenergy errorを上から制御できる</h2>
 <div class="news"><article class="news-item">
 <p>
-error
-\[
+error\[
 e=u_\theta-u^\ast
-\]
-とすると
+\]とすると
 </p>
 \[
 -e''=r_\theta,
@@ -312,7 +299,7 @@ e(0)=e(1)=0.
 \tag{12}
 \]
 <p>
-\(e\) をtest functionにすると
+\(e\)をtest functionにすると
 </p>
 \[
 \int_0^1|e'|^2dx
@@ -321,14 +308,12 @@ e(0)=e(1)=0.
 \tag{13}
 \]
 <p>
-Poincaré inequality
-\[
+Poincaré inequality\[
 \|e\|_{L^2}
 \le
 \frac1\pi
 |e|_{H^1}
-\]
-から
+\]から
 </p>
 \[
 \boxed{
@@ -351,7 +336,7 @@ Poincaré inequality
 \le
 \frac1\pi|e|_{H^1}
 \]
-と式 (14) を組み合わせると
+と式(14)を組み合わせると
 </p>
 \[
 \boxed{
@@ -378,7 +363,7 @@ trainingで直接得るのは
 \]
 <p>
 です．
-式 (14) に必要なのは
+式(14)に必要なのは
 </p>
 \[
 \|r_\theta\|_{L^2}
@@ -406,8 +391,7 @@ trainingで直接得るのは
 <h2>9．Deep RitzとPINNsは違うnormを見ている</h2>
 <div class="news"><article class="news-item">
 <p>
-Poisson error \(e\) に対し，
-Deep Ritzのenergy gapは
+Poisson error \(e\)に対し，Deep Ritzのenergy gapは
 </p>
 \[
 \boxed{
@@ -476,7 +460,7 @@ PINNsとDeep Ritzのlossを数値だけで直接比較してはいけません�
 </p>
 </article></div>
 
-<h2>11．residual functionalの自然なnormは \(H^{-1}\) にも見える</h2>
+<h2>11．residual functionalの自然なnormは\(H^{-1}\)にも見える</h2>
 <div class="news"><article class="news-item">
 <p>
 weak residualを
@@ -555,7 +539,7 @@ x(1-x)
 <h2>13．sampled lossがexactly zeroでもsolutionは違い得る</h2>
 <div class="news"><article class="news-item">
 <p>
-任意の \(c\ne0\) に対し
+任意の\(c\ne0\)に対し
 </p>
 \[
 \widetilde u(x)
@@ -566,8 +550,7 @@ c\psi_N(x)
 \tag{28}
 \]
 <p>
-と置きます．
-boundary conditionはexact solutionと同じです．
+と置きます．boundary conditionはexact solutionと同じです．
 さらに
 </p>
 \[
@@ -609,7 +592,7 @@ collocation pointsでPDEをexactly満たしても，
 <h2>14．これはnetworkに限った問題ではない</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (25)–(31) はneural networkもoptimizerも使っていません．
+式(25)–(31)はneural networkもoptimizerも使っていません．
 つまり
 </p>
 \[
@@ -623,8 +606,7 @@ collocation pointsでPDEをexactly満たしても，
 </p>
 <p>
 実際のPINNではnetwork classとimplicit regularisationが
-この極端なperturbationを選びにくくする場合がありますが，
-sampled lossだけから排除できるわけではありません．
+この極端なperturbationを選びにくくする場合がありますが，sampled lossだけから排除できるわけではありません．
 </p>
 </article></div>
 
@@ -694,8 +676,7 @@ sampled lossだけから排除できるわけではありません．
 <h2>17．baselineでは64点Gauss–Legendreを使う</h2>
 <div class="news"><article class="news-item">
 <p>
-第27回ではまだpoint placementを比較せず，
-Deep Ritzのbaselineと同じく
+第27回ではまだpoint placementを比較せず，Deep Ritzのbaselineと同じく
 </p>
 \[
 \boxed{
@@ -776,9 +757,7 @@ for epoch in range(4000):
 <h2>20．baseline numerical result</h2>
 <div class="news"><article class="news-item">
 <p>
-double precision，seed 7，
-64-point Gauss–Legendre，
-Adam 4000 + L-BFGS で得た代表的な結果は
+double precision，seed 7，64-point Gauss–Legendre，Adam 4000 + L-BFGSで得た代表的な結果は
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">quantity</th><th style="border:1px solid #777; padding:7px;">value</th></tr>
@@ -789,15 +768,14 @@ Adam 4000 + L-BFGS で得た代表的な結果は
 <tr><td style="border:1px solid #777; padding:7px;">max pointwise error</td><td style="border:1px solid #777; padding:7px;">\(2.28\times10^{-6}\)</td></tr>
 </table>
 <p>
-reference quantitiesはtraining pointsとは独立な
-512-point Gauss–Legendre ruleで評価しています．
+reference quantitiesはtraining pointsとは独立な512-point Gauss–Legendre ruleで評価しています．
 </p>
 </article></div>
 
 <h2>21．continuous residual boundを実際に監査する</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (14) の右辺は
+式(14)の右辺は
 </p>
 \[
 \frac1\pi
@@ -838,12 +816,9 @@ reference quantitiesはtraining pointsとは独立な
 \[
 \sqrt{\mathcal L_N}
 \]
-とreference
-\[
+とreference\[
 \|r_\theta\|_{L^2}
-\]
-がほぼ一致したのは，
-smooth testに対して64-point Gauss ruleを使ったためです．
+\]がほぼ一致したのは，smooth testに対して64-point Gauss ruleを使ったためです．
 </p>
 <p>
 一般には
@@ -858,7 +833,7 @@ smooth testに対して64-point Gauss ruleを使ったためです．
 \]
 <p>
 を別途検証しなければ，
-式 (14) をtraining lossへ直接適用できません．
+式(14)をtraining lossへ直接適用できません．
 </p>
 </article></div>
 
@@ -993,14 +968,11 @@ u^\ast
 <h2>27．activation functionもstrong residual設計の一部である</h2>
 <div class="news"><article class="news-item">
 <p>
-Poisson strong residualには \(u_\theta''\) が必要です．
+Poisson strong residualには\(u_\theta''\)が必要です．
 従ってactivationを変えると残差の意味も変わります．
 </p>
 <p>
-tanhはsmoothですが，
-piecewise linear ReLU networkではclassical second derivativeは
-elementwise almost everywhere zeroで，
-kinksにdistributional contributionが集まります．
+tanhはsmoothですが，piecewise linear ReLU networkではclassical second derivativeはelementwise almost everywhere zeroで，kinksにdistributional contributionが集まります．
 </p>
 <p>
 従って
@@ -1039,10 +1011,10 @@ kinksにdistributional contributionが集まります．
 (1) continuous PDEとstrong residualのsign conventionが一致しているか，<br/>
 (2) boundary conditionをhard constraintかpenaltyか明示しているか，<br/>
 (3) activationとnetworkが必要な微分をclassically持つか，<br/>
-(4) sampled loss \(\mathcal L_N\) とcontinuous residual norm \(\mathcal L\) を区別しているか，<br/>
+(4) sampled loss \(\mathcal L_N\)とcontinuous residual norm \(\mathcal L\)を区別しているか，<br/>
 (5) collocation pointsとweightsを全て記録しているか，<br/>
 (6) training setとは独立なreference pointsでresidualを評価しているか，<br/>
-(7) exact solutionがある場合は \(L^2\)・\(H^1\) errorを別に評価しているか，<br/>
+(7) exact solutionがある場合は\(L^2\)・\(H^1\) errorを別に評価しているか，<br/>
 (8) continuous residual reliability boundをsampled lossへ無条件に適用していないか，<br/>
 (9) Deep Ritzとの比較でlossのnormと微分次数を揃えて説明しているか，<br/>
 (10) finite collocationではzero sampled residualでもbetween-point errorが残り得ることを確認しているか，<br/>
@@ -1114,14 +1086,13 @@ u_\theta\ne u
 が可能です．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 第3回の原則</b><br/>
+<b>Season 3第3回の原則</b><br/>
 <b>PINNsで小さくしているのはPDE residualそのものではなく，
 選んだ点から見えたPDE residualである．</b>
 </div>
 <p>
 次回はこの差を正面から調べ，
-<b>第28回：PINNsでは点配置で答えが変わるか — uniform・random・adaptive sampling</b>
-へ進みます．
+<b>第28回：PINNsでは点配置で答えが変わるか — uniform・random・adaptive sampling</b>へ進みます．
 </p>
 </article></div>
 
@@ -1140,7 +1111,7 @@ u_\theta\ne u
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 3 前回：</b><a href="./chatgpt-fem-26.html">第26回：Deep Ritzでは点をどこに置くか — quadratureとsampling geometry</a></p>
+<p><b>Season 3前回：</b><a href="./chatgpt-fem-26.html">第26回：Deep Ritzでは点をどこに置くか — quadratureとsampling geometry</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-28.html">第28回：PINNsでは点配置で答えが変わるか — uniform・random・adaptive sampling</a></p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

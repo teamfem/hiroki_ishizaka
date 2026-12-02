@@ -205,30 +205,30 @@
 <div class="news">
 <article class="news-item">
 <p>
-Google Colab は，ブラウザから気軽に計算実験を始められる便利な環境です．一方で，有限要素法の実験では，環境構築だけでなく，どこに <code>.edp</code> ファイルを書き，どこへ出力ファイルを置くかでも少し迷いやすいです．このページでは，Google Colab 上で FreeFEM を導入し，作業用フォルダーを作り，その中に FreeFEM の入力ファイルと出力ファイルをまとめながら，Poisson 方程式を解いて Python で可視化するまでの流れを整理します．
+Google Colabは，ブラウザから気軽に計算実験を始められる便利な環境です．一方で，有限要素法の実験では，環境構築だけでなく，どこに<code>.edp</code>ファイルを書き，どこへ出力ファイルを置くかでも少し迷いやすいです．このページでは，Google Colab上でFreeFEMを導入し，作業用フォルダーを作り，その中にFreeFEMの入力ファイルと出力ファイルをまとめながら，Poisson方程式を解いてPythonで可視化するまでの流れを整理します．
 </p>
 <p>
-今回の目標は 5 つです．
+今回の目標は5つです．
 </p>
 <p>
-1．Google Colab 上で FreeFEM を動かすための基本手順を確認すること．<br>
-2．<code>FreeFem++-nw</code> を使って，headless 環境でも安定に実行すること．<br>
-3．<code>mkdir -p</code> と <code>cat &gt; ファイル名 &lt;&lt;'EOF'</code> を使って，作業用フォルダーの中に <code>.edp</code> ファイルを作ること．<br>
-4．Poisson 方程式の最小例を通じて，FreeFEM で有限要素法を解く基本の形を見ること．<br>
-5．FreeFEM 側で数値を書き出し，Python 側で図示する流れに慣れること．
+1．Google Colab上でFreeFEMを動かすための基本手順を確認すること．<br>
+2．<code>FreeFem++-nw</code>を使って，headless環境でも安定に実行すること．<br>
+3．<code>mkdir -p</code>と<code>cat &gt; ファイル名 &lt;&lt;'EOF'</code>を使って，作業用フォルダーの中に<code>.edp</code>ファイルを作ること．<br>
+4．Poisson方程式の最小例を通じて，FreeFEMで有限要素法を解く基本の形を見ること．<br>
+5．FreeFEM側で数値を書き出し，Python側で図示する流れに慣れること．
 </p>
 <p>
 ここで扱う問題は単位正方形
 \[
 \Omega=(0,1)^2
 \]
-上の Poisson 方程式
+上のPoisson方程式
 \[
 -\Delta u = 1 \quad \text{in } \Omega,
 \qquad
 u=0 \quad \text{on } \partial\Omega
 \]
-です．厳密解を使った誤差評価の前段階として，まずは「Colab で FreeFEM が動き，計算結果がファイルに保存され，その結果を図にできる」ことを目標にします．
+です．厳密解を使った誤差評価の前段階として，まずは「ColabでFreeFEMが動き，計算結果がファイルに保存され，その結果を図にできる」ことを目標にします．
 </p>
 </article>
 </div>
@@ -237,19 +237,19 @@ u=0 \quad \text{on } \partial\Omega
 <div class="news">
 <article class="news-item">
 <p>
-まず Google Colab を開き，新しいノートブックを作成します．この例では GPU は不要なので，通常の CPU ランタイムで十分です．Colab はセッションごとに環境が初期化されることがあるため，FreeFEM のインストールセルを毎回上から実行する前提でノートブックを組むと分かりやすいです．
+まずGoogle Colabを開き，新しいノートブックを作成します．この例ではGPUは不要なので，通常のCPUランタイムで十分です．Colabはセッションごとに環境が初期化されることがあるため，FreeFEMのインストールセルを毎回上から実行する前提でノートブックを組むと分かりやすいです．
 </p>
 <p>
-また，環境構築と動作確認を分けておくと，エラーが出たときの切り分けがしやすくなります．さらに，作業用フォルダーを最初から作っておくと，<code>.edp</code> ファイルと出力ファイルが散らばらず，あとから見直しやすくなります．
+また，環境構築と動作確認を分けておくと，エラーが出たときの切り分けがしやすくなります．さらに，作業用フォルダーを最初から作っておくと，<code>.edp</code>ファイルと出力ファイルが散らばらず，あとから見直しやすくなります．
 </p>
 </article>
 </div>
 
-<h3>セル1：FreeFEM のインストール</h3>
+<h3>セル1：FreeFEMのインストール</h3>
 <div class="news">
 <article class="news-item">
 <p>
-最初のセルは FreeFEM を Colab に入れるためのものです．ここでは Ubuntu の版を確認して，対応する <code>.deb</code> を取得し，最後に利用可能なバイナリ名を確認します．このセルでは，まだ <code>.edp</code> の実行までは行いません．
+最初のセルはFreeFEMをColabに入れるためのものです．ここではUbuntuの版を確認して，対応する<code>.deb</code>を取得し，最後に利用可能なバイナリ名を確認します．このセルでは，まだ<code>.edp</code>の実行までは行いません．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;"><pre><code>%%bash
 set -e
@@ -278,7 +278,7 @@ which FreeFem++ || true
 which FreeFem++-nw || true
 ls -l /usr/local/bin/FreeFem* || true</code></pre></div>
 <p>
-このセルの役割は環境構築だけです．もしこの段階で止まるなら，依存ライブラリや Ubuntu の版の問題です．逆に，ここが通れば，次は FreeFEM 本体が実際に動くかどうかを小さな例で確かめればよいことになります．
+このセルの役割は環境構築だけです．もしこの段階で止まるなら，依存ライブラリやUbuntuの版の問題です．逆に，ここが通れば，次はFreeFEM本体が実際に動くかどうかを小さな例で確かめればよいことになります．
 </p>
 </article>
 </div>
@@ -287,7 +287,7 @@ ls -l /usr/local/bin/FreeFem* || true</code></pre></div>
 <div class="news">
 <article class="news-item">
 <p>
-次に，<code>freefem_demo</code> という作業用フォルダーを作り，その中に最小の <code>.edp</code> ファイルを書きます．ここでは正方形メッシュを作り，頂点数と三角形数を表示するだけです．FreeFEM の実行には，graphics window を使わない <code>FreeFem++-nw</code> を用います．
+次に，<code>freefem_demo</code>という作業用フォルダーを作り，その中に最小の<code>.edp</code>ファイルを書きます．ここでは正方形メッシュを作り，頂点数と三角形数を表示するだけです．FreeFEMの実行には，graphics windowを使わない<code>FreeFem++-nw</code>を用います．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;"><pre><code>%%bash
 mkdir -p freefem_demo
@@ -301,26 +301,22 @@ EOF
 
 FreeFem++-nw freefem_demo/hello.edp</code></pre></div>
 <p>
-このセルでは最初に
-<code>mkdir -p freefem_demo</code>
-と書いています．これは <code>freefem_demo</code> という新しいフォルダーを作る命令です．<code>-p</code> を付けると，すでに同じ名前のフォルダーが存在していても扱いやすく，また必要に応じて親フォルダーもまとめて作れます．
+このセルでは最初に<code>mkdir -p freefem_demo</code>と書いています．これは<code>freefem_demo</code>という新しいフォルダーを作る命令です．<code>-p</code>を付けると，すでに同じ名前のフォルダーが存在していても扱いやすく，また必要に応じて親フォルダーもまとめて作れます．
 </p>
 <p>
-次の
-<code>cat &gt; freefem_demo/hello.edp &lt;&lt;'EOF'</code>
-から最後の <code>EOF</code> までは，bash でテキストファイルを作っている部分です．ここでは，その間に書いた文字列がそのまま <code>freefem_demo/hello.edp</code> の中身になります．つまり，Colab のセルの中で FreeFEM 用の入力ファイルをその場で作っているわけです．
+次の<code>cat &gt; freefem_demo/hello.edp &lt;&lt;'EOF'</code>から最後の<code>EOF</code>までは，bashでテキストファイルを作っている部分です．ここでは，その間に書いた文字列がそのまま<code>freefem_demo/hello.edp</code>の中身になります．つまり，Colabのセルの中でFreeFEM用の入力ファイルをその場で作っているわけです．
 </p>
 <p>
-作業用フォルダーを最初に作っておく利点は単純で，<code>.edp</code> ファイル，出力テキスト，あとで作る図や補助ファイルを同じ場所にまとめられることです．最小例の段階からこの形にしておくと，本格的な計算へ拡張するときも整理しやすいです．
+作業用フォルダーを最初に作っておく利点は単純で，<code>.edp</code>ファイル，出力テキスト，あとで作る図や補助ファイルを同じ場所にまとめられることです．最小例の段階からこの形にしておくと，本格的な計算へ拡張するときも整理しやすいです．
 </p>
 </article>
 </div>
 
-<h3>セル3：Poisson 方程式を解いて，出力も同じフォルダーに保存する</h3>
+<h3>セル3：Poisson方程式を解いて，出力も同じフォルダーに保存する</h3>
 <div class="news">
 <article class="news-item">
 <p>
-ここで，Poisson 方程式
+ここで，Poisson方程式
 \[
 -\Delta u = 1, \quad u|_{\partial\Omega}=0
 \]
@@ -329,7 +325,7 @@ FreeFem++-nw freefem_demo/hello.edp</code></pre></div>
 \int_\Omega 
 \nabla u \cdot \nabla v\,dx = \int_\Omega f v\,dx
 \]
-を <code>solve</code> でそのまま書き，さらに格子点上でサンプリングした値を <code>freefem_demo/u_samples.txt</code> に保存します．
+を<code>solve</code>でそのまま書き，さらに格子点上でサンプリングした値を<code>freefem_demo/u_samples.txt</code>に保存します．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;"><pre><code>%%bash
 mkdir -p freefem_demo
@@ -365,33 +361,25 @@ EOF
 
 FreeFem++-nw freefem_demo/poisson.edp</code></pre></div>
 <p>
-ここでも最初に
-<code>mkdir -p freefem_demo</code>
-を書いています．このセル単体で実行してもフォルダーが存在するようにするためです．Colab ではセルをあとから個別に実行し直すことがよくあるので，各セルがなるべく自立していた方が扱いやすいです．
+ここでも最初に<code>mkdir -p freefem_demo</code>を書いています．このセル単体で実行してもフォルダーが存在するようにするためです．Colabではセルをあとから個別に実行し直すことがよくあるので，各セルがなるべく自立していた方が扱いやすいです．
 </p>
 <p>
-また，
-<code>cat &gt; freefem_demo/poisson.edp &lt;&lt;'EOF'</code>
-は，FreeFEM のプログラムをその場で <code>freefem_demo/poisson.edp</code> に書き込む bash の書き方です．最後の <code>EOF</code> までの部分が，そのままファイルの中身になります．
+また，<code>cat &gt; freefem_demo/poisson.edp &lt;&lt;'EOF'</code>は，FreeFEMのプログラムをその場で<code>freefem_demo/poisson.edp</code>に書き込むbashの書き方です．最後の<code>EOF</code>までの部分が，そのままファイルの中身になります．
 </p>
 <p>
-コードの先頭にある
-<code>verbosity = 2;</code>
-は，FreeFEM の出力の詳しさを指定する設定です．<code>verbosity</code> が大きいほど実行時に表示される情報が増えます．最初の段階では，完全に静かにするよりも，ある程度メッセージが出た方が「どこまで進んだか」を確認しやすいので，ここでは 2 にしています．
+コードの先頭にある<code>verbosity = 2;</code>は，FreeFEMの出力の詳しさを指定する設定です．<code>verbosity</code>が大きいほど実行時に表示される情報が増えます．最初の段階では，完全に静かにするよりも，ある程度メッセージが出た方が「どこまで進んだか」を確認しやすいので，ここでは2にしています．
 </p>
 <p>
-さらに，
-<code>ofstream out("freefem_demo/u_samples.txt");</code>
-としているのは，出力ファイルも同じ作業用フォルダーにまとめるためです．このようにしておくと，入力ファイル <code>poisson.edp</code> と出力ファイル <code>u_samples.txt</code> の対応が見やすくなります．
+さらに，<code>ofstream out("freefem_demo/u_samples.txt");</code>としているのは，出力ファイルも同じ作業用フォルダーにまとめるためです．このようにしておくと，入力ファイル<code>poisson.edp</code>と出力ファイル<code>u_samples.txt</code>の対応が見やすくなります．
 </p>
 </article>
 </div>
 
-<h3>セル4：Python で可視化する</h3>
+<h3>セル4：Pythonで可視化する</h3>
 <div class="news">
 <article class="news-item">
 <p>
-セル 3 で書き出した <code>freefem_demo/u_samples.txt</code> を NumPy で読み込み，Matplotlib で等高線図を描きます．FreeFEM で計算し，Python で図を描くという役割分担です．
+セル3で書き出した<code>freefem_demo/u_samples.txt</code>をNumPyで読み込み，Matplotlibで等高線図を描きます．FreeFEMで計算し，Pythonで図を描くという役割分担です．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;"><pre><code>import numpy as np
 import matplotlib.pyplot as plt
@@ -415,81 +403,81 @@ plt.title(&quot;FreeFEM solution of -Δu = 1 on the unit square&quot;)
 plt.tight_layout()
 plt.show()</code></pre></div>
 <p>
-これで，境界で 0 になり，内部で山型になる Poisson 解の典型的な形が確認できます．最初は「解けたかどうか」だけでも十分ですが，図が出ると計算対象の感覚が一気につかみやすくなります．
+これで，境界で0になり，内部で山型になるPoisson解の典型的な形が確認できます．最初は「解けたかどうか」だけでも十分ですが，図が出ると計算対象の感覚が一気につかみやすくなります．
 </p>
 </article>
 </div>
 
-<h2>この 4 セルの役割</h2>
+<h2>この4セルの役割</h2>
 <div class="news">
 <article class="news-item">
 <p>
-この 4 セルは，それぞれ別の役割を持っています．
+この4セルは，それぞれ別の役割を持っています．
 </p>
 <p>
-セル 1 は環境構築です．Colab 上で FreeFEM を使える状態にします．<br>
-セル 2 は疎通確認です．作業用フォルダーを作り，最小の <code>.edp</code> を通して「FreeFEM が生きている」ことを見ます．<br>
-セル 3 は有限要素法の本体です．弱形式を書いて解き，さらにデータを書き出します．<br>
-セル 4 は可視化です．Colab で見やすい図にするために Python を使います．
+セル1は環境構築です．Colab上でFreeFEMを使える状態にします．<br>
+セル2は疎通確認です．作業用フォルダーを作り，最小の<code>.edp</code>を通して「FreeFEMが生きている」ことを見ます．<br>
+セル3は有限要素法の本体です．弱形式を書いて解き，さらにデータを書き出します．<br>
+セル4は可視化です．Colabで見やすい図にするためにPythonを使います．
 </p>
 <p>
-この分け方にしておくと，あとからコードを拡張しやすいです．右辺を変える，境界条件を変える，メッシュ数を変える，誤差評価を加える，3 次元表示へ進む，といった変更は主にセル 3 とセル 4 に集まります．一方で，セル 1 とセル 2 はほぼそのまま流用できます．
+この分け方にしておくと，あとからコードを拡張しやすいです．右辺を変える，境界条件を変える，メッシュ数を変える，誤差評価を加える，3次元表示へ進む，といった変更は主にセル3とセル4に集まります．一方で，セル1とセル2はほぼそのまま流用できます．
 </p>
 </article>
 </div>
 
-<h2>bash 側でやっていることをもう少し丁寧に読む</h2>
+<h2>bash側でやっていることをもう少し丁寧に読む</h2>
 <div class="news">
 <article class="news-item">
 <p>
-Colab で FreeFEM を使うときは，FreeFEM の文法だけでなく，bash 側の基本も少し分かっていると見通しがよくなります．今回のセルで重要なのは次の 3 つです．
+ColabでFreeFEMを使うときは，FreeFEMの文法だけでなく，bash側の基本も少し分かっていると見通しがよくなります．今回のセルで重要なのは次の3つです．
 </p>
 <p>
-<code>mkdir -p freefem_demo</code> は，新しいフォルダーを作る命令です．<br>
-<code>cat &gt; freefem_demo/poisson.edp &lt;&lt;'EOF'</code> は，そのフォルダー内にテキストファイルを書くための書き方です．<br>
-最後の <code>FreeFem++-nw freefem_demo/poisson.edp</code> は，作ったファイルを no-window 版の FreeFEM で実行する命令です．
+<code>mkdir -p freefem_demo</code>は，新しいフォルダーを作る命令です．<br>
+<code>cat &gt; freefem_demo/poisson.edp &lt;&lt;'EOF'</code>は，そのフォルダー内にテキストファイルを書くための書き方です．<br>
+最後の<code>FreeFem++-nw freefem_demo/poisson.edp</code>は，作ったファイルをno-window版のFreeFEMで実行する命令です．
 </p>
 <p>
-つまり，Colab の 1 つのセルの中で「フォルダーを作る，プログラムファイルを書く，そのファイルを実行する」までを一気に行っています．この流れにしておくと，ノートブックを他人に渡したときも，再現しやすいです．
+つまり，Colabの1つのセルの中で「フォルダーを作る，プログラムファイルを書く，そのファイルを実行する」までを一気に行っています．この流れにしておくと，ノートブックを他人に渡したときも，再現しやすいです．
 </p>
 </article>
 </div>
 
-<h2>FreeFEM の記法の最小限の読み方</h2>
+<h2>FreeFEMの記法の最小限の読み方</h2>
 <div class="news">
 <article class="news-item">
 <p>
-FreeFEM のコードは，一度慣れるとかなり直接的です．今回の例で大事なのは次の点です．
+FreeFEMのコードは，一度慣れるとかなり直接的です．今回の例で大事なのは次の点です．
 </p>
 <p>
-<code>mesh Th = square(40,40);</code> は，単位正方形を分割したメッシュを作ります．<br>
-<code>fespace Vh(Th, P1);</code> は，そのメッシュ上の P1 有限要素空間を作ります．<br>
-<code>Vh u, v;</code> で，数値解と試験関数に相当する有限要素関数を用意します．<br>
-<code>solve Poisson(u, v) = ...</code> の部分で，弱形式をほぼ数式どおりに書きます．<br>
-<code>on(1,2,3,4,u=0)</code> は，境界ラベル 1,2,3,4 上で同次 Dirichlet 条件を課しています．
+<code>mesh Th = square(40,40);</code>は，単位正方形を分割したメッシュを作ります．<br>
+<code>fespace Vh(Th, P1);</code>は，そのメッシュ上のP1有限要素空間を作ります．<br>
+<code>Vh u, v;</code>で，数値解と試験関数に相当する有限要素関数を用意します．<br>
+<code>solve Poisson(u, v) = ...</code>の部分で，弱形式をほぼ数式どおりに書きます．<br>
+<code>on(1,2,3,4,u=0)</code>は，境界ラベル1,2,3,4上で同次Dirichlet条件を課しています．
 </p>
 <p>
-ここで「数式に近い形で書ける」というのが FreeFEM の大きな利点です．とくに，有限要素法の講義や実験ノートでは，理論とコードの対応が見やすいです．
+ここで「数式に近い形で書ける」というのがFreeFEMの大きな利点です．とくに，有限要素法の講義や実験ノートでは，理論とコードの対応が見やすいです．
 </p>
 </article>
 </div>
 
-<h2>なぜ Colab では Python 可視化が便利なのか</h2>
+<h2>なぜColabではPython可視化が便利なのか</h2>
 <div class="news">
 <article class="news-item">
 <p>
-FreeFEM には描画機能がありますが，Colab のようなブラウザ実行環境では，ローカルデスクトップのような感覚でそのまま使えるとは限りません．そのため，数値解を一度テキストファイルへ書き出し，Python 側で読み込んで図示する方が扱いやすいです．
+FreeFEMには描画機能がありますが，Colabのようなブラウザ実行環境では，ローカルデスクトップのような感覚でそのまま使えるとは限りません．そのため，数値解を一度テキストファイルへ書き出し，Python側で読み込んで図示する方が扱いやすいです．
 </p>
 <p>
-この方法の利点は 3 つあります．
+この方法の利点は3つあります．
 </p>
 <p>
-1．Colab 上で安定して図を表示しやすいこと．<br>
-2．NumPy や Matplotlib にそのままつなげられること．<br>
-3．あとで誤差表や log-log プロットなども同じ Python ノートブックの中で扱えること．
+1．Colab上で安定して図を表示しやすいこと．<br>
+2．NumPyやMatplotlibにそのままつなげられること．<br>
+3．あとで誤差表やlog-logプロットなども同じPythonノートブックの中で扱えること．
 </p>
 <p>
-将来的に，厳密解を入れて相対誤差を測る，複数のメッシュで収束率を出す，3 次元曲面図を描く，という拡張をする場合にも，この流れはそのまま使えます．
+将来的に，厳密解を入れて相対誤差を測る，複数のメッシュで収束率を出す，3次元曲面図を描く，という拡張をする場合にも，この流れはそのまま使えます．
 </p>
 </article>
 </div>
@@ -498,16 +486,16 @@ FreeFEM には描画機能がありますが，Colab のようなブラウザ実
 <div class="news">
 <article class="news-item">
 <p>
-今回の記事は，まずは Colab で FreeFEM を動かし，作業用フォルダーの中に計算ファイルと出力ファイルを整理するところまでに集中した最小構成です．この次の段階としては，次のような拡張が自然です．
+今回の記事は，まずはColabでFreeFEMを動かし，作業用フォルダーの中に計算ファイルと出力ファイルを整理するところまでに集中した最小構成です．この次の段階としては，次のような拡張が自然です．
 </p>
 <p>
 1．右辺を厳密解から作って，誤差評価へ進むこと．<br>
 2．メッシュ数を変えて収束率を見ること．<br>
-3．メッシュ図や 3 次元曲面図まで描くこと．<br>
+3．メッシュ図や3次元曲面図まで描くこと．<br>
 4．出力ファイルを複数保存して，比較実験の形にすること．
 </p>
 <p>
-いずれの場合にも，今回のように <code>freefem_demo</code> のようなフォルダーを最初から作っておくと，実験結果の整理がかなりしやすくなります．
+いずれの場合にも，今回のように<code>freefem_demo</code>のようなフォルダーを最初から作っておくと，実験結果の整理がかなりしやすくなります．
 </p>
 </article>
 </div>

@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,PINNs,residual adaptive sampling,adaptive collocation,Dorfler marking,error estimator,residual norm,sampling geometry,coverage,importance sampling,equilibrated flux,PyTorch"/>
-<meta name="description" content="Season 3 第8回（通算第32回）として，PINNsの点配置をresidualから適応的に更新します．global residualとlocal errorの違い，cellwise residual indicators，Dörfler型marking，coverage safeguard，importance weighting，independent audit，guaranteed estimatorとの違いを実装・監査します．"/>
+<meta name="description" content="Season 3第8回（通算第32回）として，PINNsの点配置をresidualから適応的に更新します．global residualとlocal errorの違い，cellwise residual indicators，Dörfler型marking，coverage safeguard，importance weighting，independent audit，guaranteed estimatorとの違いを実装・監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,13 +77,13 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第8回（通算第32回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第8回（通算第32回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第32回：点配置を誤差から変える — residual-adaptive sampling</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第8回（通算第32回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第8回（通算第32回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――「residualが大きい場所へ点を置く」をそのまま信じない</h2>
 <div class="news"><article class="news-item">
@@ -92,8 +92,7 @@ window.MathJax = {
 第30・31回ではregularityやlayer geometryを先に知っている場合のgraded / anisotropic samplingを考えました．
 </p>
 <p>
-今回はexact solutionの構造を事前に知らないとき，
-computed PINNから得られるresidualを使ってpoint cloudを更新します．
+今回はexact solutionの構造を事前に知らないとき，computed PINNから得られるresidualを使ってpoint cloudを更新します．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>第32回の問い</b><br/>
@@ -129,8 +128,7 @@ u=0
 \tag{2}
 \]
 <p>
-を考えます．
-PINN approximationを \(u_\theta\) とし，
+を考えます．PINN approximationを\(u_\theta\)とし，
 </p>
 \[
 \boxed{
@@ -155,15 +153,14 @@ r_\theta
 \tag{4}
 \]
 <p>
-exact solutionを知らない実問題では \(e_\theta\) は計算できませんが，
-\(r_\theta\) はautomatic differentiationから計算できます．
+exact solutionを知らない実問題では\(e_\theta\)は計算できませんが，\(r_\theta\)はautomatic differentiationから計算できます．
 </p>
 </article></div>
 
 <h2>2．global residual normとenergy errorには明確な関係がある</h2>
 <div class="news"><article class="news-item">
 <p>
-conforming \(u_\theta\in H_0^1(\Omega)\) に対してweak residual functionalを
+conforming \(u_\theta\in H_0^1(\Omega)\)に対してweak residual functionalを
 </p>
 \[
 \boxed{
@@ -205,7 +202,7 @@ exact solutionのweak equationを引けば
 <h2>3．strong \(L^2\) residualならglobal upper boundを作れる</h2>
 <div class="news"><article class="news-item">
 <p>
-\(u_\theta\) がstrong residualを持つだけsmoothなら
+\(u_\theta\)がstrong residualを持つだけsmoothなら
 </p>
 \[
 -\Delta e_\theta
@@ -232,7 +229,7 @@ C_P
 <h2>4．しかしpointwise residualはlocal errorではない</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (7) はglobal normの関係です．
+式(7)はglobal normの関係です．
 </p>
 <p>
 一方
@@ -256,7 +253,7 @@ Poisson operatorのinverseはnonlocalなので，
 <h2>5．Green functionでnonlocalityを見る</h2>
 <div class="news"><article class="news-item">
 <p>
-形式的にGreen function \(G\) を使えば
+形式的にGreen function \(G\)を使えば
 </p>
 \[
 \boxed{
@@ -269,20 +266,18 @@ r_\theta(y)\,dy.
 \tag{9}
 \]
 <p>
-従って「\(y\) でresidualが大きい」ことと
-「\(y\) でsolution errorが大きい」ことは同じではありません．
+従って「\(y\)でresidualが大きい」ことと
+「\(y\)でsolution errorが大きい」ことは同じではありません．
 </p>
 <p>
-residual-adaptive samplingは
-<b>true local errorそのものではなく，computable defectを使うadaptive heuristic</b>
-です．
+residual-adaptive samplingは<b>true local errorそのものではなく，computable defectを使うadaptive heuristic</b>です．
 </p>
 </article></div>
 
 <h2>6．manufactured solutionではoracle error mapを作れる</h2>
 <div class="news"><article class="news-item">
 <p>
-exact solution \(u^\ast\) が分かるnumerical experimentでは，
+exact solution \(u^\ast\)が分かるnumerical experimentでは，
 </p>
 \[
 \boxed{
@@ -340,7 +335,7 @@ g_{\rm err}(x)
 <h2>8．cellwise sampled residual indicator</h2>
 <div class="news"><article class="news-item">
 <p>
-cell \(K\) にcandidate points
+cell \(K\)にcandidate points
 </p>
 \[
 Y_K
@@ -408,8 +403,7 @@ training lossとは独立なcandidate setで作るのが重要です．
 <h2>10．Dörfler型markingをsamplingへ借りる</h2>
 <div class="news"><article class="news-item">
 <p>
-\(0&lt;\vartheta\le1\) を選び，
-marked cells \(\mathcal M\subset\mathcal P\) が
+\(0&lt;\vartheta\le1\)を選び，marked cells \(\mathcal M\subset\mathcal P\)が
 </p>
 \[
 \boxed{
@@ -426,16 +420,14 @@ marked cells \(\mathcal M\subset\mathcal P\) が
 を満たすようにします．
 </p>
 <p>
-実装では \(\widehat\eta_K^2\) を大きい順にsortし，
-thresholdを超えるまでcellsを追加します．
+実装では\(\widehat\eta_K^2\)を大きい順にsortし，thresholdを超えるまでcellsを追加します．
 </p>
 </article></div>
 
 <h2>11．これはFEMのDörfler markingと同じ定理ではない</h2>
 <div class="news"><article class="news-item">
 <p>
-adaptive FEMではreliable / efficient estimatorとmesh refinement theoryを組み合わせて
-convergenceを証明する枠組みがあります．
+adaptive FEMではreliable / efficient estimatorとmesh refinement theoryを組み合わせてconvergenceを証明する枠組みがあります．
 </p>
 <p>
 ここで使う
@@ -460,8 +452,7 @@ convergenceを証明する枠組みがあります．
 <h2>12．top-\(K\) point selectionよりregion markingが安全な理由</h2>
 <div class="news"><article class="news-item">
 <p>
-一つのresidual peakの周囲にcandidate pointsが密なら，
-pointwise top-\(K\) はほぼ同じ場所を何度も選びます．
+一つのresidual peakの周囲にcandidate pointsが密なら，pointwise top-\(K\)はほぼ同じ場所を何度も選びます．
 </p>
 <p>
 cellwise markingなら
@@ -485,8 +476,7 @@ cellwise markingなら
 <h2>13．coverage safeguardを別に置く</h2>
 <div class="news"><article class="news-item">
 <p>
-current training setを \(X_k\) とし，
-cell \(K\) 内のpoint countを
+current training setを\(X_k\)とし，cell \(K\)内のpoint countを
 </p>
 \[
 \boxed{
@@ -533,8 +523,7 @@ X_{{\rm adapt},k}
 \tag{20}
 \]
 <p>
-とし，
-\(X_{\rm base}\) はuniform / geometry-aware pointsとして固定します．
+とし，\(X_{\rm base}\)はuniform / geometry-aware pointsとして固定します．
 </p>
 <p>
 adaptive pointsだけを入れ替えれば
@@ -583,8 +572,7 @@ adaptive pointsだけを入れ替えれば
 <h2>16．TRAIN――point setを一度freezeして最適化する</h2>
 <div class="news"><article class="news-item">
 <p>
-adaptive pointsを毎gradient step変えると，
-optimizerが追うobjective自体が毎回変化します．
+adaptive pointsを毎gradient step変えると，optimizerが追うobjective自体が毎回変化します．
 </p>
 <p>
 そこで一つのadaptation stageでは
@@ -608,15 +596,15 @@ sampling dynamicsとparameter optimisation dynamicsを分離するためです�
 <h2>17．AUDIT――candidate setはtraining setと分ける</h2>
 <div class="news"><article class="news-item">
 <p>
-各cellにcandidate points \(Y_K\) を置き，
-式 (13) の
+各cellにcandidate points \(Y_K\)を置き，
+式(13)の
 \[
 \widehat\eta_K
 \]
 を計算します．
 </p>
 <p>
-さらに別のreference set \(Z_{\rm ref}\) で
+さらに別のreference set \(Z_{\rm ref}\)で
 </p>
 \[
 \boxed{
@@ -637,7 +625,7 @@ R_{\rm ref}
 <h2>18．MARK――residual massの一定割合を選ぶ</h2>
 <div class="news"><article class="news-item">
 <p>
-\(\vartheta=0.5\) なら，
+\(\vartheta=0.5\)なら，
 </p>
 \[
 \sum_{K\in\mathcal M}
@@ -650,15 +638,14 @@ R_{\rm ref}
 となるcellsをmarkします．
 </p>
 <p>
-ただし \(\vartheta=0.5\) はillustrative choiceであり，
-problem-independentな最適値ではありません．
+ただし\(\vartheta=0.5\)はillustrative choiceであり，problem-independentな最適値ではありません．
 </p>
 </article></div>
 
 <h2>19．RESAMPLE――marked regionへ新しいpointsを入れる</h2>
 <div class="news"><article class="news-item">
 <p>
-marked cell \(K\) への追加point数を
+marked cell \(K\)への追加point数を
 </p>
 \[
 \boxed{
@@ -674,7 +661,7 @@ p&gt;0
 とする一つの方法があります．
 </p>
 <p>
-\(p\) が大きいほどlarge indicatorへ集中します．
+\(p\)が大きいほどlarge indicatorへ集中します．
 </p>
 <p>
 過度の集中を避けるため
@@ -704,8 +691,7 @@ adaptive sampling後は二つの比較ができます．
 \tag{26}
 \]
 <p>
-warm startは実用的ですが，
-point placementの効果とoptimisation historyが混ざります．
+warm startは実用的ですが，point placementの効果とoptimisation historyが混ざります．
 </p>
 <p>
 method comparisonでは両者を区別して記録します．
@@ -719,8 +705,7 @@ total number of adaptive pointsを
 \[
 N_{\rm adapt}
 \]
-に固定し，
-indicatorに応じてpointsをredistributeすれば
+に固定し，indicatorに応じてpointsをredistributeすれば
 </p>
 \[
 \boxed{
@@ -753,8 +738,7 @@ X_{k+1}
 \tag{28}
 \]
 <p>
-としてpointsを追加し続ける方法では，
-training costも増えます．
+としてpointsを追加し続ける方法では，training costも増えます．
 </p>
 <p>
 したがってaccuracy vs iterationだけでなく
@@ -778,7 +762,7 @@ training costも増えます．
 cell markingの代わりにcontinuous sampling densityを更新する方法もあります．
 </p>
 <p>
-例えばuniform base density \(q_0=1/|\Omega|\) として
+例えばuniform base density \(q_0=1/|\Omega|\)として
 </p>
 \[
 \boxed{
@@ -814,7 +798,7 @@ q_{k+1}(x)
 <h2>24．equal weightsならobjectiveもadaptiveに変わる</h2>
 <div class="news"><article class="news-item">
 <p>
-\(q_{k+1}\) からsampleしてequal weightsを使うと，
+\(q_{k+1}\)からsampleしてequal weightsを使うと，
 期待lossは
 </p>
 \[
@@ -829,8 +813,7 @@ q_{k+1}(x)\,dx.
 \tag{31}
 \]
 <p>
-従ってpoint distributionだけでなく
-<b>training norm自体がstageごとに変わります</b>．
+従ってpoint distributionだけでなく<b>training norm自体がstageごとに変わります</b>．
 </p>
 </article></div>
 
@@ -844,8 +827,7 @@ targetを
 \int_\Omega|r_\theta|^2dx
 \]
 <p>
-に固定したいなら，
-sample density \(q_{k+1}\) に対して
+に固定したいなら，sample density \(q_{k+1}\)に対して
 </p>
 \[
 \boxed{
@@ -863,7 +845,7 @@ q_{k+1}(x)
 を使います．
 </p>
 <p>
-\(\beta&lt;1\) なら
+\(\beta&lt;1\)なら
 \[
 q_{k+1}(x)
 \ge
@@ -880,7 +862,7 @@ q_{k+1}(x)
 第31回ではboundary-layer directionを使ってpoint geometryを先に設計しました．
 </p>
 <p>
-そのbase densityを \(q_{\rm geom}\) とすれば
+そのbase densityを\(q_{\rm geom}\)とすれば
 </p>
 \[
 \boxed{
@@ -940,8 +922,7 @@ layer direction，diffusion tensor，known operator metric，gradient / Hessian 
 <h2>28．candidate pool自体をadaptiveにしすぎない</h2>
 <div class="news"><article class="news-item">
 <p>
-indicatorを測るcandidate setまでcurrent residualへ集中させると，
-unseen regionが永久にunseenのままになる可能性があります．
+indicatorを測るcandidate setまでcurrent residualへ集中させると，unseen regionが永久にunseenのままになる可能性があります．
 </p>
 <p>
 従ってAUDIT用candidate setは少なくとも一部を
@@ -1037,16 +1018,14 @@ e_K^2
 \tag{40}
 \]
 <p>
-のrankingがどの程度一致するかを見ると，
-residual markingがtrue local errorの良いproxyか監査できます．
+のrankingがどの程度一致するかを見ると，residual markingがtrue local errorの良いproxyか監査できます．
 </p>
 </article></div>
 
 <h2>31．indicator rankingを見る</h2>
 <div class="news"><article class="news-item">
 <p>
-単にglobal correlationだけでなく，
-top marked cellsのoverlap
+単にglobal correlationだけでなく，top marked cellsのoverlap
 </p>
 \[
 \boxed{
@@ -1063,8 +1042,7 @@ m
 \tag{41}
 \]
 <p>
-を使うと，
-adaptive decisionとして同じregionsを選んでいるか分かります．
+を使うと，adaptive decisionとして同じregionsを選んでいるか分かります．
 </p>
 <p>
 これはmanufactured test専用のdiagnosticです．
@@ -1088,12 +1066,10 @@ adaptive decisionとして同じregionsを選んでいるか分かります．
 のようなguaranteed boundを作る考え方を扱いました．
 </p>
 <p>
-例えばequilibrated
-\[
+例えばequilibrated\[
 \boldsymbol\sigma
 \in H(\operatorname{div};\Omega)
-\]
-があり
+\]があり
 \[
 \nabla\cdot\boldsymbol\sigma=-f
 \]
@@ -1115,8 +1091,7 @@ adaptive decisionとして同じregionsを選んでいるか分かります．
 <h2>33．certificate-adaptive samplingという次の段階</h2>
 <div class="news"><article class="news-item">
 <p>
-residual-adaptive samplingはcheapですが，
-local errorとの対応はheuristicです．
+residual-adaptive samplingはcheapですが，local errorとの対応はheuristicです．
 </p>
 <p>
 一方certified fluxを構成できるなら
@@ -1146,11 +1121,9 @@ local errorとの対応はheuristicです．
 \[
 u_\theta
 \]
-だけでなくflux
-\[
+だけでなくflux\[
 \boldsymbol q_\theta
-\]
-も出力すれば，
+\]も出力すれば，
 </p>
 \[
 \boxed{
@@ -1175,9 +1148,7 @@ u_\theta
 を別々に監査できます．
 </p>
 <p>
-これは次回の
-<b>mixed formulationとflux conservation</b>
-へ自然につながります．
+これは次回の<b>mixed formulationとflux conservation</b>へ自然につながります．
 </p>
 </article></div>
 
@@ -1202,7 +1173,7 @@ u_\theta
     return idx[:m]
 </code></pre>
 <p>
-ここで <code>indicator_sq</code> は
+ここで<code>indicator_sq</code>は
 \[
 \widehat\eta_K^2
 \]
@@ -1429,14 +1400,13 @@ residual-adaptive samplingは
 とする方が自然です．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 第8回の原則</b><br/>
+<b>Season 3第8回の原則</b><br/>
 <b>誤差を直接見られないならresidualを使う．
 ただしresidualを誤差と呼ばず，coverageと独立監査を必ず残す．</b>
 </div>
 <p>
 次回はresidualをscalar quantityとして見るだけでなくfluxを未知量として持ち，
-<b>第33回：保存則をニューラルPDEへ入れる — mixed formulationとflux</b>
-へ進みます．
+<b>第33回：保存則をニューラルPDEへ入れる — mixed formulationとflux</b>へ進みます．
 </p>
 </article></div>
 
@@ -1454,7 +1424,7 @@ residual-adaptive samplingは
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 3 前回：</b><a href="./chatgpt-fem-31.html">第31回：boundary layerでは点をどこに置くか — anisotropic sampling</a></p>
+<p><b>Season 3前回：</b><a href="./chatgpt-fem-31.html">第31回：boundary layerでは点をどこに置くか — anisotropic sampling</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-33.html">第33回：保存則をニューラルPDEへ入れる — mixed formulationとflux</a></p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

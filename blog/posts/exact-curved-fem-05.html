@@ -3,7 +3,7 @@
 <head>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-<title>単位円上の Poisson 問題で曲線メッシュを比較する | Hiroki Ishizaka</title>
+<title>単位円上のPoisson問題で曲線メッシュを比較する | Hiroki Ishizaka</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -34,7 +34,7 @@
       "@type": "BlogPosting",
       "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/exact-curved-fem-05.html#article",
       "url": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/exact-curved-fem-05.html",
-      "headline": "第5回：単位円上の Poisson 問題で曲線メッシュを比較する",
+      "headline": "第5回：単位円上のPoisson問題で曲線メッシュを比較する",
       "description": "単位円上のPoisson問題で有限要素次数をP1に固定し，geometry orderだけを変えて直線メッシュと曲線メッシュを比較し，幾何誤差と有限要素誤差の違いを確認します．",
       "author": {
         "@id": "https://teamfem.github.io/hiroki_ishizaka/#person"
@@ -73,7 +73,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "第5回：単位円上の Poisson 問題で曲線メッシュを比較する",
+          "name": "第5回：単位円上のPoisson問題で曲線メッシュを比較する",
           "item": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/exact-curved-fem-05.html"
         }
       ]
@@ -123,7 +123,7 @@
 <meta property="article:section" content="Exact-curved FEM">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="単位円上の Poisson 問題で曲線メッシュを比較する | Hiroki Ishizaka">
+<meta property="og:title" content="単位円上のPoisson問題で曲線メッシュを比較する | Hiroki Ishizaka">
 <meta property="og:description" content="単位円上のPoisson問題で有限要素次数をP1に固定し，geometry orderだけを変えて直線メッシュと曲線メッシュを比較し，幾何誤差と有限要素誤差の違いを確認します．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/exact-curved-fem-05.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
@@ -134,7 +134,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@teamfem16key">
 <meta name="twitter:creator" content="@teamfem16key">
-<meta name="twitter:title" content="単位円上の Poisson 問題で曲線メッシュを比較する | Hiroki Ishizaka">
+<meta name="twitter:title" content="単位円上のPoisson問題で曲線メッシュを比較する | Hiroki Ishizaka">
 <meta name="twitter:description" content="単位円上のPoisson問題で有限要素次数をP1に固定し，geometry orderだけを変えて直線メッシュと曲線メッシュを比較し，幾何誤差と有限要素誤差の違いを確認します．">
 <meta name="twitter:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta name="twitter:image:alt" content="Hiroki Ishizaka — Numerical Analysis · PDEs · FEM">
@@ -217,23 +217,23 @@
 <div class="section-in">
 
 
-<h1 class="section-title">第5回：単位円上の Poisson 問題で曲線メッシュを比較する</h1>
+<h1 class="section-title">第5回：単位円上のPoisson問題で曲線メッシュを比較する</h1>
 <!---->
 <h2>はじめに――P1有限要素で幾何次数だけを変えると何が変わるのか</h2>
 <div class="news">
 <article class="news-item">
 
 <p>
-前回は，UFL の <code>grad</code> と <code>dx</code> の中で何が起きているかを整理した．
+前回は，UFLの<code>grad</code>と<code>dx</code>の中で何が起きているかを整理した．
 弱形式は物理座標で書いているように見えるが，実際の要素積分は参照要素上へ引き戻され，
-勾配には \(DF_K^{-\top}\)，測度には \(|\det DF_K|\) が現れる，という話である．
+勾配には\(DF_K^{-\top}\)，測度には\(|\det DF_K|\)が現れる，という話である．
 </p>
 
 <p>
-今回は，第1期の締めくくりとして，単位円上の Poisson 問題を使い，
+今回は，第1期の締めくくりとして，単位円上のPoisson問題を使い，
 直線メッシュと曲線メッシュを比較する．
 ここでの目的は，高次有限要素法の性能を示すことではない．
-有限要素次数は常に \(k=1\) に固定し，幾何次数 \(q_{\rm geo}\) だけを変える．
+有限要素次数は常に\(k=1\)に固定し，幾何次数\(q_{\rm geo}\)だけを変える．
 </p>
 
 <p>
@@ -245,7 +245,7 @@
 \]
 
 <p>
-この実験により，曲線幾何が主に幾何誤差を改善すること，そして \(P^1\) 近似の主要な有限要素誤差次数は自動的には変わらないことを確認する．
+この実験により，曲線幾何が主に幾何誤差を改善すること，そして\(P^1\)近似の主要な有限要素誤差次数は自動的には変わらないことを確認する．
 </p>
 
 </article>
@@ -254,7 +254,7 @@
 <!-- curved-search-entry-related -->
 <div style="padding:12px 15px;margin:14px 0 22px;border:1px solid #dfe6ef;border-radius:14px;background:#f7f9fc;">
 <b>関連して読む</b>
-<ul><li><a href="exact-curved-fem-03.html">geometry order と有限要素次数の違い</a></li><li><a href="exact-curved-fem-04.html">UFL の grad と dx</a></li><li><a href="exact-curved-fem-06.html">Exact-curved FEMs と isoparametric FEMs</a></li><li><a href="../../publications/#preprints">Current preprints</a></li></ul>
+<ul><li><a href="exact-curved-fem-03.html">geometry orderと有限要素次数の違い</a></li><li><a href="exact-curved-fem-04.html">UFLのgradとdx</a></li><li><a href="exact-curved-fem-06.html">Exact-curved FEMsとisoparametric FEMs</a></li><li><a href="../../publications/#preprints">Current preprints</a></li></ul>
 </div>
 
 <h2>計算する問題</h2>
@@ -270,7 +270,7 @@
 \]
 
 <p>
-Poisson 問題は，
+Poisson問題は，
 </p>
 
 \[
@@ -320,7 +320,7 @@ f=4
 </p>
 
 <p>
-このように厳密解が分かっている問題を使うことで，数値解 \(u_h\) の誤差を直接計算できる．
+このように厳密解が分かっている問題を使うことで，数値解\(u_h\)の誤差を直接計算できる．
 </p>
 
 </article>
@@ -351,19 +351,19 @@ k=1
 </p>
 
 <p>
-つまり，未知関数の近似空間はすべて一次 Lagrange 要素であり，変えているのはメッシュの幾何表現だけである．
+つまり，未知関数の近似空間はすべて一次Lagrange要素であり，変えているのはメッシュの幾何表現だけである．
 </p>
 
 <ul>
-<li>\(q_{\rm geo}=1\)：直線辺をもつ polygonal mesh</li>
-<li>\(q_{\rm geo}=2\)：二次の曲線幾何をもつ mesh</li>
-<li>\(q_{\rm geo}=3\)：三次の曲線幾何をもつ mesh</li>
+<li>\(q_{\rm geo}=1\)：直線辺をもつpolygonal mesh</li>
+<li>\(q_{\rm geo}=2\)：二次の曲線幾何をもつmesh</li>
+<li>\(q_{\rm geo}=3\)：三次の曲線幾何をもつmesh</li>
 </ul>
 
 <p>
-\(q_{\rm geo}=1\) では，円周は直線の chord で近似される．
+\(q_{\rm geo}=1\)では，円周は直線のchordで近似される．
 そのため，計算領域は厳密な単位円ではなく，多角形領域になる．
-一方，\(q_{\rm geo}=2,3\) では，境界辺の途中に幾何ノードが入り，境界を曲線的に表現できる．
+一方，\(q_{\rm geo}=2,3\)では，境界辺の途中に幾何ノードが入り，境界を曲線的に表現できる．
 </p>
 
 <p>
@@ -373,12 +373,12 @@ k=1
 </article>
 </div>
 
-<h2>Gmsh/FEniCSx での基本方針</h2>
+<h2>Gmsh/FEniCSxでの基本方針</h2>
 <div class="news">
 <article class="news-item">
 
 <p>
-Gmsh 側では，メッシュ生成後に geometry order を指定する．
+Gmsh側では，メッシュ生成後にgeometry orderを指定する．
 概念的には次の部分である．
 </p>
 
@@ -387,23 +387,23 @@ gmsh.model.mesh.setOrder(geometry_order)
 </code></pre>
 
 <p>
-ここで <code>geometry_order</code> が \(q_{\rm geo}\) に対応する．
+ここで<code>geometry_order</code>が\(q_{\rm geo}\)に対応する．
 </p>
 
 <p>
-一方，FEniCSx 側では，有限要素空間を一次 Lagrange 空間として定義する．
+一方，FEniCSx側では，有限要素空間を一次Lagrange空間として定義する．
 </p>
 
 <pre><code>V = fem.functionspace(mesh, ("Lagrange", 1))
 </code></pre>
 
 <p>
-この <code>1</code> が有限要素次数 \(k=1\) に対応する．
-したがって，たとえ <code>geometry_order</code> が 2 や 3 であっても，未知関数の近似空間は一次 Lagrange のままである．
+この<code>1</code>が有限要素次数\(k=1\)に対応する．
+したがって，たとえ<code>geometry_order</code>が2や3であっても，未知関数の近似空間は一次Lagrangeのままである．
 </p>
 
 <p>
-UFL では，Poisson 問題の弱形式を次のように書く．
+UFLでは，Poisson問題の弱形式を次のように書く．
 </p>
 
 <pre><code>u = ufl.TrialFunction(V)
@@ -414,9 +414,8 @@ L = f * v * dx
 </code></pre>
 
 <p>
-ここで <code>ufl.grad</code> の中では物理座標での勾配が扱われ，
-<code>dx</code> の中では曲線幾何に対応する積分測度が扱われる．
-実際の要素積分では，参照要素上に引き戻され，\(DF_K^{-\top}\) と \(|\det DF_K|\) が内部的に使われる．
+ここで<code>ufl.grad</code>の中では物理座標での勾配が扱われ，<code>dx</code>の中では曲線幾何に対応する積分測度が扱われる．
+実際の要素積分では，参照要素上に引き戻され，\(DF_K^{-\top}\)と\(|\det DF_K|\)が内部的に使われる．
 </p>
 
 </article>
@@ -439,8 +438,8 @@ E_{\rm area}:=\bigl||\Omega_h|-\pi\bigr|.
 \]
 
 <p>
-ここで \(|\Omega_h|\) は，計算メッシュが表す領域の面積である．
-単位円の面積は \(\pi\) なので，この差を見れば，領域の面積がどれだけ正確に表されているかが分かる．
+ここで\(|\Omega_h|\)は，計算メッシュが表す領域の面積である．
+単位円の面積は\(\pi\)なので，この差を見れば，領域の面積がどれだけ正確に表されているかが分かる．
 </p>
 
 <p>
@@ -454,8 +453,8 @@ E_{\rm bdry}:=
 \]
 
 <p>
-これは，境界上のサンプル点 \(x_q\) が，単位円の半径 1 からどれだけずれているかを測る量である．
-厳密な最大値ではなく，境界 coordinate map から得たサンプル点に対する診断量として用いる．
+これは，境界上のサンプル点\(x_q\)が，単位円の半径1からどれだけずれているかを測る量である．
+厳密な最大値ではなく，境界coordinate mapから得たサンプル点に対する診断量として用いる．
 </p>
 
 </article>
@@ -466,8 +465,7 @@ E_{\rm bdry}:=
 <article class="news-item">
 
 <p>
-次に，有限要素解 \(u_h\) の相対誤差を計算する．
-\(H^1\)-seminorm 相対誤差は，
+次に，有限要素解\(u_h\)の相対誤差を計算する．\(H^1\)-seminorm相対誤差は，
 </p>
 
 \[
@@ -485,7 +483,7 @@ E_{H^1}
 </p>
 
 <p>
-また，\(L^2\)-norm 相対誤差は，
+また，\(L^2\)-norm相対誤差は，
 </p>
 
 \[
@@ -518,7 +516,7 @@ E_{L^2}
 </p>
 
 <p>
-一次 Lagrange 要素を用いているので，滑らかな解に対しては標準的に
+一次Lagrange要素を用いているので，滑らかな解に対しては標準的に
 </p>
 
 \[
@@ -567,8 +565,8 @@ E_{H^1}=O(h),\qquad E_{L^2}=O(h^2)
 </table>
 
 <p>
-\(q_{\rm geo}=1\) では，境界は直線 chord で表されるため，面積誤差も境界誤差も比較的大きい．
-一方，\(q_{\rm geo}=2,3\) では，これらの誤差が大きく小さくなる．
+\(q_{\rm geo}=1\)では，境界は直線chordで表されるため，面積誤差も境界誤差も比較的大きい．
+一方，\(q_{\rm geo}=2,3\)では，これらの誤差が大きく小さくなる．
 これは，計算が単なる多角形メッシュではなく，曲線幾何をもつメッシュ上で行われていることを示している．
 </p>
 
@@ -580,7 +578,7 @@ E_{H^1}=O(h),\qquad E_{L^2}=O(h^2)
 <article class="news-item">
 
 <p>
-次に，Poisson 問題の相対有限要素誤差を見る．
+次に，Poisson問題の相対有限要素誤差を見る．
 </p>
 
 <table>
@@ -612,27 +610,27 @@ E_{H^1}=O(h),\qquad E_{L^2}=O(h^2)
 </table>
 
 <p>
-すべての幾何次数で，\(H^1\)-seminorm 誤差はおおむね一次，\(L^2\)-norm 誤差はおおむね二次に近づいている．
-これは，理論的に期待される \(P^1\) 有限要素法の収束挙動と整合している．
+すべての幾何次数で，\(H^1\)-seminorm誤差はおおむね一次，\(L^2\)-norm誤差はおおむね二次に近づいている．
+これは，理論的に期待される\(P^1\)有限要素法の収束挙動と整合している．
 </p>
 
 <p>
-一方で，\(q_{\rm geo}=1,2,3\) の \(H^1\) 誤差はかなり似ている．
+一方で，\(q_{\rm geo}=1,2,3\)の\(H^1\)誤差はかなり似ている．
 これは不思議ではない．
-なぜなら，今回変えているのは幾何次数だけであり，有限要素次数は常に \(k=1\) だからである．
+なぜなら，今回変えているのは幾何次数だけであり，有限要素次数は常に\(k=1\)だからである．
 </p>
 
 <p>
-ただし，\(L^2\) 誤差については，\(q_{\rm geo}=1\) と \(q_{\rm geo}=2,3\) の間にある程度の差が見られる．
-これは，\(L^2\) 誤差が \(H^1\) 誤差よりも幾何表現の影響を受けやすいことを示唆している．
-特に，直線辺による polygonal representation では，領域そのものが単位円からずれているため，
-幾何誤差が \(L^2\) 誤差にも反映されやすい．
+ただし，\(L^2\)誤差については，\(q_{\rm geo}=1\)と\(q_{\rm geo}=2,3\)の間にある程度の差が見られる．
+これは，\(L^2\)誤差が\(H^1\)誤差よりも幾何表現の影響を受けやすいことを示唆している．
+特に，直線辺によるpolygonal representationでは，領域そのものが単位円からずれているため，
+幾何誤差が\(L^2\)誤差にも反映されやすい．
 </p>
 
 <p>
-一方で，\(q_{\rm geo}=2\) と \(q_{\rm geo}=3\) の差はかなり小さい．
-この実験では有限要素空間を \(P^1\) に固定しているため，
-幾何表現を二次以上に改善した後は，主要な有限要素誤差は \(P^1\) 近似によって支配されると考えられる．
+一方で，\(q_{\rm geo}=2\)と\(q_{\rm geo}=3\)の差はかなり小さい．
+この実験では有限要素空間を\(P^1\)に固定しているため，
+幾何表現を二次以上に改善した後は，主要な有限要素誤差は\(P^1\)近似によって支配されると考えられる．
 </p>
 
 </article>
@@ -647,11 +645,11 @@ E_{H^1}=O(h),\qquad E_{L^2}=O(h^2)
 </p>
 
 <p>
-今回の実験では，geometry order を上げることで面積誤差と境界誤差は大きく改善する．
-また，\(L^2\) 誤差にも \(q_{\rm geo}=1\) と \(q_{\rm geo}=2,3\) の間で一定の改善が見られる．
-しかし，有限要素空間を \(P^1\) に固定しているため，\(H^1\) 誤差の主要な振る舞いは大きく変わらない．
-つまり，曲線幾何は幾何誤差を減らし，\(L^2\) 誤差にも影響を与えるが，
-有限要素近似次数そのものを高次化するわけではない．曲線幾何は，主に「領域をどれだけ正確に表すか」に効いている．有限要素近似そのものを高次化したいなら，finite element degree \(k\) も上げる必要がある．
+今回の実験では，geometry orderを上げることで面積誤差と境界誤差は大きく改善する．
+また，\(L^2\)誤差にも\(q_{\rm geo}=1\)と\(q_{\rm geo}=2,3\)の間で一定の改善が見られる．
+しかし，有限要素空間を\(P^1\)に固定しているため，\(H^1\)誤差の主要な振る舞いは大きく変わらない．
+つまり，曲線幾何は幾何誤差を減らし，\(L^2\)誤差にも影響を与えるが，
+有限要素近似次数そのものを高次化するわけではない．曲線幾何は，主に「領域をどれだけ正確に表すか」に効いている．有限要素近似そのものを高次化したいなら，finite element degree \(k\)も上げる必要がある．
 </p>
 
 <p>
@@ -669,9 +667,9 @@ E_{H^1}=O(h),\qquad E_{L^2}=O(h^2)
 </p>
 
 <p>
-この区別が曖昧だと，geometry order を上げても \(H^1\) 誤差が劇的に改善しないことを不自然に感じるかもしれない．
-しかし，今回の実験では，未知関数の近似空間はあくまで \(P^1\) に固定されている．
-したがって，主要な \(H^1\) 誤差が \(P^1\) 近似に支配されるのは自然である．
+この区別が曖昧だと，geometry orderを上げても\(H^1\)誤差が劇的に改善しないことを不自然に感じるかもしれない．
+しかし，今回の実験では，未知関数の近似空間はあくまで\(P^1\)に固定されている．
+したがって，主要な\(H^1\)誤差が\(P^1\)近似に支配されるのは自然である．
 </p>
 
 </article>
@@ -682,20 +680,20 @@ E_{H^1}=O(h),\qquad E_{L^2}=O(h^2)
 <article class="news-item">
 
 <p>
-第1期では，exact-curved FEM の基本的な考え方と，単位円上の Poisson 問題での実装実験を整理した．
+第1期では，exact-curved FEMの基本的な考え方と，単位円上のPoisson問題での実装実験を整理した．
 </p>
 
 <ol>
 <li>曲線領域を多角形近似せず，曲線のまま扱うという問題意識</li>
-<li>要素写像 \(F_K=\Psi_K\circ\Phi_{T_K}\) の分解</li>
-<li>geometry order と finite element degree の違い</li>
-<li>UFL の <code>grad</code> と <code>dx</code> の中での Jacobian 変換</li>
-<li>単位円上の Poisson 問題による数値確認</li>
+<li>要素写像\(F_K=\Psi_K\circ\Phi_{T_K}\)の分解</li>
+<li>geometry orderとfinite element degreeの違い</li>
+<li>UFLの<code>grad</code>と<code>dx</code>の中でのJacobian変換</li>
+<li>単位円上のPoisson問題による数値確認</li>
 </ol>
 
 <p>
-これで，二次元の \(P^1\) Lagrange 要素に対する exact-curved FEM の原型が見えてきた．
-次の段階では，高次 Lagrange 要素や三次元への拡張を考えることになる．
+これで，二次元の\(P^1\) Lagrange要素に対するexact-curved FEMの原型が見えてきた．
+次の段階では，高次Lagrange要素や三次元への拡張を考えることになる．
 </p>
 
 </article>
@@ -706,7 +704,7 @@ E_{H^1}=O(h),\qquad E_{L^2}=O(h^2)
 <article class="news-item">
 
 <p>
-この第5回では，投稿中論文の数値実験部分をもとに，単位円上の Poisson 問題で直線メッシュと曲線メッシュを比較した．
+この第5回では，投稿中論文の数値実験部分をもとに，単位円上のPoisson問題で直線メッシュと曲線メッシュを比較した．
 背景となる文献として，曲線要素上の補間理論，有限要素法の標準的文献，および筆者の関連研究を挙げておく．
 </p>
 

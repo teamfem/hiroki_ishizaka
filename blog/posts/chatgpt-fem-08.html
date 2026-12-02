@@ -86,7 +86,7 @@
 <div class="news"><article class="news-item">
 <p>
 第7回では，強いaspect ratioを持っていても最大角が悪化しないmeshと，
-最大角が \(\pi\) へ近づくmeshを実際に比較しました．
+最大角が\(\pi\)へ近づくmeshを実際に比較しました．
 前者では標準的なP1収束次数が保たれ，後者では観測次数が悪化しました．
 </p>
 <p>
@@ -104,7 +104,7 @@ DMP，maximum-norm estimate，linear-system conditioningには，
 この回では，既存の
 <a href="./anisotropic-geometry-01.html">「有限要素法ではなぜメッシュの幾何条件が必要なのか」</a>，
 <a href="./anisotropic-geometry-02.html">「正則性と準正則性を角度を使わずに表す」</a>，
-<a href="./anisotropic-geometry-06.html">「長方形の三角形分割を \(Q_T\) と \(H_T/h_T\) で調べる」</a>
+<a href="./anisotropic-geometry-06.html">「長方形の三角形分割を\(Q_T\)と\(H_T/h_T\)で調べる」</a>
 で整理した幾何条件を，ChatGPT生成FEMコードの<b>mesh certificate</b>として使える形にまとめ直します．
 </p>
 </article></div>
@@ -120,9 +120,7 @@ DMP，maximum-norm estimate，linear-system conditioningには，
 というmesh familyを作ったときに，最悪の要素がどのように変化するかです．
 </p>
 <p>
-したがって，コードでも一回のmeshだけを見て
-<code>good mesh</code>
-と判定するのではなく，各levelで
+したがって，コードでも一回のmeshだけを見て<code>good mesh</code>と判定するのではなく，各levelで
 \[
 \max_{T\in\mathcal T_h}Q_T,
 \qquad
@@ -135,14 +133,14 @@ DMP，maximum-norm estimate，linear-system conditioningには，
 </p>
 </article></div>
 
-<h2>2．shape regularityを測る \(Q_T\)</h2>
+<h2>2．shape regularityを測る\(Q_T\)</h2>
 <div class="news"><article class="news-item">
 <p>
-三角形 \(T\) の直径を
+三角形\(T\)の直径を
 \[
 h_T:=\operatorname{diam}(T)
 \]
-とし，面積を \(|T|\) とします．
+とし，面積を\(|T|\)とします．
 本サイトの幾何シリーズと同じく
 \[
 \boxed{
@@ -173,11 +171,11 @@ Q_T:=\frac{h_T^2}{|T|}
 </p>
 </article></div>
 
-<h2>3．semi-regularityを測る \(H_T/h_T\)</h2>
+<h2>3．semi-regularityを測る\(H_T/h_T\)</h2>
 <div class="news"><article class="news-item">
 <p>
 第6回と同じstandard labellingを使います．
-最長辺を \(p_2p_3\)，反対頂点を \(p_1\) とし，
+最長辺を\(p_2p_3\)，反対頂点を\(p_1\)とし，
 \[
 h_1=|p_1-p_2|,
 \qquad
@@ -223,7 +221,7 @@ mesh familyがsemi-regularであるとは
 <h2>4．maximum-angle conditionとsemi-regularityは2次元で同じ幾何を測る</h2>
 <div class="news"><article class="news-item">
 <p>
-最長辺 \(p_2p_3\) の対角，すなわち \(p_1\) の角を
+最長辺\(p_2p_3\)の対角，すなわち\(p_1\)の角を
 \[
 \theta_{\max,T}
 \]
@@ -254,7 +252,7 @@ A_T
 A_T\le C
 \]
 という条件は，
-ある \(\gamma_0&lt;\pi\) が存在して
+ある\(\gamma_0&lt;\pi\)が存在して
 \[
 \theta_{\max,T}\le\gamma_0
 \tag{9}
@@ -264,7 +262,7 @@ A_T\le C
 <p>
 minimum angleは0へ近づいても構いません．
 つまりsemi-regularityは，強いaspect ratioを許しつつ，
-<b>最大角が \(\pi\) へ近づく種類の扁平化だけを排除する</b>条件です．
+<b>最大角が\(\pi\)へ近づく種類の扁平化だけを排除する</b>条件です．
 </p>
 </article></div>
 
@@ -308,7 +306,7 @@ Q_T.
 <h2>6．三つの典型例を分類する</h2>
 <div class="news"><article class="news-item">
 
-<h3>6.1 等方的な良い要素</h3>
+<h3>6.1等方的な良い要素</h3>
 <p>
 正三角形
 \[
@@ -331,11 +329,10 @@ A_T
 \approx2.3094.
 \tag{12}
 \]
-最大角は60°です．
-shape-regularでもsemi-regularでもあります．
+最大角は60°です．shape-regularでもsemi-regularでもあります．
 </p>
 
-<h3>6.2 細長いが「良い」異方性要素</h3>
+<h3>6.2細長いが「良い」異方性要素</h3>
 <p>
 \[
 T_\varepsilon^{\mathrm{ani}}
@@ -376,16 +373,14 @@ h_1=1,
 \qquad
 h_2=\varepsilon
 \]
-なので
-\[
+なので\[
 A_T
 =
 \frac{h_1h_2}{|T|}
 =
 2.
 \tag{15}
-\]
-maximum angleは常に90°です．
+\]maximum angleは常に90°です．
 従ってこのfamilyは
 \[
 \boxed{
@@ -397,7 +392,7 @@ maximum angleは常に90°です．
 です．
 </p>
 
-<h3>6.3 最大角が退化する悪い要素</h3>
+<h3>6.3最大角が退化する悪い要素</h3>
 <p>
 \[
 T_\delta^{\mathrm{flat}}
@@ -460,11 +455,10 @@ A_T
 <tr><td style="border:1px solid #777; padding:7px;">flat obtuse</td><td style="border:1px solid #777; padding:7px;">\(\delta=10^{-3}\)</td><td style="border:1px solid #777; padding:7px;">4.0000e3</td><td style="border:1px solid #777; padding:7px;">1.000001e3</td><td style="border:1px solid #777; padding:7px;">179.885°</td></tr>
 </table>
 <p>
-thin right triangleとflat triangleは，どちらも \(Q_T\) が非常に大きいので，
-shape regularityだけでは同じ「悪い要素」に見えます．
+thin right triangleとflat triangleは，どちらも\(Q_T\)が非常に大きいので，shape regularityだけでは同じ「悪い要素」に見えます．
 </p>
 <p>
-しかし \(A_T\) を見ると，
+しかし\(A_T\)を見ると，
 \[
 2
 \quad\text{と}\quad
@@ -512,7 +506,7 @@ A_T\to\infty.
 </p>
 </article></div>
 
-<h2>9．semi-regularityと \(H(h)\to0\) も同じではない</h2>
+<h2>9．semi-regularityと\(H(h)\to0\)も同じではない</h2>
 <div class="news"><article class="news-item">
 <p>
 mesh全体について
@@ -529,11 +523,9 @@ H(h)
 \[
 h:=\max_{T\in\mathcal T_h}h_T\to0
 \]
-かつsemi-regularity
-\[
+かつsemi-regularity\[
 H_T/h_T\le C
-\]
-が成立すれば，
+\]が成立すれば，
 \[
 H(h)
 \le
@@ -557,14 +549,12 @@ H(h)\to0.
 \[
 H_T/h_T\to\infty
 \]
-となっても，
-\(H_T\) 自身は0へ向かうmesh familyがあり得ます．
+となっても，\(H_T\)自身は0へ向かうmesh familyがあり得ます．
 </p>
 <p>
 この区別は
 <a href="./paradoxes-pitfalls-02.html">「最大角条件とBabuška–Aziz反例」</a>
-で詳しく扱っています．
-maximum-angle conditionは非常に有用な安全側の十分条件ですが，
+で詳しく扱っています．maximum-angle conditionは非常に有用な安全側の十分条件ですが，
 <b>それを破ったという事実だけから，特定の有限要素計算が必ず非収束になるとは言えません</b>．
 </p>
 </article></div>
@@ -818,9 +808,7 @@ for n in [4, 8, 16, 32]:
 </code></pre>
 <p>
 として，bounded / unboundedのtrendを見ます．
-固定した一つの閾値で
-<code>good = True</code>
-と返すより，mesh familyとして診断する方が数学的に正確です．
+固定した一つの閾値で<code>good = True</code>と返すより，mesh familyとして診断する方が数学的に正確です．
 </p>
 </article></div>
 
@@ -830,8 +818,8 @@ for n in [4, 8, 16, 32]:
 <b>Audit prompt</b><br/>
 この三角形mesh familyをP1有限要素近似の観点から監査してください．<br/>
 aspect ratioだけでgood / badを決めず，levelごとに<br/>
-(1) \(Q_T=h_T^2/|T|\) の最大値，<br/>
-(2) \(H_T/h_T\) の最大値，<br/>
+(1) \(Q_T=h_T^2/|T|\)の最大値，<br/>
+(2) \(H_T/h_T\)の最大値，<br/>
 (3) minimum angleとmaximum angle，<br/>
 (4) \(H(h)=\max_T H_T\)，<br/>
 を計算してください．<br/>
@@ -852,8 +840,7 @@ DMPについて判断する場合は，nonobtuse / metric-angle条件を別に�
 \text{bad}
 \]
 <p>
-ではありません．
-P1補間・Galerkin誤差の観点では，
+ではありません．P1補間・Galerkin誤差の観点では，
 </p>
 \[
 \boxed{
@@ -863,15 +850,14 @@ H_T/h_T\ \text{bounded}
 }
 \]
 <p>
-という要素は，shape regularityを破りながら
-semi-regularityを保つ「良い異方性要素」になり得ます．
+という要素は，shape regularityを破りながらsemi-regularityを保つ「良い異方性要素」になり得ます．
 </p>
 <p>
 一方，
 \[
 H_T/h_T\to\infty
 \]
-はmaximum angleが \(\pi\) へ近づく種類の退化を表し，
+はmaximum angleが\(\pi\)へ近づく種類の退化を表し，
 標準的な一様誤差評価を失う警告になります．
 </p>
 <p>
@@ -899,7 +885,7 @@ H_T/h_T\to\infty
 <li>H. Ishizaka, K. Kobayashi and T. Tsuchiya, “Anisotropic interpolation error estimates using a new geometric parameter”, <i>Japan Journal of Industrial and Applied Mathematics</i> 40 (2023), 475–512.</li>
 <li><a href="./anisotropic-geometry-01.html">有限要素法ではなぜメッシュの幾何条件が必要なのか</a></li>
 <li><a href="./anisotropic-geometry-02.html">正則性と準正則性を角度を使わずに表す</a></li>
-<li><a href="./anisotropic-geometry-06.html">長方形の三角形分割を \(Q_T\) と \(H_T/h_T\) で調べる</a></li>
+<li><a href="./anisotropic-geometry-06.html">長方形の三角形分割を\(Q_T\)と\(H_T/h_T\)で調べる</a></li>
 <li><a href="./anisotropic-geometry-12.html">幾何条件から補間・DMP・\(L^\infty\)解析へ何が引き継げるか</a></li>
 <li><a href="./paradoxes-pitfalls-02.html">有限要素解は収束しているのに正解へ収束しない――最大角条件とBabuška–Aziz反例</a></li>
 </ol>

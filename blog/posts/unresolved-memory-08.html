@@ -186,8 +186,7 @@
 <h2>Introduction：安定性を生む代数を離散化する</h2>
 <div class="news"><article class="news-item">
 <p>
-第6回では，物理変数 \(u\) と内部変数 \(\zeta\) を一つの拡張状態にまとめると，
-memory couplingがenergy identityの中で正確に相殺されることを見ました．
+第6回では，物理変数\(u\)と内部変数\(\zeta\)を一つの拡張状態にまとめると，memory couplingがenergy identityの中で正確に相殺されることを見ました．
 数値法でも，連続方程式の各項を個別に近似するだけでは不十分です．
 </p>
 \[
@@ -227,7 +226,7 @@ memory couplingがenergy identityの中で正確に相殺されることを見�
   \partial_t\zeta(\lambda)+\lambda\zeta(\lambda)=u
 \tag{3}
 \]
-<p>を考えます．物理方程式を \(u\) で，内部変数方程式を \(\zeta(\lambda)\) でテストすると，</p>
+<p>を考えます．物理方程式を\(u\)で，内部変数方程式を\(\zeta(\lambda)\)でテストすると，</p>
 \[
 \begin{aligned}
   \frac{d}{dt}\Biggl[
@@ -244,7 +243,7 @@ memory couplingがenergy identityの中で正確に相殺されることを見�
 \tag{4}
 \]
 <p>
-完全離散法の目標は式 (4) の形だけを模倣することではなく，
+完全離散法の目標は式(4)の形だけを模倣することではなく，
 この式を成立させたadjoint couplingを保存することです．
 </p>
 </article></div>
@@ -274,15 +273,13 @@ memory couplingがenergy identityの中で正確に相殺されることを見�
 \tag{8}
 \]
 <p>
-とします．正のweight \(c_\ell\) により，
-\(\sum_\ell c_\ell a_1(\zeta_\ell,\zeta_\ell)\) は非負のmemory energyになります．
+とします．正のweight \(c_\ell\)により，\(\sum_\ell c_\ell a_1(\zeta_\ell,\zeta_\ell)\)は非負のmemory energyになります．
 </p>
 </article></div>
 <h2>3．空間Galerkin系</h2>
 <div class="news"><article class="news-item">
 <p>
-有限次元空間 \(V_h\) と対称非負な離散形式 \(a_{0,h}\)，\(a_{1,h}\) を用います．
-semidiscrete systemは
+有限次元空間\(V_h\)と対称非負な離散形式\(a_{0,h}\)，\(a_{1,h}\)を用います．semidiscrete systemは
 </p>
 \[
 \begin{aligned}
@@ -300,9 +297,9 @@ semidiscrete systemは
 \tag{10}
 \]
 <p>
-です．ここで \(a_{1,h}\) を非負とするだけで十分なのはenergyの代数的恒等式についてです．\(a_{1,h}\) に核があると，式 (10) だけでは内部変数の核方向が一意に定まらず，厳密な内部変数realisationを主張できません．内部変数まで一意に決めたい場合は，\(a_{1,h}\) のcoercivityを課すか，核で割った空間を使う，あるいは独立に内部変数ODEを指定する必要があります．
+です．ここで\(a_{1,h}\)を非負とするだけで十分なのはenergyの代数的恒等式についてです．\(a_{1,h}\)に核があると，式(10)だけでは内部変数の核方向が一意に定まらず，厳密な内部変数realisationを主張できません．内部変数まで一意に決めたい場合は，\(a_{1,h}\)のcoercivityを課すか，核で割った空間を使う，あるいは独立に内部変数ODEを指定する必要があります．
 </p><p>
-両方の方程式で同じ \(a_{1,h}\) を使うことが，
+両方の方程式で同じ\(a_{1,h}\)を使うことが，
 離散adjoint relationを作ります．片側だけに異なるquadratureやprojectionを入れると，
 相殺は一般に残りません．
 </p>
@@ -331,8 +328,7 @@ semidiscrete systemは
 \tag{13}
 \]
 <p>
-とします．式 (12) を \(u_h^n\) で，式 (13) を
-\(c_\ell\zeta_{\ell,h}^n\) でテストして足すと，
+とします．式(12)を\(u_h^n\)で，式(13)を\(c_\ell\zeta_{\ell,h}^n\)でテストして足すと，
 </p>
 \[
   \sum_{\ell=1}^{L}c_\ell a_{1,h}(\zeta_{\ell,h}^n,u_h^n)
@@ -375,8 +371,8 @@ semidiscrete systemは
 \tag{16}
 \]
 <p>
-無外力なら \(\mathcal E_h^n\le\mathcal E_h^{n-1}\) です．
-しかも式 (16) は \(a_{0,h}\) の正の下界で割っていません．
+無外力なら\(\mathcal E_h^n\le\mathcal E_h^{n-1}\)です．
+しかも式(16)は\(a_{0,h}\)の正の下界で割っていません．
 従って，瞬時拡散が退化しても離散memory energyは残ります．
 </p>
 </article></div>
@@ -387,7 +383,7 @@ semidiscrete systemは
   D_2y^n=\frac{3y^n-4y^{n-1}+y^{n-2}}{2\Delta t}
 \tag{17}
 \]
-<p>とします．任意の実Hilbert空間 \(X\) の内積 \((\cdot,\cdot)_X\) とノルム \(\|\cdot\|_X\) に対して，恒等式</p>
+<p>とします．任意の実Hilbert空間\(X\)の内積\((\cdot,\cdot)_X\)とノルム\(\|\cdot\|_X\)に対して，恒等式</p>
 \[
 \begin{aligned}
   4\Delta t\,(D_2y^n,y^n)_X
@@ -402,7 +398,7 @@ semidiscrete systemは
 <p>
 が成り立つため，BDF2では一時刻のnormではなく，two-step G-energyが自然です．
 </p>
-<p>対称非負形式 \(b\) に対して</p>
+<p>対称非負形式\(b\)に対して</p>
 \[
   \mathcal G_b(x,y)
   :=\frac14\{b(x,x)+b(2x-y,2x-y)\}
@@ -413,8 +409,8 @@ semidiscrete systemは
 <h2>7．BDF2の離散energy law</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (12)，(13) の \(\delta_t\) を両方とも \(D_2\) に置き換えます．
-同じ時刻 \(n\) でcouplingを評価するため，cross termsはBDF1と同様に相殺します．
+式(12)，(13)の\(\delta_t\)を両方とも\(D_2\)に置き換えます．
+同じ時刻\(n\)でcouplingを評価するため，cross termsはBDF1と同様に相殺します．
 </p>
 <p>BDF2 graph energyを</p>
 \[
@@ -446,23 +442,20 @@ semidiscrete systemは
 \tag{21}
 \]
 <p>
-ここで
-\(\Delta_2\zeta_{\ell,h}^n
-=\zeta_{\ell,h}^n-2\zeta_{\ell,h}^{n-1}+\zeta_{\ell,h}^{n-2}\) です．
+ここで\(\Delta_2\zeta_{\ell,h}^n
+=\zeta_{\ell,h}^n-2\zeta_{\ell,h}^{n-1}+\zeta_{\ell,h}^{n-2}\)です．
 無外力ならG-energyは非増加です．
 </p>
 </article></div>
 <h2>8．BDF2の開始値はenergy stabilityとは別問題</h2>
 <div class="news"><article class="news-item">
 <p>
-BDF2は二つの初期levelを必要とします．zero prehistoryなら
-\(\zeta_{\ell,h}^0=0\) ですが，第一stepの構成は別に指定しなければなりません．
-BDF1 startは自然ですが，globalな二次精度には，
+BDF2は二つの初期levelを必要とします．zero prehistoryなら\(\zeta_{\ell,h}^0=0\)ですが，第一stepの構成は別に指定しなければなりません．BDF1 startは自然ですが，globalな二次精度には，
 初期正則性，kernelの原点特異性，starting correctionを調べる必要があります．
 </p>
 <div style="padding:12px; margin:14px 0; border:2px solid #666666;">
 <b>区別すべき二つの主張</b><br/>
-式 (21) はdiscrete energy stabilityを与える．<br/>
+式(21)はdiscrete energy stabilityを与える．<br/>
 二次精度convergenceはconsistencyとregularityを含む別の定理である．
 </div>
 </article></div>
@@ -481,7 +474,7 @@ BDF1 startは自然ですが，globalな二次精度には，
 \tag{23}
 \]
 <p>
-BDFの開始値をCQと整合させ，負の添字の内部状態を0とする列に生成関数を適用すると，\(q\in\{1,2\}\) に対して
+BDFの開始値をCQと整合させ，負の添字の内部状態を0とする列に生成関数を適用すると，\(q\in\{1,2\}\)に対して
 </p>
 \[
   \left(\frac{\delta_q(\xi)}{\Delta t}+\lambda_\ell\right)
@@ -505,9 +498,9 @@ BDFの開始値をCQと整合させ，負の添字の内部状態を0とする�
 </div>
 <p>
 finite Prony kernelでは，CQとinternal-variable methodは別の方法ではなく，
-同じ離散memory operatorの二つの表現です．ただし<strong>開始規約を一致させることが条件</strong>です．上の生成関数による恒等式は，離散列を負の添字で0へ延長し，\(n=0\) を含め同じBDF relationから状態を定める場合の恒等式です．一方，式 (7) のzero initial memory \(\zeta_\ell^0=0\) を固定し，BDF2の初回だけBDF1で開始したschemeは，通常の無補正BDF2-CQと一般には完全一致しません．この違いはstarting discrepancyとして別に評価する必要があります．
+同じ離散memory operatorの二つの表現です．ただし<strong>開始規約を一致させることが条件</strong>です．上の生成関数による恒等式は，離散列を負の添字で0へ延長し，\(n=0\)を含め同じBDF relationから状態を定める場合の恒等式です．一方，式(7)のzero initial memory \(\zeta_\ell^0=0\)を固定し，BDF2の初回だけBDF1で開始したschemeは，通常の無補正BDF2-CQと一般には完全一致しません．この違いはstarting discrepancyとして別に評価する必要があります．
 </p><p>
-例えば \(\Delta t=1\)，\(\lambda=1\)，入力 \(u^0=0,\ u^1=1\) のとき，BDF1で始めた内部変数は \(\zeta^1=1/2\) ですが，標準BDF2-CQの初回係数は \(\omega_0=1/(3/2+1)=2/5\) です．数値が異なるので，開始値を無視した「完全同値」は成り立ちません．
+例えば\(\Delta t=1\)，\(\lambda=1\)，入力\(u^0=0,\ u^1=1\)のとき，BDF1で始めた内部変数は\(\zeta^1=1/2\)ですが，標準BDF2-CQの初回係数は\(\omega_0=1/(3/2+1)=2/5\)です．数値が異なるので，開始値を無視した「完全同値」は成り立ちません．
 </p>
 </article></div>
 <h2>10．一般kernelでは三つの誤差を分離する</h2>
@@ -518,7 +511,7 @@ finite Prony kernelでは，CQとinternal-variable methodは別の方法では�
 \tag{26}
 \]
 <p>
-BDF-CQは \(\widehat k(\delta_q(\xi)/\Delta t)\) を用いてmemory operator全体を離散化します．
+BDF-CQは\(\widehat k(\delta_q(\xi)/\Delta t)\)を用いてmemory operator全体を離散化します．
 一方，\(\lambda\)-積分を正のquadratureで近似すればfinite internal-state algorithmになります．
 </p>
 \[
@@ -547,12 +540,12 @@ BDF-CQは \(\widehat k(\delta_q(\xi)/\Delta t)\) を用いてmemory operator全�
 \tag{28}
 \]
 <p>
-とします．式 (16)，(21) では \(a_{0,h}^{\varepsilon}(u_h^n,u_h^n)\) は
+とします．式(16)，(21)では\(a_{0,h}^{\varepsilon}(u_h^n,u_h^n)\)は
 非負のdissipationとして現れますが，energy identityを閉じるために
 そのcoercivity constantで割る必要はありません．
 </p>
 <p>
-従って離散graph energyのstabilityは \(\varepsilon\downarrow0\) でも同じ形を保ちます．
+従って離散graph energyのstabilityは\(\varepsilon\downarrow0\)でも同じ形を保ちます．
 ただし，\(\varepsilon\)-一様なerror rateには，projection error，nonconforming consistency，
 極限解の追加regularityを別に調べる必要があります．
 </p>
@@ -572,21 +565,19 @@ BDF-CQは \(\widehat k(\delta_q(\xi)/\Delta t)\) を用いてmemory operator全�
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">課題</th><th style="border:1px solid #777; padding:7px;">支配する構造</th></tr>
-<tr><td style="border:1px solid #777; padding:7px;">memory couplingの相殺</td><td style="border:1px solid #777; padding:7px;">同じ \(a_{1,h}\)，time level，mode weight</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">memory couplingの相殺</td><td style="border:1px solid #777; padding:7px;">同じ\(a_{1,h}\)，time level，mode weight</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">空間安定性</td><td style="border:1px solid #777; padding:7px;">離散Poincaré・Sobolev型不等式</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">異方性誤差</td><td style="border:1px solid #777; padding:7px;">semi-regularityと方向別補間評価</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">局所保存・certificate</td><td style="border:1px solid #777; padding:7px;">CR–RT reconstruction</td></tr>
 </table>
 <p>
-CR–RT reconstructionは局所保存と誤差保証に重要ですが，
-cross-term cancellation自体は，まず共通のbroken formによって作られます．
+CR–RT reconstructionは局所保存と誤差保証に重要ですが，cross-term cancellation自体は，まず共通のbroken formによって作られます．
 </p>
 </article></div>
 <h2>13．実装ではenergy residualを監査する</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (16) または式 (21) の左辺から右辺を引いた量を
-energy residual \(\mathfrak R_{\mathrm{en}}^n\) とします．
+式(16)または式(21)の左辺から右辺を引いた量をenergy residual \(\mathfrak R_{\mathrm{en}}^n\)とします．
 正しく実装されていれば，
 </p>
 \[
@@ -598,7 +589,7 @@ energy residual \(\mathfrak R_{\mathrm{en}}^n\) とします．
 \]
 <p>residualが大きい場合は，</p>
 <ul>
-<li>mode weight \(c_\ell\) の掛け忘れ</li>
+<li>mode weight \(c_\ell\)の掛け忘れ</li>
 <li>物理式と内部式で異なるmatrixを使用</li>
 <li>coupling time levelのずれ</li>
 <li>initial memoryの不整合</li>
@@ -645,12 +636,10 @@ structure-preserving discretisationで重要なのは，連続energy estimateの
 \]
 <p>
 finite Prony approximationに対し，物理変数と内部変数を同じBDF formulaで更新し，
-同じ \(a_{1,h}\) と同じ正のweightを使えば，cross-term cancellationは完全離散後にも残ります．
-BDF1では一時刻energyが，BDF2ではtwo-step G-energyが自然です．
+同じ\(a_{1,h}\)と同じ正のweightを使えば，cross-term cancellationは完全離散後にも残ります．BDF1では一時刻energyが，BDF2ではtwo-step G-energyが自然です．
 </p>
 <p>
-またfinite Prony kernelでは，開始規約を一致させれば内部変数を消去したschemeがBDF convolution quadratureと一致します．BDF1で開始したBDF2には，対応するstarting termへの注意が必要です．
-CQとinternal-variable methodは競合する方法ではなく，同じ離散memory operatorの異なる状態表現です．
+またfinite Prony kernelでは，開始規約を一致させれば内部変数を消去したschemeがBDF convolution quadratureと一致します．BDF1で開始したBDF2には，対応するstarting termへの注意が必要です．CQとinternal-variable methodは競合する方法ではなく，同じ離散memory operatorの異なる状態表現です．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>次回：</b>
@@ -660,10 +649,7 @@ CQ weight，starting correction，kernel singularity，内部変数表示の関�
 </div>
 <p>前の記事：<a href="./unresolved-memory-07.html">第7回：kernel stabilityとfinite-atomic approximation</a></p>
 <p>
-関連ページ：
-<a href="../../publications/">Publications</a>（S3–S5，A3），
-<a href="../../fem/">Research Visions</a>（Vision 11，18），
-<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
+関連ページ：<a href="../../publications/">Publications</a>（S3–S5，A3），<a href="../../fem/">Research Visions</a>（Vision 11，18），<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
 </p>
 </article></div>
 </div>

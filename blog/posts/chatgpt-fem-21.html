@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,Nedelec,Nédélec,Hcurl,curl,edge moment,covariant Piola,Maxwell,de Rham,Whitney forms,Python"/>
-<meta name="description" content="Season 2 第9回（通算第21回）として，lowest-order Nédélec first-family elementを実装します．edge tangential moment，global orientation，covariant Piola，curl commuting，H(curl) conformity，RTとの違いを数式とPythonで監査します．"/>
+<meta name="description" content="Season 2第9回（通算第21回）として，lowest-order Nédélec first-family elementを実装します．edge tangential moment，global orientation，covariant Piola，curl commuting，H(curl) conformity，RTとの違いを数式とPythonで監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,24 +77,22 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 2 第9回（通算第21回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 2第9回（通算第21回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第21回：Nédélec要素を実装する — edge moment・curl・covariant Piola</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 2 第9回（通算第21回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 2第9回（通算第21回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――今度は「接線成分」をつなぐ</h2>
 <div class="news"><article class="news-item">
 <p>
-第14回のRaviart–Thomas（RT）要素では，
-faceを横切る
+第14回のRaviart–Thomas（RT）要素では，faceを横切る
 \[
 \boldsymbol q\cdot\boldsymbol n
 \]
-を自由度にしました．
-Nédélec要素では逆に，edgeに沿う
+を自由度にしました．Nédélec要素では逆に，edgeに沿う
 \[
 \boldsymbol v\cdot\boldsymbol t
 \]
@@ -113,8 +111,7 @@ H(\operatorname{curl})\text{ conformity}
 \tag{1}
 \]
 <p>
-Maxwell方程式だけでなく，de Rham complex，Hodge decomposition，
-compatible discretisationを理解するための中心的な有限要素です．
+Maxwell方程式だけでなく，de Rham complex，Hodge decomposition，compatible discretisationを理解するための中心的な有限要素です．
 </p>
 <p>
 なおNédélec elementにもfirst family / second family，さらに各次数があります．
@@ -122,14 +119,12 @@ compatible discretisationを理解するための中心的な有限要素です�
 </p>
 </article></div>
 
-<h2>1．\(H(\operatorname{curl})\) とは何か</h2>
+<h2>1．\(H(\operatorname{curl})\)とは何か</h2>
 <div class="news"><article class="news-item">
 <p>
-2次元ではvector field
-\[
+2次元ではvector field\[
 \boldsymbol v=(v_1,v_2)^{\top}
-\]
-に対しscalar curlを
+\]に対しscalar curlを
 \[
 \boxed{
 \operatorname{curl}\boldsymbol v
@@ -155,20 +150,16 @@ H(\operatorname{curl};\Omega)
 \]
 </p>
 <p>
-3次元では通常のvector curl
-\[
+3次元では通常のvector curl\[
 \nabla\times\boldsymbol v
-\]
-を使います．
+\]を使います．
 </p>
 </article></div>
 
 <h2>2．\(H(\operatorname{curl})\) conformityが要求するcontinuity</h2>
 <div class="news"><article class="news-item">
 <p>
-\(H^1\)-conforming elementはfunction valueをつなぎ，
-RTはnormal componentをつなぎました．
-Nédélecでは
+\(H^1\)-conforming elementはfunction valueをつなぎ，RTはnormal componentをつなぎました．Nédélecでは
 </p>
 \[
 \boxed{
@@ -180,14 +171,13 @@ Nédélecでは
 をelement間で整合させます．
 </p>
 <p>
-2次元interior edge \(E\) では，
-固定したunit tangent \(\boldsymbol t_E\) に対して
+2次元interior edge \(E\)では，
+固定したunit tangent \(\boldsymbol t_E\)に対して
 \[
 [\boldsymbol v_h\cdot\boldsymbol t_E]_E=0
 \tag{5}
 \]
-という形です．
-lowest-order first-family elementではedge上のtangential componentがconstantなので，
+という形です．lowest-order first-family elementではedge上のtangential componentがconstantなので，
 一つのedge line integralを共有すればこのcontinuityが実現します．
 </p>
 </article></div>
@@ -195,7 +185,7 @@ lowest-order first-family elementではedge上のtangential componentがconstant
 <h2>3．local Nédélec space</h2>
 <div class="news"><article class="news-item">
 <p>
-2次元triangle \(T\) ではlowest-order first-family spaceを
+2次元triangle \(T\)ではlowest-order first-family spaceを
 \[
 \boxed{
 \mathcal N_0(T)
@@ -211,11 +201,9 @@ P_0(T)^2
 \]
 </p>
 <p>
-従って
-\[
+従って\[
 \dim\mathcal N_0(T)=3,
-\]
-triangleの三つのedgesに一つずつDoFを置きます．
+\]triangleの三つのedgesに一つずつDoFを置きます．
 </p>
 <p>
 3次元tetrahedronでは六つのedgesに対応して
@@ -229,12 +217,9 @@ triangleの三つのedgesに一つずつDoFを置きます．
 <h2>4．DoFはoriented edge circulation</h2>
 <div class="news"><article class="news-item">
 <p>
-edge
-\[
+edge\[
 E=[p_i,p_j]
-\]
-にorientation \(p_i\to p_j\) を与え，
-unit tangentを \(\boldsymbol t_E\) とします．
+\]にorientation \(p_i\to p_j\)を与え，unit tangentを\(\boldsymbol t_E\)とします．
 自由度は
 </p>
 \[
@@ -257,8 +242,7 @@ m_E(\boldsymbol v).
 \]
 </p>
 <p>
-ここがscalar CRと違い，
-RTと同じく<b>global sign管理が必須</b>になる理由です．
+ここがscalar CRと違い，RTと同じく<b>global sign管理が必須</b>になる理由です．
 </p>
 </article></div>
 
@@ -269,8 +253,7 @@ triangleのbarycentric coordinatesを
 \[
 \lambda_0,\lambda_1,\lambda_2
 \]
-とします．
-oriented edge \(i\to j\) に対応するbasisを
+とします．oriented edge \(i\to j\)に対応するbasisを
 \[
 \boxed{
 \boldsymbol\theta_{ij}
@@ -290,7 +273,7 @@ oriented edge \(i\to j\) に対応するbasisを
 <h2>6．edge momentのKronecker property</h2>
 <div class="news"><article class="news-item">
 <p>
-edge \(E_{ij}\) を \(p_i\to p_j\) に向けると
+edge \(E_{ij}\)を\(p_i\to p_j\)に向けると
 \[
 \boxed{
 \int_{E_{kl}}
@@ -312,8 +295,7 @@ edge \(E_{ij}\) を \(p_i\to p_j\) に向けると
 <h2>7．reference triangleではbasisを手で書ける</h2>
 <div class="news"><article class="news-item">
 <p>
-reference triangle
-\[
+reference triangle\[
 \widehat T
 =
 \operatorname{conv}
@@ -322,16 +304,13 @@ reference triangle
 (1,0)^{\top},
 (0,1)^{\top}
 \right\}
-\]
-で
-\[
+\]で\[
 \widehat\lambda_0=1-\xi-\eta,
 \qquad
 \widehat\lambda_1=\xi,
 \qquad
 \widehat\lambda_2=\eta.
-\]
-edgesを
+\]edgesを
 \[
 0\to1,\qquad1\to2,\qquad2\to0
 \]
@@ -372,31 +351,26 @@ edgesを
 <h2>8．なぜusual compositionではだめなのか</h2>
 <div class="news"><article class="news-item">
 <p>
-affine map
-\[
+affine map\[
 F_T(\widehat x)
 =
 J_T\widehat x+b_T
 \tag{13}
-\]
-を考えます．
-scalar P1なら
+\]を考えます．scalar P1なら
 \[
 v=\widehat v\circ F_T^{-1}
 \]
-でよいのですが，
-vector fieldを同じようにcompositionするだけではedge circulationが保存されません．
+でよいのですが，vector fieldを同じようにcompositionするだけではedge circulationが保存されません．
 </p>
 <p>
-Nédélec elementでは
-<b>covariant Piola transform</b>を使います．
+Nédélec elementでは<b>covariant Piola transform</b>を使います．
 </p>
 </article></div>
 
 <h2>9．covariant Piola transform</h2>
 <div class="news"><article class="news-item">
 <p>
-\(\det J_T&gt;0\) とし，
+\(\det J_T&gt;0\)とし，
 </p>
 \[
 \boxed{
@@ -413,22 +387,20 @@ x=F_T(\widehat x).
 これがNédélecのcovariant Piola transformです．
 </p>
 <p>
-RTのcontravariant Piola
-\[
+RTのcontravariant Piola\[
 \boldsymbol q
 =
 \frac1{\det J_T}
 J_T\widehat{\boldsymbol q}
 \tag{15}
-\]
-とは全く違うtransformです．
+\]とは全く違うtransformです．
 </p>
 </article></div>
 
 <h2>10．covariant Piolaはedge line integralを保存する</h2>
 <div class="news"><article class="news-item">
 <p>
-reference edge tangent vectorを \(d\widehat x\) とすると
+reference edge tangent vectorを\(d\widehat x\)とすると
 \[
 dx
 =
@@ -480,7 +452,7 @@ d\widehat x.
 <h2>11．curlはどう変換されるか――2次元</h2>
 <div class="news"><article class="news-item">
 <p>
-2次元では式 (14) の下で
+2次元では式(14)の下で
 \[
 \boxed{
 \operatorname{curl}\boldsymbol v
@@ -564,19 +536,16 @@ J_T
 </tr>
 </table>
 <p>
-両者は似ていますが，
-<b>normalとtangent，contravariantとcovariantを入れ替えてはいけません</b>．
+両者は似ていますが，<b>normalとtangent，contravariantとcovariantを入れ替えてはいけません</b>．
 </p>
 </article></div>
 
 <h2>14．global edge orientation</h2>
 <div class="news"><article class="news-item">
 <p>
-global meshでは各edge
-\[
+global meshでは各edge\[
 E=\{a,b\}
-\]
-に一つorientationを決めます．
+\]に一つorientationを決めます．
 例えばglobal vertex IDを使って
 \[
 \min(a,b)\to\max(a,b)
@@ -622,17 +591,14 @@ for i, I in enumerate(global_edges):
         )
 </code></pre>
 <p>
-RT assemblyと同じ形ですが，
-signが表しているのはnormal orientationではなく
-<b>edge tangent orientation</b>です．
+RT assemblyと同じ形ですが，signが表しているのはnormal orientationではなく<b>edge tangent orientation</b>です．
 </p>
 </article></div>
 
 <h2>16．canonical edge interpolation</h2>
 <div class="news"><article class="news-item">
 <p>
-十分regularなvector field \(\boldsymbol v\) に対し，
-local Nédélec interpolation \(I_T^N\boldsymbol v\) を
+十分regularなvector field \(\boldsymbol v\)に対し，local Nédélec interpolation \(I_T^N\boldsymbol v\)を
 </p>
 \[
 \boxed{
@@ -667,10 +633,10 @@ I_T^N\boldsymbol v
 </p>
 </article></div>
 
-<h2>17．重要：\(H(\operatorname{curl})\) だけではedge momentを古典的に書けない</h2>
+<h2>17．重要：\(H(\operatorname{curl})\)だけではedge momentを古典的に書けない</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (22) を見て，
+式(22)を見て，
 </p>
 \[
 \boldsymbol v\in H(\operatorname{curl};T)
@@ -706,12 +672,11 @@ canonical interpolationを実際に評価するときは，
 <h2>18．commuting property――2次元ではStokesの定理だけで見える</h2>
 <div class="news"><article class="news-item">
 <p>
-\(I_T^N\boldsymbol v\in\mathcal N_0(T)\) なので
+\(I_T^N\boldsymbol v\in\mathcal N_0(T)\)なので
 \[
 \operatorname{curl}I_T^N\boldsymbol v
 \]
-はconstantです．
-Stokesの定理とedge moment preservationから
+はconstantです．Stokesの定理とedge moment preservationから
 </p>
 \[
 \begin{aligned}
@@ -775,9 +740,7 @@ I_T^{RT}
 が現れます．
 </p>
 <p>
-edge circulationを保存するNédélecと，
-face fluxを保存するRTが
-Stokesの定理を通して接続されるわけです．
+edge circulationを保存するNédélecと，face fluxを保存するRTがStokesの定理を通して接続されるわけです．
 </p>
 <p>
 次回のde Rham complexではこの関係をglobal incidence matrixまで含めて実装します．
@@ -874,14 +837,12 @@ curlはconstantなのでcurl–curl termはexactに
 <h2>22．tangential boundary conditionはboundary edge DoFをzeroにする</h2>
 <div class="news"><article class="news-item">
 <p>
-homogeneous condition
-\[
+homogeneous condition\[
 \boldsymbol u\cdot\boldsymbol t=0
 \qquad
 \text{on }\partial\Omega
 \tag{30}
-\]
-はlowest-order Nédélecでは
+\]はlowest-order Nédélecでは
 </p>
 \[
 \boxed{
@@ -1005,7 +966,7 @@ O(h)
 <h2>25．commuting identityも数値で直接監査する</h2>
 <div class="news"><article class="news-item">
 <p>
-各element \(T\) で
+各element \(T\)で
 \[
 \delta_T
 =
@@ -1019,15 +980,14 @@ I_T^N\boldsymbol v
 \right|
 \tag{35}
 \]
-を計算すると，
-\(n=32\) でもmaximum defectは
+を計算すると，\(n=32\)でもmaximum defectは
 \[
 4.62\times10^{-14}
 \]
 程度でした．
 </p>
 <p>
-これは式 (26) を実装レベルで直接testしていることになります．
+これは式(26)を実装レベルで直接testしていることになります．
 </p>
 </article></div>
 
@@ -1064,7 +1024,7 @@ C h_T
 \tag{37}
 \]
 <p>
-従ってcurlが \(H^1\) なら右辺も \(O(h_T)\) です．
+従ってcurlが\(H^1\)なら右辺も\(O(h_T)\)です．
 </p>
 </article></div>
 
@@ -1107,8 +1067,7 @@ directional approximation structureを失うことがあります．
 \]
 </div>
 <p>
-RTで得たanisotropic estimateを，
-Piolaが違うNédélecへそのまま置き換えることはできません．
+RTで得たanisotropic estimateを，Piolaが違うNédélecへそのまま置き換えることはできません．
 </p>
 </article></div>
 
@@ -1153,7 +1112,7 @@ Maxwell型の
 <div class="news"><article class="news-item">
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">mistake</th><th style="border:1px solid #777; padding:7px;">何が壊れるか</th></tr>
-<tr><td style="border:1px solid #777; padding:7px;">\(J^{-1}\) や \(J\) を使う</td><td style="border:1px solid #777; padding:7px;">edge circulationが保存されない</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">\(J^{-1}\)や\(J\)を使う</td><td style="border:1px solid #777; padding:7px;">edge circulationが保存されない</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">RTのcontravariant Piolaを使う</td><td style="border:1px solid #777; padding:7px;">\(H(\operatorname{curl})\) conformityを失う</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">edge orientation signを無視する</td><td style="border:1px solid #777; padding:7px;">隣接elementでtangential traceの符号が反転</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">normal componentを共有する</td><td style="border:1px solid #777; padding:7px;">Nédélecではなく別のconformityを実装してしまう</td></tr>
@@ -1167,17 +1126,17 @@ Maxwell型の
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 このlowest-order Nédélec first-family finite-element codeを数学的に監査してください．<br/>
-(1) local spaceが2Dで \(P_0^2\oplus\operatorname{span}\{(-y,x)^{\top}\}\) になっているか，<br/>
+(1) local spaceが2Dで\(P_0^2\oplus\operatorname{span}\{(-y,x)^{\top}\}\)になっているか，<br/>
 (2) DoFがoriented edge tangential line integralsか，<br/>
-(3) basis \(\lambda_i\nabla\lambda_j-\lambda_j\nabla\lambda_i\) がedge-moment Kronecker propertyを満たすか，<br/>
-(4) affine transformが \(J^{-\top}\) のcovariant Piolaか，<br/>
+(3) basis \(\lambda_i\nabla\lambda_j-\lambda_j\nabla\lambda_i\)がedge-moment Kronecker propertyを満たすか，<br/>
+(4) affine transformが\(J^{-\top}\)のcovariant Piolaか，<br/>
 (5) edge line integral preservationを数値またはsymbolicに確認しているか，<br/>
-(6) 2D curl transformが \((\det J)^{-1}\widehat{\operatorname{curl}}\) か，<br/>
-(7) 3D curl transformが \((\det J)^{-1}J\widehat{\operatorname{curl}}\) か，<br/>
+(6) 2D curl transformが\((\det J)^{-1}\widehat{\operatorname{curl}}\)か，<br/>
+(7) 3D curl transformが\((\det J)^{-1}J\widehat{\operatorname{curl}}\)か，<br/>
 (8) global edge orientationを一意に固定しlocal/global signを管理しているか，<br/>
 (9) boundary conditionでnormalではなくtangential edge DoFを処理しているか，<br/>
 (10) canonical interpolationをgeneric \(H(\operatorname{curl})\) fieldに無条件で適用していないか，<br/>
-(11) \(\operatorname{curl}I_T^N=\Pi_T^0\operatorname{curl}\) のcommuting testを行っているか，<br/>
+(11) \(\operatorname{curl}I_T^N=\Pi_T^0\operatorname{curl}\)のcommuting testを行っているか，<br/>
 (12) 3DではNédélec–RT commuting relationを意識しているか，<br/>
 (13) anisotropic meshでcovariant Piolaのdirectional scalingを潰していないか，<br/>
 (14) pure curl–curl operatorのgradient kernelを実装bugと誤認していないか<br/>
@@ -1240,14 +1199,12 @@ P_0
 というde Rham complexが見え始めます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 2 第9回の原則</b><br/>
+<b>Season 2第9回の原則</b><br/>
 Nédélec要素では
 <b>「vector basisの形」を覚えるより，「どのoriented integralを保存するか」からPiola・orientation・commutingを導く</b>．
 </div>
 <p>
-次回はこの構造をまとめて，
-<b>de Rham complexをコードで見る — Lagrange・Nédélec・RT・P0</b>
-へ進みます．
+次回はこの構造をまとめて，<b>de Rham complexをコードで見る — Lagrange・Nédélec・RT・P0</b>へ進みます．
 </p>
 </article></div>
 
@@ -1265,7 +1222,7 @@ Nédélec要素では
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 2 前回：</b><a href="./chatgpt-fem-20.html">第20回：Morley要素を実装する — 4階問題と非適合有限要素法</a></p>
+<p><b>Season 2前回：</b><a href="./chatgpt-fem-20.html">第20回：Morley要素を実装する — 4階問題と非適合有限要素法</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-22.html">第22回：de Rham complexをコードで見る — Lagrange・Nédélec・RT・P0</a></p>
 <p><a href="../#chatgpt-fem-season2">Season 2一覧へ戻る</a></p>
 </div>

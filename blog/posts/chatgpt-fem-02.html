@@ -95,7 +95,7 @@ Pythonの各行を「それらしい実装」として読むのではなく，
 どの数式を実装しているか説明できる状態にする．
 </div>
 <p>
-特にassemblyでは，局所的な \(2\times2\) 行列が，どのように大域的な疎行列へ加算されるかを明示します．
+特にassemblyでは，局所的な\(2\times2\)行列が，どのように大域的な疎行列へ加算されるかを明示します．
 ここを理解すると，2次元三角形要素，CR要素，RT要素へ進んでも基本構造は変わりません．
 </p>
 </article></div>
@@ -103,7 +103,7 @@ Pythonの各行を「それらしい実装」として読むのではなく，
 <h2>1．モデル問題</h2>
 <div class="news"><article class="news-item">
 <p>
-区間 \(\Omega=(0,1)\) で
+区間\(\Omega=(0,1)\)で
 \[
 -u''(x)=f(x),\qquad 0&lt;x&lt;1,
 \tag{1}
@@ -133,17 +133,15 @@ f(x)=\pi^2\sin(\pi x)
 <h2>2．強形式から弱形式へ</h2>
 <div class="news"><article class="news-item">
 <p>
-試験関数 \(v\in H_0^1(0,1)\) を掛けると
+試験関数\(v\in H_0^1(0,1)\)を掛けると
 \[
 -\int_0^1 u''v\,dx=\int_0^1 fv\,dx.
 \]
-左辺を部分積分すると
-\[
+左辺を部分積分すると\[
 \int_0^1 u'v'\,dx-\left[u'v\right]_0^1
 =
 \int_0^1 fv\,dx.
-\]
-\(v(0)=v(1)=0\) なので境界項は消え，
+\]\(v(0)=v(1)=0\)なので境界項は消え，
 \[
 \int_0^1 u'(x)v'(x)\,dx
 =
@@ -175,7 +173,7 @@ a(u,v)=\ell(v)
 <div style="padding:12px; margin:14px 0; border:1px solid #999999;">
 <b>監査ポイント</b><br/>
 Poisson方程式だからといって，最初から行列を書いてはいけません．
-stiffness matrixの正体は，式 (6) の双線形形式 \(a(\cdot,\cdot)\) です．
+stiffness matrixの正体は，式(6)の双線形形式\(a(\cdot,\cdot)\)です．
 </div>
 </article></div>
 
@@ -202,13 +200,13 @@ V_h
 \]
 </p>
 <p>
-内部節点 \(x_i\)，\(i=1,\ldots,N-1\) に対応するhat functionを \(\varphi_i\) とします．
+内部節点\(x_i\)，\(i=1,\ldots,N-1\)に対応するhat functionを\(\varphi_i\)とします．
 有限要素解を
 \[
 u_h(x)=\sum_{j=1}^{N-1}U_j\varphi_j(x)
 \tag{11}
 \]
-と書けば，未知量は関数 \(u_h\) そのものではなく係数ベクトル
+と書けば，未知量は関数\(u_h\)そのものではなく係数ベクトル
 \[
 U=(U_1,\ldots,U_{N-1})^{\top}
 \tag{12}
@@ -226,7 +224,7 @@ a(u_h,v_h)=\ell(v_h)
 \qquad\forall v_h\in V_h.
 \tag{13}
 \]
-試験関数として \(v_h=\varphi_i\) を選び，式 (11) を代入すると
+試験関数として\(v_h=\varphi_i\)を選び，式(11)を代入すると
 \[
 \sum_{j=1}^{N-1}
 U_j\,a(\varphi_j,\varphi_i)
@@ -300,7 +298,7 @@ K^{(e)}
 \]
 </p>
 <p>
-この \(1/h\) は非常に重要です．微分で \(1/h\) が二つ現れ，積分で \(h\) が一つ戻るので，最終的に \(1/h\) が残ります．
+この\(1/h\)は非常に重要です．微分で\(1/h\)が二つ現れ，積分で\(h\)が一つ戻るので，最終的に\(1/h\)が残ります．
 </p>
 </article></div>
 
@@ -316,10 +314,10 @@ f(x)\phi_a^{(e)}(x)\,dx,
 \qquad a=0,1.
 \tag{19}
 \]
-です．剛性行列と違って，\(f(x)=\pi^2\sin(\pi x)\) は多項式ではないので，一般には数値積分を使います．
+です．剛性行列と違って，\(f(x)=\pi^2\sin(\pi x)\)は多項式ではないので，一般には数値積分を使います．
 </p>
 <p>
-参照区間 \([-1,1]\) から
+参照区間\([-1,1]\)から
 \[
 x(\xi)
 =
@@ -342,15 +340,15 @@ f(x(\xi))\,\widehat\phi_a(\xi)\,d\xi.
 </p>
 <div style="padding:12px; margin:14px 0; border:1px solid #999999;">
 <b>監査ポイント</b><br/>
-数値積分では \(h/2\) を落とさないこと．
-2次元ではこの役割を \(|\det J|\) が担います．
+数値積分では\(h/2\)を落とさないこと．
+2次元ではこの役割を\(|\det J|\)が担います．
 </div>
 </article></div>
 
 <h2>7．assemblyとは何か</h2>
 <div class="news"><article class="news-item">
 <p>
-要素 \(T_e=[x_e,x_{e+1}]\) の局所自由度 \(a=0,1\) は，大域節点
+要素\(T_e=[x_e,x_{e+1}]\)の局所自由度\(a=0,1\)は，大域節点
 \[
 \operatorname{dof}_e(0)=e,
 \qquad
@@ -374,7 +372,7 @@ b_{\operatorname{dof}_e(a)}
 という加算です．
 </p>
 <p>
-例えば要素 \(T_2=[x_2,x_3]\) なら，局所行列
+例えば要素\(T_2=[x_2,x_3]\)なら，局所行列
 \[
 K^{(2)}
 =
@@ -384,7 +382,7 @@ K^{(2)}
 -1&1
 \end{pmatrix}
 \]
-は大域行列の行・列 \(2,3\) の位置へ加えられます．
+は大域行列の行・列\(2,3\)の位置へ加えられます．
 隣接要素も同じ節点へ寄与するので，内部節点の対角成分は二つの要素から加算されます．
 </p>
 </article></div>
@@ -392,7 +390,7 @@ K^{(2)}
 <h2>8．assembly後の大域行列</h2>
 <div class="news"><article class="news-item">
 <p>
-境界自由度をまだ除去していない \((N+1)\times(N+1)\) の行列は
+境界自由度をまだ除去していない\((N+1)\times(N+1)\)の行列は
 \[
 A_{\mathrm{full}}
 =
@@ -406,7 +404,7 @@ A_{\mathrm{full}}
 \end{pmatrix}.
 \tag{25}
 \]
-同次Dirichlet条件 \(U_0=U_N=0\) を使って内部自由度だけ残せば，
+同次Dirichlet条件\(U_0=U_N=0\)を使って内部自由度だけ残せば，
 \[
 A
 =
@@ -423,7 +421,7 @@ A
 \]
 </p>
 <p>
-\(N=4\)，\(h=1/4\) なら
+\(N=4\)，\(h=1/4\)なら
 \[
 A
 =
@@ -442,7 +440,7 @@ A
 <h2>9．なぜ行列は対称正定値になるのか</h2>
 <div class="news"><article class="news-item">
 <p>
-内部係数ベクトル \(Z\neq0\) に対応する
+内部係数ベクトル\(Z\neq0\)に対応する
 \[
 z_h=\sum_{i=1}^{N-1}Z_i\varphi_i
 \]
@@ -455,8 +453,7 @@ a(z_h,z_h)
 \int_0^1|z_h'(x)|^2\,dx.
 \tag{28}
 \]
-右辺は非負です．さらに0なら \(z_h\) は区間全体で定数ですが，
-\(z_h(0)=z_h(1)=0\) なので \(z_h\equiv0\)，従って \(Z=0\) です．
+右辺は非負です．さらに0なら\(z_h\)は区間全体で定数ですが，\(z_h(0)=z_h(1)=0\)なので\(z_h\equiv0\)，従って\(Z=0\)です．
 よって
 \[
 Z^{\top}AZ>0
@@ -465,8 +462,7 @@ Z^{\top}AZ>0
 \]
 </p>
 <p>
-従って \(A\) は対称正定値です．
-AIが生成したコードについて
+従って\(A\)は対称正定値です．AIが生成したコードについて
 \[
 A=A^{\top}
 \]
@@ -477,7 +473,7 @@ A=A^{\top}
 <h2 style="color:#111;">10．assemblyをそのままPythonに書く</h2>
 <div class="news"><article class="news-item">
 <p>
-まず，有限要素ライブラリを使わずに，式 (18)，(23)，(24) をほぼそのままPythonへ写します．
+まず，有限要素ライブラリを使わずに，式(18)，(23)，(24)をほぼそのままPythonへ写します．
 荷重積分には5点Gauss公式を使います．
 </p>
 <pre style="overflow-x:auto; padding:12px; border:1px solid #aaa; background:#f7f7f7; color:#111;"><code style="color:#111;">import numpy as np
@@ -546,11 +542,9 @@ b[dofs[a]] += Fe[a]
 \[
 u(0)=u(1)=0
 \]
-なので，境界自由度は既知です．内部index
-\[
+なので，境界自由度は既知です．内部index\[
 I=\{1,\ldots,N-1\}
-\]
-だけを取り出せば
+\]だけを取り出せば
 \[
 A_{II}U_I=b_I
 \tag{30}
@@ -580,8 +574,7 @@ A_{II}U_I=b_I
 <h2>12．1次元ではさらに強いことが起こる</h2>
 <div class="news"><article class="news-item">
 <p>
-この1次元・定数係数Poisson問題では，荷重積分を厳密に行えば，
-Galerkin解は厳密解の節点補間と一致します．
+この1次元・定数係数Poisson問題では，荷重積分を厳密に行えば，Galerkin解は厳密解の節点補間と一致します．
 すなわち
 \[
 u_h=I_hu.
@@ -589,7 +582,7 @@ u_h=I_hu.
 \]
 </p>
 <p>
-実際，内部hat function \(\varphi_i\) について
+実際，内部hat function \(\varphi_i\)について
 \[
 \int_0^1u'\varphi_i'\,dx
 =
@@ -598,15 +591,15 @@ u_h=I_hu.
 \frac{u(x_{i+1})-u(x_i)}{h}.
 \tag{32}
 \]
-一方，補間 \(I_hu\) の各要素上の傾きは節点値の差商なので，
+一方，補間\(I_hu\)の各要素上の傾きは節点値の差商なので，
 \[
 \int_0^1(I_hu)'\varphi_i'\,dx
 \]
-も式 (32) と全く同じ値になります．従って
+も式(32)と全く同じ値になります．従って
 \[
 a(I_hu,\varphi_i)=a(u,\varphi_i)=\ell(\varphi_i)
 \]
-であり，離散解の一意性から式 (31) が従います．
+であり，離散解の一意性から式(31)が従います．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>1次元での重要な観察</b><br/>
@@ -622,12 +615,12 @@ a(I_hu,\varphi_i)=a(u,\varphi_i)=\ell(\varphi_i)
 <h2>13．節点値を使ったassembly監査</h2>
 <div class="news"><article class="news-item">
 <p>
-厳密解 \(u(x)=\sin(\pi x)\) に対し
+厳密解\(u(x)=\sin(\pi x)\)に対し
 \[
 U_i^{\mathrm{exact}}=\sin(\pi x_i)
 \tag{33}
 \]
-とします．式 (31) から，厳密積分なら有限要素係数は
+とします．式(31)から，厳密積分なら有限要素係数は
 \[
 U_i=U_i^{\mathrm{exact}}
 \]
@@ -643,8 +636,8 @@ nodal_error = np.max(
 print(nodal_error)
 </code></pre>
 <p>
-を確認できます．ここで式 (31) は荷重積分を厳密に評価した離散問題についての恒等式です．
-今回の (f(x)=\pi^2\sin(\pi x)) は多項式ではないため，5点Gauss公式は数学的には厳密積分ではありません．
+を確認できます．ここで式(31)は荷重積分を厳密に評価した離散問題についての恒等式です．
+今回の(f(x)=\pi^2\sin(\pi x))は多項式ではないため，5点Gauss公式は数学的には厳密積分ではありません．
 ただし，この滑らかな被積分関数とここで用いるメッシュ幅ではquadrature errorが十分小さく，節点差は実際には機械精度に近い値になります．
 したがって，この節点値テストを使うときは「有限要素離散化」と「数値積分」を区別して解釈する必要があります．
 差が大きい場合には，assembly，Jacobian factor，荷重積分，境界条件を順に疑います．
@@ -674,7 +667,7 @@ E_{H^1}^{\mathrm{rel}}=O(h)
 \]
 が期待されます．
 </p>
-<p>相対誤差の計算には，第1回で用いた <code>compute_relative_errors</code> と同じ5点Gauss積分を使います．</p>
+<p>相対誤差の計算には，第1回で用いた<code>compute_relative_errors</code>と同じ5点Gauss積分を使います．</p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr><th style="border:1px solid #777; padding:7px;">\(N\)</th><th style="border:1px solid #777; padding:7px;">\(L^2\) relative error</th><th style="border:1px solid #777; padding:7px;">rate</th><th style="border:1px solid #777; padding:7px;">\(H^1\) seminorm relative error</th><th style="border:1px solid #777; padding:7px;">rate</th></tr>
 <tr><td style="border:1px solid #777; padding:7px;">8</td><td style="border:1px solid #777; padding:7px;">1.4030e-2</td><td style="border:1px solid #777; padding:7px;">—</td><td style="border:1px solid #777; padding:7px;">1.1307e-1</td><td style="border:1px solid #777; padding:7px;">—</td></tr>
@@ -695,12 +688,12 @@ E_{H^1}^{\mathrm{rel}}=O(h)
 <div style="padding:12px; margin:14px 0; border:2px solid #666666; background:#fafafa;">
 <b>Audit prompt</b><br/>
 この1次元P1有限要素コードについて，<br/>
-(1) 弱形式，<br/>
-(2) 局所剛性行列の \(1/h\) scaling，<br/>
-(3) 荷重積分のJacobian factor，<br/>
+(1)弱形式，<br/>
+(2)局所剛性行列の\(1/h\) scaling，<br/>
+(3)荷重積分のJacobian factor，<br/>
 (4) local-to-global assembly，<br/>
 (5) Dirichlet境界条件，<br/>
-(6) 大域行列の対称正定値性，<br/>
+(6)大域行列の対称正定値性，<br/>
 (7) \(L^2\)相対誤差2次・\(H^1\)半ノルム相対誤差1次，<br/>
 の順にコードと数式を照合してください．
 </div>
@@ -728,7 +721,7 @@ E_{H^1}^{\mathrm{rel}}=O(h)
 <p>
 有限要素プログラムの中心は線形ソルバーではなく，
 <b>弱形式から局所量を作り，それを正しくassemblyする過程</b>にあります．
-次回はこの構造を2次元三角形P1要素へ移し，reference triangle，Jacobian，\(J^{-\top}\)，\(|\det J|\) がコードのどこに現れるかを確認します．
+次回はこの構造を2次元三角形P1要素へ移し，reference triangle，Jacobian，\(J^{-\top}\)，\(|\det J|\)がコードのどこに現れるかを確認します．
 </p>
 </article></div>
 
@@ -742,8 +735,7 @@ E_{H^1}^{\mathrm{rel}}=O(h)
 <p>
 関連ページ：
 <a href="./chatgpt-fem-01.html">第1回：ChatGPTだけで有限要素プログラムは作れるか</a>，
-<a href="./anisotropic-geometry-01.html">有限要素法ではなぜメッシュの幾何条件が必要なのか</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-01.html">有限要素法ではなぜメッシュの幾何条件が必要なのか</a>，<a href="../">Blog一覧</a>
 </p>
 </article></div>
 

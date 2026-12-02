@@ -19,7 +19,7 @@ window.MathJax = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="keywords" content="石坂宏樹,Hiroki Ishizaka,ChatGPT,有限要素法,FEM,PINNs,boundary layer,anisotropic sampling,Shishkin mesh,layer-adapted sampling,singular perturbation,collocation points,sampling geometry,directional fill distance,importance sampling"/>
-<meta name="description" content="Season 3 第7回（通算第31回）として，singularly perturbed convection-diffusion problemのboundary layerをPINNsでどうsamplingするかを考えます．Shishkin型transition point，normal/tangential sampling scales，anisotropic point cloud，importance weights，metric-scaled fill distanceを実装・監査します．"/>
+<meta name="description" content="Season 3第7回（通算第31回）として，singularly perturbed convection-diffusion problemのboundary layerをPINNsでどうsamplingするかを考えます．Shishkin型transition point，normal/tangential sampling scales，anisotropic point cloud，importance weights，metric-scaled fill distanceを実装・監査します．"/>
 <link href="../../favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="../../favicon.ico" rel="icon"/>
 <link href="../../css/modern.css" rel="stylesheet"/>
@@ -77,13 +77,13 @@ window.MathJax = {
 <nav class="breadcrumbs"><ol class="breadcrumbs-in" itemscope itemtype="http://schema.org/BreadcrumbList">
 <li class="bcl-first" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../../" itemprop="item"><span itemprop="name">ISHIZAKA Hiroki Website</span> TOP</a><meta content="1" itemprop="position"/></li>
 <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem"><a href="../" itemprop="item"><span itemprop="name">Blog</span></a><meta content="2" itemprop="position"/></li>
-<li class="bcl-last">ChatGPTで作る有限要素プログラム入門 Season 3 第7回（通算第31回）</li>
+<li class="bcl-last">ChatGPTで作る有限要素プログラム入門Season 3第7回（通算第31回）</li>
 </ol></nav>
 
 <main><div class="main-conts"><article class="section-wrap"><div class="section-in">
 
 <h1 class="section-title">第31回：boundary layerでは点をどこに置くか — anisotropic sampling</h1>
-<p><b>ChatGPTで作る有限要素プログラム入門 Season 3 第7回（通算第31回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
+<p><b>ChatGPTで作る有限要素プログラム入門Season 3第7回（通算第31回）</b><br/><time datetime="2026-08-30">30th August 2026</time></p>
 
 <h2>はじめに――layerは「点を増やす」だけでは足りない</h2>
 <div class="news"><article class="news-item">
@@ -149,8 +149,7 @@ f
 を考えます．
 </p>
 <p>
-\(x\)-directionにsmall diffusion，
-\(y\)-directionにはorder-one diffusionがあるanisotropic singular perturbation modelです．
+\(x\)-directionにsmall diffusion，\(y\)-directionにはorder-one diffusionがあるanisotropic singular perturbation modelです．
 </p>
 </article></div>
 
@@ -174,15 +173,14 @@ u^\ast(x,y)
 とします．
 </p>
 <p>
-これは \(x=1\) 近傍に厚さ \(O(\varepsilon)\) のboundary layerを持ち，
-\(y\)-directionにはsmoothです．
+これは\(x=1\)近傍に厚さ\(O(\varepsilon)\)のboundary layerを持ち，\(y\)-directionにはsmoothです．
 </p>
 </article></div>
 
 <h2>3．PDEの右辺は簡単になる</h2>
 <div class="news"><article class="news-item">
 <p>
-式 (4) から
+式(4)から
 </p>
 \[
 u_x^\ast
@@ -254,7 +252,7 @@ O(\varepsilon^{-2})
 \tag{8}
 \]
 <p>
-という大きなderivativeが幅 \(O(\varepsilon)\) のstripに集中します．
+という大きなderivativeが幅\(O(\varepsilon)\)のstripに集中します．
 </p>
 </article></div>
 
@@ -275,7 +273,7 @@ O(\varepsilon^{-2})
 \right).
 \]
 <p>
-従って \(\varepsilon\to0\) で
+従って\(\varepsilon\to0\)で
 </p>
 \[
 \boxed{
@@ -299,8 +297,7 @@ O(\varepsilon^{-2})
 \tag{10}
 \]
 <p>
-solutionは各固定 \(\varepsilon&gt;0\) でsmoothでも，
-regularity constantsは \(\varepsilon\) に一様ではありません．
+solutionは各固定\(\varepsilon&gt;0\)でsmoothでも，regularity constantsは\(\varepsilon\)に一様ではありません．
 </p>
 </article></div>
 
@@ -328,10 +325,10 @@ u^\ast
 e^{-\xi}\sin(\pi\eta).
 \]
 <p>
-layer directionでは \(O(1)\) scaleに戻ります．
+layer directionでは\(O(1)\) scaleに戻ります．
 </p>
 <p>
-physical spacing \(h_x\) はstretched coordinateでは
+physical spacing \(h_x\)はstretched coordinateでは
 </p>
 \[
 \boxed{
@@ -352,7 +349,7 @@ h_x
 </p>
 </article></div>
 
-<h2>7．uniform gridでは \(N_x\gtrsim\varepsilon^{-1}\) が必要になる</h2>
+<h2>7．uniform gridでは\(N_x\gtrsim\varepsilon^{-1}\)が必要になる</h2>
 <div class="news"><article class="news-item">
 <p>
 uniform \(x\)-spacing
@@ -378,8 +375,7 @@ N_x
 \tag{13}
 \]
 <p>
-例えば \(\varepsilon=10^{-3}\) なら，
-\(x\)-directionだけでorder \(10^3\) pointsが必要になります．
+例えば\(\varepsilon=10^{-3}\)なら，\(x\)-directionだけでorder \(10^3\) pointsが必要になります．
 </p>
 </article></div>
 
@@ -401,7 +397,7 @@ N_{\rm total}
 \tag{14}
 \]
 <p>
-しかしsolutionは \(y\)-directionには \(\sin(\pi y)\) というsmooth scaleしか持ちません．
+しかしsolutionは\(y\)-directionには\(\sin(\pi y)\)というsmooth scaleしか持ちません．
 </p>
 <p>
 つまりisotropic point refinementは
@@ -456,16 +452,16 @@ c\varepsilon N.
 \]
 </article></div>
 
-<h2>10．\(\varepsilon=10^{-3}\) ではlayer pointsが急減する</h2>
+<h2>10．\(\varepsilon=10^{-3}\)ではlayer pointsが急減する</h2>
 <div class="news"><article class="news-item">
 <p>
-例えば \(c=5\)，\(\varepsilon=10^{-3}\) ならlayer stripのarea fractionは
+例えば\(c=5\)，\(\varepsilon=10^{-3}\)ならlayer stripのarea fractionは
 </p>
 \[
 5\times10^{-3}=0.005.
 \]
 <p>
-従って \(N=1000\) pointsでもexpected layer countは
+従って\(N=1000\) pointsでもexpected layer countは
 </p>
 \[
 \boxed{
@@ -505,16 +501,14 @@ transition widthを
 とします．
 </p>
 <p>
-ここで \(\sigma&gt;0\) は普遍定数ではありません．
-target accuracy，layer decay，trial representation，lossに応じて選ぶparameterです．
+ここで\(\sigma&gt;0\)は普遍定数ではありません．target accuracy，layer decay，trial representation，lossに応じて選ぶparameterです．
 </p>
 </article></div>
 
-<h2>12．\(\sigma\) の意味はlayer tailから直接読める</h2>
+<h2>12．\(\sigma\)の意味はlayer tailから直接読める</h2>
 <div class="news"><article class="news-item">
 <p>
-\(\tau=\sigma\varepsilon\ln N_x&lt;1/2\) の場合，
-coarse regionの入口
+\(\tau=\sigma\varepsilon\ln N_x&lt;1/2\)の場合，coarse regionの入口
 \[
 x=1-\tau
 \]
@@ -539,13 +533,12 @@ N_x^{-\sigma}.
 \tag{20}
 \]
 <p>
-つまり \(\sigma\) は
-<b>fine regionの外へ残すlayer tailをどのalgebraic orderまで小さくするか</b>
+つまり\(\sigma\)は<b>fine regionの外へ残すlayer tailをどのalgebraic orderまで小さくするか</b>
 を決めています．
 </p>
 </article></div>
 
-<h2>13．係数 \(\sigma\) を固定公式にしてはいけない</h2>
+<h2>13．係数\(\sigma\)を固定公式にしてはいけない</h2>
 <div class="news"><article class="news-item">
 <p>
 classical Shishkin FEMではpolynomial degreeや証明したいuniform error boundに応じた代表的選択があります．
@@ -577,10 +570,10 @@ classical Shishkin FEMではpolynomial degreeや証明したいuniform error bou
 </p>
 </article></div>
 
-<h2>14．Shishkin型 \(x\)-points</h2>
+<h2>14．Shishkin型\(x\)-points</h2>
 <div class="news"><article class="news-item">
 <p>
-\(N_x\) を偶数として
+\(N_x\)を偶数として
 </p>
 \[
 \boxed{
@@ -609,15 +602,11 @@ N_x/2&lt;i\le N_x
 とします．
 </p>
 <p>
-つまりcoarse region
-\[
+つまりcoarse region\[
 [0,1-\tau]
-\]
-とlayer region
-\[
+\]とlayer region\[
 [1-\tau,1]
-\]
-へそれぞれ \(N_x/2\) intervalsを割り当てます．
+\]へそれぞれ\(N_x/2\) intervalsを割り当てます．
 </p>
 </article></div>
 
@@ -646,7 +635,7 @@ h_x^{\rm f}
 \tag{24}
 \]
 <p>
-\(\tau=\sigma\varepsilon\ln N_x\) なら
+\(\tau=\sigma\varepsilon\ln N_x\)なら
 </p>
 \[
 \boxed{
@@ -720,7 +709,7 @@ tensor-like point cloudならprototype indicatorとして
 を記録できます．
 </p>
 <p>
-\(N_x\sim N_y=N\) なら
+\(N_x\sim N_y=N\)なら
 </p>
 \[
 \boxed{
@@ -731,7 +720,7 @@ tensor-like point cloudならprototype indicatorとして
 \tag{29}
 \]
 <p>
-\(\varepsilon\to0\) で強いanisotropyが必要になります．
+\(\varepsilon\to0\)で強いanisotropyが必要になります．
 </p>
 </article></div>
 
@@ -761,12 +750,9 @@ h_x^{\rm f}
 \tag{30}
 \]
 <p>
-uniform spacing
-\[
+uniform spacing\[
 1/128\approx7.8125\times10^{-3}
-\]
-と比べると，
-layer normal directionでは約51.5倍細かくなります．
+\]と比べると，layer normal directionでは約51.5倍細かくなります．
 </p>
 <p>
 さらにtransition pointでのlayer tailは
@@ -790,8 +776,7 @@ boundary layerを見て
 \[
 x=1
 \]
-上へ大量のpointsを置くだけでは，
-boundary traceは詳しく見えてもnormal profile
+上へ大量のpointsを置くだけでは，boundary traceは詳しく見えてもnormal profile
 </p>
 \[
 e^{-(1-x)/\varepsilon}
@@ -825,8 +810,7 @@ x_i\approx1
 第28回の一点集中の2次元版になります．
 </p>
 <p>
-layerへ集中していても，
-coarse regionのcoverageを失えば
+layerへ集中していても，coarse regionのcoverageを失えば
 </p>
 \[
 \boxed{
@@ -858,7 +842,7 @@ M_\varepsilon
 とします．
 </p>
 <p>
-point cloud \(X\) に対し
+point cloud \(X\)に対し
 </p>
 \[
 \boxed{
@@ -875,20 +859,16 @@ M_\varepsilon
 \tag{35}
 \]
 <p>
-を考えると，
-physical Euclidean geometryではなく
-<b>layer-scaled geometry</b>でcoverageを測れます．
+を考えると，physical Euclidean geometryではなく<b>layer-scaled geometry</b>でcoverageを測れます．
 </p>
 </article></div>
 
 <h2>22．uniform physical pointsはstretched coordinatesでは粗い</h2>
 <div class="news"><article class="news-item">
 <p>
-uniform physical spacing
-\[
+uniform physical spacing\[
 h_x=1/N_x
-\]
-はlayer coordinateでは
+\]はlayer coordinateでは
 </p>
 \[
 \boxed{
@@ -899,7 +879,7 @@ h_\xi
 \tag{36}
 \]
 <p>
-\(\varepsilon N_x\ll1\) なら
+\(\varepsilon N_x\ll1\)なら
 \[
 h_\xi\gg1
 \]
@@ -910,8 +890,7 @@ h_\xi\gg1
 <h2>23．random anisotropic samplerも作れる</h2>
 <div class="news"><article class="news-item">
 <p>
-deterministic Shishkin-type points以外に，
-layer density
+deterministic Shishkin-type points以外に，layer density
 </p>
 \[
 \boxed{
@@ -932,14 +911,14 @@ e^{-(1-x)/\varepsilon}
 からrandom samplingする方法も考えられます．
 </p>
 <p>
-これはlayer amplitudeに比例して \(x=1\) へpointsを集めます．
+これはlayer amplitudeに比例して\(x=1\)へpointsを集めます．
 </p>
 </article></div>
 
 <h2>24．layer distributionはinverse CDFでsampleできる</h2>
 <div class="news"><article class="news-item">
 <p>
-\(U\sim U(0,1)\) とすると
+\(U\sim U(0,1)\)とすると
 </p>
 \[
 \boxed{
@@ -961,11 +940,10 @@ U
 \tag{38}
 \]
 <p>
-はdensity \(q_{\rm lay}\) に従います．
+はdensity \(q_{\rm lay}\)に従います．
 </p>
 <p>
-\(y\) は一様にsampleすれば，
-normal directionだけをbiasedにできます．
+\(y\)は一様にsampleすれば，normal directionだけをbiasedにできます．
 </p>
 </article></div>
 
@@ -991,15 +969,14 @@ q_\beta(x)
 というmixtureを使えます．
 </p>
 <p>
-一様成分がglobal coverage，
-layer成分がnormal resolutionを担当します．
+一様成分がglobal coverage，layer成分がnormal resolutionを担当します．
 </p>
 </article></div>
 
 <h2>26．equal weightsならlayer-weighted objectiveになる</h2>
 <div class="news"><article class="news-item">
 <p>
-\(q_\beta\) からsampleしてequal weightsで
+\(q_\beta\)からsampleしてequal weightsで
 </p>
 \[
 \frac1N\sum_i|r_\theta(x_i,y_i)|^2
@@ -1016,8 +993,7 @@ q_\beta(x)\,dx\,dy.
 \tag{40}
 \]
 <p>
-つまりcontinuous area residualではなく
-layer-weighted residualを学習します．
+つまりcontinuous area residualではなくlayer-weighted residualを学習します．
 </p>
 </article></div>
 
@@ -1030,8 +1006,7 @@ area-uniform residual
 \int_\Omega|r_\theta|^2\,dx\,dy
 \]
 <p>
-をtargetに保つなら，
-sample density \(q_\beta\) に対して
+をtargetに保つなら，sample density \(q_\beta\)に対して
 </p>
 \[
 \boxed{
@@ -1045,7 +1020,7 @@ w(x)
 を使うimportance correctionが考えられます．
 </p>
 <p>
-ただし \(q_\beta\) が非常に小さい領域を作るとweightsのvarianceが大きくなるため，
+ただし\(q_\beta\)が非常に小さい領域を作るとweightsのvarianceが大きくなるため，
 \[
 \beta&lt;1
 \]
@@ -1187,8 +1162,7 @@ u_x^\ast
 ではありません．
 </p>
 <p>
-automatic differentiationのprecisionやloss scalingを監査するときは，
-operator termごとのmagnitudeも記録した方が安全です．
+automatic differentiationのprecisionやloss scalingを監査するときは，operator termごとのmagnitudeも記録した方が安全です．
 </p>
 </article></div>
 
@@ -1220,11 +1194,9 @@ E_y
 のようなdirectional errorsを分けて記録します．
 </p>
 <p>
-またlayer strip
-\[
+またlayer strip\[
 S_c
-\]
-でのlocal errorも別に測ります．
+\]でのlocal errorも別に測ります．
 </p>
 </article></div>
 
@@ -1234,7 +1206,7 @@ S_c
 <tr><th style="border:1px solid #777; padding:7px;">mistake</th><th style="border:1px solid #777; padding:7px;">何が壊れるか</th></tr>
 <tr><td style="border:1px solid #777; padding:7px;">layerだから全方向を同じ密度で増やす</td><td style="border:1px solid #777; padding:7px;">sampling budgetを浪費する</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">boundary上だけに点を集める</td><td style="border:1px solid #777; padding:7px;">normal layer profileを解像できない</td></tr>
-<tr><td style="border:1px solid #777; padding:7px;">Shishkinの \(\sigma\) を普遍定数とする</td><td style="border:1px solid #777; padding:7px;">target accuracy / trial class依存性を無視する</td></tr>
+<tr><td style="border:1px solid #777; padding:7px;">Shishkinの\(\sigma\)を普遍定数とする</td><td style="border:1px solid #777; padding:7px;">target accuracy / trial class依存性を無視する</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">biased pointsにequal weightsを付けて同じlossと呼ぶ</td><td style="border:1px solid #777; padding:7px;">training measureを変える</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">Euclidean fill distanceだけを見る</td><td style="border:1px solid #777; padding:7px;">layer-normal resolutionを見落とす</td></tr>
 <tr><td style="border:1px solid #777; padding:7px;">small residualから各operator termもsmallと判断</td><td style="border:1px solid #777; padding:7px;">large-term cancellationを見落とす</td></tr>
@@ -1248,11 +1220,11 @@ S_c
 <b>Audit prompt</b><br/>
 このPINN boundary-layer sampling experimentを数学的に監査してください．<br/>
 (1) layer directionとtangential directionを明示しているか，<br/>
-(2) layer thickness \(O(\varepsilon)\) とderivative scalesを確認しているか，<br/>
+(2) layer thickness \(O(\varepsilon)\)とderivative scalesを確認しているか，<br/>
 (3) uniform samplingでlayer stripに何点入るかを記録しているか，<br/>
 (4) \(h_x^{\rm f}\)，\(h_y\)，anisotropy ratioを記録しているか，<br/>
-(5) Shishkin transition pointの \(\sigma\) を普遍定数として扱っていないか，<br/>
-(6) \(e^{-\tau/\varepsilon}=N_x^{-\sigma}\) を使ってfine-region widthの意味を確認しているか，<br/>
+(5) Shishkin transition pointの\(\sigma\)を普遍定数として扱っていないか，<br/>
+(6) \(e^{-\tau/\varepsilon}=N_x^{-\sigma}\)を使ってfine-region widthの意味を確認しているか，<br/>
 (7) biased samplingとimportance-weighted samplingを区別しているか，<br/>
 (8) boundary上へのpoint concentrationとnormal layer resolutionを混同していないか，<br/>
 (9) Euclidean geometryだけでなくlayer-scaled metricも確認しているか，<br/>
@@ -1318,18 +1290,16 @@ N_x^{-\sigma}
 \tag{47}
 \]
 <p>
-まで落とすfine regionを設計する考え方として，
-PINN point placementにも移せます．
+まで落とすfine regionを設計する考え方として，PINN point placementにも移せます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
-<b>Season 3 第7回の原則</b><br/>
+<b>Season 3第7回の原則</b><br/>
 <b>layer problemではpoint countではなく，
 solutionが急変するnormal directionのsampling scaleを設計する．</b>
 </div>
 <p>
 次回はここまでのuniform・graded・anisotropic samplingをまとめ，
-<b>第32回：点配置を誤差から変える — residual-adaptive sampling</b>
-へ進みます．
+<b>第32回：点配置を誤差から変える — residual-adaptive sampling</b>へ進みます．
 </p>
 </article></div>
 
@@ -1346,7 +1316,7 @@ solutionが急変するnormal directionのsampling scaleを設計する．</b>
 </article></div>
 
 <div style="padding:10px; margin-top:20px; border:1px solid #999999;">
-<p><b>Season 3 前回：</b><a href="./chatgpt-fem-30.html">第30回：角特異性をPINNsは捉えられるか — regularityとgraded sampling</a></p>
+<p><b>Season 3前回：</b><a href="./chatgpt-fem-30.html">第30回：角特異性をPINNsは捉えられるか — regularityとgraded sampling</a></p>
 <p><b>次回：</b><a href="./chatgpt-fem-32.html">第32回：点配置を誤差から変える — residual-adaptive sampling</a></p>
 <p><a href="../#chatgpt-fem-season3">Season 3一覧へ戻る</a></p>
 </div>

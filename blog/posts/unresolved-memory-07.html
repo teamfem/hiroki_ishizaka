@@ -189,8 +189,7 @@
 <p>
 これまでの数値解析では，方程式の係数やmemory kernelを固定し，
 その方程式の解を空間・時間方向に離散化することが一般的でした．
-しかし，memory kernelそのものが未解像ダイナミクスから導出・同定・近似されるなら，
-kernelも誤差をもつモデル変数です．
+しかし，memory kernelそのものが未解像ダイナミクスから導出・同定・近似されるなら，kernelも誤差をもつモデル変数です．
 </p>
 <p>
 例えば分布遅延
@@ -208,17 +207,15 @@ kernelも誤差をもつモデル変数です．
   \sum_{j=1}^{N}w_jA_1\widetilde u(t-s_j)
 \]
 になります．計算は有限個の履歴値だけで済みますが，
-解 \(u_{\mu_N}\) が元の解 \(u_\mu\) にどの程度近いかを示さなければなりません．
+解\(u_{\mu_N}\)が元の解\(u_\mu\)にどの程度近いかを示さなければなりません．
 </p>
 <div style="padding: 12px; margin: 14px 0; border: 5px double #333333;">
 <b>今回の中心問題</b><br/>
-delay law \(\mu\) を別の測度 \(\nu\) へ置き換えたとき，
+delay law \(\mu\)を別の測度\(\nu\)へ置き換えたとき，
 kernel errorをsolution errorへどう伝播させるか．
 </div>
 <p>
-その鍵は，二つの解の差を直接比較するのではなく，
-<b>kernel differenceを一つのreference trajectoryに作用させたresidual</b>
-へ還元することです．
+その鍵は，二つの解の差を直接比較するのではなく，<b>kernel differenceを一つのreference trajectoryに作用させたresidual</b>へ還元することです．
 </p>
 </article>
 </div>
@@ -226,11 +223,9 @@ kernel errorをsolution errorへどう伝播させるか．
 <div class="news">
 <article class="news-item">
 <p>
-実Hilbert空間のGelfand triple
-\[
+実Hilbert空間のGelfand triple\[
   V\hookrightarrow H\cong H^*\hookrightarrow V^*
-\]
-上で，
+\]上で，
 \[
   \partial_tu_\mu+A_0u_\mu+K_\mu\widetilde u_\mu=f,
   \qquad
@@ -246,7 +241,7 @@ kernel errorをsolution errorへどう伝播させるか．
 \]
 </p>
 <p>
-双線形形式 \(a_0,a_1\) は
+双線形形式\(a_0,a_1\)は
 \[
   |a_i(w,v)|
   \le
@@ -267,9 +262,7 @@ kernel errorをsolution errorへどう伝播させるか．
 </p>
 <p>
 今回は第6回のdegenerate graph-space regimeではなく，
-瞬時形式 \(a_0\) がcoerciveな場合です．
-kernelは有限符号付き測度でもよく，
-\(a_1\) の対称性やpositivityはkernel stabilityに必要ありません．
+瞬時形式\(a_0\)がcoerciveな場合です．kernelは有限符号付き測度でもよく，\(a_1\)の対称性やpositivityはkernel stabilityに必要ありません．
 ただし，optimal transportとWasserstein距離を使う部分では，
 同じmassをもつ非負測度に制限します．
 </p>
@@ -279,8 +272,7 @@ kernelは有限符号付き測度でもよく，
 <div class="news">
 <article class="news-item">
 <p>
-同じデータ \((u_0,f,\psi)\) に対する二つの解
-\(u_\mu\)，\(u_\nu\) を考え，
+同じデータ\((u_0,f,\psi)\)に対する二つの解\(u_\mu\)，\(u_\nu\)を考え，
 \[
   e:=u_\mu-u_\nu
 \]
@@ -293,10 +285,10 @@ kernelは有限符号付き測度でもよく，
   e(0)=0.
 \tag{5}
 \]
-ここで \(E^+e\) は \((0,T)\) 上の軌道の零拡張です．
+ここで\(E^+e\)は\((0,T)\)上の軌道の零拡張です．
 </p>
 <p>
-指数重み \(\beta\ge0\) に対して
+指数重み\(\beta\ge0\)に対して
 \[
   \kappa_\mu(\beta)
   :=
@@ -328,13 +320,12 @@ kernelは有限符号付き測度でもよく，
 </p>
 <div style="padding: 12px; margin: 14px 0; border: 2px solid #666666;">
 <b>asymmetricである理由</b><br/>
-左辺の安定性marginは \(\mu\) が決める．<br/>
-右辺のkernel residualはreference solution \(u_\nu\) に沿って評価する．
+左辺の安定性marginは\(\mu\)が決める．<br/>
+右辺のkernel residualはreference solution \(u_\nu\)に沿って評価する．
 </div>
 <p>
 この非対称性は欠点ではありません．
-近似解 \(u_{\mu_N}\) と極限解 \(u_\mu\) を比較するとき，
-regularityが分かっている極限軌道をreference trajectoryに選び，
+近似解\(u_{\mu_N}\)と極限解\(u_\mu\)を比較するとき，regularityが分かっている極限軌道をreference trajectoryに選び，
 近似kernel側には一様なweighted marginを確保できます．
 </p>
 </article>
@@ -343,7 +334,7 @@ regularityが分かっている極限軌道をreference trajectoryに選び，
 <div class="news">
 <article class="news-item">
 <p>
-式 (9) は，kernel residualさえ評価できれば，
+式(9)は，kernel residualさえ評価できれば，
 どのkernel topologyにも対応できます．
 目的に応じた役割分担は次の通りです．
 </p>
@@ -396,7 +387,7 @@ history operatorの基本評価から
 \end{aligned}
 \tag{10}
 \]
-従って，式 (9) と組み合わせれば
+従って，式(9)と組み合わせれば
 \[
   \|u_\mu-u_\nu\|_{L^2_\beta(0,T;V)}
   \le
@@ -410,19 +401,15 @@ history operatorの基本評価から
 </p>
 <p>
 この評価は符号付き測度に使えます．
-同じ遅延位置にある係数を変更する場合や，
-signed feedbackを強い測度normで比較する場合に適しています．
+同じ遅延位置にある係数を変更する場合や，signed feedbackを強い測度normで比較する場合に適しています．
 </p>
 <p>
-しかし，質量 \(m\) の絶対連続測度 \(\mu_\varepsilon\) が
-\(m\delta_{\tau_d}\) へ集中しても，両者は互いに特異なので
-\[
+しかし，質量\(m\)の絶対連続測度\(\mu_\varepsilon\)が\(m\delta_{\tau_d}\)へ集中しても，両者は互いに特異なので\[
   \|\mu_\varepsilon-m\delta_{\tau_d}\|_{\mathcal M}
   =
   2m.
 \tag{12}
-\]
-total variationではdistributed-to-discrete concentrationを検出できません．
+\]total variationではdistributed-to-discrete concentrationを検出できません．
 </p>
 </article>
 </div>
@@ -446,10 +433,9 @@ total variationではdistributed-to-discrete concentrationを検出できませ�
 で定めます．
 </p>
 <p>
-\(\mu_n\) と \(\mu\) が非負で，
-\(\mu(\{0\})=0\) なら，一つの指数重み \(\beta\) と
-一つのmargin \(d_*&gt;0\) を選び，
-十分大きな \(n\) について
+\(\mu_n\)と\(\mu\)が非負で，\(\mu(\{0\})=0\)なら，一つの指数重み\(\beta\)と
+一つのmargin \(d_*&gt;0\)を選び，
+十分大きな\(n\)について
 \[
   d_{\mu_n,\beta}\ge d_*,
   \qquad
@@ -459,9 +445,7 @@ total variationではdistributed-to-discrete concentrationを検出できませ�
 とできます．
 </p>
 <p>
-固定したjoined trajectoryの時間平行移動は
-\(L^2(\mathbb R;V)\) でstrongly continuousなので，
-narrow convergenceから
+固定したjoined trajectoryの時間平行移動は\(L^2(\mathbb R;V)\)でstrongly continuousなので，narrow convergenceから
 \[
   u_{\mu_n}\longrightarrow u_\mu
   \quad
@@ -481,8 +465,7 @@ narrow convergenceから
 <div class="news">
 <article class="news-item">
 <p>
-joined reference trajectory \(\widetilde u_\nu\) を
-\(G\in L^2(\mathbb R;V)\) へ拡張し，
+joined reference trajectory \(\widetilde u_\nu\)を\(G\in L^2(\mathbb R;V)\)へ拡張し，
 \[
   \omega_G(r)
   :=
@@ -511,7 +494,7 @@ translation groupのstrong continuityにより
 \]
 </p>
 <p>
-\(\omega_G\) は，delay locationを \(h\) だけ動かしたときに，
+\(\omega_G\)は，delay locationを\(h\)だけ動かしたときに，
 そのreference trajectoryがどれだけ変化するかを直接測ります．
 時間正則性をpower lawへ押し込まず，
 実際の軌道が持つtranslation behaviourを保持する量です．
@@ -522,14 +505,10 @@ translation groupのstrong continuityにより
 <div class="news">
 <article class="news-item">
 <p>
-\(\mu,\nu\) を同じmass
-\[
+\(\mu,\nu\)を同じmass\[
   M:=\mu([0,\tau])=\nu([0,\tau])&gt;0
 \tag{19}
-\]
-をもつ非負測度とします．
-\(\Pi(\mu,\nu)\) を，第一周辺測度が \(\mu\)，第二周辺測度が \(\nu\)
-である非負測度の集合とします．
+\]をもつ非負測度とします．\(\Pi(\mu,\nu)\)を，第一周辺測度が\(\mu\)，第二周辺測度が\(\nu\)である非負測度の集合とします．
 </p>
 <p>
 equal-mass 1-Wasserstein costを
@@ -552,13 +531,12 @@ equal-mass 1-Wasserstein costを
 と定めます．
 </p>
 <p>
-transport planは，\(\mu\) のdelay location \(s\) にあるmassを，
-\(\nu\) のdelay location \(r\) へ対応付けます．
+transport planは，\(\mu\)のdelay location \(s\)にあるmassを，\(\nu\)のdelay location \(r\)へ対応付けます．
 その一組が作るhistory residualは
 \[
   G(\cdot-s)-G(\cdot-r)
 \]
-であり，その大きさを \(\omega_G(|s-r|)\) で測ります．
+であり，その大きさを\(\omega_G(|s-r|)\)で測ります．
 </p>
 </article>
 </div>
@@ -566,16 +544,14 @@ transport planは，\(\mu\) のdelay location \(s\) にあるmassを，
 <div class="news">
 <article class="news-item">
 <p>
-以下，空間を省略していた比較には，統一したtarget norm
-\[
+以下，空間を省略していた比較には，統一したtarget norm\[
   \|v\|_{\mathfrak X}:=
   \|v\|_{W(0,T)}+
   \|v\|_{C([0,T];H)}
-\]
-を使います．完全離散解との比較では，その時間再構成も同じ空間に属すると仮定します．
+\]を使います．完全離散解との比較では，その時間再構成も同じ空間に属すると仮定します．
 </p>
 <p>
-式 (9) とtransport couplingを組み合わせると，
+式(9)とtransport couplingを組み合わせると，
 \[
   \|u_\mu-u_\nu\|_{L^2_\beta(0,T;V)}
   \le
@@ -594,9 +570,7 @@ transport planは，\(\mu\) のdelay location \(s\) にあるmassを，
   C_{\mathrm{stab}}\,C_G(\mu,\nu),
 \tag{23}
 \]
-ここで \(C_{\mathrm{stab}}\) は
-\(\alpha_0,\Lambda_0,\Lambda_1,\beta,T,d_{\mu,\beta}\)
-に依存します．
+ここで\(C_{\mathrm{stab}}\)は\(\alpha_0,\Lambda_0,\Lambda_1,\beta,T,d_{\mu,\beta}\)に依存します．
 </p>
 <p>
 もしあるcouplingが
@@ -621,8 +595,7 @@ transport planは，\(\mu\) のdelay location \(s\) にあるmassを，
 <p>
 この評価はpower lawを仮定しません．
 数値的にreference trajectoryが得られているなら，
-そのtranslation differenceを直接計測して
-kernel perturbationの影響を評価できます．
+そのtranslation differenceを直接計測してkernel perturbationの影響を評価できます．
 </p>
 </article>
 </div>
@@ -630,23 +603,21 @@ kernel perturbationの影響を評価できます．
 <div class="news">
 <article class="news-item">
 <p>
-\(0&lt;\theta\le1\) とし，
+\(0&lt;\theta\le1\)とし，
 \[
   G\in H^\theta(\mathbb R;V)
 \]
-なら，fractional translation estimate
-\[
+なら，fractional translation estimate\[
   \|G(\cdot-s)-G(\cdot-r)\|_{L^2(\mathbb R;V)}
   \le
   C_\theta
   |s-r|^\theta
   \|G\|_{H^\theta(\mathbb R;V)}
 \tag{26}
-\]
-が成り立ちます．
+\]が成り立ちます．
 </p>
 <p>
-これを式 (22) に代入し，transport planにJensenの不等式を使うと，
+これを式(22)に代入し，transport planにJensenの不等式を使うと，
 \[
 \boxed{
   \|u_\mu-u_\nu\|_{L^2_\beta(0,T;V)}
@@ -664,9 +635,7 @@ kernel perturbationの影響を評価できます．
 を得ます．
 </p>
 <p>
-従って，kernel approximationのrateは
-delay massのtransport distanceだけでは決まらず，
-reference trajectoryの時間正則性指数 \(\theta\) も反映します．
+従って，kernel approximationのrateはdelay massのtransport distanceだけでは決まらず，reference trajectoryの時間正則性指数\(\theta\)も反映します．
 </p>
 </article>
 </div>
@@ -675,21 +644,18 @@ reference trajectoryの時間正則性指数 \(\theta\) も反映します．
 <article class="news-item">
 <p>
 Wasserstein rateで必要なのは，
-過去履歴 \(\psi\) と未知軌道 \(u\) を別々に評価することではなく，
-joined trajectory
-\[
+過去履歴\(\psi\)と未知軌道\(u\)を別々に評価することではなく，joined trajectory\[
   \widetilde u
   =
   \psi\,\mathbf 1_{(-\tau,0)}
   +
   u\,\mathbf 1_{(0,T)}
-\]
-全体が \(H^\theta(-\tau,T;V)\) に属することです．
+\]全体が\(H^\theta(-\tau,T;V)\)に属することです．
 </p>
 <table style="width:100%; border-collapse:collapse; margin:14px 0;">
 <tr>
 <th style="border:1px solid #777; padding:7px;">regularity</th>
-<th style="border:1px solid #777; padding:7px;">\(t=0\) で必要な条件</th>
+<th style="border:1px solid #777; padding:7px;">\(t=0\)で必要な条件</th>
 </tr>
 <tr>
 <td style="border:1px solid #777; padding:7px;">\(0&lt;\theta&lt;1/2\)</td>
@@ -705,7 +671,7 @@ joined trajectory
 </tr>
 </table>
 <p>
-borderline \(\theta=1/2\) では，
+borderline \(\theta=1/2\)では，
 \[
   \int_{-\tau}^{0}
   \int_{0}^{T}
@@ -721,10 +687,8 @@ borderline \(\theta=1/2\) では，
 が正確な追加条件です．
 </p>
 <p>
-qualitativeなtransport-modulus estimateには
-\(L^2(\mathbb R;V)\)-extensionだけあればよく，
-零拡張を使えるため，このinterface compatibilityは不要です．
-regularityを上げてalgebraic rateを得ようとしたときに初めて，
+qualitativeなtransport-modulus estimateには\(L^2(\mathbb R;V)\)-extensionだけあればよく，
+零拡張を使えるため，このinterface compatibilityは不要です．regularityを上げてalgebraic rateを得ようとしたときに初めて，
 接合点の構造が現れます．
 </p>
 </article>
@@ -733,7 +697,7 @@ regularityを上げてalgebraic rateを得ようとしたときに初めて，
 <div class="news">
 <article class="news-item">
 <p>
-\(\theta=1\) のLipschitz rateを得るための一つの具体的条件は，
+\(\theta=1\)のLipschitz rateを得るための一つの具体的条件は，
 \[
   u_0\in V,
   \qquad
@@ -767,9 +731,8 @@ regularityを上げてalgebraic rateを得ようとしたときに初めて，
   \partial_tu_\nu\in W(0,T)
 \tag{32}
 \]
-を満たし，joined trajectoryは
-\(H^1(\mathbb R;V)\)-extensionをもちます．
-従って式 (27) は
+を満たし，joined trajectoryは\(H^1(\mathbb R;V)\)-extensionをもちます．
+従って式(27)は
 \[
   \|u_\mu-u_\nu\|_{\mathfrak X}
   \le
@@ -784,8 +747,7 @@ regularityを上げてalgebraic rateを得ようとしたときに初めて，
 <div class="news">
 <article class="news-item">
 <p>
-\(\tau_d\in(0,\tau)\)，\(m&gt;0\) とし，
-\(\eta\ge0\)，
+\(\tau_d\in(0,\tau)\)，\(m&gt;0\)とし，\(\eta\ge0\)，
 \[
   \int_{-1}^{1}\eta(z)\,dz=1
 \]
@@ -804,26 +766,23 @@ regularityを上げてalgebraic rateを得ようとしたときに初めて，
 とします．
 </p>
 <p>
-\(\mu_\varepsilon\) のmassを
-\(\tau_d\) へ運ぶcouplingは
+\(\mu_\varepsilon\)のmassを\(\tau_d\)へ運ぶcouplingは
 \[
   |s-\tau_d|\le\varepsilon
 \]
 に支持されます．
-さらに，\(\tau_d\) が原点から正の距離にあるため，
-十分小さい \(\varepsilon\) に対して一つのweightで
+さらに，\(\tau_d\)が原点から正の距離にあるため，
+十分小さい\(\varepsilon\)に対して一つのweightで
 一様なmarginを確保できます．
 </p>
 <p>
-従って，
-\[
+従って，\[
   \|u_{\mu_\varepsilon}-u_{m\delta_{\tau_d}}\|_{\mathfrak X}
   \le
   C\omega_G(\varepsilon)
   \longrightarrow0.
 \tag{35}
-\]
-reference trajectoryが \(H^\theta\)-regularなら
+\]reference trajectoryが\(H^\theta\)-regularなら
 \[
   \|u_{\mu_\varepsilon}-u_{m\delta_{\tau_d}}\|_{\mathfrak X}
   \le
@@ -833,8 +792,7 @@ reference trajectoryが \(H^\theta\)-regularなら
 </p>
 <p>
 これは「滑らかなdistributed delayを狭くすれば，
-対応するdiscrete delay evolutionへ近づく」という直観を，
-principal-part delayを含むenergy spaceで定量化したものです．
+対応するdiscrete delay evolutionへ近づく」という直観を，principal-part delayを含むenergy spaceで定量化したものです．
 </p>
 </article>
 </div>
@@ -842,8 +800,7 @@ principal-part delayを含むenergy spaceで定量化したものです．
 <div class="news">
 <article class="news-item">
 <p>
-有限原子kernel
-\[
+有限原子kernel\[
   \mu_n
   =
   \sum_{j=1}^{J}m_j\delta_{\tau_{j,n}},
@@ -852,13 +809,11 @@ principal-part delayを含むenergy spaceで定量化したものです．
   =
   \sum_{j=1}^{J}m_j\delta_{\tau_j},
 \tag{37}
-\]
-\[
+\]\[
   m_j&gt;0,
   \qquad
   \tau_{j,n}\longrightarrow\tau_j&gt;0
-\]
-を考えます．各atomを対応するatomへ運べば
+\]を考えます．各atomを対応するatomへ運べば
 \[
   W_1(\mu_n,\mu)
   \le
@@ -868,7 +823,7 @@ principal-part delayを含むenergy spaceで定量化したものです．
 \]
 </p>
 <p>
-従って，reference trajectoryが \(H^\theta\)-extensionをもつなら
+従って，reference trajectoryが\(H^\theta\)-extensionをもつなら
 \[
 \begin{aligned}
   &amp;
@@ -896,7 +851,7 @@ atomの位置誤差を，解誤差へ直接変換できます．
 <div class="news">
 <article class="news-item">
 <p>
-\(\mu\in\mathcal M_0^+([0,\tau])\) のmassを
+\(\mu\in\mathcal M_0^+([0,\tau])\)のmassを
 \[
   M:=\mu([0,\tau])
 \]
@@ -928,9 +883,8 @@ atomの位置誤差を，解誤差へ直接変換できます．
 と定めます．
 </p>
 <p>
-すべてのatomは \((0,\tau]\) にあり，
-\(\mu_N\) と \(\mu\) のmassは同じです．
-各区間内の移動距離は高々 \(h_N\) なので
+すべてのatomは\((0,\tau]\)にあり，\(\mu_N\)と\(\mu\)のmassは同じです．
+各区間内の移動距離は高々\(h_N\)なので
 \[
   W_1(\mu_N,\mu)
   \le
@@ -951,7 +905,7 @@ atomの位置誤差を，解誤差へ直接変換できます．
   W(0,T)\cap C([0,T];H),
 \tag{43}
 \]
-また \(H^\theta\)-regularityがあれば
+また\(H^\theta\)-regularityがあれば
 \[
   \|u_{\mu_N}-u_\mu\|_{\mathfrak X}
   =
@@ -961,8 +915,7 @@ atomの位置誤差を，解誤差へ直接変換できます．
 </p>
 <p>
 これは最も単純なmass-lumping constructionです．
-より洗練された原子配置も可能ですが，
-solution estimateへ入る量は，まずdelay massのtransport costです．
+より洗練された原子配置も可能ですが，solution estimateへ入る量は，まずdelay massのtransport costです．
 </p>
 </article>
 </div>
@@ -970,7 +923,7 @@ solution estimateへ入る量は，まずdelay massのtransport costです．
 <div class="news">
 <article class="news-item">
 <p>
-\(U_{h,k,N}\) を，有限原子kernel \(\mu_N\) に対する
+\(U_{h,k,N}\)を，有限原子kernel \(\mu_N\)に対する
 空間・時間離散解とします．三角不等式により
 \[
 \begin{aligned}
@@ -991,8 +944,7 @@ solution estimateへ入る量は，まずdelay massのtransport costです．
   C W_1(\mu_N,\mu)^\theta.
 \tag{46}
 \]
-第二項は，有限delay problemに対する
-space-time state-discretisation errorです．
+第二項は，有限delay problemに対するspace-time state-discretisation errorです．
 </p>
 <div style="padding: 12px; margin: 14px 0; border: 5px double #333333;">
 \[
@@ -1006,10 +958,8 @@ space-time state-discretisation errorです．
 \]
 </div>
 <p>
-この分解によって，
-kernel model reductionとFEM・時間積分の誤差を混同せずに評価できます．
-完全離散解析で残る課題は，第二項のconstantを
-\(\mu_N\) の集中に対して一様に保つことです．
+この分解によって，kernel model reductionとFEM・時間積分の誤差を混同せずに評価できます．
+完全離散解析で残る課題は，第二項のconstantを\(\mu_N\)の集中に対して一様に保つことです．
 </p>
 </article>
 </div>
@@ -1017,8 +967,7 @@ kernel model reductionとFEM・時間積分の誤差を混同せずに評価で�
 <div class="news">
 <article class="news-item">
 <p>
-有限次元空間 \(V_h\) 上で，離散形式が
-mesh parameterに依存しない有界性とcoercivityを満たし，
+有限次元空間\(V_h\)上で，離散形式がmesh parameterに依存しない有界性とcoercivityを満たし，
 \[
   \alpha_{0,h}\ge\alpha_* &gt;0,
 \tag{47}
@@ -1034,20 +983,15 @@ mesh parameterに依存しない有界性とcoercivityを満たし，
 \tag{48}
 \]
 を一様に満たすとします．
-さらにreference semidiscrete trajectoryの
-\(H^\theta\)-extension normが一様に有界なら，
+さらにreference semidiscrete trajectoryの\(H^\theta\)-extension normが一様に有界なら，
 同じWasserstein estimateをmesh-independent constantで得られます．
 </p>
 <p>
-標準conforming FEMだけでなく，
-uniform discrete Poincaré inequalityをもつ
-Crouzeix–Raviart semidiscretisationにも適用できます．
+標準conforming FEMだけでなく，uniform discrete Poincaré inequalityをもつCrouzeix–Raviart semidiscretisationにも適用できます．
 従って，kernel-transport errorは空間離散後も独立した誤差成分として残ります．
 </p>
 <p>
-ただし，これは完全離散誤差をすべて証明したという意味ではありません．
-nonconforming consistency errorとtime-stepping errorを，
-finite-atomic familyに対して一様に評価する作業が別に必要です．
+ただし，これは完全離散誤差をすべて証明したという意味ではありません．nonconforming consistency errorとtime-stepping errorを，finite-atomic familyに対して一様に評価する作業が別に必要です．
 </p>
 </article>
 </div>
@@ -1055,8 +999,7 @@ finite-atomic familyに対して一様に評価する作業が別に必要です
 <div class="news">
 <article class="news-item">
 <p>
-fixed positive lag \(\tau_d&gt;0\) への集中では，
-kernel massが原点から離れているため，
+fixed positive lag \(\tau_d&gt;0\)への集中では，kernel massが原点から離れているため，
 一つの指数重みで一様なstability marginを確保できます．
 </p>
 <p>
@@ -1076,17 +1019,13 @@ kernel massが原点から離れているため，
 \[
   \frac{\Lambda_1M}{\alpha_0}&gt;1
 \]
-なら，一様なmarginを得るために必要なweightは
-\(\tau_d^{-1}\)-scaleで発散します．
+なら，一様なmarginを得るために必要なweightは\(\tau_d^{-1}\)-scaleで発散します．
 </p>
 <p>
-この損失はproofのartifactではありません．
-principal-part delayではclass-level threshold
-\[
+この損失はproofのartifactではありません．principal-part delayではclass-level threshold\[
   \frac{\Lambda_1M}{\alpha_0}
 \tag{50}
-\]
-が現れます．
+\]が現れます．
 </p>
 <ul>
 <li>
@@ -1102,7 +1041,7 @@ principal-part delayではclass-level threshold
 <p>
 従って，positive-lag concentrationの一様estimateを
 そのまま原点まで延長することはできません．
-原点の極限では \(M\delta_0\) を瞬時形式へ吸収するrenormalisationが必要です．
+原点の極限では\(M\delta_0\)を瞬時形式へ吸収するrenormalisationが必要です．
 </p>
 </article>
 </div>
@@ -1110,20 +1049,15 @@ principal-part delayではclass-level threshold
 <div class="news">
 <article class="news-item">
 <p>
-式 (27) の指数 \(\theta\) は，
-bounded \(H^\theta(\mathbb R;V)\)-sets上で
-translation differenceを一様に制御する指数として最適です．
+式(27)の指数\(\theta\)は，bounded \(H^\theta(\mathbb R;V)\)-sets上でtranslation differenceを一様に制御する指数として最適です．
 高周波trajectoryを使うと，
 \[
   \|G(\cdot-h)-G\|_{L^2}
 \]
-を \(h^{\theta+\varepsilon}\) で一様に評価することはできません．
+を\(h^{\theta+\varepsilon}\)で一様に評価することはできません．
 </p>
 <p>
-ただし，これは
-<b>translation-to-residual stepのsharpness</b>です．
-parabolic resolventが特定のデータに追加の時間平滑化を与える可能性があるため，
-full solution errorについて必ず同じlower boundが成立する，という主張ではありません．
+ただし，これは<b>translation-to-residual stepのsharpness</b>です．parabolic resolventが特定のデータに追加の時間平滑化を与える可能性があるため，full solution errorについて必ず同じlower boundが成立する，という主張ではありません．
 </p>
 </article>
 </div>
@@ -1148,15 +1082,13 @@ delay measureの有限原子化
 という<b>shifted statesの有限和</b>を作ります．
 </p>
 <p>
-一方，Prony kernel
-\[
+一方，Prony kernel\[
   k(t)
   =
   \sum_{\ell=1}^{L}
   c_\ell e^{-\gamma_\ell t}
 \tag{52}
-\]
-は，relaxation-rate variable \(\gamma\) 上の原子測度に対応し，
+\]は，relaxation-rate variable \(\gamma\)上の原子測度に対応し，
 内部変数ODEの有限系を作ります．
 </p>
 <p>
@@ -1164,8 +1096,8 @@ delay measureの有限原子化
 原子が置かれる変数が異なります．
 </p>
 <ul>
-<li>delay atom：lag location \(s\) 上の原子．</li>
-<li>Prony mode：relaxation rate \(\gamma\) 上の原子．</li>
+<li>delay atom：lag location \(s\)上の原子．</li>
+<li>Prony mode：relaxation rate \(\gamma\)上の原子．</li>
 </ul>
 <p>
 この区別は，第8回以降でdelay quadratureとinternal-variable discretisationを
@@ -1178,9 +1110,7 @@ delay measureの有限原子化
 <article class="news-item">
 <p>
 kernel stabilityの出発点は，
-二つのsolution operatorsを直接比較することではなく，
-kernel differenceを一つのjoined reference trajectoryに作用させた
-asymmetric residualへ還元することです．
+二つのsolution operatorsを直接比較することではなく，kernel differenceを一つのjoined reference trajectoryに作用させたasymmetric residualへ還元することです．
 </p>
 <p>
 \[
@@ -1192,22 +1122,15 @@ asymmetric residualへ還元することです．
 \]
 </p>
 <p>
-total variationはsigned coefficient perturbationを，
-narrow convergenceはqualitative concentrationを，
-transport modulusはtrajectory-dependent rateを，
-Wasserstein distanceはfractional regularityに応じた
-\(W_1^\theta\)-rateを与えます．
+total variationはsigned coefficient perturbationを，narrow convergenceはqualitative concentrationを，transport modulusはtrajectory-dependent rateを，Wasserstein distanceはfractional regularityに応じた\(W_1^\theta\)-rateを与えます．
 </p>
 <p>
 finite-atomic approximationでは
 \[
   W_1(\mu_N,\mu)\longrightarrow0
 \]
-を確保することで，
-kernel model reduction errorを
-space-time discretisation errorから分離できます．
-ただし，一様性が保たれるのは原点から離れたpositive-delay regimeであり，
-zero delayは瞬時作用へ移る特異境界です．
+を確保することで，kernel model reduction errorをspace-time discretisation errorから分離できます．
+ただし，一様性が保たれるのは原点から離れたpositive-delay regimeであり，zero delayは瞬時作用へ移る特異境界です．
 </p>
 <div style="padding: 12px; margin: 14px 0; border: 5px double #333333;">
 
@@ -1220,10 +1143,7 @@ Prony近似または有限緩和モードに対して，
 <a href="./unresolved-memory-06.html">第6回：graph-space well-posednessとは何か</a>
 </p>
 <p>
-関連ページ：
-<a href="../../publications/">Publications</a>（S3–S5，A3），
-<a href="../../fem/">Research Visions</a>（Vision 11，18），
-<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
+関連ページ：<a href="../../publications/">Publications</a>（S3–S5，A3），<a href="../../fem/">Research Visions</a>（Vision 11，18），<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
 </p>
 </article>
 </div>

@@ -220,9 +220,7 @@
   \qquad
   A_T:=\frac{H_T}{h_T}
 \]
-によって調べてきました．この二つの量は，形状の異なる側面を測ります．
-\(Q_T\)は要素直径に対して面積・体積がどれほど小さいかを測り，
-\(A_T\)は異方的な方向尺度と面積・体積の整合性を測ります．
+によって調べてきました．この二つの量は，形状の異なる側面を測ります．\(Q_T\)は要素直径に対して面積・体積がどれほど小さいかを測り，\(A_T\)は異方的な方向尺度と面積・体積の整合性を測ります．
 </p>
 <p>
 しかし，幾何量を計算した後に本当に知りたいのは，
@@ -248,7 +246,7 @@
 <div class="news">
 <article class="news-item">
 <p>
-メッシュ族 \(\{\mathcal T_h\}_h\) に対して
+メッシュ族\(\{\mathcal T_h\}_h\)に対して
 \[
   \sup_h\max_{T\in\mathcal T_h}Q_T&lt;\infty
 \]
@@ -260,20 +258,18 @@
 <b>要素ごとの局所写像を一様に制御する条件</b>だということです．
 </p>
 <p>
-異方性補間評価は，すべての方向を一つの直径 \(h_T\) に押し込めるのではなく，
-要素が持つ方向別尺度 \(h_1,\ldots,h_d\) を残した形で書かれます．模式的には
+異方性補間評価は，すべての方向を一つの直径\(h_T\)に押し込めるのではなく，
+要素が持つ方向別尺度\(h_1,\ldots,h_d\)を残した形で書かれます．模式的には
 \[
   \|v-I_Tv\|_{X(T)}
   \le
   C(A_T)\,\mathcal E_T
   \bigl(v;h_1,\ldots,h_d\bigr)
 \]
-です．右辺の \(\mathcal E_T\) には方向微分と方向別尺度が現れ，
-\(A_T\) が一様有界なら定数 \(C(A_T)\) もアスペクト比に対して一様に保てます
-<a href="#ref1">[1]</a>–<a href="#ref3">[3]</a>．
+です．右辺の\(\mathcal E_T\)には方向微分と方向別尺度が現れ，\(A_T\)が一様有界なら定数\(C(A_T)\)もアスペクト比に対して一様に保てます<a href="#ref1">[1]</a>–<a href="#ref3">[3]</a>．
 </p>
 <p>
-一方，正則性を仮定して方向別尺度をすべて \(h_T\) と同程度に扱えば，
+一方，正則性を仮定して方向別尺度をすべて\(h_T\)と同程度に扱えば，
 古典的な等方的評価へ戻ります．したがって，準正則性は正則性の単なる弱い代用品ではなく，
 <b>異方的な方向情報を保持した解析を可能にする条件</b>です．
 </p>
@@ -285,9 +281,7 @@
 <article class="news-item">
 <p>
 準正則性から最も直接的に引き継げるのは，局所補間誤差評価です．
-筆者らの研究では，Lagrange型補間だけでなく，Crouzeix–Raviart，Morley，
-Raviart–Thomasなど，異なる自由度を持つ要素へ同じ幾何学的枠組みを展開してきました
-<a href="#ref1">[1]</a>–<a href="#ref5">[5]</a>．
+筆者らの研究では，Lagrange型補間だけでなく，Crouzeix–Raviart，Morley，Raviart–Thomasなど，異なる自由度を持つ要素へ同じ幾何学的枠組みを展開してきました<a href="#ref1">[1]</a>–<a href="#ref5">[5]</a>．
 </p>
 <ul>
   <li><b>Lagrange型補間</b>：関数値と方向微分の異方的スケーリングを扱います．</li>
@@ -308,20 +302,17 @@ Raviart–Thomasなど，異なる自由度を持つ要素へ同じ幾何学的�
 <div class="news">
 <article class="news-item">
 <p>
-最低次Raviart–Thomas補間 \(I_T^{\mathrm{RT}}\) では，
+最低次Raviart–Thomas補間\(I_T^{\mathrm{RT}}\)では，
 \[
   \operatorname{div} I_T^{\mathrm{RT}}\boldsymbol v
   =
   \Pi_T^0\operatorname{div}\boldsymbol v
 \]
-というcommuting propertyが重要です．ここで \(\Pi_T^0\) は要素ごとの定数への
-\(L^2\)射影です．この関係は，fluxの保存性と離散積分公式を結びます．
+というcommuting propertyが重要です．ここで\(\Pi_T^0\)は要素ごとの定数への\(L^2\)射影です．この関係は，fluxの保存性と離散積分公式を結びます．
 </p>
 <p>
 しかし，commuting property自体は代数的な関係であり，補間作用素のノルムが
-異方性に対して一様に安定であることまでは保証しません．そこでtwo-step affine mappingと
-Piola変換を用い，準正則性の下でRT補間の異方的安定性・誤差評価を証明する必要があります
-<a href="#ref3">[3]</a>．
+異方性に対して一様に安定であることまでは保証しません．そこでtwo-step affine mappingとPiola変換を用い，準正則性の下でRT補間の異方的安定性・誤差評価を証明する必要があります<a href="#ref3">[3]</a>．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 1px solid #999999;">
 <b>役割の分担</b>
@@ -339,17 +330,15 @@ commuting propertyは微分作用素との整合性を与え，準正則性は�
 <article class="news-item">
 <p>
 CR空間とその不連続版については，準正則性の下で，アスペクト比と内角に依存しない
-離散 \(L^q\)–\(W^{1,p}\) 型Sobolev評価を得られます．証明には，
-異方性を考慮したtrace評価，RT補間，離散積分公式，面jumpの重み付き評価が使われます
-<a href="#ref7">[7]</a>．
+離散\(L^q\)–\(W^{1,p}\)型Sobolev評価を得られます．証明には，
+異方性を考慮したtrace評価，RT補間，離散積分公式，面jumpの重み付き評価が使われます<a href="#ref7">[7]</a>．
 </p>
 <p>
-同論文の主要な範囲では，局所Sobolev埋め込みと整合する指数，特に
-\(q\le p\) を含む場合に，定数を準正則パラメータと領域だけで制御できます．
+同論文の主要な範囲では，局所Sobolev埋め込みと整合する指数，特に\(q\le p\)を含む場合に，定数を準正則パラメータと領域だけで制御できます．
 この結果は，非線形項の評価やCR・DG型手法の安定性へ引き継げます．
 </p>
 <p>
-一方，\(q&gt;p\) の側，とりわけ \(q=\infty\) を目指すと事情が変わります．
+一方，\(q&gt;p\)の側，とりわけ\(q=\infty\)を目指すと事情が変わります．
 弱い楕円正則性，大域的な要素サイズ分布，あるいは追加のmesh-dependent factorが
 必要になり得ます．したがって，
 \[
@@ -362,8 +351,7 @@ CR空間とその不連続版については，準正則性の下で，アスペ
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <b>特に注意すべき点</b>
 <p>
-有限の \(L^q\)評価がアスペクト比に一様であることと，
-\(L^\infty\)評価がmesh gradingにも一様であることは別問題です．
+有限の\(L^q\)評価がアスペクト比に一様であることと，\(L^\infty\)評価がmesh gradingにも一様であることは別問題です．
 ここで要素形状だけでなく，大域的なサイズ分布が解析へ入り始めます．
 </p>
 </div>
@@ -379,16 +367,16 @@ CR空間とその不連続版については，準正則性の下で，アスペ
 離散行列がM-matrix型の符号構造を持つことに帰着します．
 </p>
 <p>
-二次元Poisson問題の三角形要素で，頂点基底を \(\phi_i\) とすると，
-異なる二頂点 \(i,j\) に対応する局所剛性行列成分は
+二次元Poisson問題の三角形要素で，頂点基底を\(\phi_i\)とすると，
+異なる二頂点\(i,j\)に対応する局所剛性行列成分は
 \[
   \int_T \nabla\phi_i\cdot\nabla\phi_j\,dx
   =-\frac12\cot\theta_k
 \]
-と書けます．ここで \(\theta_k\) は残りの頂点の角です．
+と書けます．ここで\(\theta_k\)は残りの頂点の角です．
 </p>
 <p>
-たとえば \(\theta_k=120^\circ\) なら
+たとえば\(\theta_k=120^\circ\)なら
 \[
   -\frac12\cot120^\circ
   =\frac{1}{2\sqrt3}&gt;0.
@@ -398,17 +386,14 @@ CR空間とその不連続版については，準正則性の下で，アスペ
 準正則性だけから標準的なM-matrix条件は導けません．
 </p>
 <p>
-拡散テンソル \(D(x)\) がある場合には，Euclideanな角度ではなく，
-\(D^{-1}\) が定めるmetricにおける非鈍角条件などが現れます．
+拡散テンソル\(D(x)\)がある場合には，Euclideanな角度ではなく，\(D^{-1}\)が定めるmetricにおける非鈍角条件などが現れます．
 さらに，局所行列を大域行列へ組み立てたときの接続関係，境界条件，
 反応・移流項，mass lumpingの有無も符号構造に影響します．
 </p>
 <div style="padding: 10px; margin-bottom: 10px; border: 5px double #333333;">
 <b>結論</b>
 <p>
-準正則性は「要素が写像の意味で悪く潰れていない」ことを保証しますが，
-DMPに必要な「離散行列の非対角成分が適切な符号を持つ」ことは保証しません．
-maximum-angle型条件とnonobtuse／metric-angle型条件は，目的が異なります．
+準正則性は「要素が写像の意味で悪く潰れていない」ことを保証しますが，DMPに必要な「離散行列の非対角成分が適切な符号を持つ」ことは保証しません．maximum-angle型条件とnonobtuse／metric-angle型条件は，目的が異なります．
 </p>
 </div>
 </article>
@@ -442,13 +427,12 @@ maximum-angle型条件とnonobtuse／metric-angle型条件は，目的が異な�
 <p>
 準正則性は，個々の要素について方向別補間とtrace評価を支えます．
 しかし，離散Green関数が多数の要素を横切るとき，
-要素サイズがどのように変化するかまでは \(A_T\) だけでは分かりません．
+要素サイズがどのように変化するかまでは\(A_T\)だけでは分かりません．
 この段階では，局所quasi-uniformity，隣接要素比，patch regularity，
 または問題に応じたmesh-dependent factorが追加され得ます．
 </p>
 <p>
-特に，相似縮小だけで得られるメッシュ族では形状とサイズ比が各levelで揃いやすい一方，
-graded meshでは要素ごとの局所評価が良好でも，大域的なfactorが細分化とともに増大し得ます．
+特に，相似縮小だけで得られるメッシュ族では形状とサイズ比が各levelで揃いやすい一方，graded meshでは要素ごとの局所評価が良好でも，大域的なfactorが細分化とともに増大し得ます．
 したがって，
 \[
   \text{局所補間がrobust}
@@ -465,7 +449,7 @@ graded meshでは要素ごとの局所評価が良好でも，大域的なfactor
 <article class="news-item">
 <p>
 DMPが成立すれば，離散解の符号や上界を制御しやすくなります．
-しかし，それだけで最適次数の \(L^\infty\)誤差評価が得られるわけではありません．
+しかし，それだけで最適次数の\(L^\infty\)誤差評価が得られるわけではありません．
 逆に，ある問題で最大ノルム誤差評価が証明できても，離散行列がM-matrixでなければ，
 有限のメッシュ上でovershootやundershootが生じる可能性は残ります．
 </p>
@@ -521,8 +505,7 @@ DMPが成立すれば，離散解の符号や上界を制御しやすくなり�
 非常に扱いやすい構造です．
 </p>
 <p>
-しかし，層方向と横方向の比によって \(Q_T\) は
-\(\varepsilon^{-1}\) などの大きさになり，大域的なサイズ分布もmeshの種類によって異なります．
+しかし，層方向と横方向の比によって\(Q_T\)は\(\varepsilon^{-1}\)などの大きさになり，大域的なサイズ分布もmeshの種類によって異なります．
 さらにDMPを考えるなら，長方形をどちらの対角線で分けるか，拡散テンソルの向き，
 隣接セルとの整合性が問題になります．
 </p>
@@ -547,8 +530,8 @@ DMPが成立すれば，離散解の符号や上界を制御しやすくなり�
 <article class="news-item">
 <ol>
   <li>各要素の座標，辺長，面積・体積を計算する．</li>
-  <li>\(Q_T=h_T^d/|T|_d\) によりshape regularityを調べる．</li>
-  <li>\(A_T=H_T/h_T\) によりsemi-regularityを調べる．</li>
+  <li>\(Q_T=h_T^d/|T|_d\)によりshape regularityを調べる．</li>
+  <li>\(A_T=H_T/h_T\)によりsemi-regularityを調べる．</li>
   <li>方向別尺度と自由度の写像から補間評価の適用可能性を確認する．</li>
   <li>DMPが必要なら，局所・大域剛性行列の符号とmetric-angle条件を別に調べる．</li>
   <li>\(L^\infty\)評価が必要なら，grading，patch，Green関数，解の正則性を追加で調べる．</li>
@@ -630,10 +613,7 @@ DMPが成立すれば，離散解の符号や上界を制御しやすくなり�
 <p>
 関連ページ：
 <a href="./anisotropic-geometry-01.html">第1回：有限要素法ではなぜメッシュの幾何条件が必要なのか</a>，
-<a href="./anisotropic-geometry-11.html">第11回：三次元layer-adapted meshを四面体分割すると何が起こるか</a>，
-<a href="../../publications/">Publications</a>，
-<a href="../../geo/">History of Geometric Conditions in FEM</a>，
-<a href="../">Blog一覧</a>
+<a href="./anisotropic-geometry-11.html">第11回：三次元layer-adapted meshを四面体分割すると何が起こるか</a>，<a href="../../publications/">Publications</a>，<a href="../../geo/">History of Geometric Conditions in FEM</a>，<a href="../">Blog一覧</a>
 </p>
 </article>
 </div>

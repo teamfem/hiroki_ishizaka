@@ -286,7 +286,7 @@ full stateを
   \partial_tz+Cz&amp;=Du+g
 \end{aligned}
 \]
-から \(z\) をvariation of constantsで厳密に消去すると，
+から\(z\)をvariation of constantsで厳密に消去すると，
 \[
   K(t)=Be^{-tC}D
 \]
@@ -310,7 +310,7 @@ full stateを
 一方，次の場合にはclosure errorが生じます．
 </p>
 <ul>
-  <li>初期未解像状態 \(z_0\) の寄与を捨てる．</li>
+  <li>初期未解像状態\(z_0\)の寄与を捨てる．</li>
   <li>prehistoryを実際とは異なるzero historyへ置き換える．</li>
   <li>nonlinear hidden dynamicsを線形kernelで近似する．</li>
   <li>一部のunresolved forcingを無視する．</li>
@@ -318,8 +318,7 @@ full stateを
 </ul>
 <p>
 従って，model reductionという語を
-「kernelを有限個のmodeへ近似すること」だけに限定してはいけません．
-full modelからreduced equationを作る段階にも独立したerrorがあります．
+「kernelを有限個のmodeへ近似すること」だけに限定してはいけません．full modelからreduced equationを作る段階にも独立したerrorがあります．
 </p>
 </article>
 </div>
@@ -328,8 +327,8 @@ full modelからreduced equationを作る段階にも独立したerrorがあり�
 <div class="news">
 <article class="news-item">
 <p>
-まず，物理変数について全中間解を共通の比較空間 \(\mathfrak X\) に再構成し，norm \(\|\cdot\|_{\mathfrak X}\) を選びます．時間格子上の値も，必要な時間再構成を施してから比較します．
-式 (1) の中間解を用いると，恒等的に
+まず，物理変数について全中間解を共通の比較空間\(\mathfrak X\)に再構成し，norm \(\|\cdot\|_{\mathfrak X}\)を選びます．時間格子上の値も，必要な時間再構成を施してから比較します．
+式(1)の中間解を用いると，恒等的に
 \[
 \begin{aligned}
   PX-\widetilde U_{h,\Delta t,N}
@@ -428,19 +427,18 @@ full modelからreduced equationを作る段階にも独立したerrorがあり�
 </p>
 <h3>degenerate instantaneous regime</h3>
 <p>
-第6回の問題では，物理変数だけの
-\(L^2(0,T;V)\)-normを一様に制御できないため，
+第6回の問題では，物理変数だけの\(L^2(0,T;V)\)-normを一様に制御できないため，
 \[
   \mathfrak X
   =
   C([0,T];\mathcal W)
 \tag{7}
 \]
-というmemory graph normを使うことがあります．ただし式 (3) は物理変数 \(PX,u^{\mathrm{red}},\dots\) の差なので，そのまま \(C([0,T];\mathcal W)\) で測ることはできません．graph normを使うなら，全中間モデルの内部変数を共通のextended memory state spaceへliftまたは再構成し，その全状態の差でtelescoping decompositionを作る必要があります．異なるkernelでstate space自体が変わる場合には，共通の埋込みまたは比較写像も必要です．この構成がない段階では，物理変数の共通norm（例えば \(C([0,T];H)\)）で式 (4) を読むべきです．
+というmemory graph normを使うことがあります．ただし式(3)は物理変数\(PX,u^{\mathrm{red}},\dots\)の差なので，そのまま\(C([0,T];\mathcal W)\)で測ることはできません．graph normを使うなら，全中間モデルの内部変数を共通のextended memory state spaceへliftまたは再構成し，その全状態の差でtelescoping decompositionを作る必要があります．異なるkernelでstate space自体が変わる場合には，共通の埋込みまたは比較写像も必要です．この構成がない段階では，物理変数の共通norm（例えば\(C([0,T];H)\)）で式(4)を読むべきです．
 </p>
 <div style="padding:12px; margin:14px 0; border:2px solid #666666;">
 <b>注意</b><br>
-coercive problemの \(L_\beta^2(0,T;V)\)-errorと，
+coercive problemの\(L_\beta^2(0,T;V)\)-errorと，
 degenerate problemのgraph-energy errorを，
 同じ数値として無条件に比較してはいけない．
 </div>
@@ -482,10 +480,8 @@ measure-valued delayのkernel perturbationでは，
 \]
 </p>
 <p>
-同じkernel residualでも，
-\(d_{\mu,\beta}\) が小さければsolution errorは大きく増幅されます．
-従って，誤差指標はresidualの大きさだけでなく，
-stability marginを必ず含める必要があります．
+同じkernel residualでも，\(d_{\mu,\beta}\)が小さければsolution errorは大きく増幅されます．
+従って，誤差指標はresidualの大きさだけでなく，stability marginを必ず含める必要があります．
 </p>
 </article>
 </div>
@@ -494,7 +490,7 @@ stability marginを必ず含める必要があります．
 <div class="news">
 <article class="news-item">
 <p>
-delay law \(\mu\) を有限原子測度
+delay law \(\mu\)を有限原子測度
 \[
   \mu_N
   =
@@ -503,8 +499,7 @@ delay law \(\mu\) を有限原子測度
 \tag{10}
 \]
 へ置き換えます．
-同じmassをもつ非負測度で，joined limit trajectoryが
-\(H^\theta(\mathbb R;V)\)-extensionをもつなら，
+同じmassをもつ非負測度で，joined limit trajectoryが\(H^\theta(\mathbb R;V)\)-extensionをもつなら，
 第7回のWasserstein estimateから
 \[
   \|u_\mu-u_{\mu_N}\|_{\mathfrak X}
@@ -543,7 +538,7 @@ delay law \(\mu\) を有限原子測度
 \tag{14}
 \]
 です．
-この項は空間mesh size \(h\) や時間刻み \(\Delta t\) とは独立に評価されます．
+この項は空間mesh size \(h\)や時間刻み\(\Delta t\)とは独立に評価されます．
 </p>
 </article>
 </div>
@@ -552,8 +547,7 @@ delay law \(\mu\) を有限原子測度
 <div class="news">
 <article class="news-item">
 <p>
-有限原子kernel \(\mu_N\) に対するfully discrete approximationを
-\(U_{h,\Delta t,N}\) とすると，
+有限原子kernel \(\mu_N\)に対するfully discrete approximationを\(U_{h,\Delta t,N}\)とすると，
 現在のcontinuous kernel-stability theoryから
 \[
 \begin{aligned}
@@ -583,8 +577,7 @@ delay law \(\mu\) を有限原子測度
 <p>
 第一項は既にWasserstein distanceで制御されています．
 第二項をspace errorとtime errorへさらに分解し，
-そのconstantをatomic kernel familyに対して一様に保つことが
-fully discrete sequelの中心課題です．
+そのconstantをatomic kernel familyに対して一様に保つことがfully discrete sequelの中心課題です．
 </p>
 </article>
 </div>
@@ -593,16 +586,13 @@ fully discrete sequelの中心課題です．
 <div class="news">
 <article class="news-item">
 <p>
-第7回で近似したのはdelay location \(s\) 上の測度
+第7回で近似したのはdelay location \(s\)上の測度
 \[
   \mu(ds)
 \]
-です．一方，第8回・第9回のProny approximationは，
-relaxation rate \(\lambda\) 上のBernstein measure
-\[
+です．一方，第8回・第9回のProny approximationは，relaxation rate \(\lambda\)上のBernstein measure\[
   \nu(d\lambda)
-\]
-を
+\]を
 \[
   \nu_L
   =
@@ -642,7 +632,7 @@ relaxation rate \(\lambda\) 上のBernstein measure
   </tr>
 </table>
 <p>
-両者を同じ \(N\) で表し，一つの「kernel discretisation」と呼ぶと，
+両者を同じ\(N\)で表し，一つの「kernel discretisation」と呼ぶと，
 どの変数を改善すべきか分からなくなります．
 </p>
 </article>
@@ -652,8 +642,7 @@ relaxation rate \(\lambda\) 上のBernstein measure
 <div class="news">
 <article class="news-item">
 <p>
-exact memory kernel \(k\) とProny approximation \(k_L\) を考えます．
-coercive regimeでは，reference solution \(u_{k_L}\) に沿った
+exact memory kernel \(k\)とProny approximation \(k_L\)を考えます．coercive regimeでは，reference solution \(u_{k_L}\)に沿った
 \[
   R_{\mathrm{relax},L}(t)
   :=
@@ -683,12 +672,11 @@ Laplace領域では
 がtransfer-function errorです．
 </p>
 <p>
-ただし，現在のlag-measure論文が直接確立しているのは
-delay variable上のWasserstein estimateです．
+ただし，現在のlag-measure論文が直接確立しているのはdelay variable上のWasserstein estimateです．
 一般Bernstein measureに対するsharpなProny error bound，
 特にdegenerate graph normでの一様estimateは，
 別途構築すべき解析課題です．
-ここでは式 (19) をerror ledger上の独立項として置き，
+ここでは式(19)をerror ledger上の独立項として置き，
 未証明の普遍rateは仮定しません．
 </p>
 </article>
@@ -698,10 +686,8 @@ delay variable上のWasserstein estimateです．
 <div class="news">
 <article class="news-item">
 <p>
-kernelを固定した連続解 \(u^{K_N}\) とspace semidiscrete solution
-\(u_h^{K_N}\) の差を考えます．
-conforming methodではbest approximationを中心に評価できますが，
-Crouzeix–Raviart法ではnonconforming consistencyも現れます．
+kernelを固定した連続解\(u^{K_N}\)とspace semidiscrete solution
+\(u_h^{K_N}\)の差を考えます．conforming methodではbest approximationを中心に評価できますが，Crouzeix–Raviart法ではnonconforming consistencyも現れます．
 概念的には
 \[
   E_{\mathrm{space}}
@@ -723,15 +709,11 @@ Crouzeix–Raviart法ではnonconforming consistencyも現れます．
   <li>必要に応じたCR–RT reconstruction</li>
 </ul>
 <p>
-がspace errorを構成します．
-memory termがあるから異方性補間理論が消えるわけではなく，
+がspace errorを構成します．memory termがあるから異方性補間理論が消えるわけではなく，
 各time levelまたはtime integralの中で同じ空間誤差を評価します．
 </p>
 <p>
-Paper IIで確立されているのは，
-kernel-transport constantがconforming・CR semidiscretisation後も
-mesh-independentに保たれることです．
-\(u_{\mu_N}-u_{h,\mu_N}\) の完全なspace consistency estimateは
+Paper IIで確立されているのは，kernel-transport constantがconforming・CR semidiscretisation後もmesh-independentに保たれることです．\(u_{\mu_N}-u_{h,\mu_N}\)の完全なspace consistency estimateは
 独立した数値解析層です．
 </p>
 </article>
@@ -767,10 +749,7 @@ BDF・CQによるtime errorは一項ではありません．
   </li>
 </ul>
 <p>
-Prony internal-variable methodではoff-grid delay interpolationは現れませんが，
-relaxation-spectrum approximation errorが別に現れます．
-delay-variable discretisationとrelaxation-variable discretisationで，
-time algorithmの誤差構造も異なります．
+Prony internal-variable methodではoff-grid delay interpolationは現れませんが，relaxation-spectrum approximation errorが別に現れます．delay-variable discretisationとrelaxation-variable discretisationで，time algorithmの誤差構造も異なります．
 </p>
 </article>
 </div>
@@ -780,9 +759,8 @@ time algorithmの誤差構造も異なります．
 <article class="news-item">
 <p>
 理論上のfully discrete solution
-\(U_{h,\Delta t,N}\) と，
-実際にcomputerが返す
-\(\widetilde U_{h,\Delta t,N}\) は同じではありません．
+\(U_{h,\Delta t,N}\)と，
+実際にcomputerが返す\(\widetilde U_{h,\Delta t,N}\)は同じではありません．
 </p>
 <p>
 algebraic errorを
@@ -810,11 +788,9 @@ algebraic errorを
   </li>
 </ul>
 <p>
-第8回で定義したenergy residual
-\[
+第8回で定義したenergy residual\[
   \mathfrak R_{\mathrm{en}}^n
-\]
-は，これらの実装誤差がcontinuous structureをどの程度壊したかを監査する指標になります．
+\]は，これらの実装誤差がcontinuous structureをどの程度壊したかを監査する指標になります．
 </p>
 </article>
 </div>
@@ -846,7 +822,7 @@ algebraic errorを
   </tr>
   <tr>
     <td style="border:1px solid #777; padding:7px;">lag-kernel error</td>
-    <td style="border:1px solid #777; padding:7px;">\(\mu\) が既知なら \(W_1(\mu_N,\mu)\) から評価可能</td>
+    <td style="border:1px solid #777; padding:7px;">\(\mu\)が既知なら\(W_1(\mu_N,\mu)\)から評価可能</td>
   </tr>
   <tr>
     <td style="border:1px solid #777; padding:7px;">space-time residual</td>
@@ -862,8 +838,7 @@ algebraic errorを
   </tr>
 </table>
 <p>
-closure errorが未知なのに，
-FEM residualだけを小さくして「全誤差が保証された」と主張してはいけません．
+closure errorが未知なのに，FEM residualだけを小さくして「全誤差が保証された」と主張してはいけません．
 </p>
 </article>
 </div>
@@ -922,7 +897,7 @@ FEM residualだけを小さくして「全誤差が保証された」と主張�
 <div class="news">
 <article class="news-item">
 <p>
-全許容誤差を \(\mathrm{TOL}\) とし，
+全許容誤差を\(\mathrm{TOL}\)とし，
 \[
   \mathrm{TOL}
   =
@@ -940,13 +915,12 @@ FEM residualだけを小さくして「全誤差が保証された」と主張�
 と配分します．
 </p>
 <p>
-目標は，各componentを同じ大きさへ機械的に揃えることではなく，
-costとreducibilityを考えて配分することです．例えば
+目標は，各componentを同じ大きさへ機械的に揃えることではなく，costとreducibilityを考えて配分することです．例えば
 </p>
 <ul>
   <li>kernel errorが支配的なら，mesh refinementを止めてatomまたはmodeを増やす．</li>
-  <li>space errorが支配的なら，\(N\) や \(L\) を固定してmeshを改善する．</li>
-  <li>time errorが支配的なら，\(\Delta t\) またはstarting treatmentを改善する．</li>
+  <li>space errorが支配的なら，\(N\)や\(L\)を固定してmeshを改善する．</li>
+  <li>time errorが支配的なら，\(\Delta t\)またはstarting treatmentを改善する．</li>
   <li>algebraic errorが十分小さければ，solver toleranceをさらに厳しくしない．</li>
   <li>closure errorが不明なら，追加観測またはfull-model comparisonを優先する．</li>
 </ul>
@@ -984,12 +958,10 @@ fully discrete programmeでは
   \right]
 \tag{28}
 \]
-を，\(C\) が \(h,\Delta t,N\) に依存しない形で示すことです．
+を，\(C\)が\(h,\Delta t,N\)に依存しない形で示すことです．
 </p>
 <p>
-Paper IIはkernel-transport estimateが
-conformingおよびCR spatial semidiscretisationへ
-mesh-uniformに移ることを示しています．
+Paper IIはkernel-transport estimateがconformingおよびCR spatial semidiscretisationへmesh-uniformに移ることを示しています．
 しかし，space consistencyとtime steppingを含む
 完全離散uniform estimateは今後の数値解析課題です．
 </p>
@@ -1010,13 +982,11 @@ positive lagに集中するatomic familyでは，一つのweightと一つのstab
 \tag{29}
 \]
 であり，subcritical thresholdを越えるfamilyでは
-一様なmarginのための \(\beta\) が
-\(\tau_d^{-1}\)-scaleで発散します．
+一様なmarginのための\(\beta\)が\(\tau_d^{-1}\)-scaleで発散します．
 </p>
 <p>
-従って，\(W_1(M\delta_{\tau_d},M\delta_0)\) が小さいだけでは，
-uniform solution errorは保証されません．
-原点では \(M\delta_0\) をinstantaneous operatorへ吸収し，
+従って，\(W_1(M\delta_{\tau_d},M\delta_0)\)が小さいだけでは，uniform solution errorは保証されません．
+原点では\(M\delta_0\)をinstantaneous operatorへ吸収し，
 比較する中間問題自体をrenormaliseする必要があります．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
@@ -1046,12 +1016,12 @@ model distanceが小さいことと，solution distanceが小さいことは同�
   </tr>
   <tr>
     <td style="border:1px solid #777; padding:7px;">lag kernel</td>
-    <td style="border:1px solid #777; padding:7px;">atom数 \(N\)，位置 \(\tau_j\)，mass \(m_j\)</td>
+    <td style="border:1px solid #777; padding:7px;">atom数\(N\)，位置\(\tau_j\)，mass \(m_j\)</td>
     <td style="border:1px solid #777; padding:7px;">\(C_{\mathrm{ker}}W_1(\mu_N,\mu)^\theta\)</td>
   </tr>
   <tr>
     <td style="border:1px solid #777; padding:7px;">relaxation spectrum</td>
-    <td style="border:1px solid #777; padding:7px;">mode数 \(L\)，\(\lambda_\ell,c_\ell\)</td>
+    <td style="border:1px solid #777; padding:7px;">mode数\(L\)，\(\lambda_\ell,c_\ell\)</td>
     <td style="border:1px solid #777; padding:7px;">transfer-functionまたはmemory residual</td>
   </tr>
   <tr>
@@ -1083,7 +1053,7 @@ model distanceが小さいことと，solution distanceが小さいことは同�
 <ul>
   <li>weighted well-posednessとasymmetric residual principle．</li>
   <li>total variation・narrow・Wassersteinによるlag-kernel stability．</li>
-  <li>finite-atomic delay approximationの \(W_1^\theta\)-error．</li>
+  <li>finite-atomic delay approximationの\(W_1^\theta\)-error．</li>
   <li>kernel errorとstate-discretisation errorの二項分離．</li>
   <li>kernel estimateのmesh-uniform spatial Galerkin transfer．</li>
 </ul>
@@ -1098,7 +1068,7 @@ model distanceが小さいことと，solution distanceが小さいことは同�
   <li>各componentを計算可能にするa posteriori certificate．</li>
 </ul>
 <p>
-従って，式 (4) は研究programme全体の設計図です．
+従って，式(4)は研究programme全体の設計図です．
 すべての項に既に完成したsharp theoremがある，という主張ではありません．
 </p>
 </article>
@@ -1108,8 +1078,7 @@ model distanceが小さいことと，solution distanceが小さいことは同�
 <div class="news">
 <article class="news-item">
 <p>
-model-reduction errorを正しく扱うには，
-full modelとcomputed solutionの間に中間問題を置き，
+model-reduction errorを正しく扱うには，full modelとcomputed solutionの間に中間問題を置き，
 各近似段階を別々に比較する必要があります．
 </p>
 \[
@@ -1129,18 +1098,12 @@ full modelとcomputed solutionの間に中間問題を置き，
 \end{aligned}
 \]
 <p>
-exact state eliminationならclosure errorは零になり得ますが，
-initial hidden stateやprehistoryを捨てれば再びmodel errorが生じます．
-lag-measure approximationについてはWasserstein stabilityが
-kernel errorを独立に制御します．
-一方，Prony approximation，fully discrete CR–CQ error，
-graph-space certificateには追加の解析が必要です．
+exact state eliminationならclosure errorは零になり得ますが，initial hidden stateやprehistoryを捨てれば再びmodel errorが生じます．lag-measure approximationについてはWasserstein stabilityがkernel errorを独立に制御します．
+一方，Prony approximation，fully discrete CR–CQ error，graph-space certificateには追加の解析が必要です．
 </p>
 <p>
-最も重要なのは，すべてのerrorを同じtarget normで測り，
-stability amplificationを含むindicatorとして管理することです．
-これによって，mesh，time step，delay atoms，relaxation modes，
-solver toleranceのどれを改善すべきか判断できます．
+最も重要なのは，すべてのerrorを同じtarget normで測り，stability amplificationを含むindicatorとして管理することです．
+これによって，mesh，time step，delay atoms，relaxation modes，solver toleranceのどれを改善すべきか判断できます．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>次回：</b>
@@ -1153,10 +1116,7 @@ delay atom，Prony mode，空間要素，時間stepを選択的に追加する�
 <a href="./unresolved-memory-09.html">第9回：BDFとconvolution quadratureは何を離散化しているのか</a>
 </p>
 <p>
-関連ページ：
-<a href="../../publications/">Publications</a>（S3–S5，A3），
-<a href="../../fem/">Research Visions</a>（Vision 11，18），
-<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
+関連ページ：<a href="../../publications/">Publications</a>（S3–S5，A3），<a href="../../fem/">Research Visions</a>（Vision 11，18），<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
 </p>
 </article>
 </div>

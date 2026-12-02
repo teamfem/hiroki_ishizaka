@@ -32,12 +32,12 @@ a{color:#145d8d}button{font:inherit;background:#fff;color:#205c80;border:1px sol
 
 <section class="card" aria-labelledby="prediction-title">
 <h2 id="prediction-title">1．パラメータを選び、予想する</h2>
-<p class="small given">与えられた条件：固有値はいつも1で、代数的重複度は2です。パラメータの範囲は −2 ≤ t ≤ 2 です。</p>
+<p class="small given">与えられた条件：固有値はいつも1で、代数的重複度は2です。パラメータの範囲は−2 ≤ t ≤ 2です。</p>
 <div class="math" id="matrix">A(1.0) = [[1, 1.0], [0, 1]]</div>
-<div class="range"><label for="parameter">パラメータ t</label><output id="t-value" for="parameter">1.0</output></div>
+<div class="range"><label for="parameter">パラメータt</label><output id="t-value" for="parameter">1.0</output></div>
 <input id="parameter" type="range" min="-2" max="2" step="0.1" value="1" aria-describedby="parameter-help">
 <p class="small" id="parameter-help">矢印キーで0.1ずつ変更できます。tを変えると、予想・結果・証明の進行が初期状態に戻ります。</p>
-<button type="button" id="reset">t = 0 に戻して予想をやり直す</button>
+<button type="button" id="reset">t = 0に戻して予想をやり直す</button>
 <form id="prediction-form" aria-describedby="prediction-help">
 <p id="prediction-help">このtに対する予想を2つ選んでください。確定するまで観察図・正解・証明は表示しません。</p>
 <div class="prediction-fields">
@@ -67,7 +67,7 @@ a{color:#145d8d}button{font:inherit;background:#fff;color:#205c80;border:1px sol
 <div class="figure">
 <div><h3>元の基底と単位正方形</h3>
 <svg id="diagram-in" viewBox="-168 -168 336 336" role="img" aria-labelledby="diagram-in-title diagram-in-desc" aria-describedby="diagram-description"><title id="diagram-in-title">元の基底ベクトルと単位正方形</title><desc id="diagram-in-desc">実線の矢印でe₁とe₂を区別します。</desc></svg></div>
-<div><h3>写像 A(t) による像と固有空間</h3>
+<div><h3>写像A(t)による像と固有空間</h3>
 <svg id="diagram-out" viewBox="-168 -168 336 336" role="img" aria-labelledby="diagram-out-title diagram-out-desc" aria-describedby="diagram-description"><title id="diagram-out-title">基底の像と固有空間</title><desc id="diagram-out-desc">破線の矢印で基底の像を、紫色で固有空間を示します。</desc></svg></div>
 </div>
 <div class="legend small" role="group" aria-label="図の凡例">
@@ -89,22 +89,22 @@ a{color:#145d8d}button{font:inherit;background:#fff;color:#205c80;border:1px sol
 <ol class="proof-steps">
 <li class="proof-step" data-step="1" hidden>
 <h3>段階1：固有空間の条件を方程式にする</h3>
-<p>固有値1の固有空間は、(A(t)−I)v = 0 を満たすベクトル全体です。v = (x,y)<sup>T</sup> とおくと、</p>
-<p class="formula" role="math" tabindex="0" aria-label="A(t) 引く I とベクトル x,y の積は、ベクトル t y,0 に等しい">(A(t) − I)(x,y)<sup>T</sup> = (ty,0)<sup>T</sup></p>
-<p>したがって、解くべき条件は <b>ty = 0</b> です。</p>
+<p>固有値1の固有空間は、(A(t)−I)v = 0を満たすベクトル全体です。v = (x,y)<sup>T</sup>とおくと、</p>
+<p class="formula" role="math" tabindex="0" aria-label="A(t)引くIとベクトルx,yの積は、ベクトルt y,0に等しい">(A(t) − I)(x,y)<sup>T</sup> = (ty,0)<sup>T</sup></p>
+<p>したがって、解くべき条件は<b>ty = 0</b>です。</p>
 </li>
 <li class="proof-step" data-step="2" hidden>
 <h3>段階2：tが零かどうかで場合分けする</h3>
-<div class="case"><p><b>t ≠ 0 の場合：</b>ty = 0 から y = 0。xは自由なので、固有空間は span{(1,0)<sup>T</sup>}、つまり第1座標軸全体です。次元は1です。</p></div>
-<div class="case"><p><b>t = 0 の場合：</b>ty = 0 は全てのx,yで成り立ちます。固有空間は ℝ²、つまり全平面で、次元は2です。</p></div>
+<div class="case"><p><b>t ≠ 0の場合：</b>ty = 0からy = 0。xは自由なので、固有空間はspan{(1,0)<sup>T</sup>}、つまり第1座標軸全体です。次元は1です。</p></div>
+<div class="case"><p><b>t = 0の場合：</b>ty = 0は全てのx,yで成り立ちます。固有空間は ℝ²、つまり全平面で、次元は2です。</p></div>
 <p>この場合分けは、特定のスライダー値での数値実験ではなく、任意の実数tに対する議論です。</p>
 </li>
 <li class="proof-step" data-step="3" hidden>
 <h3>段階3：固有空間の次元から対角化を判断する</h3>
-<p>2次元の空間で対角化するには、一次独立な固有ベクトルが2本必要です。この行列の固有値は1だけなので、t ≠ 0 では1本しか取れず、対角化できません。t = 0 なら A(0) = I で、e₁とe₂を固有ベクトルに取れます。</p>
-<p class="summary"><b>結論：</b>A(t)が対角化可能であることと、t = 0 は同値です。固有値の集合だけでは対角化可能性は決まりません。</p>
+<p>2次元の空間で対角化するには、一次独立な固有ベクトルが2本必要です。この行列の固有値は1だけなので、t ≠ 0では1本しか取れず、対角化できません。t = 0ならA(0) = Iで、e₁とe₂を固有ベクトルに取れます。</p>
+<p class="summary"><b>結論：</b>A(t)が対角化可能であることと、t = 0は同値です。固有値の集合だけでは対角化可能性は決まりません。</p>
 <h3>自分の言葉で説明してみよう</h3>
-<ol><li>予想と結果が違った場合、どの条件を見落としていましたか。</li><li>特性多項式 (λ−1)² を計算してください。</li><li>図から気づいたことと、方程式から証明できたことを分けて説明してください。</li><li>det A(t) がtに依存しないことを示し、面積の観察と結び付けてください。</li><li>対角化可能性を相似変換の定義からも説明してください。</li></ol>
+<ol><li>予想と結果が違った場合、どの条件を見落としていましたか。</li><li>特性多項式(λ−1)² を計算してください。</li><li>図から気づいたことと、方程式から証明できたことを分けて説明してください。</li><li>det A(t)がtに依存しないことを示し、面積の観察と結び付けてください。</li><li>対角化可能性を相似変換の定義からも説明してください。</li></ol>
 </li>
 </ol>
 </section>

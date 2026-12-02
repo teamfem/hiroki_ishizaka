@@ -241,7 +241,7 @@
 <div class="news">
 <article class="news-item">
 <p>
-ここでいう潜在状態は，観測対象 \(u\) そのものではないが，
+ここでいう潜在状態は，観測対象\(u\)そのものではないが，
 過去の影響を再現するために計算モデルへ追加する状態です．
 代表的には二種類あります．
 </p>
@@ -264,7 +264,7 @@ delay measureを
   m_jA_1\widetilde u(t-\tau_j).
 \tag{2}
 \]
-各 \(\tau_j\) は，過去のどの時刻を参照するかを表す潜在的なhistory channelです．
+各\(\tau_j\)は，過去のどの時刻を参照するかを表す潜在的なhistory channelです．
 </p>
 
 <h3>1.2 Prony mode</h3>
@@ -288,8 +288,7 @@ completely monotone kernelを
   u
 \tag{4}
 \]
-という内部状態をもちます．
-\(\lambda_\ell\) は緩和<strong>率</strong>です．\(\lambda_\ell>0\) のとき対応する緩和時間は \(1/\lambda_\ell\) であり，\(\lambda_\ell=0\) の成分は指数減衰しません．
+という内部状態をもちます．\(\lambda_\ell\)は緩和<strong>率</strong>です．\(\lambda_\ell>0\)のとき対応する緩和時間は\(1/\lambda_\ell\)であり，\(\lambda_\ell=0\)の成分は指数減衰しません．
 </p>
 <p>
 delay atomはlag variable上の<strong>履歴参照チャネル</strong>であり，Prony modeはrelaxation-rate variable上の<strong>内部変数ODE</strong>です．前者は原子一つにつき一つの有限次元ODE状態が増えることを意味しません．
@@ -319,10 +318,10 @@ delay atomはlag variable上の<strong>履歴参照チャネル</strong>であ�
 </p>
 <ul>
   <li>
-    \(\mathcal M_N\)：delay atoms \((m_j,\tau_j)\) の集合．
+    \(\mathcal M_N\)：delay atoms \((m_j,\tau_j)\)の集合．
   </li>
   <li>
-    \(\mathcal P_L\)：Prony modes \((c_\ell,\lambda_\ell)\) の集合．
+    \(\mathcal P_L\)：Prony modes \((c_\ell,\lambda_\ell)\)の集合．
   </li>
   <li>
     \(\mathcal T_h\)：空間mesh．
@@ -335,8 +334,7 @@ delay atomはlag variable上の<strong>履歴参照チャネル</strong>であ�
   </li>
 </ul>
 <p>
-一回のadaptive stepでは，これらを同時にすべて増やすのではなく，
-error ledgerに従って一部だけを更新します．
+一回のadaptive stepでは，これらを同時にすべて増やすのではなく，error ledgerに従って一部だけを更新します．
 </p>
 </article>
 </div>
@@ -364,14 +362,12 @@ error ledgerに従って一部だけを更新します．
 </p>
 <p>
 しかし，残差の大きさだけではsolution errorへの影響を比較できません．
-例えばkernel residualはweighted stability margin
-\[
+例えばkernel residualはweighted stability margin\[
   d_{\mu,\beta}
   =
   \alpha_0-\Lambda_1\kappa_\mu(\beta)
 \tag{7}
-\]
-によって増幅されます．
+\]によって増幅されます．
 </p>
 <p>
 そこで
@@ -394,7 +390,7 @@ error ledgerに従って一部だけを更新します．
 <div style="padding:12px; margin:14px 0; border:2px solid #666666;">
 <b>適応化で比較する量</b><br>
 残差そのものではなく，
-その残差が解へ与える影響を含んだ \(\widehat\eta_i\) を比較する．
+その残差が解へ与える影響を含んだ\(\widehat\eta_i\)を比較する．
 </div>
 </article>
 </div>
@@ -420,19 +416,17 @@ model adaptivityの基本loopは
 </p>
 <ol>
   <li>
-    現在のconfiguration \(\mathfrak C_m\) でstructure-preserving schemeを解く．
+    現在のconfiguration \(\mathfrak C_m\)でstructure-preserving schemeを解く．
   </li>
   <li>
-    error ledger
-    \[
+    error ledger\[
       \widehat\eta_{\mathrm{closure}}^{(m)},
       \widehat\eta_{\mathrm{lag}}^{(m)},
       \widehat\eta_{\mathrm{relax}}^{(m)},
       \widehat\eta_{\mathrm{space}}^{(m)},
       \widehat\eta_{\mathrm{time}}^{(m)},
       \widehat\eta_{\mathrm{alg}}^{(m)}
-    \]
-    を計算する．
+    \]を計算する．
   </li>
   <li>
     全誤差に占める割合が大きいcomponentをmarkする．
@@ -451,7 +445,7 @@ model adaptivityの基本loopは
 <div class="news">
 <article class="news-item">
 <p>
-非負delay measure \(\mu\) を区間分割
+非負delay measure \(\mu\)を区間分割
 \[
   [0,\tau]
   =
@@ -462,8 +456,7 @@ model adaptivityの基本loopは
 \[
   m_j:=\mu(I_j)
 \]
-とし，代表点を \(\tau_j\in I_j\) とすると，
-local transport costは
+とし，代表点を\(\tau_j\in I_j\)とすると，local transport costは
 \[
   \eta_{\mathrm{lag},j}
   :=
@@ -472,14 +465,12 @@ local transport costは
 \]
 </p>
 <p>
-全体として
-\[
+全体として\[
   W_1(\mu_N,\mu)
   \le
   \sum_{j=1}^{N}\eta_{\mathrm{lag},j}.
 \tag{12}
-\]
-reference trajectoryが \(H^\theta\)-regularなら，
+\]reference trajectoryが\(H^\theta\)-regularなら，
 \[
   \widehat\eta_{\mathrm{lag},j}
   :=
@@ -487,10 +478,10 @@ reference trajectoryが \(H^\theta\)-regularなら，
   \eta_{\mathrm{lag},j}^{\theta}
 \tag{13}
 \]
-をlocal model indicatorとして使えます．ただし式 (13) は各区間の近似寄与に対する保守的な配分です．\(0<\theta\le1\) では \((\sum_j\eta_{\mathrm{lag},j})^\theta\le\sum_j\eta_{\mathrm{lag},j}^\theta\) であり，全体の誤差上界と各indicatorを同一視してはいけません．
+をlocal model indicatorとして使えます．ただし式(13)は各区間の近似寄与に対する保守的な配分です．\(0<\theta\le1\)では\((\sum_j\eta_{\mathrm{lag},j})^\theta\le\sum_j\eta_{\mathrm{lag},j}^\theta\)であり，全体の誤差上界と各indicatorを同一視してはいけません．
 </p>
 <p>
-大きい \(\eta_{\mathrm{lag},j}\) をもつ区間を二分し，
+大きい\(\eta_{\mathrm{lag},j}\)をもつ区間を二分し，
 各subintervalのmassとbarycentreから新しいatomsを作ります．
 これにより，historyのどのlag regionを追加解像すべきかを選べます．
 </p>
@@ -515,15 +506,14 @@ atom refinementは単なるpoint insertionではありません．
   </li>
   <li>
     <b>positivity：</b>
-    非負kernelを近似するときは \(m_j\ge0\) を保つ．
+    非負kernelを近似するときは\(m_j\ge0\)を保つ．
   </li>
   <li>
     <b>retarded support：</b>
-    瞬時作用として扱わない限り \(\tau_j>0\) を保つ．
+    瞬時作用として扱わない限り\(\tau_j>0\)を保つ．
   </li>
   <li>
-    <b>uniform stability margin：</b>
-    refinement後も
+    <b>uniform stability margin：</b>refinement後も
     \[
       d_{\mu_N,\beta}\ge d_*>0
     \]
@@ -531,9 +521,7 @@ atom refinementは単なるpoint insertionではありません．
   </li>
 </ul>
 <p>
-特に原点近傍へatomを追加すると，weighted marginが急速に悪化し得ます．
-zero-delay boundaryでは，atom refinementではなく
-instantaneous formへのrenormalisationを検討すべきです．
+特に原点近傍へatomを追加すると，weighted marginが急速に悪化し得ます．zero-delay boundaryでは，atom refinementではなくinstantaneous formへのrenormalisationを検討すべきです．
 </p>
 </article>
 </div>
@@ -544,19 +532,17 @@ instantaneous formへのrenormalisationを検討すべきです．
 <p>
 measureだけを見たtransport costでは，
 同じ距離の移動をすべて同じ重さで数えます．
-しかし，reference trajectory \(G\) があるlag rangeでほとんど変化しないなら，
+しかし，reference trajectory \(G\)があるlag rangeでほとんど変化しないなら，
 その範囲を細かく分割する必要はありません．
 </p>
 <p>
-第7回のtranslation modulus
-\[
+第7回のtranslation modulus\[
   \omega_G(r)
   :=
   \sup_{|h|\le r}
   \|G(\cdot-h)-G\|_{L^2(\mathbb R;V)}
 \tag{14}
-\]
-を使い，
+\]を使い，
 \[
   \eta_{\mathrm{lag},j}^{G}
   :=
@@ -577,7 +563,7 @@ measureだけを見たtransport costでは，
 <div class="news">
 <article class="news-item">
 <p>
-relaxation spectrum \(\nu\) を
+relaxation spectrum \(\nu\)を
 \[
   \nu_L
   =
@@ -597,7 +583,7 @@ relaxation spectrum \(\nu\) を
 \]
 </p>
 <p>
-計算で重要なfrequency region \(\Gamma\) を選び，
+計算で重要なfrequency region \(\Gamma\)を選び，
 例えば
 \[
   \eta_{\mathrm{relax}}
@@ -606,11 +592,10 @@ relaxation spectrum \(\nu\) を
   w(z)|\mathcal R_L(z)|
 \tag{18}
 \]
-を用いることができます．
-\(w(z)\) はproblemのresolventやtarget normを反映するweightです．
+を用いることができます．\(w(z)\)はproblemのresolventやtarget normを反映するweightです．
 </p>
 <p>
-localisationには，relaxation-rate axisをcells \(J_\ell\) へ分け，
+localisationには，relaxation-rate axisをcells \(J_\ell\)へ分け，
 各cellがtransfer-function residualへ与える寄与を評価します．
 大きいcellを分割し，新しいpositive modeを追加します．
 </p>
@@ -645,8 +630,8 @@ lag-measure approximationにはWasserstein stability theoremがある．<br>
 structure-preserving Prony adaptivityでは
 </p>
 <ul>
-  <li>\(c_\ell>0\) を保つ．</li>
-  <li>\(\lambda_\ell\ge0\) を保つ．</li>
+  <li>\(c_\ell>0\)を保つ．</li>
+  <li>\(\lambda_\ell\ge0\)を保つ．</li>
   <li>必要ならtotal Bernstein massを保存する．</li>
   <li>追加後もBDF1またはBDF2の同じmode equationを使う．</li>
 </ul>
@@ -661,8 +646,7 @@ structure-preserving Prony adaptivityでは
 <div class="news">
 <article class="news-item">
 <p>
-空間誤差が支配的なら，通常のmesh refinementへ進みます．
-Crouzeix–Raviart法では概念的に
+空間誤差が支配的なら，通常のmesh refinementへ進みます．Crouzeix–Raviart法では概念的に
 \[
   \eta_{\mathrm{space}}^2
   =
@@ -681,9 +665,7 @@ Crouzeix–Raviart法では概念的に
   <li>CR–RT reconstruction：局所保存fluxと計算可能なcertificate．</li>
 </ul>
 <p>
-異方性meshでは，単純なdiameterだけでなく，
-element directions，semi-regularity parameter，方向別補間誤差を反映して
-refinement directionを決めます．
+異方性meshでは，単純なdiameterだけでなく，element directions，semi-regularity parameter，方向別補間誤差を反映してrefinement directionを決めます．
 </p>
 <p>
 memory equationでは，physical variableとすべてのinternal variablesに
@@ -697,8 +679,7 @@ memory equationでは，physical variableとすべてのinternal variablesに
 <div class="news">
 <article class="news-item">
 <p>
-time errorが支配的なら，
-time reconstruction residualを各区間
+time errorが支配的なら，time reconstruction residualを各区間
 \[
   I_n=(t_{n-1},t_n]
 \]
@@ -715,7 +696,7 @@ time reconstruction residualを各区間
 小さくすべきtime intervalsは，必ずしもsolution amplitudeが大きい場所ではありません．
 </p>
 <ul>
-  <li>初期層がある \(t=0\) 近傍．</li>
+  <li>初期層がある\(t=0\)近傍．</li>
   <li>forcingが急変する時刻．</li>
   <li>memory stateが急速に立ち上がる時刻．</li>
   <li>off-grid delayが参照するhistoryに大きな変化がある区間．</li>
@@ -733,9 +714,7 @@ variable-step BDF・CQでは，constant-step generating functionによる
 <div class="news">
 <article class="news-item">
 <p>
-linear solver residualが
-space-time discretisation errorより十分小さいなら，
-solver toleranceをさらに厳しくする意味はありません．
+linear solver residualがspace-time discretisation errorより十分小さいなら，solver toleranceをさらに厳しくする意味はありません．
 </p>
 <p>
 例えば
@@ -758,12 +737,9 @@ solver toleranceをさらに厳しくする意味はありません．
 を満たす範囲でlinear solveを止めます．
 </p>
 <p>
-第8回のenergy residual
-\[
+第8回のenergy residual\[
   \mathfrak R_{\mathrm{en}}^n
-\]
-が大きい場合には，linear residualだけでなく，
-CQ weight precision，mode weights，coupling matrices，time levelsの整合性を調べます．
+\]が大きい場合には，linear residualだけでなく，CQ weight precision，mode weights，coupling matrices，time levelsの整合性を調べます．
 </p>
 </article>
 </div>
@@ -814,8 +790,7 @@ CQ weight precision，mode weights，coupling matrices，time levelsの整合性
   \sum_i\widehat\eta_i
 \tag{24}
 \]
-とします．
-component markingには，例えば
+とします．component markingには，例えば
 \[
   \widehat\eta_i
   \ge
@@ -826,8 +801,7 @@ component markingには，例えば
 を満たすcomponentを選ぶ方法があります．
 </p>
 <p>
-component内部ではDörfler型markingを使い，
-local indicatorsの集合 \(\mathcal M\) を
+component内部ではDörfler型markingを使い，local indicatorsの集合\(\mathcal M\)を
 \[
   \sum_{\chi\in\mathcal M}\eta_\chi^2
   \ge
@@ -838,7 +812,7 @@ local indicatorsの集合 \(\mathcal M\) を
 となるよう選びます．
 </p>
 <p>
-\(\chi\) は，状況に応じて
+\(\chi\)は，状況に応じて
 </p>
 <ul>
   <li>delay interval \(I_j\)</li>
@@ -902,8 +876,7 @@ local indicatorsの集合 \(\mathcal M\) を
 <div class="news">
 <article class="news-item">
 <p>
-adaptive enrichmentによってerror indicatorが減っても，
-energy structureを壊してはいけません．
+adaptive enrichmentによってerror indicatorが減っても，energy structureを壊してはいけません．
 各update後に次を監査します．
 </p>
 <ol>
@@ -917,7 +890,7 @@ energy structureを壊してはいけません．
     原点のatomとinstantaneous termの分離．
   </li>
   <li>
-    physical equationとinternal equationsで同じ \(a_{1,h}\) を使用．
+    physical equationとinternal equationsで同じ\(a_{1,h}\)を使用．
   </li>
   <li>
     coupling operatorsの離散adjoint relation．
@@ -930,8 +903,7 @@ energy structureを壊してはいけません．
   </li>
 </ol>
 <p>
-このauditを通らないenrichmentは，fit errorを減らしても
-structure-preserving model adaptivityとは呼べません．
+このauditを通らないenrichmentは，fit errorを減らしてもstructure-preserving model adaptivityとは呼べません．
 </p>
 </article>
 </div>
@@ -956,8 +928,7 @@ structure-preserving model adaptivityとは呼べません．
 ことです．
 </p>
 <p>
-ただし，coarsening errorも同じledgerへ追加し，
-coarsening前後のsolution perturbationをcertifyしなければなりません．
+ただし，coarsening errorも同じledgerへ追加し，coarsening前後のsolution perturbationをcertifyしなければなりません．
 </p>
 </article>
 </div>
@@ -981,9 +952,7 @@ goal-oriented indicatorは概念的に
   \langle R_i,Z\rangle
 \tag{28}
 \]
-です．ここで \(R_i\) は
-closure，kernel，space，time，algebraic residualのいずれかで，
-\(Z\) はdual weightです．
+です．ここで\(R_i\)はclosure，kernel，space，time，algebraic residualのいずれかで，\(Z\)はdual weightです．
 </p>
 <p>
 すると，solution normでは重要でない長いlagが，
@@ -991,8 +960,7 @@ closure，kernel，space，time，algebraic residualのいずれかで，
 逆に，大きなstate errorを作るmodeが，目的量にはほとんど影響しないこともあります．
 </p>
 <p>
-DWRをmodel hierarchy全体へ拡張することは，
-verified outputとunresolved dynamicsを結ぶ重要な研究方向です．
+DWRをmodel hierarchy全体へ拡張することは，verified outputとunresolved dynamicsを結ぶ重要な研究方向です．
 </p>
 </article>
 </div>
@@ -1006,30 +974,23 @@ adaptive loopが経験的に働くだけでなく，
 </p>
 <ul>
   <li>
-    <b>reliability：</b>
-    total errorがindicatorの和で上から評価される．
+    <b>reliability：</b>total errorがindicatorの和で上から評価される．
   </li>
   <li>
-    <b>local efficiency：</b>
-    indicatorが実際の局所誤差を過度に過大評価しない．
+    <b>local efficiency：</b>indicatorが実際の局所誤差を過度に過大評価しない．
   </li>
   <li>
-    <b>estimator reduction：</b>
-    marked componentをrefineすると対応indicatorが減少する．
+    <b>estimator reduction：</b>marked componentをrefineすると対応indicatorが減少する．
   </li>
   <li>
-    <b>quasi-orthogonality：</b>
-    successive approximationsのerror interactionを制御できる．
+    <b>quasi-orthogonality：</b>successive approximationsのerror interactionを制御できる．
   </li>
   <li>
-    <b>uniform stability：</b>
-    atom数，mode数，mesh，time stepに対してstability constantが発散しない．
+    <b>uniform stability：</b>atom数，mode数，mesh，time stepに対してstability constantが発散しない．
   </li>
 </ul>
 <p>
-adaptive FEMではこれらの枠組みが発展していますが，
-delay atoms・Prony modes・CR–CQ discretisationを同時に含む
-model adaptivityについては，新しい理論が必要です．
+adaptive FEMではこれらの枠組みが発展していますが，delay atoms・Prony modes・CR–CQ discretisationを同時に含むmodel adaptivityについては，新しい理論が必要です．
 </p>
 </article>
 </div>
@@ -1043,31 +1004,23 @@ model adaptivityについては，新しい理論が必要です．
 </p>
 <ol>
   <li>
-    <b>Stage I：</b>
-    kernelを固定し，structure-preserving CR–BDF1/BDF2 schemeと
-    graph-energy error estimateを確立する．
+    <b>Stage I：</b>kernelを固定し，structure-preserving CR–BDF1/BDF2 schemeとgraph-energy error estimateを確立する．
   </li>
   <li>
-    <b>Stage II：</b>
-    finite delay atomsに対するWasserstein kernel errorと
-    state-discretisation errorを一つのboundへ統合する．
+    <b>Stage II：</b>finite delay atomsに対するWasserstein kernel errorとstate-discretisation errorを一つのboundへ統合する．
   </li>
   <li>
-    <b>Stage III：</b>
-    lag cells・mesh elements・time intervalsの三方向adaptivityを構築する．
+    <b>Stage III：</b>lag cells・mesh elements・time intervalsの三方向adaptivityを構築する．
   </li>
   <li>
-    <b>Stage IV：</b>
-    positive Prony-mode adaptivityとrelaxation-spectrum errorを加える．
+    <b>Stage IV：</b>positive Prony-mode adaptivityとrelaxation-spectrum errorを加える．
   </li>
   <li>
-    <b>Stage V：</b>
-    closure indicatorとgoal-oriented model enrichmentへ拡張する．
+    <b>Stage V：</b>closure indicatorとgoal-oriented model enrichmentへ拡張する．
   </li>
 </ol>
 <p>
-この順序なら，既に確立しているweighted stability，
-Wasserstein kernel error，graph-energy structure，
+この順序なら，既に確立しているweighted stability，Wasserstein kernel error，graph-energy structure，
 異方性CR解析を順番に接続できます．
 </p>
 </article>
@@ -1106,8 +1059,7 @@ Wasserstein kernel error，graph-energy structure，
 <div class="news">
 <article class="news-item">
 <p>
-model adaptivityは，有限要素meshを細かくするだけの方法ではありません．
-error ledgerを通して，現在の計算に不足している情報が
+model adaptivityは，有限要素meshを細かくするだけの方法ではありません．error ledgerを通して，現在の計算に不足している情報が
 </p>
 <ul>
   <li>過去のどのdelay locationにあるのか，</li>
@@ -1132,9 +1084,7 @@ error ledgerを通して，現在の計算に不足している情報が
 delay atomsは過去を参照するチャネル，Prony modesは内部状態，finite-element unknownsは空間自由度です．
 それぞれ計算上の役割と必要な記憶容量が異なるため，単純に同じ種類の状態変数とはみなしません．
 重要なのは，状態数を増やすことではなく，
-観測量と誤差に応じて必要な状態だけを選び，
-positive weights，causality，cross-term cancellation，
-stability marginを壊さずに追加することです．
+観測量と誤差に応じて必要な状態だけを選び，positive weights，causality，cross-term cancellation，stability marginを壊さずに追加することです．
 </p>
 <div style="padding:12px; margin:14px 0; border:5px double #333333;">
 <b>連載の到達点</b><br>
@@ -1148,14 +1098,10 @@ graph-space stability，kernel approximation，BDF-CQ，error decompositionを�
 <a href="./unresolved-memory-10.html">第10回：model-reduction errorをどう分解するか</a>
 </p>
 <p>
-連載一覧：
-<a href="../">Blog「履歴依存型発展方程式：memory kernelと構造保存完全離散化」</a>
+連載一覧：<a href="../">Blog「履歴依存型発展方程式：memory kernelと構造保存完全離散化」</a>
 </p>
 <p>
-関連ページ：
-<a href="../../publications/">Publications</a>（S3–S5，A3），
-<a href="../../fem/">Research Visions</a>（Vision 11，18），
-<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
+関連ページ：<a href="../../publications/">Publications</a>（S3–S5，A3），<a href="../../fem/">Research Visions</a>（Vision 11，18），<a href="../../suppl/">Supplementary Visions</a>（履歴依存型発展方程式とmemory kernel）
 </p>
 </article>
 </div>
