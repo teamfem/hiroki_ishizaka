@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html class="col1" lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI時代の数学研究――自分で考えること，AIと考えること | Hiroki Ishizaka</title>
+<meta name="description" content="数学研究における研究者，生成AI，指導教員の役割を整理し，数学的証明・精度保証付き数値計算・Leanによる形式検証を組み合わせて新しい数学を発見するための研究指針を考える．">
+<meta name="keywords" content="数学研究,数学教育,生成AI,数学的証明,精度保証付き数値計算,Lean 4,mathlib,研究倫理,再現性">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-research-practice.html">
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="stylesheet" href="../../css/blog-post-modern.css">
+<style>
+.article-hero h1{font-size:clamp(2rem,4.1vw,3.75rem);line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+.research-practice-table{max-width:100%;overflow-x:auto;margin:1.2rem 0;border:1px solid #d3dde6;border-radius:10px}
+.research-practice-table:focus-visible{outline:3px solid #42789e;outline-offset:3px}
+.research-practice-table table{min-width:750px;width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.7;margin:0}
+.research-practice-table caption{font-weight:700;text-align:left;padding:12px;background:#f4f7fa;color:#263b50}
+.research-practice-table th,.research-practice-table td{padding:12px;border:1px solid #d3dde6;vertical-align:top}
+.research-practice-table thead th{color:#fff;background:#344960}
+.research-practice-table thead th:nth-child(2){background:#255b85}
+.research-practice-table thead th:nth-child(3){background:#246c59}
+.research-practice-table thead th:nth-child(4){background:#78571c}
+.research-practice-table tbody th{background:#f4f7fa;text-align:left;min-width:99px;color:#263b50}
+.research-practice-table tbody td{width:29%;background:#fff;color:#233346}
+</style>
+<script id="site-structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-research-practice.html#article",
+      "url": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-research-practice.html",
+      "headline": "AI時代の数学研究――自分で考えること，AIと考えること",
+      "description": "数学研究における研究者，生成AI，指導教員の役割を整理し，数学的証明・精度保証付き数値計算・Leanによる形式検証を組み合わせて新しい数学を発見するための研究指針を考える．",
+      "author": {
+        "@id": "https://teamfem.github.io/hiroki_ishizaka/#person"
+      },
+      "publisher": {
+        "@id": "https://teamfem.github.io/hiroki_ishizaka/#person"
+      },
+      "isPartOf": {
+        "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/#blog"
+      },
+      "mainEntityOfPage": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-research-practice.html",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "articleSection": "AI4Math and research methodology",
+      "genre": "Research reflection",
+      "image": "https://teamfem.github.io/hiroki_ishizaka/og-card.png"
+    }
+  ]
+}</script>
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:title" content="AI時代の数学研究――自分で考えること，AIと考えること | Hiroki Ishizaka">
+<meta property="og:description" content="数学研究における研究者，生成AI，指導教員の役割を整理し，数学的証明・精度保証付き数値計算・Leanによる形式検証を組み合わせて新しい数学を発見するための研究指針を考える．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-research-practice.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:modified_time" content="2026-12-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI時代の数学研究――自分で考えること，AIと考えること">
+<meta name="twitter:description" content="数学研究における研究者，生成AI，指導教員の役割を整理し，数学的証明・精度保証付き数値計算・Leanによる形式検証を組み合わせて新しい数学を発見するための研究指針を考える．">
+<meta name="twitter:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+</head>
+<body class="page">
+<header class="site-header" id="top">
+<div class="site-header-in"><div class="site-header-conts"><p class="site-title"><a href="../../">ISHIZAKA Hiroki Website</a></p></div></div>
+<nav class="global-nav"><div class="global-nav-in"><div class="global-nav-panel"><span class="btn-global-nav icon-gn-menu">メニュー</span></div>
+<ul id="menu"><li><a href="../../research/">Research</a></li><li><a href="../../publications/">Publications</a></li><li><a href="../../fem/">Visions</a></li><li><a href="../../suppl/">Education &amp; Learning</a></li><li><a href="../../blog/">Blog</a></li><li><a href="../../geo/">Geometry</a></li><li><a href="../../links/">Links</a></li><li><a href="../../contact/">Contact</a></li></ul>
+</div></nav>
+</header>
+<div class="main-body"><div class="main-body-in">
+<nav class="breadcrumbs"><ol class="breadcrumbs-in"><li class="bcl-first"><a href="../../">ISHIZAKA Hiroki Website TOP</a></li><li><a href="../">Blog</a></li><li class="bcl-last">AI4Math：研究の進め方</li></ol></nav>
+<main><div class="main-conts"><article class="section-wrap"><div class="section-in">
+<h1 class="section-title">AI時代の数学研究――自分で考えること，AIと考えること</h1>
+<p><b>AI4Math · Research methodology &amp; Education</b><br><time datetime="2026-12-05">5th December 2026</time></p>
+
+<h2>はじめに――AIを使うか，使わないかという問題ではない</h2>
+<div class="news"><article class="news-item">
+<p>研究を進めるとき，何を自分で考え，何を生成AIに尋ね，何を指導教員と相談するのか．これらを整理した表は，これから研究を始める学生にとってよい手掛かりになると思います．私自身の数学研究についても，少し違った形で整理してみたいと思います．</p>
+<p>ただ，数学研究では，AIに尋ねてよい範囲を決めるだけでは少し物足りません．人間だけでは調べきれなかった例を探索し，思いもよらなかった反例に出会い，そこから新しい数学を考えることができるからです．AIに答えを出してもらうことと，AIを利用して自分の研究を深めることは違います．</p>
+<p>Pavel Etingofの若い数学者に向けた論考［1］も，AIとの議論で扱う数学を自ら理解し，利用する結果を精査することを重視しています．</p>
+</article></div>
+
+<h2>1．数学研究では何を自分で考え，何をAIと考えるのか</h2>
+<div class="news"><article class="news-item">
+<p>学生向けの研究活動の役割分担という考え方を参考に，数学研究に即して次の表を作りました．最後の列には，研究者自身による検証，指導教員や専門家との議論，第三者による再現性の確認を含めています．</p>
+<div class="research-practice-table" tabindex="0" role="region" aria-label="数学研究における役割と検証の表（横スクロール可能）"><table><caption>数学研究における役割と検証――私自身の研究にも適用する指針</caption><thead><tr><th scope="col">研究活動</th><th scope="col">自分で考えること</th><th scope="col">生成AIと考えること</th><th scope="col">何で確かめるか・誰に相談するか</th></tr></thead><tbody><tr><th scope="row">問い・研究テーマ</th><td>何を明らかにしたいのか，何が本質的な問題なのかを考える．</td><td>関連分野の探索，問題の別の定式化，既存の問いとの違いを検討する．</td><td>原著論文を読み，研究の位置付けを確認する．学生は指導教員と相談する．</td></tr>
+<tr><th scope="row">先行研究</th><td>定理の仮定と結論を読み，比較する．</td><td>難しい概念の説明，文献候補の探索，論点の整理．</td><td>実在する原著論文で内容と引用を確認する．</td></tr>
+<tr><th scope="row">予想・反例</th><td>規則性を見つけ，なぜ成り立つか，どこで破れるかを考える．</td><td>小さな例，大規模な探索，極端な条件や反例候補の提案．</td><td>反例の仮定・計算を確認する．数値的な観察と定理を区別する．</td></tr>
+<tr><th scope="row">定理・証明</th><td>適切な仮定を選び，証明を理解し，結果の限界を考える．</td><td>証明の別方針，補題への分解，論理の穴や不要な仮定の指摘．</td><td>数学的証明を精査し，可能な範囲でLean 4・mathlibによる形式検証を行う．</td></tr>
+<tr><th scope="row">数値実験</th><td>目的量，誤差の測り方，基準問題を決める．</td><td>実装，パラメータ探索，テスト，結果の整理．</td><td>理論との比較，独立した再計算，必要に応じて精度保証付き数値計算．</td></tr>
+<tr><th scope="row">考察・新規性</th><td>数学的な意味，既存結果との違い，次の問いを見いだす．</td><td>別の解釈，反論，一般化や応用の可能性を検討する．</td><td>文献と証明を照合し，研究者・専門家の批判を受ける．</td></tr>
+<tr><th scope="row">執筆・再現性</th><td>内容を自分の言葉で説明し，主張と引用に責任を持つ．</td><td>英文校正，構成の検討，コードや再現手順の整備．</td><td>著者による監査，第三者が再現できるソース・依存関係・手順の公開．</td></tr>
+<tr><th scope="row">研究倫理</th><td>規程を読み，情報の扱いと研究上の責任を考える．</td><td>一般的な論点や確認すべき事項を整理する．</td><td>所属機関・投稿先の規程を確認し，個別の判断は教員・専門家・担当部署に相談する．</td></tr></tbody></table></div>
+<p>表の役割は固定的なものではありません．AIが予想や新しい証明方針を提案することもあれば，研究者が自分で計算プログラムを書くこともあります．大事なのは，何を主張しているのかを研究者自身が理解し，その根拠を示せることです．学生の場合は，授業・研究室のAI利用規則を守ることが前提となります．未公開原稿や機密情報，個人情報などを外部のAIに入力してよいかも事前に確認する必要があります．</p>
+</article></div>
+
+<h2>2．数学を学ぶ学生に考えてほしいこと</h2>
+<div class="news"><article class="news-item">
+<p>例えば，2次の行列が重複した固有値を持つとき，対角化できるでしょうか．</p>
+\[
+ A=\begin{pmatrix}1&0\\0&1\end{pmatrix},
+ \qquad B=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+<p>両者の固有値は1のみで，代数的重複度は2です．ところが，\(A\)の固有空間は2次元であるのに対して，\(B\)の固有空間は1次元です．\(A\)は対角化できますが，\(B\)は対角化できません．同じ固有値を持つ行列でも性質が異なることが分かります．</p>
+<p>まず自分で考える．次にAIに反例や説明を尋ねる．そして，\(B-I\)の核を求めて自分で確かめる．ここで終わってもよいのですが，「固有値の情報だけでは何が分からないのか」と問い直すと，次の数学につながります．正解を知るというより，自分自身の問いを持つことが大事だと私は思います．</p>
+</article></div>
+
+<h2>3．数学的証明，精度保証付き数値計算，形式検証</h2>
+<div class="news"><article class="news-item">
+<p>今後の私自身の研究では，次の三つを互いに補うものとして利用したいと考えています．</p>
+<ul><li><strong>数学的証明：</strong>どの仮定の下で，なぜ主張が成り立つのかを明らかにする．</li>
+<li><strong>精度保証付き数値計算：</strong>丸め誤差などを考慮し，指定した計算量の厳密な包含や上界・下界を得る．通常の浮動小数点数による数値実験とは区別する．</li>
+<li><strong>形式検証：</strong>重要な定理・補題を可能な範囲でLean 4・mathlibにより形式化し，記述した仮定と結論に対する証明を検査する［2，3］．</li></ul>
+<p>数値実験で成り立って見えることが一般の定理になるとは限りません．また，形式検証が成功しても，形式化した命題が当初の数学的問題を正しく表現しているかは別途確認が必要です．三つを組み合わせてこそ，研究者が何を保証したのか，何がまだ分かっていないのかを明確にできると考えています．</p>
+<p>研究ノートや論文の補足資料には，可能な限り再現に必要なソース，依存関係，実行手順，検証報告を添えます．どこまで実際に検証したかも明示します．ただし，形式検証や計算そのものが研究目的ではありません．最も大事なのは，新しい数学的成果を得ることです．</p>
+</article></div>
+
+<h2>4．研究の流れ――発見と検証を往復する</h2>
+<div class="news"><article class="news-item">
+<ol><li>人間が数学的な問いを立てる．</li><li>AIを利用して予想，計算，証明方針，反例を探索する．</li><li>数学的証明，精度保証付き数値計算，形式検証を必要に応じて相互補完的に用いる．</li><li>得られた結果や反例から数学的な意味を考え，仮定や問いを見直す．</li><li>新しい数学的問題へ進む．</li></ol>
+<p>異方性メッシュで成り立つ誤差評価や，未解像ダイナミクスの影響を保証する条件についても，この循環を大切にしたいと思っています．例えば計算が失敗したとき，コードの誤りなのか，仮定が不足しているのか，そもそも近似することが不可能なのかを考える．その区別が新しい数学の出発点になることがあります．</p>
+</article></div>
+
+<h2>おわりに――AI時代だからこそ，数学を学ぼう</h2>
+<div class="news"><article class="news-item">
+<p>指導教員は学生の全ての問いに答えを与える存在である必要はないと思います．一緒に考え，学生の問いがどこまで数学的に意味を持つかを議論し，ときには学生の考えから教員自身が学ぶ．AIも利用しながら，このような研究と教育を続けていきたいと思っています．</p>
+<p>AIがどれほど進歩しても，私は自分で数学を考える時間を大切にしたい．これまで見えなかった構造が見え，新しい問題に出会うことが数学の面白さですから．</p>
+</article></div>
+
+<h2>参考文献・関連ページ</h2>
+<div class="news"><article class="news-item">
+<ol>
+<li>P. Etingof, <i>Use of AI in Mathematical Research: A Guide for Young Mathematicians</i>, MIT Department of Mathematics, May 2026, updated 14 September 2026. <a href="https://math.mit.edu/~etingof/aiuse.pdf" rel="noopener noreferrer" target="_blank">原文PDF</a>．</li>
+<li><a href="https://lean-lang.org/">Lean公式サイト</a>．</li>
+<li><a href="https://leanprover-community.github.io/">Lean community・mathlib</a>．</li>
+<li><a href="./ai4math-human-guided-discovery.html">AI時代の数学研究――高次元の探索をAIに任せ，人間は何を考えるのか</a>．</li>
+<li><a href="./ai-mathematics-education.html">AI時代に数学を学ぶということ</a>．</li>
+<li><a href="../../research/#ai4math-workflow">Research — AI4Math</a> ／ <a href="../../suppl/">Education &amp; Learning</a>．</li>
+<li><a href="../#lean-math-education">Leanで学ぶ線形代数と数値解析（連載予定）</a> ／ <a href="../#codex-math-education">Codexで作る大学数学教材</a>．</li>
+</ol>
+<p><small>表は提供された研究活動の役割分担に関する資料（出典未確認）を着想とし，数学研究向けに独自に再構成したものです．元画像は転載していません．</small></p>
+</article></div>
+<p><a href="../">← Blog一覧へ戻る</a></p>
+</div></article></div></main>
+</div></div>
+<footer class="site-footer"><div class="copyright"><p><small>© 2026 ISHIZAKA Hiroki Website</small></p></div></footer>
+<p class="page-top"><a href="#top"><img src="../../images/common/page-top_off.png" width="80" height="80" alt="ページの先頭へ"></a></p>
+<script src="../../js/utility.js"></script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
