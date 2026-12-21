@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIが定理を証明したあとに，数学者は何をするのか | Hiroki Ishizaka</title>
+<meta name="author" content="石坂宏樹">
+<meta name="description" content="AIが証明を終えたあとに何を考えるのか．平たい三角形上で中点の値と辺平均による補間を比べ，CR補間誤差の証明から次の問いが生まれるまでをたどります．">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIが定理を証明したあとに，数学者は何をするのか">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-after-the-proof.html">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-after-the-proof.html">
+<meta property="og:description" content="AIが証明を終えたあとに何を考えるのか．平たい三角形上で中点の値と辺平均による補間を比べ，CR補間誤差の証明から次の問いが生まれるまでをたどります．">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="site-structured-data">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-after-the-proof.html#article",
+  "url": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-after-the-proof.html",
+  "headline": "AIが定理を証明したあとに，数学者は何をするのか",
+  "description": "AIが証明を終えたあとに何を考えるのか．平たい三角形上で中点の値と辺平均による補間を比べ，CR補間誤差の証明から次の問いが生まれるまでをたどります．",
+  "author": {
+    "@id": "https://teamfem.github.io/hiroki_ishizaka/#person",
+    "@type": "Person",
+    "name": "Hiroki Ishizaka",
+    "url": "https://teamfem.github.io/hiroki_ishizaka/"
+  },
+  "isPartOf": {
+    "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/#blog"
+  },
+  "mainEntityOfPage": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-after-the-proof.html",
+  "inLanguage": "ja",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "articleSection": "AI4Math and research methodology",
+  "image": "https://teamfem.github.io/hiroki_ishizaka/og-card.png"
+}</script>
+<style>:root{--ink:#142438;--accent:#245b8a;--muted:#516780;--line:#d9e3ec;--light:#f3f7fb;--warm:#a0411f;--green:#006655}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;-webkit-font-smoothing:antialiased;line-break:strict;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #4076af;outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+.bar,.head,.end{margin:auto;width:min(94%,1050px);padding:0 20px}
+.bar{display:flex;gap:14px;justify-content:space-between;align-items:center;padding-block:19px}
+.bar a,.end a{text-decoration:none;font-weight:630;font-size:.93rem}
+.bar>a{color:var(--ink);font-size:1.07rem;letter-spacing:.005em}
+.bar nav{display:flex;gap:23px}
+.bar nav a{color:#40546d}
+.hero{background:linear-gradient(115deg,#f9fafc,#edf4f9);border-bottom:1px solid var(--line)}
+.head{padding-block:clamp(35px,5.5vw,65px)}
+.series a{text-decoration:none}.series a:hover{text-decoration:underline}
+.series{color:var(--accent);letter-spacing:.095em;font-size:.8rem;font-weight:720;line-height:1.6}
+h1{font-size:clamp(1.75rem,4vw,3.2rem);line-height:1.39;letter-spacing:-.035em;margin:.32em 0 .43em;text-wrap:balance}
+h1 span{display:block}
+.meta{display:flex;gap:16px;align-items:center;color:var(--muted);font-size:.9rem}
+.meta b{color:var(--ink)}
+.reading{width:min(100% - 44px,735px);margin:clamp(32px,5vw,56px) auto 64px}
+p,li{font-size:clamp(1rem,1vw + .36rem,1.09rem);color:#293d53;line-height:2.03;letter-spacing:.016em;text-align:justify}
+p{margin:0 0 1.3em}
+h2{margin:2.6em 0 .98em;line-height:1.55;font-size:clamp(1.26rem,2.25vw,1.62rem);letter-spacing:-.01em;text-wrap:pretty;scroll-margin:1em}
+strong{color:#152942}
+p:has(>strong:only-child){font-weight:600;border-left:3px solid var(--accent);padding:0 0 0 1.05em;margin:1.55em 0}
+p:has(>math[display=block]){overflow-x:auto;padding:5px 0;text-align:center;font-size:1.27rem;margin:1em 0 1.2em;line-height:1.35}
+math{font-family:"Latin Modern Math","Cambria Math","STIX Two Math",math;letter-spacing:0;color:#0f2438}
+math[display=inline]{font-size:1.08em}
+math[display=block]{min-width:max-content;margin:0 auto}
+#references{font-size:1.23rem;border-top:1px solid var(--line);padding-top:1.65em;margin-top:3.1em}
+li{font-size:.93rem;line-height:1.8;margin:0 0 .68em;text-align:left}
+ol{padding-left:1.5em}
+.ref{text-decoration:none;font-size:.89em}
+footer{border-top:1px solid var(--line);background:var(--light)}
+.end{padding-block:25px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem}
+figure{margin:2em 0;background:#f7f9fc;border-top:2px solid #345f80;border-bottom:1px solid #bccfdd;padding:18px 16px 15px;break-inside:avoid}
+.controls,.options{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap}
+.controls{margin:0 auto 20px;gap:14px;color:#2b475f;font-weight:600;font-size:.93rem}
+.controls[hidden]{display:none}
+button{font-size:.99rem;font-family:inherit;color:#264667;background:#fff;border:1px solid #b7c9da;border-radius:6px;cursor:pointer;min-width:51px;min-height:39px;font-variant-numeric:tabular-nums;touch-action:manipulation}
+button[aria-pressed=true]{color:white;background:#245b8a;border-color:#245b8a}
+button:hover{box-shadow:0 0 0 2px #c5d7e6}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);text-align:center}
+.panel{color:var(--warm);font-weight:660;font-size:1rem}
+.panel+.panel{border-left:1px solid #d3dee7;color:var(--green)}
+.panel svg{width:100%;height:auto;display:block;margin:0 auto;max-width:330px}
+.panel text{fill:#142438;font:500 19px "Latin Modern Math","Cambria Math",serif;text-anchor:middle}
+.panel circle{fill:#142438}
+.panel .slope{font-size:.95rem;font-weight:570}
+.panel output{font-size:1.16rem;font-variant-numeric:tabular-nums;font-weight:720}
+figcaption{margin:1.15em auto 0;color:#43586e;border-top:1px solid var(--line);padding-top:1em;font-size:.88rem;line-height:1.8}
+@media(max-width:780px){.bar,.head,.end{width:100%;padding-inline:22px}.bar nav a:not(:last-child){display:none}.bar{padding-block:15px}.bar>a{font-size:.99rem}p{line-height:1.95;letter-spacing:.005em}p:has(>math[display=block]){font-size:clamp(.92rem,4.22vw,1.17rem)}figure{padding:16px 5px;margin-inline:-8px}.controls{gap:8px;font-size:.82rem}.options{gap:4px}button{min-width:42px;font-size:.92rem;min-height:40px}.panel{font-size:.94rem}.panel text{font-size:23px}.panel .slope{font-size:.81rem}.panel output{font-size:1rem}figcaption{margin-inline:9px;font-size:.82rem}.panel svg{margin-block:10px}.end{font-size:.75rem}}
+@media(max-width:375px){.reading{width:calc(100% - 32px)}.bar,.head,.end{padding-inline:16px}h1{font-size:1.52rem}.panel .slope{font-size:.76rem}.controls{gap:5px}}
+@media(max-width:430px){h1{font-size:clamp(1.33rem,6.55vw,1.75rem)}}
+@media print{header,footer,.controls{display:none}.hero,figure{background:white}.head,.reading{padding:0;width:100%;margin:0 auto}.head{padding-bottom:1.1rem}.reading{padding-top:1rem}p,li{font-size:10.5pt;line-height:1.72}h1{font-size:22pt}h1 span{display:inline}h2{font-size:14pt;margin:1.4em 0 .7em;break-after:avoid}p:has(>math[display=block]){font-size:13pt;break-inside:avoid}a{color:inherit}figure{break-inside:avoid}p{widows:2;orphans:2}}
+</style>
+</head>
+<body>
+<header id="top"><div class="bar"><a href="https://teamfem.github.io/hiroki_ishizaka/">ISHIZAKA Hiroki</a>
+<nav aria-label="サイト内のリンク"><a href="https://teamfem.github.io/hiroki_ishizaka/research/">Research</a><a href="https://teamfem.github.io/hiroki_ishizaka/publications/">Publications</a><a href="https://teamfem.github.io/hiroki_ishizaka/suppl/">Education</a><a href="https://teamfem.github.io/hiroki_ishizaka/blog/">Blog</a></nav></div></header>
+<main><article>
+<div class="hero"><div class="head">
+<div class="series"><a href="../#ai4math-method">AI4Math · Research methodology</a></div>
+<h1>AIが定理を証明したあとに，<span>数学者は何をするのか</span></h1>
+<div class="meta"><b>石坂宏樹</b><time datetime="2026-12-22">2026年12月22日</time></div>
+</div></div>
+<div class="reading">
+<p>有限要素法の論文を読んでいると，定理の仮定に書かれているメッシュの幾何条件が，証明のどこで使われるのか気になることがあります．</p>
+<p>なかなか出てこないと，少し面白くなってきます．</p>
+<p>ひょっとすると，この仮定は要らないのではないか．</p>
+<p>最後の最後で使われていて，なるほど，ここで要るのかと思うこともあります．そうなると，今度はその一か所を何とかできないかと考えます．</p>
+<p>先日，MathOverflowで次のような投稿を読みました<a class="ref" href="#ref1">［1］</a>．AIが作成した証明を，その分野の数学者が読んで理解できる形に書き直す試みがある．どのような共同研究が進んでいて，これまでにどんな成果が得られたのかを知りたい，というものです．投稿者は，この作業を<em>de-slopification</em>と呼んでいます．なかなか手厳しい表現です．</p>
+<p>私は，この投稿を読んで，仮に自分の研究している問題をAIが解いてしまったら，そのあと私は何をするだろうかと考えました．</p>
+<h2 id="midpoints">1．中点の値を使ってはいけないのか</h2>
+<p>私の研究から一つ例を挙げます．</p>
+<p>三角形の三つの辺の中点に一つずつ黒丸を描きます．有限要素法を勉強したことのある方なら，Crouzeix–Raviart（CR）要素を思い浮かべるかもしれません．</p>
+<p>三角形上の一次以下の多項式を，各辺の中点での値を指定して決めます．辺上では一次以下の関数ですから，その辺での平均値は中点での値と一致します．したがって，同じ三つの数値を辺の平均値として与えても，全く同じ多項式が得られます．</p>
+<p>それなら，ある関数を補間するときも，わざわざ辺上で積分しないで，中点の値を使えばよいのではないでしょうか．</p>
+<p>もちろん，二次関数になれば中点の値と平均値は一般に異なります．気になるのは，<strong>その違いが補間誤差にどの程度影響するのか</strong>ということです．</p>
+<h2 id="triangle">2．<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>だけの関数に，なぜ<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>方向の傾きが現れるのか</h2>
+<p>三つの頂点を</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mo>,</mo><mspace width="1.0em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mo>,</mo><mspace width="1.0em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><annotation encoding="application/x-tex">
+(-1,0)^{\top},\quad (1,0)^{\top},\quad (0,\varepsilon)^{\top}
+</annotation></semantics></math></p>
+<p>とする三角形<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>ε</mi></msub><annotation encoding="application/x-tex">T_\varepsilon</annotation></semantics></math>を考えます．<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon\leq 1</annotation></semantics></math>とし，底辺を固定して高さを小さくしていきます．以下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>:=</mo><msub><mi>T</mi><mi>ε</mi></msub></mrow><annotation encoding="application/x-tex">T:=T_\varepsilon</annotation></semantics></math>と書きます．補間する関数は</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
+u(x,y):=x^2
+</annotation></semantics></math></p>
+<p>です．</p>
+<p>底辺の中点での値は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>，残りの二辺の中点での値はいずれも<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>です．左右の中点の高さは<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\varepsilon/2</annotation></semantics></math>ですから，この三つの値を補間する一次多項式<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>T</mi></msub><mi>u</mi></mrow><annotation encoding="application/x-tex">J_Tu</annotation></semantics></math>は，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>T</mi></msub><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>y</mi><mrow><mn>2</mn><mi>ε</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+J_Tu(x,y)=\frac{y}{2\varepsilon}
+</annotation></semantics></math></p>
+<p>となります．少し変な気がしませんか．<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>だけの関数を補間したところ，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>だけの関数が出てきました．しかも，高さを半分にするたびに，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>方向の傾きは倍になります．</p>
+<p>一方，辺上の平均値を計算すると，底辺では</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mrow><mi>−</mi><mn>1</mn></mrow><mn>1</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">
+\frac{1}{2}\int_{-1}^{1}x^2\,\mathrm{d}x=\frac{1}{3}
+</annotation></semantics></math></p>
+<p>です．右側の斜辺でも，長さで割ると<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\int_0^1 x^2\,\mathrm{d}x=1/3</annotation></semantics></math>となります．左側も同じです．したがって，三辺の平均値を保存するCR補間多項式を<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>I</mi><mi>T</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow></msubsup><mi>u</mi></mrow><annotation encoding="application/x-tex">I_T^{\mathrm{CR}}u</annotation></semantics></math>と書くと，この例では定数関数</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>I</mi><mi>T</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow></msubsup><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">
+I_T^{\mathrm{CR}}u=\frac{1}{3}
+</annotation></semantics></math></p>
+<p>になります．</p>
+<figure id="comparison" aria-label="補間に使う値と傾きの比較">
+<div class="controls" hidden><span id="height-label">高さ ε</span><div class="options" role="group" aria-labelledby="height-label"><button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="2" aria-pressed="false">1/2</button><button type="button" data-n="4" aria-pressed="false">1/4</button><button type="button" data-n="8" aria-pressed="false">1/8</button><button type="button" data-n="16" aria-pressed="false">1/16</button></div></div>
+<div class="panels">
+<div class="panel">中点の値
+<svg viewBox="0 0 292 174" role="img" aria-label="底辺の中点に0，左右の斜辺の中点にそれぞれ1/4">
+<polygon points="26,132 266,132 146,12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="currentColor" fill-opacity=".065"/>
+<line x1="146" y1="12" x2="146" y2="132" stroke="#718092" stroke-dasharray="4 4"/>
+<g class="side"><circle cx="86" cy="72" r="5.5"/><circle cx="206" cy="72" r="5.5"/>
+<text x="69" y="56">1/4</text><text x="223" y="56">1/4</text></g>
+<circle cx="146" cy="132" r="5.5"/><text x="146" y="161">0</text>
+</svg>
+<div class="slope"><i>y</i> 方向の傾き　<output>1/2</output></div></div>
+<div class="panel">辺の平均値
+<svg viewBox="0 0 292 174" role="img" aria-label="底辺の中点に1/3，左右の斜辺の中点にそれぞれ1/3">
+<polygon points="26,132 266,132 146,12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="currentColor" fill-opacity=".065"/>
+<line x1="146" y1="12" x2="146" y2="132" stroke="#718092" stroke-dasharray="4 4"/>
+<g class="side"><circle cx="86" cy="72" r="5.5"/><circle cx="206" cy="72" r="5.5"/>
+<text x="69" y="56">1/3</text><text x="223" y="56">1/3</text></g>
+<circle cx="146" cy="132" r="5.5"/><text x="146" y="161">1/3</text>
+</svg>
+<div class="slope"><i>y</i> 方向の傾き　<output>0</output></div></div>
+</div>
+<figcaption><b>図1</b>　<i>u</i>(<i>x</i>, <i>y</i>) = <i>x</i>² の補間．底辺の長さは2，高さは<span id="eps">1</span>．黒丸の位置に与える値は，高さを変えても同じです．</figcaption>
+</figure>
+<p>三角形の面積も小さくなりますから，積分すれば大きな傾きの影響は消えるかもしれません．実際に計算してみましょう．面積は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>ですから，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>∂</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><msub><mi>J</mi><mi>T</mi></msub><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo stretchy="false" form="postfix">∥</mo><mrow><msup><mi>L</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><mfrac><msqrt><mi>ε</mi></msqrt><mrow><mn>2</mn><mi>ε</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mi>ε</mi></msqrt></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\|\partial_y(u-J_Tu)\|_{L^2(T)}
+=\frac{\sqrt{\varepsilon}}{2\varepsilon}
+=\frac{1}{2\sqrt{\varepsilon}} .
+</annotation></semantics></math></p>
+<p>面積が小さくなっても追いつきません．中点の値を使うと，勾配の誤差は一成分だけを見ても発散します．</p>
+<h2 id="proof">3．証明の中の一行</h2>
+<p>小林健太さん，土屋卓也さんとの共著論文<a class="ref" href="#ref2">［2，定理4］</a>で，辺平均を用いたCR補間について，次の評価を示しました．ここでは三角形<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>の場合を考えます．<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>T</mi></msub><annotation encoding="application/x-tex">h_T</annotation></semantics></math>をその直径とし，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><msup><mi>H</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u\in H^2(T)</annotation></semantics></math>とします．</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>∇</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><msubsup><mi>I</mi><mi>T</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow></msubsup><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo stretchy="false" form="postfix">∥</mo><mrow><msup><mi>L</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>≤</mo><mfrac><msub><mi>h</mi><mi>T</mi></msub><mi>π</mi></mfrac><mo stretchy="false" form="postfix">∥</mo><msup><mi>D</mi><mn>2</mn></msup><mi>u</mi><msub><mo stretchy="false" form="postfix">∥</mo><mrow><msup><mi>L</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\|\nabla(u-I_T^{\mathrm{CR}}u)\|_{L^2(T)}
+\leq \frac{h_T}{\pi}\|D^2u\|_{L^2(T)} .
+</annotation></semantics></math></p>
+<p>右辺ではヘッセ行列の各成分の二乗和を用いています．この局所補間誤差評価に最大角条件は要りません．</p>
+<p>先ほどの三角形の頂角は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\to 0</annotation></semantics></math>のときに<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>に近づきます．それでも，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>T</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">h_T=2</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msup><mi>D</mi><mn>2</mn></msup><mi>u</mi><msub><mo stretchy="false" form="postfix">∥</mo><mrow><msup><mi>L</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>=</mo><mn>2</mn><msqrt><mi>ε</mi></msqrt></mrow><annotation encoding="application/x-tex">\|D^2u\|_{L^2(T)}=2\sqrt{\varepsilon}</annotation></semantics></math>ですから，右辺は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msqrt><mi>ε</mi></msqrt><mi>/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">4\sqrt{\varepsilon}/\pi</annotation></semantics></math>となり，零に近づきます．底辺の長さは変えていませんから，これは一つの要素を押しつぶしたときの比較です．</p>
+<p>三角形も，関数も，近似に用いる多項式の空間も同じです．どこでこれだけの差がついたのでしょうか．</p>
+<p>補間誤差を<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>:=</mo><mi>u</mi><mo>−</mo><msubsup><mi>I</mi><mi>T</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow></msubsup><mi>u</mi></mrow><annotation encoding="application/x-tex">e:=u-I_T^{\mathrm{CR}}u</annotation></semantics></math>とします．各辺<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>の外向き単位法線ベクトルを<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐧</mi><mi>F</mi></msub><annotation encoding="application/x-tex">\boldsymbol{n}_F</annotation></semantics></math>とすると，Greenの公式から，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>T</mi></msub><mi>∇</mi><mi>e</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>F</mi><mo>⊂</mo><mi>∂</mi><mi>T</mi></mrow></munder><msub><mi>𝐧</mi><mi>F</mi></msub><msub><mo>∫</mo><mi>F</mi></msub><mi>e</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>s</mi><mo>=</mo><mn>𝟎</mn></mrow><annotation encoding="application/x-tex">
+\int_T\nabla e\,\mathrm{d}x
+=\sum_{F\subset\partial T}\boldsymbol{n}_F
+\int_F e\,\mathrm{d}s
+=\boldsymbol{0}
+</annotation></semantics></math></p>
+<p>を得ます．最後の等号で，各辺の平均値を保存することを使いました．</p>
+<p>この一行を少し書き換えてみます．補間関数の勾配は定数ベクトルですから，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><msubsup><mi>I</mi><mi>T</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow></msubsup><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>T</mi><mo stretchy="true" form="postfix">|</mo></mrow></mfrac><msub><mo>∫</mo><mi>T</mi></msub><mi>∇</mi><mi>u</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\nabla I_T^{\mathrm{CR}}u
+=\frac{1}{|T|}\int_T\nabla u\,\mathrm{d}x .
+</annotation></semantics></math></p>
+<p><strong>辺の上で関数の平均値を合わせたら，三角形の内部で勾配の平均値が合っていた．</strong></p>
+<p>つまり，補間関数の勾配は，もとの勾配を定数ベクトルの空間に<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>L</mi><mn>2</mn></msup><annotation encoding="application/x-tex">L^2</annotation></semantics></math>直交射影したものです．</p>
+<p>先ほどの例で，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>方向の傾きが現れなかった理由が分かります．<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>の<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>方向の微分はもともと零です．その平均も零です．これは<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>に限った話ではありません．</p>
+<p>さらに，勾配の各成分の誤差は平均値が零ですから，凸領域上のPoincaréの不等式を各成分に適用すれば，上の評価が得られます．ここで扱ったのは一要素上の補間誤差です．有限要素解の誤差を評価するには，非適合性に由来する誤差も別に調べる必要があります．</p>
+<h2 id="averages">4．それでは，辺平均は本当に必要なのか</h2>
+<p>ここまで書いて，最初の話に戻ります．</p>
+<p>先ほどの証明では，各辺で誤差の平均値が零であることを使いました．それなら，勾配の平均値を合わせるためには，三辺の平均値を一つずつ正確に合わせる必要があるのでしょうか．</p>
+<p>例えば，三辺の平均値を全部，同じ量だけ間違えたらどうなるでしょう．</p>
+<p>補間多項式にその分だけ定数が加わります．勾配は変わりません．逆に，二つの補間多項式の勾配が等しければ，その差は定数です．したがって，三辺の平均値のずれも全て等しくなります．</p>
+<p>勾配だけを問題にする限り，三辺の平均値のうち，独立な二つの差が分かれば十分です．もちろん，関数値そのものの誤差を考えるときには，先ほどの定数を無視するわけにはいきません．</p>
+<p>そこで，もう一度，三つの黒丸に戻ってみます．中点の値から辺平均を引くと，底辺では<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-1/3</annotation></semantics></math>，残りの二辺では<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-1/12</annotation></semantics></math>です．このずれの差は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>です．高さがいくら小さくなっても，この差は小さくなりません．</p>
+<p>この<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>を，底辺の中点と斜辺の中点の高さの差<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\varepsilon/2</annotation></semantics></math>で割ったものが，先ほどの<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>ε</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(2\varepsilon)</annotation></semantics></math>です．</p>
+<h2 id="after">おわりに</h2>
+<p>ここで取り上げた定理は，私たちが2021年に発表したものです．仮に，AIがこの評価を別の方法で証明し，その証明をLeanで形式検証できたとします．形式化した命題が，私の解きたかった問題と一致することも確認できたとします．それは大変ありがたいことです．証明が読みにくいという理由で，その成果の価値がなくなるとは思いません．</p>
+<p>ただ，私がその証明を人に説明する機会があれば，おそらく，まず黒板に平たい三角形を描きます．そして，三つの黒丸を打って，「ここに中点の値を入れたら，どうなりますか」と尋ねてみたい．</p>
+<p>この三角形がなくても，定理は証明できます．ところが，この三角形を一つ描くと，証明の途中で何気なく使った等号の意味がよく分かります．</p>
+<p>先ほどのMathOverflowの投稿を読んで，私が面白いと思ったのはこの点です．証明を人に分かるように書き直そうとすると，もとの証明には一行も書かれていなかったことを，自分で考える必要が出てくる．これは，人間が書いた論文を読むときにも経験することです．</p>
+<p>こういう例を考えるのも，AIの方が得意になるかもしれません．それなら，その例も見せてもらいたいと思います．</p>
+<p>私なら，黒板の三角形を消す前に，もう一つ考えます．</p>
+<p><strong>辺上の積分を数値積分で済ませたい．三角形がどれだけ平たくなっても勾配の誤差を抑えるには，三つの積分をどのように近似すればよいだろうか．</strong></p>
+<p>最初は，辺の積分を省きたいという話でした．一回りして，また同じところに戻ってきました．ただ，今度は，それぞれの辺平均をどれだけ正確に計算できるかに加えて，三辺の間でその誤差にどれだけ差があるかを調べてみたいと思います．</p>
+<p>AIが定理を証明したあとに，私は何をするだろうか．</p>
+<p>たぶん，その証明をもう一度読みます．今度は，次の問題を解くために．</p>
+<h2 id="references">参考文献・関連ページ</h2>
+<ol type="1">
+<li id="ref1">Gro-Tsenほか，<a href="https://mathoverflow.net/questions/519844/progress-reports-in-de-slopification-efforts-for-ai-generated-proofs">Progress reports in de-slopification efforts for AI-generated proofs</a>，MathOverflow，Community Wiki．</li>
+<li id="ref2">H. Ishizaka, K. Kobayashi and T. Tsuchiya, <a href="https://doi.org/10.1007/s13160-020-00455-7">Crouzeix–Raviart and Raviart–Thomas finite-element error analysis on anisotropic meshes violating the maximum-angle condition</a>, <em>Japan Journal of Industrial and Applied Mathematics</em>, <strong>38</strong> (2021), 645–675. 定理4，式(2.9)およびその証明．<a href="https://arxiv.org/abs/2006.00631">著者版</a></li>
+<li id="ref3"><a href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-research-practice.html">AI時代の数学研究――自分で考えること，AIと考えること</a></li>
+<li id="ref4"><a href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-05.html">LeanはAIの数学をどこまで確認できるのか――正しい証明と，正しい問題設定は同じではない</a></li>
+</ol>
+
+</div></article></main>
+<footer><div class="end"><a href="https://teamfem.github.io/hiroki_ishizaka/blog/#ai4math-method">← Blog一覧へ戻る</a><span>© 2026 Hiroki Ishizaka</span></div></footer>
+<script>
+
+(() => {
+  const fig=document.getElementById('comparison');
+  const buttons=fig.querySelectorAll('button');
+  const label=fig.querySelector('#eps');
+  function draw(n) {
+    const dy=120-120/n;
+    fig.querySelectorAll('svg').forEach(svg => {
+      svg.querySelector('polygon').setAttribute('points','26,132 266,132 146,'+(12+dy));
+      svg.querySelector('line').setAttribute('y1',12+dy);
+      svg.querySelector('.side').setAttribute('transform','translate(0 '+dy/2+')');
+    });
+    fig.querySelector('output').textContent=n===1?'1/2':String(n/2);
+    label.textContent=n===1?'1':'1/'+n;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n)));
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>draw(Number(b.dataset.n))));
+  fig.querySelector('.controls').hidden=false;
+})();
+</script>
+</body></html>
