@@ -1,0 +1,54 @@
+name: Check site links and sitemap
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Monday 09:17 JST
+    - cron: '17 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  internal:
+    name: Internal links and sitemap coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test the link checker
+        run: python3 .github/scripts/test_check_site.py -v
+      # The sitemap writer runs concurrently. Validate its prospective result
+      # in this disposable checkout. Scheduled/manual checks read the file as committed.
+      - name: Preview automatic sitemap updates
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: |
+          python3 .github/scripts/update-sitemap-lastmod.py
+          git diff --stat -- sitemap.xml
+      - name: Check internal links, fragments, assets and sitemap entries
+        run: python3 .github/scripts/check_site.py
+
+  external:
+    name: External links
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check changed links on push or all links on scheduled and manual runs
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python3 .github/scripts/update-sitemap-lastmod.py
+          fi
+          python3 .github/scripts/check_site.py --external --since "$BEFORE"
