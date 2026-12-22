@@ -4,26 +4,52 @@ on:
   push:
     paths:
       - '**/*.html'
+      - 'sitemap.xml'
+      - '.github/scripts/update-sitemap-lastmod.py'
+      - '.github/scripts/test_sitemap.py'
       - '.github/workflows/update-sitemap-lastmod.yml'
   workflow_dispatch:
 
-permissions:
-  contents: write
+concurrency:
+  group: sitemap-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref }}
           fetch-depth: 0
-      - name: Generate sitemap lastmod values
+      - name: Test sitemap generation
+        run: python .github/scripts/test_sitemap.py -v
+      - name: Generate and validate the sitemap
         run: python .github/scripts/update-sitemap-lastmod.py
       - name: Commit sitemap if changed
+        id: commit
         run: |
           if git diff --quiet -- sitemap.xml; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add sitemap.xml
-          git commit -m 'Update sitemap lastmod values'
+          git commit -m 'Update sitemap URLs and modification dates'
           git push
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+  publish:
+    # A push with GITHUB_TOKEN does not itself trigger the branch-based Pages build.
+    needs: update
+    if: needs.update.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+    steps:
+      - name: Request a Pages build for the updated sitemap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
