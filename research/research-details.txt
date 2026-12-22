@@ -249,7 +249,7 @@ This page is updated periodically.<br><br>
 </article>
 </div>
 
-<h3 id="stable-reduction">Emerging Focus: Stable reduction theory for unresolved dynamics【R】【A】【V】</h3>
+<h3 id="archive-stable-reduction">Emerging Focus: Stable reduction theory for unresolved dynamics【R】【A】【V】</h3>
 <div class="news">
 <article class="news-item">
 <p class="news-cont">
