@@ -8,22 +8,22 @@
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/publications/</loc>
-    <lastmod>2026-08-18</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/research/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/fem/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/suppl/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
@@ -128,7 +128,7 @@
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/chatgpt-fem-20.html</loc>
-    <lastmod>2026-08-30</lastmod>
+    <lastmod>2026-08-31</lastmod>
   </url>
 
   <url>
@@ -198,7 +198,7 @@
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/chatgpt-fem-34.html</loc>
-    <lastmod>2026-08-30</lastmod>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <url>
@@ -208,22 +208,22 @@
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/chatgpt-fem-36.html</loc>
-    <lastmod>2026-08-30</lastmod>
+    <lastmod>2026-09-11</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/geo/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/links/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/contact/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-08-18</lastmod>
   </url>
 
   <url>
@@ -293,12 +293,12 @@
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/anisotropic-geometry-12.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-09-06</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved-memory-01.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-10-11</lastmod>
   </url>
 
   <url>
@@ -318,37 +318,37 @@
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved-memory-05.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-10-11</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved-memory-06.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-10-11</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved-memory-07.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-10-11</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved-memory-08.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-10-11</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved-memory-09.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-10-11</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved-memory-10.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-10-11</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved-memory-11.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-10-11</lastmod>
   </url>
 
   <url>
@@ -518,88 +518,191 @@
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/fem/details.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/suppl/details.html</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-02.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-03.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-04.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-05.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-06.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-07.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-08.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-09.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-10.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-11.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-12.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-13.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-14.html</loc>
     <lastmod>2026-09-21</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/lean4-15.html</loc>
     <lastmod>2026-09-22</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai-human-mathematics-01.html</loc>
     <lastmod>2026-09-26</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-langlands-lab-2026.html</loc>
     <lastmod>2026-10-29</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai-mathematics-education-19-universities.html</loc>
     <lastmod>2026-11-29</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-research-practice.html</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
+
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-after-the-proof.html</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/demos/interval-arithmetic.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/demos/linear-algebra-projection.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/demos/linear-algebra-shear.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai-mathematics-education.html</loc>
+    <lastmod>2026-10-24</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-human-guided-discovery.html</loc>
+    <lastmod>2026-10-24</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/codex-math-01.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/codex-math-02.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/codex-math-03.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/fem-research-architecture/</loc>
+    <lastmod>2026-10-05</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved_dynamics_intro_01.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved_dynamics_intro_02.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved_dynamics_intro_03.html</loc>
+    <lastmod>2026-10-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved_dynamics_intro_04.html</loc>
+    <lastmod>2026-10-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved_dynamics_intro_05.html</loc>
+    <lastmod>2026-10-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved_dynamics_intro_06.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/unresolved_dynamics_intro_multiscale.html</loc>
+    <lastmod>2026-10-11</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/stable-reduction-intro/</loc>
+    <lastmod>2026-10-10</lastmod>
   </url>
 </urlset>
