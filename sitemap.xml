@@ -3,7 +3,7 @@
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
 
   <url>
@@ -28,7 +28,7 @@
 
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
 
   <url>
@@ -704,5 +704,10 @@
   <url>
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/stable-reduction-intro/</loc>
     <lastmod>2026-10-10</lastmod>
+  </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-proof-as-input.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

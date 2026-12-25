@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>証明が数学研究の出発点になる時代 | Hiroki Ishizaka</title>
+<meta name="author" content="石坂宏樹">
+<meta name="description" content="「証明が研究の入力になる」というマーカス・デュ・ソートイ氏の言葉から，異方性メッシュ上の有限要素法の研究を振り返り，証明を読んだあとに私が考えたい問題について書きました．">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="証明が数学研究の出発点になる時代">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-proof-as-input.html">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-proof-as-input.html">
+<meta property="og:description" content="「証明が研究の入力になる」というマーカス・デュ・ソートイ氏の言葉から，異方性メッシュ上の有限要素法の研究を振り返り，証明を読んだあとに私が考えたい問題について書きました．">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="site-structured-data">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-proof-as-input.html#article",
+  "url": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-proof-as-input.html",
+  "headline": "証明が数学研究の出発点になる時代",
+  "description": "「証明が研究の入力になる」というマーカス・デュ・ソートイ氏の言葉から，異方性メッシュ上の有限要素法の研究を振り返り，証明を読んだあとに私が考えたい問題について書きました．",
+  "author": {
+    "@id": "https://teamfem.github.io/hiroki_ishizaka/#person",
+    "@type": "Person",
+    "name": "Hiroki Ishizaka",
+    "url": "https://teamfem.github.io/hiroki_ishizaka/"
+  },
+  "isPartOf": {
+    "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/#blog"
+  },
+  "mainEntityOfPage": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-proof-as-input.html",
+  "inLanguage": "ja",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "articleSection": "AI4Math and research methodology",
+  "citation": "https://www.youtube.com/watch?v=RQAjmxA21yQ&t=1490s",
+  "image": "https://teamfem.github.io/hiroki_ishizaka/og-card.png"
+}</script>
+<style>:root{--ink:#142438;--accent:#245b8a;--muted:#516780;--line:#d9e3ec;--light:#f3f7fb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;-webkit-font-smoothing:antialiased;line-break:strict;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #4076af;outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+.bar,.head,.end{margin:auto;width:min(94%,1050px);padding:0 20px}
+.bar{display:flex;gap:14px;justify-content:space-between;align-items:center;padding-block:19px}
+.bar a,.end a{text-decoration:none;font-weight:630;font-size:.93rem}
+.bar>a{color:var(--ink);font-size:1.07rem;letter-spacing:.005em}
+.bar nav{display:flex;gap:23px}
+.bar nav a{color:#40546d}
+.hero{background:linear-gradient(115deg,#f9fafc,#edf4f9);border-bottom:1px solid var(--line)}
+.head{padding-block:clamp(35px,5.5vw,65px)}
+.series a{text-decoration:none}.series a:hover{text-decoration:underline}
+.series{color:var(--accent);letter-spacing:.095em;font-size:.8rem;font-weight:720;line-height:1.6}
+h1{font-size:clamp(1.75rem,4vw,3.2rem);line-height:1.39;letter-spacing:-.035em;margin:.32em 0 .43em;text-wrap:balance}
+.meta{display:flex;gap:16px;align-items:center;color:var(--muted);font-size:.9rem}
+.meta b{color:var(--ink)}
+.reading{width:min(100% - 44px,735px);margin:clamp(32px,5vw,56px) auto 64px}
+p,li{font-size:clamp(1rem,1vw + .36rem,1.09rem);color:#293d53;line-height:2.03;letter-spacing:.016em;text-align:justify}
+p{margin:0 0 1.3em}
+h2{margin:2.6em 0 .98em;line-height:1.55;font-size:clamp(1.26rem,2.25vw,1.62rem);letter-spacing:-.01em;text-wrap:pretty;scroll-margin:1em}
+strong{color:#152942}
+p:has(>strong:only-child){font-weight:600;border-left:3px solid var(--accent);padding:0 0 0 1.05em;margin:1.55em 0}
+#references{font-size:1.23rem;border-top:1px solid var(--line);padding-top:1.65em;margin-top:3.1em}
+li{font-size:.93rem;line-height:1.8;margin:0 0 .68em;text-align:left}
+footer{border-top:1px solid var(--line);background:var(--light)}
+.end{padding-block:25px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem}
+
+blockquote{margin:1.65rem 0 2.2rem;padding:1.25rem clamp(1.1rem,3vw,1.7rem);border-left:3px solid var(--accent);background:var(--light);break-inside:avoid}
+blockquote p{margin:0 0 .6rem;text-align:start;line-height:1.8}
+blockquote p[lang=en]{font:1.32rem/1.55 Georgia,"Times New Roman",serif;color:var(--ink);letter-spacing:0}
+blockquote cite{display:block;color:var(--muted);font-size:.9rem;line-height:1.8;font-style:normal}
+.questions{margin:0 0 1.7rem;padding-left:1.35em}
+.questions li{font-size:1rem;line-height:1.86;padding-left:.2em}
+.questions li::marker{color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0 2rem;font-size:1rem;line-height:1.8;color:#263c53}
+th,td{text-align:left;padding:.86em 1.1em;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:#fff;background:#244969;font-weight:620}
+thead th:first-child{width:34%}
+tbody th{font-weight:580;background:var(--light)}
+.related{padding-left:1.3rem}
+@media(max-width:780px){
+.bar,.head,.end{width:100%;padding-inline:22px}.bar nav a:not(:last-child){display:none}.bar{padding-block:15px}.bar>a{font-size:.99rem}
+p{line-height:1.95;letter-spacing:.005em;text-align:start}.end{font-size:.75rem}}
+@media(max-width:600px){
+h1{font-size:clamp(1.6rem,6.8vw,2.05rem)}h1 span{display:block}
+th,td{padding:.75em .6em}table{font-size:.93rem;line-height:1.7}
+blockquote p[lang=en]{font-size:1.2rem}}
+@media(max-width:375px){.reading{width:calc(100% - 32px)}.bar,.head,.end{padding-inline:16px}table{font-size:.89rem}}
+@media print{header,footer{display:none}.hero,blockquote{background:white}.head,.reading{padding:0;width:100%;margin:0 auto}.head{padding-bottom:1.1rem}.reading{padding-top:1rem}p,li,table,.questions li{font-size:10.5pt;line-height:1.72}h1{font-size:22pt}h1 span{display:inline}h2{font-size:14pt;margin:1.4em 0 .7em;break-after:avoid}a{color:inherit}tr{break-inside:avoid}thead th{color:var(--ink);background:white}p{widows:2;orphans:2}}
+</style>
+</head>
+<body>
+<header id="top"><div class="bar"><a href="https://teamfem.github.io/hiroki_ishizaka/">ISHIZAKA Hiroki</a>
+<nav aria-label="サイト内のリンク"><a href="https://teamfem.github.io/hiroki_ishizaka/research/">Research</a><a href="https://teamfem.github.io/hiroki_ishizaka/publications/">Publications</a><a href="https://teamfem.github.io/hiroki_ishizaka/suppl/">Education</a><a href="https://teamfem.github.io/hiroki_ishizaka/blog/">Blog</a></nav></div></header>
+<main><article id="article">
+<div class="hero"><div class="head">
+<div class="series"><a href="../#ai4math-method">AI4Math · Research methodology</a></div>
+<h1>証明が数学研究の<span>出発点になる時代</span></h1>
+<div class="meta"><b>石坂宏樹</b><time datetime="2026-12-26">2026年12月26日</time></div>
+</div></div>
+<div class="reading">
+<p>先日，<cite lang="en">New Scientist</cite>が公開した，オックスフォード大学のマーカス・デュ・ソートイ（Marcus du Sautoy）氏へのインタビュー動画を見ました．私が特に興味を持ったのは，次の発言です．</p>
+<blockquote cite="https://www.youtube.com/watch?v=RQAjmxA21yQ&amp;t=1490s">
+<p lang="en">“I think we're going to change to proof being the input.”</p>
+<p>「これからは，証明が研究の入力になる時代へ変わっていくと思います．」（意訳）</p>
+<cite><span lang="en">Marcus du Sautoy, New Scientist</span>　<a href="https://www.youtube.com/watch?v=RQAjmxA21yQ&amp;t=1490s">動画の該当箇所を見る（24分50秒から）</a></cite>
+</blockquote>
+<p>この言葉を聞いて，これまでの自分自身の研究を振り返ってみました．</p>
+
+<h2 id="assumptions">その仮定は本当に必要なのか</h2>
+<p>ある定理が証明されたとします．私の場合，その証明を読んでいると，次のような疑問が次々と湧いてきます．</p>
+<ul class="questions">
+<li>そもそも，なぜこの仮定が必要なのか？</li>
+<li>この仮定は，数学的に本質的なものなのか，あるいは証明の技術上必要になったものなのか？</li>
+<li>仮定を取り除いた場合にも，同様の結果が成立するのか？</li>
+<li>成立しないのであれば，反例を構成できるのか？</li>
+<li>さらに，成立する場合と成立しない場合を特徴付ける必要十分条件は何か？</li>
+<li>一見異なる数学的問題の背後に，共通する原理が存在するのではないか？</li>
+</ul>
+<p>例えば，私がこれまで取り組んできた有限要素法の誤差解析では，メッシュに対してある幾何学的条件を仮定することで，誤差評価を導出することができます．</p>
+<p>しかし，その幾何学的条件を満たさないメッシュに対して，本当に有限要素法はうまく機能しないのでしょうか？</p>
+<p><strong>ある条件の下で誤差評価が成立することと，その条件がなければ誤差評価が成立しないことは，全く異なる数学的問題です．</strong></p>
+<p>実際，私自身，このような疑問を出発点として，異方性メッシュ上での有限要素法の研究を進めてきました．</p>
+<p><a href="./ai4math-after-the-proof.html">前回の記事</a>で取り上げた，平たい三角形の例もその一つです．</p>
+
+<h2 id="questions">一つの定理が証明されたあとに</h2>
+<p>そう考えると，証明を次の研究の入力とすることは，数学者がこれまでも行ってきたことです．ただし，AIの発展によって，その規模や速度が大きく変わる可能性があります．</p>
+<p>今後，数学者に求められる能力について，私は次のように考えています．</p>
+<table aria-label="数学研究における活動と，さらに追究すべき数学的課題">
+<thead><tr><th scope="col">数学研究における活動</th><th scope="col">さらに追究すべき数学的課題</th></tr></thead>
+<tbody>
+<tr><th scope="row">与えられた問題を解く</th><td>そもそも，何を解明することが重要なのかを見いだす</td></tr>
+<tr><th scope="row">定理を証明する</th><td>その定理が成立する背後の数学的原理を解明する</td></tr>
+<tr><th scope="row">十分条件を導出する</th><td>仮定の必要性，最適性，さらには不可能性を明らかにする</td></tr>
+<tr><th scope="row">個々の問題を解決する</th><td>異なる問題に共通する数学的構造を見いだし，統一的な理論を構築する</td></tr>
+<tr><th scope="row">数値計算によって近似解を得る</th><td>その計算結果をどこまで信頼できるのかを数学的に保証する</td></tr>
+<tr><th scope="row">既存の手法を改良する</th><td>既存の手法が抱える本質的な限界を明らかにし，それを克服する新たな原理を発見する</td></tr>
+</tbody>
+</table>
+<p>もちろん，AIによって定理の証明が容易になったとしても，数学研究そのものが容易になるとは思いません．</p>
+<p>むしろ，一つの定理が証明されることによって，新たに幾つもの数学的問題が生まれてくるのではないでしょうか．</p>
+<p>私自身，AIの発展によって，これまで時間的，技術的な制約から十分に検討することができなかった数学的問題にも取り組めるようになることを期待しています．</p>
+<p>そして，数値解析を専門とする私にとって，今後ますます重要になると考えているのは，</p>
+<p><strong>AIを含む科学計算によって，数学的に何が可能であり，何が不可能なのか．また，その不可能性はどこから生じ，どのようにすれば克服できるのか．</strong></p>
+<p>という問題です．</p>
+<p>一つの定理の証明が完了したとき，そこからどれだけ豊かな数学を展開できるのか．</p>
+<p>AI時代における数学研究の面白さの一つは，このようなところにもあるのではないかと考えています．</p>
+
+<h2 id="references">参考動画・関連文献</h2>
+<ul class="related">
+<li><cite lang="en">New Scientist</cite>，マーカス・デュ・ソートイ氏へのインタビュー．<a href="https://www.youtube.com/watch?v=RQAjmxA21yQ">動画全編</a> ／ <a href="https://www.youtube.com/watch?v=RQAjmxA21yQ&amp;t=1475s" lang="en">The future mathematician</a>（24分35秒から）</li>
+<li><a href="./ai4math-after-the-proof.html">AIが定理を証明したあとに，数学者は何をするのか</a>（2026年12月22日）</li>
+<li lang="en">H. Ishizaka, K. Kobayashi and T. Tsuchiya, <a href="https://doi.org/10.1007/s13160-020-00455-7">Crouzeix–Raviart and Raviart–Thomas finite-element error analysis on anisotropic meshes violating the maximum-angle condition</a>, <em>Japan Journal of Industrial and Applied Mathematics</em>, <strong>38</strong> (2021), 645–675.</li>
+</ul>
+</div></article></main>
+<footer><div class="end"><a href="https://teamfem.github.io/hiroki_ishizaka/blog/#ai4math-method">← Blog一覧へ戻る</a><span>© 2026 Hiroki Ishizaka</span></div></footer>
+</body></html>
