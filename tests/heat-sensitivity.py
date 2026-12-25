@@ -6,6 +6,7 @@ python3 tests/heat-sensitivity.py --check-demo
 
 We differentiate the integrated flux formula and the assembled P1 system.
 These checks are independent of the midpoint and nodal formulas of the demo.
+Compare them with two localised DWR identities for the same signed errors.
 """
 import json
 from fractions import Fraction as Q
@@ -68,6 +69,34 @@ def fem(nodes, d):
     return sum_pair(f, u), adj
 
 
+def dwr_cells(nodes, d):
+    """Signed cell residuals weighted by the exact dual minus its P1 interpolant.
+
+    Integrate (midpoint-x) times the dual derivative on each cell. For the
+    sensitivity, any additive constant in that derivative cancels on the cell.
+    The integrands have degree at most two on either side of each jump.
+    Simpson integration on each smooth piece is therefore exact. At a jump
+    each piece uses its own one-sided coefficient at both of its endpoints.
+    """
+    means, sensitivities = [], []
+    for left, right in zip(nodes, nodes[1:]):
+        mid = (left+right)/2
+        slope = Q(1, 2)-mid
+        mean, sensitivity = Q(0), Q(0)
+        for k, b in enumerate([*d, 0, 0]):
+            l, r = max(left, Q(k, 4)), min(right, Q(k+1, 4))
+            if r <= l:
+                continue
+            for x, w in [(l, 1), ((l+r)/2, 4), (r, 1)]:
+                factor = w*(r-l)*(mid-x)/6
+                gradient = Q(1, 2)-x
+                mean += factor*gradient
+                sensitivity += factor*(-b)*(gradient+slope)
+        means.append(mean)
+        sensitivities.append(sensitivity)
+    return means, sensitivities
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Run without -O to enable all assertions.')
@@ -87,6 +116,14 @@ def main():
             exact, dj = continuum(d)
             jh, dh = fem(nodes, d)
             assert jh == mean and dh == ga*d[0]+gb*d[1]
+            dm, ds = dwr_cells(nodes, d)
+            assert sum(dm) == exact-jh and sum(ds) == dj-dh
+            if label == 'two' and d == (1, -1):
+                assert dm == [Q(1, 96), Q(1, 96)]
+                assert ds == [-Q(1, 32), Q(0)]
+                print('DWR: left, right, total')
+                for goal, row in [('mean', dm), ('sensitivity', ds)]:
+                    print(goal, *row, sum(row))
             results[label + '/' + str(d[1])] = list(map(str, (exact, jh, dj, dh)))
             print(label, d, 'J, Jh, DJ, DJh =', *results[label + '/' + str(d[1])])
     assert results['two/-2'][2:] == ['-5/192', '1/64']
