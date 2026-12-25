@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逆伝播と有限要素法――その感度は本当にゼロなのか | Hiroki Ishizaka</title>
+<meta name="author" content="石坂宏樹">
+<meta name="description" content="熱伝導率を変えても平均温度は変わらない？一次元の棒に節点を一つ加え，逆伝播で得られたゼロの意味を考えます．同じ3要素，同じ平均温度でも，どこを分割するかで感度が変わります．">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="逆伝播と有限要素法――その感度は本当にゼロなのか">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/backpropagation-fem.html">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/backpropagation-fem.html">
+<meta property="og:description" content="熱伝導率を変えても平均温度は変わらない？一次元の棒に節点を一つ加え，逆伝播で得られたゼロの意味を考えます．同じ3要素，同じ平均温度でも，どこを分割するかで感度が変わります．">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="site-structured-data">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/backpropagation-fem.html#article",
+  "url": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/backpropagation-fem.html",
+  "headline": "逆伝播と有限要素法――その感度は本当にゼロなのか",
+  "description": "熱伝導率を変えても平均温度は変わらない？一次元の棒に節点を一つ加え，逆伝播で得られたゼロの意味を考えます．同じ3要素，同じ平均温度でも，どこを分割するかで感度が変わります．",
+  "author": {
+    "@id": "https://teamfem.github.io/hiroki_ishizaka/#person",
+    "@type": "Person",
+    "name": "Hiroki Ishizaka",
+    "url": "https://teamfem.github.io/hiroki_ishizaka/"
+  },
+  "isPartOf": {
+    "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/#blog"
+  },
+  "mainEntityOfPage": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/backpropagation-fem.html",
+  "inLanguage": "ja",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "articleSection": "AI4Math and research methodology",
+  "citation": ["https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-27-backpropagation-find-partial-derivatives/", "https://www.dolfin-adjoint.org/en/latest/documentation/maths/3-gradients.html"],
+  "image": "https://teamfem.github.io/hiroki_ishizaka/og-card.png"
+}</script>
+<style>:root{--ink:#142438;--accent:#245b8a;--muted:#516780;--line:#d9e3ec;--light:#f3f7fb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;-webkit-font-smoothing:antialiased;line-break:strict;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #4076af;outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+.bar,.head,.end{margin:auto;width:min(94%,1050px);padding:0 20px}
+.bar{display:flex;gap:14px;justify-content:space-between;align-items:center;padding-block:19px}
+.bar a,.end a{text-decoration:none;font-weight:630;font-size:.93rem}
+.bar>a{color:var(--ink);font-size:1.07rem;letter-spacing:.005em}
+.bar nav{display:flex;gap:23px}
+.bar nav a{color:#40546d}
+.hero{background:linear-gradient(115deg,#f9fafc,#edf4f9);border-bottom:1px solid var(--line)}
+.head{padding-block:clamp(35px,5.5vw,65px)}
+.series a{text-decoration:none}.series a:hover{text-decoration:underline}
+.series{color:var(--accent);letter-spacing:.095em;font-size:.8rem;font-weight:720;line-height:1.6}
+h1{font-size:clamp(1.75rem,4vw,3.2rem);line-height:1.39;letter-spacing:-.035em;margin:.32em 0 .43em;text-wrap:balance}
+.meta{display:flex;gap:16px;align-items:center;color:var(--muted);font-size:.9rem}
+.meta b{color:var(--ink)}
+.reading{width:min(100% - 44px,735px);margin:clamp(32px,5vw,56px) auto 64px}
+p,li{font-size:clamp(1rem,1vw + .36rem,1.09rem);color:#293d53;line-height:2.03;letter-spacing:.016em;text-align:justify}
+p{margin:0 0 1.3em}
+h2{margin:2.6em 0 .98em;line-height:1.55;font-size:clamp(1.26rem,2.25vw,1.62rem);letter-spacing:-.01em;text-wrap:pretty;scroll-margin:1em}
+strong{color:#152942}
+p:has(>strong:only-child){font-weight:600;border-left:3px solid var(--accent);padding:0 0 0 1.05em;margin:1.55em 0}
+#references{font-size:1.23rem;border-top:1px solid var(--line);padding-top:1.65em;margin-top:3.1em}
+li{font-size:.93rem;line-height:1.8;margin:0 0 .68em;text-align:left}
+footer{border-top:1px solid var(--line);background:var(--light)}
+.end{padding-block:25px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem}
+
+h1 span{display:block;font-size:.76em;letter-spacing:-.02em;margin-top:.18em}
+math{font-family:"Latin Modern Math","Cambria Math","STIX Two Math",math;color:#102a41;letter-spacing:normal}
+math[display=inline]{font-size:1.08em}
+p:has(>math[display=block]){overflow:auto;line-height:1.45;text-align:center;font-size:1.21rem;padding:.55em 0;margin:1.2em 0}
+math[display=block]{min-width:max-content;margin:auto}
+code{background:#edf2f7;font-size:.92em;overflow-wrap:anywhere;padding:2px 4px}
+.aside{border-block:1px solid #cbdbe5;background:#f8fafc;margin:1.65rem 0 2rem;padding:0 1rem}
+summary{font-weight:650;color:var(--accent);padding:1em 0;cursor:pointer;line-height:1.65}
+summary:focus-visible,button:focus-visible{outline:3px solid #4076af;outline-offset:3px}
+.aside p,.note{font-size:.97rem;line-height:1.95}
+.aside[open] summary{border-bottom:1px solid var(--line);margin-bottom:1.1em}
+figure{margin:2em auto;break-inside:avoid}
+figcaption,caption{font-size:.92rem;text-align:left;color:#465f74;line-height:1.8}
+caption{margin-bottom:.65em}
+.rod{max-width:640px;padding-inline:12px}
+.segments{display:grid;grid-template-columns:1fr 1fr 2fr;text-align:center;border:1px solid #91a4b0;color:#213d52}
+.segments div{background:#eff3f7;padding:.45em .1em;font:1.16rem/1.4 Georgia,serif}
+.segments div+div{border-left:1px solid #91a4b0}
+.segments div:first-child{background:#d7e9ee}
+.segments div:nth-child(2){background:#f7e6ce}
+.segments b{display:block;font:650 .87rem/1.6 system-ui,sans-serif}
+.ticks{display:grid;grid-template-columns:1fr 1fr 2fr 0;margin:6px 0 18px}
+.ticks span{width:max-content;transform:translateX(-50%);font-variant-numeric:tabular-nums;font-size:.93rem}
+table{border-collapse:collapse;margin:1.3rem auto 2rem;width:100%;font-size:1rem;line-height:1.6;color:#20374d;font-variant-numeric:tabular-nums}
+th,td{text-align:center;padding:.62em .55em;border-bottom:1px solid #d7e1eb}
+th:first-child{text-align:left}
+th{font-weight:600}
+.comparison thead{background:#244969;color:white}
+.comparison tbody tr:nth-child(2),.comparison tbody tr:nth-child(3){background:#eff6fa}
+.comparison tbody tr:last-child{border-top:2px solid #8eabc4}
+.experiment{border-block:1px solid #b8cedf;background:#f5f8fb;padding:1.3rem clamp(12px,3vw,32px);scroll-margin-top:10px}
+.mesh-pick,.dir-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.dir-pick{grid-template-columns:repeat(3,1fr)}
+.dir-label{font-weight:620;font-size:.94rem;margin:12px 0;text-align:center}
+button{border:1px solid #adc0d3;color:#1d4b70;background:white;font-family:inherit;font-weight:600;font-size:.96rem;line-height:1.55;border-radius:6px;padding:.5rem 0;cursor:pointer;touch-action:manipulation}
+button span{display:block;font-size:.8rem;font-weight:500}
+button[aria-pressed=true]{color:white;background:#22567e;border-color:#22567e}
+button:hover{box-shadow:0 0 0 2px #ccdceb}
+.experiment svg{display:block;margin:0 auto;width:100%;max-width:555px}
+.lab{font:17px system-ui,sans-serif;fill:#20384e}
+.key{display:flex;gap:24px;justify-content:center;font-size:.9rem;font-weight:600;margin:1.3rem auto .85rem}
+.key span:before{content:"";display:inline-block;vertical-align:middle;width:29px;margin-right:7px;border-top:3px solid #195885}
+.key span+span:before{border-top:3px dashed #b24914}
+.readings{margin:1.1rem 0 .6rem}
+.readings td{font-size:1.15em;font-weight:650}
+.readings tbody tr:first-child{color:#195885}
+.readings tbody tr:last-child{color:#a33d13}
+#interpretation{margin:.8em 0 1em;text-align:left;font-size:1rem;line-height:1.7;font-weight:570}
+.experiment figcaption{border-top:1px solid #c7d6e4;padding-top:1em}
+.related{padding-left:1.45rem}
+@media(max-width:780px){
+.bar,.head,.end{width:100%;padding-inline:22px}.bar nav a:not(:last-child){display:none}.bar{padding-block:15px}.bar>a{font-size:.99rem}
+p{line-height:1.95;letter-spacing:.005em;text-align:start}.end{font-size:.75rem}
+p:has(>math[display=block]){font-size:clamp(.89rem,4.15vw,1.16rem)}}
+@media(max-width:540px){
+h1{font-size:clamp(1.4rem,7.15vw,2.15rem)}h1 span{font-size:.79em}
+table{font-size:.92rem}th,td{padding:.64em .4em}
+.experiment{margin-inline:-12px;padding:15px 8px}.lab{font-size:20px}
+button{font-size:.86rem}button span{font-size:.75rem}.mesh-pick,.dir-pick{gap:4px}
+figcaption,caption{font-size:.85rem}.aside{padding-inline:10px}
+#interpretation{font-size:.94rem}.dir-label{font-size:.87rem}.rod{padding-inline:6px}}
+@media(max-width:375px){.reading{width:calc(100% - 32px)}.bar,.head,.end{padding-inline:16px}table{font-size:.86rem}button{font-size:.8rem}button span{font-size:.69rem}.experiment{margin-inline:-10px}}
+@media print{header,footer,.mesh-pick,.dir-pick,.dir-label{display:none}.hero,.experiment{background:white}.head,.reading{padding:0;width:100%;margin:0 auto}.head{padding-bottom:1rem}.reading{padding-top:1rem}p,li,table,.aside p{font-size:10.5pt;line-height:1.72}h1{font-size:22pt}h2{font-size:14pt;margin:1.4em 0 .7em;break-after:avoid}a{color:inherit}tr,.comparison,p:has(>math[display=block]){break-inside:avoid}.comparison thead{color:var(--ink);background:white}p{widows:2;orphans:2}.experiment svg{max-width:400px}}
+</style>
+</head>
+<body>
+<header id="top"><div class="bar"><a href="https://teamfem.github.io/hiroki_ishizaka/">ISHIZAKA Hiroki</a>
+<nav aria-label="サイト内のリンク"><a href="https://teamfem.github.io/hiroki_ishizaka/research/">Research</a><a href="https://teamfem.github.io/hiroki_ishizaka/publications/">Publications</a><a href="https://teamfem.github.io/hiroki_ishizaka/suppl/">Education</a><a href="https://teamfem.github.io/hiroki_ishizaka/blog/">Blog</a></nav></div></header>
+<main><article id="article">
+<div class="hero"><div class="head">
+<div class="series"><a href="../#ai4math-method">AI4Math · Research methodology</a></div>
+<h1>逆伝播と有限要素法<span>その感度は本当にゼロなのか</span></h1>
+<div class="meta"><b>石坂宏樹</b><time datetime="2026-12-26">2026年12月26日</time></div>
+</div></div>
+<div class="reading">
+<p>逆伝播のプログラムを書いて，ある微分係数を計算したところ，答えはゼロだったとします．</p>
+<p>念のため，パラメータの値を少し増やしたり減らしたりして，差分商を計算してみます．これもゼロです．刻み幅を変えても，やはりゼロです．</p>
+<p>さて，これで安心してよいでしょうか．</p>
+<p>MITのGilbert Strang先生の<a href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-27-backpropagation-find-partial-derivatives/">逆伝播の講義</a>を見ていて，私なら有限要素法の例でどのように説明するだろうかと考えました．せっかくですから，手計算で最後まで確かめられる，少々意地の悪い例を考えてみます．</p>
+<h2 id="rod">1．棒の左半分だけ，熱の伝わり方を変えてみる</h2>
+<p>長さが<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>の棒を考えます．両端の温度を<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>に保ち，棒の内部では一様に熱が発生しているとします．単位を適当に選び，定常状態の温度<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>を次の境界値問題で表します．</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>u</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>′</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">-\bigl(a(x)u&#39;(x)\bigr)&#39;=1,\quad 0&lt;x&lt;1,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">u(0)=u(1)=0.</annotation></semantics></math></p>
+<p>熱伝導率は，初めは棒全体で<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>とします．これを，左端に近い区間<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>では少し大きくし，その隣の区間<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>では同じだけ小さくします．右半分には手を加えません．</p>
+<figure class="rod" aria-label="熱伝導率の分布">
+<div class="segments"><div><b>A</b>1 ＋ <i>t</i></div><div><b>B</b>1 − <i>t</i></div><div><b>右半分</b>1</div></div>
+<div class="ticks" aria-hidden="true"><span>0</span><span>1/4</span><span>1/2</span><span>1</span></div>
+<figcaption>図1　棒の熱伝導率．熱を伝えやすくする区間Aと，伝わりにくくする区間Bを隣り合わせにします（<i>t</i> &gt; 0）．</figcaption></figure>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>:=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>B</mi><mo>:=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>,</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A:=\left(0,\frac14\right),\quad B:=\left(\frac14,\frac12\right).</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>t</mi></msub><mo>:=</mo><mn>1</mn><mo>+</mo><mi>t</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">a_t:=1+tb</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>:=</mo><msub><mn>𝟏</mn><mi>A</mi></msub><mo>−</mo><msub><mn>𝟏</mn><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">b:=\mathbf{1}_A-\mathbf{1}_B</annotation></semantics></math>とおきます．ここで，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>𝟏</mn><mi>A</mi></msub><annotation encoding="application/x-tex">\mathbf{1}_A</annotation></semantics></math>は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>の特性関数です．<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|t|&lt;1</annotation></semantics></math>とし，熱伝導率<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>t</mi></msub><annotation encoding="application/x-tex">a_t</annotation></semantics></math>に対する解を<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>t</mi></msub><annotation encoding="application/x-tex">u_t</annotation></semantics></math>と書きます．調べたいのは棒全体の平均温度</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msub><mi>u</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">J(t):=\int_0^1 u_t(x)\,dx</annotation></semantics></math></p>
+<p>が，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>のところでどのように変化するかです．この微分係数<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J&#39;(0)</annotation></semantics></math>を，ここでは感度と呼ぶことにします．</p>
+<p>熱伝導率を大きくする部分と小さくする部分の長さは同じです．左半分の熱伝導率の平均値は変わりません．では，棒の平均温度はどうでしょうか．</p>
+<h2 id="two">2．まず，有限要素法で解いてみます</h2>
+<p>普通なら厳密解を求めてから有限要素解と比較するところですが，今回は順序を逆にします．</p>
+<p>区間を中央で二つに分け，連続な区分一次関数で近似します．両端の値は決まっていますから，未知数は中央の温度<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>一つです．中央で<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>，両端で<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>となる帽子関数を<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>とおくと，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mi>U</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">u_{h,t}=U\phi</annotation></semantics></math>です．</p>
+<p>左半分では<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mi>′</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\phi&#39;=2</annotation></semantics></math>，右半分では<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mi>′</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\phi&#39;=-2</annotation></semantics></math>です．したがって，剛性行列といっても，今回は次の数一つです．</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msub><mi>a</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>ϕ</mi><mi>′</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>4</mn><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msub><mi>a</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">K(t)=\int_0^1 a_t(x)\phi&#39;(x)^2\,dx
+=4\int_0^1 a_t(x)\,dx=4.</annotation></semantics></math></p>
+<p>弱形式に<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mi>U</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">u_{h,t}=U\phi</annotation></semantics></math>を代入し，試験関数にも<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi><annotation encoding="application/x-tex">\phi</annotation></semantics></math>を取ると，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>U</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">K(t)U=\int_0^1\phi\,dx</annotation></semantics></math>です．要素の途中で熱伝導率が変わるところも，積分は正確に行っています．右辺は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>ϕ</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\int_0^1\phi\,dx=1/2</annotation></semantics></math>ですから，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>J</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>U</mi><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>16</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">U=\frac{1}{2K(t)}=\frac18,\quad
+J_h(t)=\frac{U}{2}=\frac{1}{16}.</annotation></semantics></math></p>
+<p>おや，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>が消えてしまいました．</p>
+<p>微分係数がたまたまゼロになったのでしょうか．実は，この分割では，許される範囲で<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>をいくら変えても，有限要素解そのものが変わりません．</p>
+<h2 id="backprop">3．どこでゼロになったのか</h2>
+<p>逆伝播（backpropagation）では，計算の各段階での微分を，出力の側から順にたどります．今回の計算は，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>↦</mo><mi>K</mi><mo>↦</mo><mi>U</mi><mo>↦</mo><msub><mi>J</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">t\longmapsto K\longmapsto U\longmapsto J_h</annotation></semantics></math></p>
+<p>の三段階です．出力から戻ってみましょう．</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>J</mi><mi>h</mi></msub></mrow><mrow><mi>d</mi><mi>U</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mrow><mi>d</mi><mi>U</mi></mrow><mrow><mi>d</mi><mi>K</mi></mrow></mfrac><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>K</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mrow><mi>d</mi><mi>K</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dJ_h}{dU}=\frac12,\quad
+\frac{dU}{dK}=-\frac{1}{2K^2},\quad
+\frac{dK}{dt}=0.</annotation></semantics></math></p>
+<p>したがって，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">K(0)=4</annotation></semantics></math>を代入して連鎖律を使うと，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>h</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mfrac><mn>1</mn><mn>32</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mn>0</mn><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">J_h&#39;(0)=\frac12\left(-\frac{1}{32}\right)\cdot 0=0.</annotation></semantics></math></p>
+<p>最後に掛けたゼロは，もとの計算では最初の段階で現れています．区間<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>と<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>で熱伝導率を逆向きに変えたという情報は，剛性行列を作った時点で消えていたわけです．</p>
+<p><strong>差分商と逆伝播の結果が一致したとき，私たちは何を確かめたのでしょうか．</strong></p>
+<details class="aside" id="adjoint">
+<summary>未知数が増えるとどうなるか　逆伝播と随伴法</summary>
+<p>両端の自由度を除いた後の節点値を縦ベクトル<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>とし，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">K(t)U(t)=F</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>F</mi><mi>⊤</mi></msup><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J_h(t)=F^{\top}U(t)</annotation></semantics></math>と書きます．熱源の強さも平均温度を求める積分の重みも<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>なので，同じ<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>が二度現れます．</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>に依存しません．方程式を微分してから，随伴方程式<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mi>⊤</mi></msup><mi>Z</mi><mo>=</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">K^{\top}Z=F</annotation></semantics></math>を使うと，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>U</mi><mi>′</mi><mo>=</mo><mi>−</mi><mi>K</mi><mi>′</mi><mi>U</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>J</mi><mi>h</mi></msub><mi>′</mi><mo>=</mo><msup><mi>F</mi><mi>⊤</mi></msup><mi>U</mi><mi>′</mi><mo>=</mo><mi>−</mi><msup><mi>Z</mi><mi>⊤</mi></msup><mi>K</mi><mi>′</mi><mi>U</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">KU&#39;=-K&#39;U,\quad J_h&#39;=F^{\top}U&#39;=-Z^{\top}K&#39;U.</annotation></semantics></math></p>
+<p>連立一次方程式を解く操作を一つの写像とみれば，逆伝播で現れるのが，この転置行列を用いた計算です．ここでは連立一次方程式を正確に解くとしています．さらに<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>は対称ですから，今回は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">Z=U</annotation></semantics></math>です．したがって，どの分割でも，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>h</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>0</mn></mrow></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">J_h&#39;(0)=-\int_0^1 b(x)\bigl(u_{h,0}&#39;(x)\bigr)^2\,dx.</annotation></semantics></math></p>
+<p>この式の右辺は，後で求める連続問題の式とよく似ています．</p>
+</details>
+<h2 id="continuous">4．もとの微分方程式に戻ってみる</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>のときの解は，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">u_0(x)=\frac{x(1-x)}2,\quad u_0&#39;(x)=\frac12-x</annotation></semantics></math></p>
+<p>です．平均温度の微分係数を求めるために，熱伝導率を変えるたびに解を求め直す必要はありません．随伴法の考え方を使うと，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">J&#39;(0)=-\int_0^1 b(x)\bigl(u_0&#39;(x)\bigr)^2\,dx</annotation></semantics></math></p>
+<p>となります．ここで，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi></mrow><annotation encoding="application/x-tex">u_0&#39;</annotation></semantics></math>は位置<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>に関する微分，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">J&#39;(0)</annotation></semantics></math>はパラメータ<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>に関する微分です．</p>
+<details class="aside">
+<summary>この等式の導出　異なる二つの解を試験関数にする</summary>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>t</mi></msub><annotation encoding="application/x-tex">u_t</annotation></semantics></math>の弱形式に<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mn>0</mn></msub><annotation encoding="application/x-tex">u_0</annotation></semantics></math>を，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mn>0</mn></msub><annotation encoding="application/x-tex">u_0</annotation></semantics></math>の弱形式に<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>t</mi></msub><annotation encoding="application/x-tex">u_t</annotation></semantics></math>を代入します．</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>u</mi><mi>t</mi></msub><mi>′</mi><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\int_0^1(1+tb)u_t&#39;u_0&#39;\,dx=J(0),</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><msub><mi>u</mi><mi>t</mi></msub><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_0^1 u_0&#39;u_t&#39;\,dx=J(t).</annotation></semantics></math></p>
+<p>後者から前者を引き，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ne 0</annotation></semantics></math>で両辺を<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>で割ると，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>t</mi></mfrac><mo>=</mo><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>b</mi><mspace width="0.167em"></mspace><msub><mi>u</mi><mi>t</mi></msub><mi>′</mi><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{J(t)-J(0)}t=-\int_0^1 b\,u_t&#39;u_0&#39;\,dx.</annotation></semantics></math></p>
+<p>さらに，二つの弱形式の差に<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>−</mo><msub><mi>u</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">u_t-u_0</annotation></semantics></math>を代入します．<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|b|\leq 1</annotation></semantics></math>とCauchy–Schwarzの不等式から，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>u</mi><mi>t</mi></msub><mi>′</mi><mo>−</mo><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><msub><mo stretchy="false" form="postfix">∥</mo><mrow><msup><mi>L</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mo>≤</mo><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow></mfrac><mo stretchy="false" form="postfix">∥</mo><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><msub><mo stretchy="false" form="postfix">∥</mo><mrow><msup><mi>L</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\|u_t&#39;-u_0&#39;\|_{L^2(0,1)}
+\leq \frac{|t|}{1-|t|}\|u_0&#39;\|_{L^2(0,1)}.</annotation></semantics></math></p>
+<p>したがって，先ほどの差分商で<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\to 0</annotation></semantics></math>とすれば求める等式が得られます．</p>
+</details>
+<p>左端に近い区間<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>の方が，中央に近い区間<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>よりも温度の傾きが大きくなっています．実際に積分してみると，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>A</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>7</mn><mn>192</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mo>∫</mo><mi>B</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>192</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_A (u_0&#39;)^2\,dx=\frac{7}{192},\quad
+\int_B (u_0&#39;)^2\,dx=\frac{1}{192}.</annotation></semantics></math></p>
+<p>したがって，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>7</mn><mn>192</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>192</mn></mfrac><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>32</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">J&#39;(0)=-\frac{7}{192}+\frac{1}{192}=-\frac{1}{32}.</annotation></semantics></math></p>
+<p>棒の平均温度は，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>をゼロから少し増やすと下がります．</p>
+<p>ここで，ちょっと面白いことがあります．中央の温度を調べてみますと，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">u_0(1/2)=1/8</annotation></semantics></math>です．先ほど求めた有限要素解の節点値とぴったり一致しています．</p>
+<p>節点で温度を比較しても，差分商で逆伝播を検算しても，この例では見落としてしまうものがあります．</p>
+<h2 id="one-node">5．節点を一つだけ増やすとしたら</h2>
+<p>ここで，節点を一つだけ増やしてよいことにします．皆さんなら，どこに入れますか．</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">x=1/4</annotation></semantics></math>と<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">x=3/4</annotation></semantics></math>の二通りを比べてみます．どちらも3要素，未知数は二つです．</p>
+<table class="comparison">
+<caption>熱伝導率をAで増やし，Bで同じだけ減らす場合</caption>
+<thead><tr><th scope="col">分割の仕方</th><th scope="col">平均温度<br><i>t</i> = 0</th><th scope="col">感度<br><i>t</i> = 0</th></tr></thead>
+<tbody><tr><th scope="row">2要素　等分</th><td>1/16</td><td>0</td></tr>
+<tr><th scope="row">3要素　左を分割</th><td>9/128</td><td>−1/32</td></tr>
+<tr><th scope="row">3要素　右を分割</th><td>9/128</td><td>0</td></tr>
+<tr><th scope="row">4要素　等分</th><td>5/64</td><td>−1/32</td></tr>
+<tr><th scope="row">厳密値</th><td>1/12</td><td>−1/32</td></tr></tbody>
+</table>
+<p>基準となる平均温度の厳密値は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">J(0)=1/12</annotation></semantics></math>です．左を分けても右を分けても，平均温度の誤差は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>384</mn></mrow><annotation encoding="application/x-tex">5/384</annotation></semantics></math>です．ところが，感度の計算結果は全く異なります．</p>
+<p>下の図で「左を分割」と「右を分割」を交互に押してみてください．上の図の折れ線は左右が入れ替わるだけです．下の図では，区間AとBにおける橙色の線の高さに注目してください．</p>
+<figure class="experiment" id="heat-demo" hidden>
+<div class="mesh-pick" role="group" aria-label="メッシュを選ぶ">
+<button type="button" data-mesh="two">2要素</button>
+<button type="button" data-mesh="left">左を分割<span>3要素</span></button>
+<button type="button" data-mesh="right">右を分割<span>3要素</span></button>
+<button type="button" data-mesh="four">4要素</button>
+</div>
+<div class="key"><span>厳密解</span><span>有限要素解</span></div>
+<svg viewBox="0 0 550 363" role="img" xmlns="http://www.w3.org/2000/svg" aria-labelledby="plot-title plot-description">
+<title id="plot-title">基準温度と，その傾きの二乗</title>
+<desc id="plot-description">温度の厳密解は放物線，有限要素解は節点を結んだ折れ線です．</desc>
+<g fill="#d7e9ee"><path d="M48 39h116v106H48Z M48 213h116v109H48Z"/></g>
+<g fill="#f7e6ce"><path d="M164 39h116v106H164Z M164 213h116v109H164Z"/></g>
+<g class="axis" fill="none" stroke="#92a6ba">
+<path d="M48 39V145H512 M48 213V322H512"/>
+<path d="M48 49H512M48 226H512 M164 39V145M280 39V145M396 39V145 M164 213V322M280 213V322M396 213V322" stroke-dasharray="4 5"/>
+</g>
+<g class="lab" text-anchor="middle">
+<text x="48" y="23" text-anchor="start" font-weight="650">温度</text>
+<text x="48" y="196" text-anchor="start" font-weight="650">傾きの二乗</text>
+<text x="26" y="55">1/8</text><text x="26" y="232">1/4</text>
+<text x="26" y="150">0</text><text x="26" y="328">0</text>
+<text x="106" y="23">A</text><text x="222" y="23">B</text>
+<text x="106" y="218">A　+1</text><text id="weight-b" x="222" y="218">B　−1</text>
+<text x="48" y="170">0</text><text x="164" y="170">1/4</text><text x="280" y="170">1/2</text><text x="396" y="170">3/4</text><text x="512" y="170">1</text>
+<text x="48" y="349">0</text><text x="164" y="349">1/4</text><text x="280" y="349">1/2</text><text x="396" y="349">3/4</text><text x="512" y="349">1</text>
+</g>
+<g fill="none" stroke-linejoin="round" stroke-width="3.4">
+<path stroke="#195885" d="M48 145Q280 -47 512 145 M48 226Q280 418 512 226"/>
+<polyline id="polygon" stroke="#b24914" stroke-dasharray="8 4"/>
+<path id="squares" stroke="#b24914" stroke-width="4" stroke-dasharray="8 4"/>
+</g>
+<g id="nodes" fill="#a33d13" stroke="white" stroke-width="1.6"></g>
+</svg>
+<div class="dir-label" id="dir-label">熱伝導率を変える方向（A，B）</div>
+<div class="dir-pick" role="group" aria-labelledby="dir-label">
+<button type="button" data-b="-1">（1，−1）<span>同じだけ増減</span></button>
+<button type="button" data-b="0">（1，0）<span>Aだけ増やす</span></button>
+<button type="button" data-b="-2">（1，−2）<span>Bの減少を2倍に</span></button>
+</div>
+<div role="status" aria-atomic="true">
+<table class="readings" aria-label="選んだメッシュと方向での計算結果"><thead>
+<tr><th scope="col">変更前</th><th scope="col">平均温度</th><th scope="col">感度</th></tr></thead>
+<tbody><tr><th scope="row">厳密解</th><td id="average"></td><td id="sense"></td></tr>
+<tr><th scope="row">有限要素解</th><td id="approx"></td><td id="estimate"></td></tr></tbody></table>
+<p id="interpretation"></p>
+</div>
+<figcaption>図2　熱伝導率が全体で1のときの温度と，その傾きの二乗．方向を変えても基準の温度分布は同じです．下のグラフでAとBの面積にそれぞれの係数を掛け，和の符号を反転すると感度が得られます．</figcaption>
+</figure>
+<noscript><p>図の操作にはJavaScriptを使用します．各分割での感度は上の表でも確認できます．</p></noscript>
+<p>なぜこのようになるのでしょうか．<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>では，今回の一次元問題では，どの分割でも，有限要素解は厳密解の区分一次補間と一致します．実際，各要素で試験関数の傾きは一定です．厳密解を両端の値を結ぶ直線で置き換えても，その要素上で微分を積分した値は変わりません．したがって，この折れ線は有限要素方程式を満たします．</p>
+<p>先ほどの随伴計算で得た式<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>h</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>b</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>0</mn></mrow></msub><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">J_h&#39;(0)=-\int_0^1 b(u_{h,0}&#39;)^2\,dx</annotation></semantics></math>を使います．左を分けると，区間<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>と<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>での折れ線の傾きは，それぞれ<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">3/8</annotation></semantics></math>と<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math>です．よって，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>h</mi></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>3</mn><mn>8</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>32</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">J_h&#39;(0)=-\frac14\left(\frac38\right)^2
++\frac14\left(\frac18\right)^2=-\frac1{32}.</annotation></semantics></math></p>
+<p>右を分けた場合，左半分の傾きは依然として<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>です．右半分をさらに百個，千個に分けても，左半分を一つの要素のままにしておけば，感度はゼロのままです．</p>
+<h2 id="gradient">6．それでは，4要素でもう十分か</h2>
+<p>私が気になったのは，むしろ，左を分けただけでなぜ厳密値が出たのかということです．放物線を折れ線で近似しているのですから，傾きには誤差があるはずです．</p>
+<p>今度は，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>と<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>の熱伝導率を別々に変えられるようにします．</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>p</mi><mi>A</mi></msub><msub><mn>𝟏</mn><mi>A</mi></msub><mo>+</mo><msub><mi>p</mi><mi>B</mi></msub><msub><mn>𝟏</mn><mi>B</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">a=1+p_A\mathbf{1}_A+p_B\mathbf{1}_B.</annotation></semantics></math></p>
+<p>平均温度を<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒥</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>A</mi></msub><mo>,</mo><msub><mi>p</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{J}(p_A,p_B)</annotation></semantics></math>と書き，原点での二つの偏微分係数を並べてみます．4等分した場合と比較します．</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>𝒥</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>192</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\nabla\mathcal{J}(0,0)
+=-\frac1{192}(7,1)^{\top},</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><msub><mi>𝒥</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>256</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\nabla\mathcal{J}_h(0,0)
+=-\frac1{256}(9,1)^{\top}.</annotation></semantics></math></p>
+<p>二つの成分は，どちらも厳密値と異なります．ところが，差を取ると，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><msub><mi>𝒥</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>∇</mi><mi>𝒥</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>768</mn></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\nabla\mathcal{J}_h(0,0)-\nabla\mathcal{J}(0,0)
+=\frac1{768}(1,1)^{\top}.</annotation></semantics></math></p>
+<p>最初に選んだ変化の方向は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><annotation encoding="application/x-tex">(1,-1)^{\top}</annotation></semantics></math>です．誤差ベクトルと直交しています．同じ大きさの誤差を引き算したために，答えがぴったり合っていたわけです．</p>
+<details class="aside">
+<summary>二つの誤差が等しくなる理由</summary>
+<p>長さ<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>，中点<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>の要素<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>を考えます．厳密解は二次関数ですから，弦の傾きは<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u_0&#39;(m)</annotation></semantics></math>です．<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u_0&#39;(x)=u_0&#39;(m)-(x-m)</annotation></semantics></math>を代入すれば，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∫</mo><mi>K</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>0</mn></msub><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>0</mn></mrow></msub><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msub><mo>∫</mo><mi>K</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><msup><mi>h</mi><mn>3</mn></msup><mn>12</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\int_K\bigl((u_0&#39;)^2-(u_{h,0}&#39;)^2\bigr)\,dx
+=\int_K(x-m)^2\,dx=\frac{h^3}{12}.</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>と<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>の長さはともに<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>ですから，どちらも<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>768</mn></mrow><annotation encoding="application/x-tex">1/768</annotation></semantics></math>になります．</p>
+<p>同様に，放物線と弦に囲まれた面積から，平均温度の誤差も求められます．<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K=(l,r)</annotation></semantics></math>では<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub><mo>−</mo><msub><mi>u</mi><mrow><mi>h</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>l</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">u_0-u_{h,0}=(x-l)(r-x)/2</annotation></semantics></math>なので，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>J</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>12</mn></mfrac><munder><mo>∑</mo><mi>K</mi></munder><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>3</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">J(0)-J_h(0)=\frac1{12}\sum_K |K|^3.</annotation></semantics></math></p>
+<p>3要素の二つの分割でこの値が等しい理由も，これで分かります．</p>
+</details>
+<p><a href="#heat-demo">図に戻って</a>，今度は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>だけを変えてみてください．さらに，2要素に戻し，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>の熱伝導率を下げる割合を先ほどの2倍にします．方向は<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup><annotation encoding="application/x-tex">(1,-2)^{\top}</annotation></semantics></math>です．このとき，平均温度の方向微分は，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">厳密解</mtext><mspace width="1.0em"></mspace><mo>−</mo><mfrac><mn>5</mn><mn>192</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">有限要素解</mtext><mspace width="1.0em"></mspace><mo>+</mo><mfrac><mn>1</mn><mn>64</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{厳密解}\quad -\frac5{192},\quad
+\text{有限要素解}\quad +\frac1{64}.</annotation></semantics></math></p>
+<p>温度が上がるか下がるかまで逆になってしまいました．</p>
+<h2 id="next">私なら，次に何を調べるか</h2>
+<p>最初に，逆伝播で得られたゼロを信用してよいかと尋ねました．差分商も逆伝播も，調べていたのは有限要素法で得られた平均温度の変化です．この微分係数として，ゼロは正しい答えです．</p>
+<p>この例では，左半分を一つの要素にしている限り，その中で熱伝導率をどのように変えても，積分値さえ同じであれば剛性行列は同じです．この行列だけをいくら調べても，どちら側の熱伝導率を大きくしたのかは分かりません．</p>
+<p>一方，節点を一つ増やせば，その違いが分かる場合があります．ただし，どこに増やしてもよいわけではありません．</p>
+<p>今回は私が例を作りましたから，どこに節点を入れればよいか，初めから分かっていました．実際の計算で知りたいのは，まさにその場所です．</p>
+<p><strong>厳密解を知らずに，今得られている有限要素解と問題のデータから，どの要素を，どの方向に分割すれば，知りたい感度を取り戻せるのかを判定できるでしょうか．</strong></p>
+<p>二次元，三次元になると，私がこれまで研究してきた異方性メッシュの問題ともつながってきます．温度分布を精度よく近似するために選んだメッシュで，設計をどちらに変えればよいかまで判断できるのか．この点は，改めて調べる必要があります．</p>
+<p><a href="./ai4math-proof-as-input.html">前回の記事</a>で，一つの証明から次にどのような問題が生まれるかについて書きました．今回，私にとって面白かったのは，2要素で答えが合わなかったことと同じくらい，4要素で答えが合ってしまったことです．</p>
+<h2 id="references">参考資料と検算</h2>
+<ol class="related">
+<li lang="en">Gilbert Strang, <a href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-27-backpropagation-find-partial-derivatives/">Lecture 27: Backpropagation: Find Partial Derivatives</a>, MIT OpenCourseWare, 18.065, Spring 2018.</li>
+<li lang="en">Patrick E. Farrell, <a href="https://www.dolfin-adjoint.org/en/latest/documentation/maths/3-gradients.html">Differentiating functionals</a>, <em>Mathematical background: adjoints and their applications</em>, dolfin-adjoint.</li>
+</ol>
+<p class="note">上の熱伝導問題は，逆伝播と離散化の関係を説明するために，この記事で設定した例です．</p>
+<details class="aside" id="check">
+<summary>分数のまま検算する　Pythonのコードと実行方法</summary>
+<p><a href="../../tests/heat-sensitivity.py" download>検算コード（heat-sensitivity.py）</a>を保存して，そのフォルダで<code>python3 heat-sensitivity.py</code>を実行してください．Python 3.9以上の標準ライブラリだけを使います．</p>
+<p>連続問題では熱流束を積分して求めた式を微分し，離散問題では剛性行列を組み立て，方程式を直接微分した結果と随伴法による結果を有理数で照合します．出力は，順に厳密な平均温度，有限要素法による平均温度，厳密な感度，有限要素法による感度です．</p>
+<p>このサイトのリポジトリを取得した場合は，ルートで<code>python3 tests/heat-sensitivity.py --check-demo</code>を実行すると，<a href="../demos/heat-sensitivity.js">図の計算コード</a>とも4通りのメッシュと3方向の全12通りを照合できます（Node.js 18以上を併用）．この検算の対象は，ここで扱った一次元の例です．</p>
+</details>
+</div></article></main>
+<footer><div class="end"><a href="https://teamfem.github.io/hiroki_ishizaka/blog/#ai4math-method">← Blog一覧へ戻る</a><span>© 2026 Hiroki Ishizaka</span></div></footer>
+<script src="../demos/heat-sensitivity.js"></script>
+</body></html>

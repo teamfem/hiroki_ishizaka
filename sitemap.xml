@@ -710,4 +710,9 @@
     <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-proof-as-input.html</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
+
+  <url>
+    <loc>https://teamfem.github.io/hiroki_ishizaka/blog/posts/backpropagation-fem.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
 </urlset>
