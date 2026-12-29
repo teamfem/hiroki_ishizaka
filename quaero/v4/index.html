@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="author" content="石坂宏樹">
+<meta name="description" content="準正則条件を固定し，定理3.3から定理8.5へ進む証明をたどります．仮定を一つ変え，解の存在保証と目的量の誤差保証の違いを反例から調べます．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/quaero/v4/">
+<title>解の存在と目的量の誤差保証｜QUAERO ver.4 数学実験室 · 石坂宏樹</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f4a;--mute:#52667a;--link:#08675e;--line:#d8e1e8;--bg:#f3f6f8;--bad:#a4421d;--warm:#fbede4;--ok:#e4f4ee;--one:#244b6c;--two:#1b8478;--three:#7c70a6;--four:#cf9238;--serif:Georgia,"Hiragino Mincho ProN","Yu Mincho",serif}
+html{scroll-padding:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(1110px,93%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,.row,.hero,.brand,.actions,.knob,.ticks,nav,.mesh,.fix,.key,.linkrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{min-height:68px;flex-wrap:wrap;padding:10px 0}.brand{font-size:16px;color:#152f53}
+a{color:var(--link);text-underline-offset:3px}
+header a,.actions a{font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline}
+.mark,.mark svg{display:block;width:32px;height:32px;color:#111}
+nav{font-size:14px;gap:22px}
+.hero{padding:36px 0 26px}.hero p{margin:8px 0 0;color:var(--mute)}
+.kicker,.caption{font-weight:700;font-size:12px;letter-spacing:.075em;color:var(--link)}
+.kicker b{display:inline-block;border-right:1px solid #92b7b6;padding-right:14px;letter-spacing:.15em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,2.6vw,33px);line-height:1.45;margin-top:8px;letter-spacing:.015em}
+h2{font-size:21px;line-height:1.55;margin:7px 0 11px}
+.small{display:none}.mesh{font-size:12px;font-weight:650;flex-shrink:0;color:#235a58}
+.mesh em{font:italic 19px/1.55 var(--serif);display:block;color:var(--ink)}
+sub{line-height:0}
+.desk{display:grid;grid-template-columns:292px minmax(0,1fr);gap:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;min-width:0;padding:25px 28px;box-shadow:0 3px 5px #243e5204}
+section.panel{margin-top:18px}.panel p{margin:9px 0}.setup{padding:21px}.setup h2{font-size:18px;margin:0}
+.muted,.ticks,.key,.cite,footer{color:var(--mute);font-size:13px}.ticks{font-size:12px}.panel .muted{margin:5px 0 13px}
+button,.actions a{font-family:inherit;color:var(--ink);cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px;font-size:13px;font-weight:600;line-height:1.6}
+button:hover,.actions a:hover{border-color:#589089;background:#edf6f4}
+:focus-visible{outline:3px solid #24858d;outline-offset:3px}
+.text-button{color:var(--link);border:0;padding:2px;font-size:12px;font-weight:500}
+#modes,#special{display:grid;gap:4px}
+.mode{text-align:left;display:grid;grid-template-columns:55px auto;align-items:baseline;padding:8px 12px;border-color:transparent;background:#f5f7f9;line-height:1.55;font-weight:500;color:#3b526a}
+.mode b{font-family:Georgia,serif;font-size:15px;line-height:1.3}
+.mode[aria-pressed=true]{background:#153955;color:white}
+#special{margin-top:8px}#special .mode{grid-template-columns:82px auto}#special b{font-weight:600;font-size:13px}
+summary{cursor:pointer;color:var(--link);font-weight:600}
+#extra{font-size:12px;margin:10px 0}
+#extra summary{padding:4px 1px}
+.fix{background:#eaf4f2;color:var(--link);font-size:13px;font-weight:600;border-radius:8px;padding:9px 10px;gap:6px;justify-content:flex-start;cursor:pointer}
+.fix:has(:disabled){opacity:.57}
+input{accent-color:#087469;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px}
+.knob{font-size:14px;font-weight:600;margin-top:17px}
+output{font:600 16px Georgia,serif;border-radius:5px;background:var(--bg);padding:4px 8px}
+input[type=range]{display:block;width:100%;min-height:26px;margin:4px 0 0}
+.badge,.state{display:inline-block;font-size:12px;line-height:1.6;font-weight:650;padding:3px 9px;border-radius:5px;background:#edf2f6;color:#41566c}
+.ok{background:var(--ok);color:#086554}.bad{background:var(--warm);color:var(--bad)}.stop{color:#566275;background:#edf1f5}
+.summary{background:#f3f7f9;padding:15px 20px;margin:12px 0 18px;border-radius:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.summary span,.part span,.data span,.alt small{display:block;color:var(--mute);font-size:12px;font-weight:500}
+.summary b{font:500 31px/1.35 Georgia,serif;font-variant-numeric:tabular-nums}
+.summary>div{padding-left:18px;border-left:1px solid var(--line)}
+.summary>div:first-child{padding:0;border:none}.alert{color:var(--bad)}
+.chart{margin:14px 0 17px;padding-top:4px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 74px;align-items:center;gap:15px;min-height:44px;font-size:13px}
+.bar b:last-child{text-align:right;font:600 16px Georgia,serif}
+.rail{display:flex;position:relative;background:#edf2f6;height:18px;border-radius:2px}
+.rail i{display:block;height:100%}
+.marker{display:block;position:absolute;top:-7px;bottom:-7px;width:0;border-left:2px dashed #132933}
+.rail i:first-child{border-radius:2px 0 0 2px}
+.strip,.data,.compare{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.part{padding:8px 6px 8px 9px;border-top:4px solid;border-radius:2px;background:#f7f9fb}
+.part b,.data b{font:600 17px Georgia,serif;line-height:1.7}
+.part.invalid{background:var(--warm);color:var(--bad)}.part.invalid span{color:inherit}
+.panel #explain{font-size:14px;margin:16px 0 10px}
+.actions{flex-wrap:wrap;justify-content:flex-start;gap:9px;margin-top:14px}
+.actions button,.actions a{padding:7px 12px;color:var(--link)}
+.actions button:first-child{background:var(--ink);color:white}
+#shareField{font:13px monospace;width:100%;padding:10px;border:1px solid var(--line);margin-top:8px}
+.key{gap:18px;font-size:12px;flex-wrap:wrap}.key span:first-child{color:var(--link)}.key span:nth-child(2){color:var(--bad)}
+.row{flex-wrap:wrap}
+#paths{display:grid;grid-template-columns:1fr 34px 1.12fr 34px 1.16fr 34px 1.1fr;gap:12px 0;align-items:stretch;margin:10px 0 18px}
+.stage{padding:12px 14px;border:1px solid #c7e1da;border-radius:9px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.stage.bad{border-color:#e4bca1}.stage.stop{border-color:var(--line)}
+.stage b{font-size:15px}.stage span{font-size:12px}.stage small{font-size:11px;letter-spacing:.035em}
+.arrow{display:grid;place-content:center;font:20px sans-serif;color:#84a3ad}
+.stage0{grid-row:span 2}
+.fork{grid-row:span 2;display:flex;align-items:center}.fork svg{width:100%;height:100%}
+.data{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;border-block:1px solid var(--line);padding:12px 0}
+.data div{padding:4px 8px;border-radius:5px}.data .bad span{color:inherit}
+.analysis{margin-top:16px;font-size:14px}
+.compare{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+.alt{padding:14px 16px;border-radius:9px;border:1px solid var(--line)}.alt strong{display:block;font:600 22px/1.8 Georgia,serif}.alt p{font-size:13px;margin:7px 0 0}
+section details{border-top:1px solid var(--line);padding:14px 0 5px;margin:10px 0 0}
+section details p{font-size:14px;max-width:92ch}
+.eq{font:17px/1.85 var(--serif);padding:11px 17px;background:var(--bg);border-left:3px solid #317975;margin:10px 0}
+#proof{background:#f4f8fa;padding:12px 19px;border-radius:8px;font-size:14px;margin-bottom:20px}
+#proof h3{margin:2px 0 6px}
+.panel .cite{margin:18px 0 4px}
+footer{padding:25px 0 42px}
+@media(max-width:1010px){.desk{grid-template-columns:246px minmax(0,1fr)}.panel{padding:19px}.setup{padding:15px}.bar{grid-template-columns:116px minmax(0,1fr) 66px;gap:9px}.strip,.data{grid-template-columns:repeat(4,1fr)}.part{padding:6px}.mesh svg{display:none}.hero h1{font-size:25px}.key{gap:7px}.stage{padding:9px}.stage b{font-size:14px}}
+@media(max-width:810px){.desk{grid-template-columns:1fr}.mesh{display:none}.hero{padding:24px 0 19px}.hero h1{font-size:24px}.setup{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.setup>*{grid-column:1/-1}.setup .knob{margin-top:9px}.setup .knob:first-of-type{grid-column:1}#modes{grid-template-columns:repeat(3,1fr)}.mode{display:flex;gap:6px;align-items:center;justify-content:center;padding:7px 3px}.setup .muted{margin-bottom:8px}.setup .knob:nth-last-child(6),.setup #rho,.setup #rho+.ticks{grid-column:1}.setup .knob:nth-last-child(3){grid-column:2;grid-row:7}.setup #theta{grid-column:2;grid-row:8}.setup #theta+.ticks{grid-column:2;grid-row:9}.setup .knob:nth-last-child(6){grid-row:7}.setup #rho{grid-row:8}.setup #rho+.ticks{grid-row:9}.stage0,.fork{grid-row:auto}#paths{grid-template-columns:1fr 24px 1fr 24px 1fr}.fork{display:none}.stage0{grid-column:1/-1}.stage0:after{content:"↓  定理8.5 と命題8.2 の二つの経路";font-size:12px}.compare{grid-template-columns:1fr}.alt{padding:10px 14px}.alt strong{float:right;font-size:18px}.alt small{display:inline;margin-right:8px}}
+@media(max-width:590px){.wrap{width:94%}.brand{font-size:13px;gap:5px}.mark,.mark svg{width:25px;height:25px}.top,nav{gap:11px;font-size:12px}.top{min-height:55px}.hero{padding:18px 0}.hero h1{font-size:23px}.small{display:block}.hero p{font-size:13px}.panel{padding:15px}.setup{gap:0 12px}#modes{grid-template-columns:repeat(2,1fr)}.ticks{font-size:11px}.knob{font-size:12px;gap:2px}.knob output{font-size:14px;padding:3px 5px}.desk{gap:11px}.summary{padding:10px;gap:2px}.summary b{font-size:22px}.summary span{font-size:11px}.summary>div{padding-left:7px}.bar{grid-template-columns:96px minmax(0,1fr) 57px;gap:5px;font-size:12px}.bar b:last-child{font-size:13px}.strip{grid-template-columns:1fr 1fr;gap:7px}h2{font-size:18px}.row{gap:6px}.actions{gap:5px}.actions a,.actions button{padding:6px;font-size:12px}.data{gap:1px}.data div{padding:5px}.data span,.stage span,.stage small{font-size:11px}.stage b{font-size:12px}.data b{font-size:14px}.stage{padding:8px 5px}#paths{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr);row-gap:7px}.arrow{font-size:14px}.key{font-size:10px}#proof,.eq{padding:9px 12px}.eq{font-size:15px}body{font-size:14px}.mesh{display:flex;font-size:11px;justify-content:flex-start;gap:8px;margin-top:8px}.mesh em{font-size:14px}.hero{display:block}.badge{font-size:11px}.panel .muted{font-size:12px}}
+@media print{header,.actions,footer{display:none}.panel{box-shadow:none;break-inside:avoid}body{background:white}*{print-color-adjust:exact}}
+@media(min-width:591px) and (max-width:810px){.mesh{display:flex;flex-direction:row}.mesh em{font-size:16px}.hero h1{font-size:22px}}
+@media(max-width:590px){.mesh div{display:flex;align-items:baseline;gap:12px}.top{gap:8px}nav{gap:9px}.knob{flex-wrap:wrap}.setup .ticks{gap:3px}}
+
+.top nav{flex-wrap:wrap;row-gap:6px}
+.top nav a{white-space:nowrap}
+@media(max-width:640px){.top nav{width:100%;justify-content:flex-start;column-gap:14px}.top nav a{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="../../" aria-label="石坂宏樹 ホームへ"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" focusable="false"><circle cx="22" cy="40" r="16" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="22" y="45" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="currentColor">16</text><path d="M34 29 L48 15 L41 9 M48 15 L57 7 L50 2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>ISHIZAKA Hiroki</span></a><nav aria-label="関連ページ"><a href="../">QUAERO 数学実験室</a><a href="../v3/">ver.3</a><a href="../../publications/#cr-rt-118329">論文［12］</a><a href="../../">ホーム</a></nav></div></header>
+<main class="wrap">
+<div class="hero">
+<div><div class="kicker"><b>QUAERO ver.4</b>　 数学実験室　 /　 CR–RT</div>
+<h1>解の存在を保証できれば，<br class="small">目的量の誤差も保証できるか</h1>
+<p>定理3.3で解を囲んだ後，定理8.5で目的量を囲むまでに，何が必要になるのでしょうか．</p></div>
+<div class="mesh"><svg width="74" height="45" viewBox="0 0 74 45" aria-hidden="true"><path d="M1 1H73V43H1Z" fill="#e5f3ef"/><path fill="#9ad8c5" d="M25 22V1H37Z"/><path stroke="#24776e" stroke-width=".8" fill="none" d="M1 1H73V43H1ZM1 22H73M13 1V43M25 1V43M37 1V43M49 1V43M61 1V43M1 22L13 1M1 43L25 1M13 43L37 1M25 43L49 1M37 43L61 1M49 43L73 1M61 43L73 22"/></svg><div>準正則条件を固定<em>H<sub>T</sub> / h<sub>T</sub> = 2</em></div></div></div>
+<noscript>この実験にはJavaScriptが必要です．</noscript>
+<div class="desk">
+<aside class="panel setup">
+<div class="row"><h2>実験条件</h2><button class="text-button" id="reset">初期値に戻す</button></div>
+<p class="muted">各例で一つの保証を点検します．</p>
+<div id="modes" role="group" aria-label="仮定と比較例"></div>
+<details id="extra"><summary>式(16)と随伴残差の点検</summary><div id="special" role="group" aria-label="補足実験"></div></details>
+<label class="fix"><input type="checkbox" id="fixed"> <span>上界を修正して再計算</span></label>
+<div class="knob"><label for="rho">検証半径 ρ</label><output for="rho" id="rhov"></output></div>
+<input id="rho" type="range" min="6" max="16" step="1" value="8" aria-label="検証半径 ρ">
+<div class="ticks"><span>3/4</span><span>2</span></div>
+<div class="knob"><label for="theta">随伴近似 z<sub>h</sub> = θz</label><output for="theta" id="thetav"></output></div>
+<input id="theta" type="range" min="0" max="8" step="1" value="4" aria-label="随伴近似の係数 θ">
+<div class="ticks"><span>0　零近似</span><span>厳密な随伴解　1</span></div>
+</aside>
+<div class="panel result">
+<div class="row"><div class="caption">01　 /　 目的量の誤差</div><span class="badge" id="tag"></span></div>
+<h2 id="caseTitle"></h2>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="bars"></div>
+<div class="strip" id="terms"></div>
+<p class="muted" id="explain"></p>
+<div class="actions"><button id="inspect">例の導出を読む ↓</button><button id="save">計算記録を保存</button><button id="share">この条件のURL</button><input type="text" id="shareField" aria-label="選択中の条件のURL" hidden readonly></div>
+</div>
+</div>
+<section class="panel path" id="network"><div class="caption">02　 /　 証明の依存関係</div>
+<div class="row"><h2>保証はどこまで届くか</h2><div class="key"><span>● 成立</span><span>× この段階で停止</span><span>… 上流で停止</span></div></div>
+<div id="paths"></div>
+<div class="data" id="inputs"></div>
+<div class="analysis" id="explanation"></div>
+</section>
+<section class="panel" id="recovery">
+<div class="caption">03　 /　 別の証明を試す</div><h2>解の位置だけが別の方法で分かるとき</h2>
+<p>例ごとに方程式や目的量を選び，厳密解を構成して，‖e‖<sub>V</sub> ≤ ρ を独立に確認しました．この情報を使うと，主残差の上界や逆作用素のノルムが分からなくても，目的量を評価できる場合があります．</p>
+<div class="compare" id="alternate"></div>
+<details><summary>随伴残差を誤差に直接作用させる導出</summary>
+<p>e = u − ũ<sub>h</sub>，A = F′(ũ<sub>h</sub>)，j = 𝒥′(ũ<sub>h</sub>)，G = j − A* z<sub>h</sub> とします．方程式と目的量の一次近似の剰余を R<sub>F</sub>，R<sub>𝒥</sub> と書くと，F(u) = 0 より</p>
+<div class="eq">𝒥(u) − 𝒥(ũ<sub>h</sub>) = −⟨F(ũ<sub>h</sub>), z<sub>h</sub>⟩ − ⟨R<sub>F</sub>, z<sub>h</sub>⟩ + G(e) + R<sub>𝒥</sub>．</div>
+<p>そこで |G(e)| ≤ ρ ‖G‖<sub>V*</sub> を直接使います．式(61)の第3項を ρ‖G‖ に置き換えた評価です．解の存在自体を証明する議論は別に要ります．一般にはC3と仮定8.3の剰余評価を使います．ただし z<sub>h</sub> = 0 なら方程式の剰余の項は消え，g = 0 なら随伴誤差の項は消えます．</p>
+<p>通常の証明で p ≤ 0 なら (r + Lρ²/2)/α ≤ ρ です．同じ残差上界を使う限り，式(61)の方が同等以上に鋭くなります．この別証明の利点は，必要な入力が少ない点にあります．</p>
+</details></section>
+<section class="panel notes" id="derivation"><div class="caption">04　 /　 数学ノート</div><h2>反例の構成と検算</h2>
+<div id="proof"></div>
+<details id="equation"><summary>式(61)の4項と式(55)の基本評価</summary>
+<p>以下の記号では，r は主残差ノルムの上界，α は安定性下界，L は方程式の導関数のLipschitz上界です．M<sub>𝒥</sub> は目的量の導関数のLipschitz上界，L<sub>𝒥</sub> はそのノルム上界です．g = ‖G(z<sub>h</sub>)‖<sub>V*</sub> とします．</p>
+<div class="eq">E<sub>𝒥</sub> = |⟨F(ũ<sub>h</sub>), z<sub>h</sub>⟩| + (Lρ²/2)‖z<sub>h</sub>‖<sub>V</sub> + ((r + Lρ²/2)/α)g + M<sub>𝒥</sub>ρ²/2．</div>
+<p>式(60)は 𝒥(ũ<sub>h</sub>) ± E<sub>𝒥</sub>，式(55)は 𝒥(ũ<sub>h</sub>) ± L<sub>𝒥</sub>ρ です．比較するのは区間の半幅です．ここでは 𝒥(ũ<sub>h</sub>) = 0．補足実験「随伴残差」だけは g の代わりに意図的に小さい入力を使います．</p>
+<p>仮定8.1と8.3は異なる評価に使います．8.3の正しい上界と中心での導関数ノルムからは L<sub>𝒥</sub> = ‖j‖ + M<sub>𝒥</sub>ρ も作れます．8.1の例では，入力した L<sub>𝒥</sub> だけを過小に設定しています．</p></details>
+<details><summary>全実験に共通する領域，メッシュ，目的量</summary>
+<p>Ω = (0,π)²，V = H₀¹(Ω)，‖v‖<sub>V</sub> = ‖∇v‖₂．長方形を対角線で二分し，脚が a,b の直角三角形に対して H<sub>T</sub>/h<sub>T</sub> = ab/|T| = 2 とします．中心 ũ<sub>h</sub> = 0 は適合有限要素空間内の初期値です．</p>
+<p>J はエネルギー内積のRiesz写像，M はL²のペアリングとし，F(v) = Jv + Mc(v) − f とします．φ = (√2/π) sin x sin y は ‖φ‖<sub>V</sub> = 1，∫φ² = 1/2，Jφ = 2Mφ を満たします．Q(v) = ⟨Jφ,v⟩ = 2∫φv．全例で 𝒥′(0) = Q．</p>
+<p>定理3.3と定理8.5の論理を調べるために用意した連続問題の厳密例です．随伴近似は z<sub>h</sub> ∈ V という定理の条件に従い，厳密な随伴解の倍数としました．CR–RT流束を数値的に再構成する実験ではありません．</p></details>
+<details><summary>C3の例で残りの仮定が成立する理由</summary>
+<p>κ = 3π³/(16√2)，m = √2/(2π) とし，|s| ≤ m で c(s) = −κs²，外側では両端での接線で延長します．c(0) = c′(0) = 0．c′ ≥ −2κm = −3π²/16 なので，Poincaré不等式 ‖v‖₂ ≤ ‖v‖<sub>V</sub>/√2 より強単調性定数は少なくとも 1 − 3π²/32 &gt; 0．</p>
+<p>u = φ/2，f = M(φ − κφ²/4) と置くと F(u) = 0．I₃ = ∫φ³ = 32√2/(9π³)，I₄ = ∫φ⁴ = 9/(16π²)．したがって ⟨f,φ⟩ = 1/3．主残差は ‖f‖²<sub>V*</sub> ≤ 1/12 + 81π⁴/262144 &lt; (3/8)²．線形化は J です．</p>
+<p>0 &lt; t ≤ 1/2 で ⟨(F′(tφ) − F′(0))φ,φ⟩/t = −2κI₃ = −4/3．従って L = 1/8 は使えません．一方，c′ のLipschitz定数は 2κ．零拡張して各座標方向に v² を積分し，両方向の評価を掛けて積分すると ‖v‖₄² ≤ √2 ‖v‖₂ ‖∇v‖₂ ≤ ‖v‖²<sub>V</sub>．Hölder不等式を指数 2,4,4 で用いて L ≤ √2κ = 3π³/16 &lt; 6 が得られます．</p></details>
+<p class="cite">原論文　<a href="https://doi.org/10.1016/j.cam.2026.118329" target="_blank" rel="noopener noreferrer">H. Ishizaka, Low-order CR–RT equilibrated-flux certification for semilinear problems on anisotropic meshes</a>，第2・3・8節，特にpp.4–5，14–16．<br>反例は，指定した数値の保証を省く推論に対して本実験用に構成しました．原定理の仮定を満たす反例を主張していません．</p>
+</section>
+</main><footer><div class="wrap">Mathematics for an Uncertain World　 ·　 QUAERO ver.4.0<br>計算と比較には有理数を用いています．グラフのみ近似表示です．Leanによる形式検証は未実施です．作成支援　ChatGPT（OpenAI）</div></footer>
+<script>
+'use strict';
+// Every comparison is made on bounded integer fractions, never on rounded labels.
+const Lab4=(()=>{
+  class Rat {
+    constructor(n,d=1){
+      if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||d<=0)throw Error('fraction out of range');
+      let a=Math.abs(n),b=d;while(b)[a,b]=[b,a%b];this.n=n/a;this.d=d/a;
+    }
+    plus(y){y=F(y);return F(this.n*y.d+y.n*this.d,this.d*y.d)}
+    sub(y){return this.plus(F(y).times(-1))}
+    times(y){y=F(y);return F(this.n*y.n,this.d*y.d)}
+    div(y){y=F(y);return F(this.n*y.d,this.d*y.n)}
+    toString(){return this.d===1?String(this.n):this.n+'/'+this.d}
+    [Symbol.toPrimitive](hint){return hint==='number'?this.n/this.d:this.toString()}
+  }
+  const F=(n,d)=>n instanceof Rat?n:new Rat(n,d);
+  const cases={
+    all:['基準','すべて確認','入力値をすべて検証する','線形の方程式と線形の目的量で，二つの評価を比較します．正しい上界にも余裕があるため，式(61)の値は真の誤差と一致するとは限りません．','式(8)–(16)，(54)–(61)'],
+    c1:['C1','主残差','主残差を小さく見積もる','真の残差は3/4．式(8)に3/8を使うと，定理3.3の自己写像の証明と，式(61)の随伴誤差に掛ける係数が影響を受けます．','式(8) → Step 1 → 第3項'],
+    c2:['C2','安定性','逆作用素のノルムを過小評価する','線形化は可逆ですが，最良の安定性下界は1/2です．α = 1では式(9)と同じ定数を使う補題8.4が成立しません．随伴解そのものは存在します．','式(9)，(43) → 式(59) → 第3項'],
+    c3:['C3','非線形剰余','方程式の非線形剰余を過小評価する','導関数の変動を測る商はφ方向だけで4/3です．L = 1/8では補題3.2の剰余と収縮率を評価できません．随伴を正確に解いても第2項の不足は残ります．','式(11) → 式(12) → 第2・3項'],
+    a83:['8.3','目的量の剰余','目的量の二次項を見落とす','状態の証明はそのまま成立します．ところが，目的量の導関数は一定ではありません．M𝒥 = 0とすると式(56)から二次剰余を評価する段階で，式(61)の第4項が抜け落ちます．','式(56) → 第4項'],
+    a81:['8.1','基本評価','基本評価の傾きだけを過小評価する','線形目的量の導関数ノルムは1．1/8という値を式(54)に使うと，命題8.2の区間は狭すぎます．定理8.5はこの入力を使いません．','式(54) → 式(55) のみ'],
+    g:['随伴残差','計算の点検','随伴残差を半分しか計上しない','式(61)自体は真の残差ノルムを用います．その半分を代入する実装を試します．不正確な数値代入の例で，定理の仮定とは区別します．θ = 1では残差が零になり，差は消えます．','式(58) → 第3項の数値代入'],
+    p:['p ≤ 0','自己写像','自己写像の十分条件だけを外す','正しい上界 r = ρ を使います．上界に余裕がありすぎるため p > 0．実際のNewton写像は定数で，球内に唯一の解があります．','式(16) → Step 1'],
+    q:['q < 1','収縮性','収縮率の判定を境界に置く','各半径でL = 1/ρを選び，その実験中は全候補球で一定とします．q = 1ですが，実際のNewton写像の収縮率は0です．','式(16) → Step 2']
+  };
+  function run(mode='a83',i=8,k=4,fixed=false){
+    if(!Object.hasOwn(cases,mode)||!Number.isInteger(i)||i<6||i>16||!Number.isInteger(k)||k<0||k>8||typeof fixed!=='boolean')throw Error('invalid experiment');
+    const is=m=>m===mode,off=m=>is(m)&&!fixed;
+    const rho=F(i,8),theta=F(k,8),one=F(1),h=rho.times(rho).div(2);
+    const t=is('c1')||is('c2')?F(3,4):is('c3')?F(1,2):F(3,8);
+    const truth=is('a83')?t.plus(t.times(t).times(2)):t;
+    const z=F(is('c2')?2:1),zh=z.times(theta),g=one.sub(theta),gh=off('g')?g.div(2):g;
+    const r=off('p')?rho:is('c1')&&fixed?F(3,4):F(3,8),alpha=is('c2')&&fixed?F(1,2):one;
+    const L=off('q')?one.div(rho):is('c3')&&fixed?F(6):F(1,8);
+    const M=is('a83')&&fixed?F(4):F(0), B=off('a81')?F(1,8):is('a83')?one.plus(rho.times(4)):one;
+    const rem=h.times(L),coef=r.plus(rem).div(alpha),p=coef.sub(rho),q=L.times(rho).div(alpha);
+    const pair=zh.times(is('c3')?F(1,3):is('c1')?F(3,4):F(3,8));
+    const terms=[pair,rem.times(zh),coef.times(gh),h.times(M)];
+    const E=terms.reduce((a,b)=>a.plus(b)),base=B.times(rho),direct=pair.plus(terms[1]).plus(rho.times(g)).plus(terms[3]);
+    const nk=!off('c1')&&!off('c2')&&!off('c3')&&p.n<=0&&q.sub(1).n<0;
+    const trueG=gh.sub(g).n===0,outputOK=!off('a83');
+    const onPaper=nk&&outputOK,cert=onPaper&&trueG,valid61=outputOK&&!off('c3')&&trueG&&(g.n===0||(!off('c1')&&!off('c2')));
+    const baseNK=nk&&!off('a81'),valid55=!off('a81'),validDirect=outputOK&&(!off('c3')||zh.n===0);
+    const gap=truth.sub(E),baseGap=truth.sub(base);
+    const hit=gap.n>0,baseHit=baseGap.n>0;
+    return {mode,i,k,fixed,rho,theta,t,z,zh,g,gh,r,alpha,L,M,B,p,q,truth,terms,E,base,direct,gap,baseGap,
+      nk,onPaper,cert,baseNK,valid61,valid55,validDirect,trueG,hit,baseHit}
+  }
+  return {run,cases}
+})();
+if(typeof module!=='undefined')module.exports=Lab4;
+
+(()=>{
+  const el=id=>document.getElementById(id),put=(id,v)=>{el(id).innerHTML=v};
+  const {run,cases}=Lab4,order=Object.keys(cases);
+  let mode='a83',v;
+  const btn=m=>'<button type="button" class="mode" id="opt-'+m+'"><b>'+cases[m][0]+'</b> '+cases[m][1]+'</button>';
+  put('modes',order.slice(0,6).map(btn).join(''));put('special',order.slice(6).map(btn).join(''));
+  const badge=(kind,msg)=>'<span class="state '+kind+'">'+msg+'</span>';
+  const widths=['var(--one)','var(--two)','var(--three)','var(--four)'];
+  const pct=x=>(100*x).toFixed(5)+'%';
+  function plot(b){
+    const max=Math.max(+b.E,+b.truth,+b.base)*1.04;
+    const bar=(name,total,parts,colors,mark)=>'<div class="bar"><b>'+name+'</b><div class="rail" aria-hidden="true">'+parts.map((n,j)=>'<i style="background:'+colors[j]+';width:'+pct(+n/max)+'"></i>').join('')+(mark?'<span class="marker" style="left:'+pct(+b.truth/max)+'"></span>':'')+'</div><b>'+total+'</b></div>';
+    return '<div class="chart">'+bar('真の誤差 Δ',b.truth,[b.truth],['#132933'],false)+bar('随伴 式(61)',b.E,b.terms,widths,true)+bar('基本 式(55)',b.base,[b.base],['#90a9bd'],true)+'</div><p class="muted">破線は真の誤差です．下の4項の和が式(61)の代入値です．</p>'
+  }
+  function explain(b){
+    if(b.fixed)return ({
+      c1:'r を真の残差3/4に変更しました．',c2:'α を最良下界1/2に変更しました．',
+      c3:'L = 6 は正しい上界です．ただし q ≥ 1 なので定理3.3には進めません．解の位置を別に確認した場合の評価を下に示します．',
+      a83:'M𝒥 を正しい上界4に戻しました．目的量の二次剰余 2ρ² が第4項に入ります．',
+      a81:'L𝒥 を1に戻しました．随伴評価の数値は変化しません．',
+      g:'式(58)で求めた真の随伴残差ノルムを使用しました．',
+      p:'主残差の上界を精密化し，r = 3/8 としました．',q:'L を1/8に下げました．線形方程式なのでこの値も正しい上界です．'
+    })[mode];
+    return cases[mode][3]
+  }
+  function path(b,off){
+    const node=(n,c,name,line)=>'<div class="stage '+c+(n==='定理3.3'?' stage0':'')+'"><small>'+n+'</small><b>'+name+'</b><span>'+line+'</span></div>';
+    const a='<div class="arrow" aria-hidden="true">→</div>',add='<div class="arrow" aria-hidden="true">+</div>';
+    const fork='<div class="fork" aria-hidden="true"><svg viewBox="0 0 34 200" preserveAspectRatio="none"><path d="M0 100H13V47H32M13 100V153H32M26 42l6 5-6 5M26 148l6 5-6 5" fill="none" stroke="#8ca3af" stroke-width="1.6"/></svg></div>';
+    const sign=t=>t?'ok':'bad';
+    const step=off('c1')?'× 式(8) の残差':off('c2')?'× 式(9) の安定性':off('c3')?'× 補題3.2 の剰余':b.p.n>0?'× p > 0':b.q.sub(1).n>=0?'× q ≥ 1':'● 球内で一意';
+    return node('定理3.3',sign(b.nk),'解の存在と位置',step)+fork+
+      node('補題8.4',sign(!off('c2')),'随伴誤差',off('c2')?'× α が過大':'● 式(59)')+add+
+      node('仮定8.3',sign(!off('a83')),'目的量の剰余',off('a83')?'× M𝒥 が過小':'● 式(56)')+a+
+      node('定理8.5',b.cert?'ok':off('a83')||!b.trueG?'bad':'stop','随伴評価',b.cert?'● 式(61)':!b.trueG?'× 代入値が過小':off('a83')?'× 第4項':'… 解の保証待ち')+
+      node('仮定8.1',sign(!off('a81')),'導関数の上界',off('a81')?'× L𝒥 が過小':'● 式(54)')+add+
+      node('球内の解',b.nk?'ok':'stop','誤差の半径',b.nk?'● ‖e‖ ≤ ρ':'… 定理3.3待ち')+a+
+      node('命題8.2',b.baseNK?'ok':off('a81')?'bad':'stop','基本評価',b.baseNK?'● 式(55)':off('a81')?'× 傾きの不足':'… 解の保証待ち')
+  }
+  function proof(b){
+    const c={
+      all:'基準の厳密解と随伴解を使います．',
+      c1:'f = (3/4)Jφ なので ‖F(0)‖ = 3/4 です．線形化は J で，導関数の変動はありません．',
+      c2:'A = J − M，Aφ = Jφ/2．Poincaré不等式から ⟨Av,v⟩ ≥ ‖v‖²/2 で，φ で等号です．‖A⁻¹‖ = 2．z = 2φ となり，θ &lt; 1 のとき ‖z − zₕ‖ = 2‖G‖ です．',
+      c3:'線形化は J です．⟨f,φ⟩ = 1/3 なので，第1項は θ/3．一方，u = φ/2 で Δ = 1/2．ρ = θ = 1 で L = 1/8 を用いると，随伴残差が消えても 1/3 + 1/16 = 19/48 &lt; 1/2 です．反応項と残差上界は下のC3の欄に示します．',
+      a83:'𝒥(v) = Q(v) + 4∫v²．𝒥′(0) = Q が見ている一次項は 3/8．真の二次剰余は 4∫u² = 9/32．導関数の差は 8M(w − v) で，‖M‖ = 1/2 より最良の上界は M𝒥 = 4 です．',
+      a81:'𝒥 = Q の導関数は一定でノルム1です．M𝒥 = 0 と L𝒥 = 1 は同時に成り立ちます．',
+      p:'Newton写像は v ↦ 3φ/8．閉球を保つことは ‖3φ/8‖ ≤ ρ から直接分かります．',
+      q:'Newton写像は定数写像で，二つの像の距離は常に零です．',
+      g:'G(zₕ) = (1 − θ)Q なので真のノルムは 1 − θ です．厳密に分かる残差を使い，数値代入の影響だけを調べます．'
+    }[mode];
+    const eq=mode==='c1'?'c = 0，f = (3/4)Jφ':mode==='c2'?'c(s) = −s，f = (3/8)Jφ':mode==='c3'?'c(s) = −κs²（|s| ≤ m，外側は接線），f = M(φ − κφ²/4)':'c = 0，f = (3/8)Jφ';
+    return '<h3>'+cases[mode][0]+'　選択中の方程式</h3><p>J はエネルギー内積のRiesz写像，M はL²のペアリング，φ は規格化した第一固有関数です．Q(v) = 2∫φv とします．</p><p>Ju + Mc(u) = f，'+eq+'．<br>𝒥(v) = Q(v)'+(mode==='a83'?' + 4∫v²':'')+'．中心は 0 です．</p><p>'+c+'</p><p><b>u = ('+b.t+')φ，z = '+(b.z.n===2?'2':'')+'φ，Δ = '+b.truth+'．</b> 厳密解のノルムは '+b.t+' で，指定した半径 '+b.rho+' 以下です．</p><p>真の随伴残差ノルム g = '+b.g+'，代入値 ĝ = '+b.gh+'．式(61)への代入結果は '+b.terms.join(' + ')+' = '+b.E+'．</p>'
+  }
+  function alt(name,x,valid,text){return '<div class="alt"><small>'+name+'</small><strong>'+x+'</strong>'+badge(valid?'ok':'stop',valid?'評価できる':'根拠不足')+'<p>'+text+'</p></div>'}
+  function draw(){
+    const i=Number(el('rho').value),k=Number(el('theta').value);
+    const fixed=el('fixed').checked&&mode!=='all';
+    v=run(mode,i,k,fixed);const b=v,off=m=>m===mode&&!fixed;
+    order.forEach(m=>el('opt-'+m).setAttribute('aria-pressed',String(m===mode)));
+    el('fixed').disabled=mode==='all';put('rhov',String(b.rho));put('thetav','θ = '+b.theta);
+    el('rho').setAttribute('aria-valuetext',String(b.rho));el('theta').setAttribute('aria-valuetext',String(b.theta));
+    const which=off('a81'),gap=which?b.baseGap:b.gap,hit=gap.n>0,cert=which?b.baseNK:b.cert;
+    const bypass=b.g.n===0&&(off('c1')||off('c2'));
+    const mark=bypass?'別証明で保証':hit?(off('g')?'残差の過小入力で超過':'保証を省いた推論への反例'):cert?'保証成立':'数値は範囲内・証明は要確認';
+    el('tag').className='badge '+(hit?'bad':cert?'ok':'stop');put('tag',mark);
+    put('caseTitle',cases[mode][0]+'　'+(fixed?'上界を修正した場合':cases[mode][2]));
+    if(bypass)el('tag').className='badge ok';
+    const col=(label,x,alert=false)=>'<div><span>'+label+'</span><b'+(alert?' class="alert"':'')+'>'+x+'</b></div>';
+    put('status','<div class="summary">'+col('真の誤差 Δ',b.truth)+col(which?'式(55)の値':'式(61)の値',which?b.base:b.E)+col(hit?'超過量':'数値上の余裕',hit?gap:gap.times(-1),hit)+'</div>');
+    put('bars',plot(b));
+    const invalid=[false,off('c3')&&b.zh.n!==0,b.g.n!==0&&(off('c1')||off('c2')||off('c3')||!b.trueG),off('a83')];
+    put('terms',b.terms.map((n,j)=>'<div class="part '+(invalid[j]?'invalid':'')+'" style="border-color:'+widths[j]+'"><span>'+(invalid[j]?'× ':'')+(j+1)+' '+['主残差の作用','方程式の剰余','随伴誤差','目的量の剰余'][j]+'</span><b>'+n+'</b></div>').join(''));
+    const eq=mode==='a83'?'𝒥(v) = Q(v) + 4∫v²':'𝒥(v) = Q(v)';
+    let verdict=hit?'真の誤差が代入値を上回ります．':cert?'必要な条件を確認できました．':'この例では誤差は収まりますが，代入値だけでは保証できません．';
+    if(bypass)verdict='厳密な随伴解では第3項が消えます．解の位置が別に分かっているので，直接評価で同じ上界を得ます．';
+    if(off('c3')&&b.g.n===0)verdict+=' 随伴残差は零です．第2項の不足が残ります．';
+    if(off('c3')&&b.zh.n===0)verdict+=' 零近似では第2項が消え，直接評価には L が不要です．';
+    if(!b.trueG)verdict+='式(61)自体は真の g で成立します．';
+    if(off('a81'))verdict+=' 随伴評価は有効です．';
+    if(off('g')&&b.trueG)verdict+=' θ = 1 では随伴残差は零です．';
+    put('explain','<b>'+eq+'，Q(v) = 2∫φv．</b> '+verdict+' 区間の中心は0です．');
+    put('paths',path(b,off));
+    const data=[['r',b.r,off('c1')],['α',b.alpha,off('c2')],['L',b.L,off('c3')],['M𝒥',b.M,off('a83')],['L𝒥',b.B,off('a81')],['入力 ĝ',b.gh,!b.trueG],['p ≤ 0',b.p,b.p.n>0],['q < 1',b.q,b.q.sub(1).n>=0]];
+    put('inputs',data.map(([l,x,err])=>'<div class="'+(err?'bad':'')+'"><span>'+l.replace('<','&lt;')+'</span><b>'+x+'</b></div>').join(''));
+    put('explanation','<b>'+cases[mode][4]+'</b><p>'+explain(b)+'</p><p class="muted">p = (r + Lρ²/2)/α − ρ，q = Lρ/α．上図は原論文の証明経路です．× は入力の不備または不等式の不成立を示します．上流の停止だけで，下流の結論が偽とは決まりません．</p>');
+    put('alternate',alt('式(55) の導出',b.base,b.valid55,'導関数ノルムの上界を使用．')+
+      alt('式(61) の値',b.E,b.valid61,bypass?'g = 0 なので直接評価と同じ．':'解の位置から証明を再開．')+
+      alt('直接評価',b.direct,b.validDirect,'第3項を ρg に置換．真の g = '+b.g+' を使用．'));
+    put('proof',proof(b));
+    if(el('share'))el('shareField').value=location.href.split('#')[0]+'#'+[mode,i,k,+fixed].join('/');
+  }
+  function select(m){mode=m;el('fixed').checked=false;el('extra').open=order.indexOf(m)>=6;draw()}
+  function reset(){el('rho').value=8;el('theta').value=4;select('a83')}
+  function restore(){
+    const [m,i,k,x]=location.hash.slice(1).split('/');
+    if(!order.includes(m)||!/^(?:[6-9]|1[0-6])$/.test(i)||!/^[0-8]$/.test(k)||!/^[01]$/.test(x)){reset();return}
+    mode=m;el('rho').value=i;el('theta').value=k;el('fixed').checked=x==='1'&&mode!=='all';el('extra').open=order.indexOf(m)>=6;draw()
+  }
+  order.forEach(m=>el('opt-'+m).onclick=()=>select(m));el('rho').oninput=el('theta').oninput=el('fixed').onchange=draw;
+  el('reset').onclick=reset;el('inspect').onclick=()=>el('derivation').scrollIntoView({block:'start'});
+  if(el('share')){window.addEventListener('hashchange',restore);el('share').onclick=()=>{el('shareField').hidden=false;el('shareField').select()}}
+  el('save').onclick=()=>{
+    const exportData={version:4,mesh:'fixed semiregular, H_T/h_T = 2',source:'10.1016/j.cam.2026.118329',scenario:cases[mode][2],explanation:explain(v),notation:'n/d rational pairs. i = 8*rho, k = 8*theta. E and base are substitutions. cert and baseNK denote applicability. gap = truth - E.',...v};
+    const file=new Blob([JSON.stringify(exportData,null,2)],{type:'application/json'}),url=URL.createObjectURL(file);
+    const link=document.createElement('a');link.href=url;link.download='QUAERO4_'+mode+'_'+v.i+'_'+v.k+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+  };
+  restore()
+})();
+
+</script></body></html>

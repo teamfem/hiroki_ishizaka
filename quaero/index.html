@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="石坂宏樹">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/quaero/">
+<link rel="icon" href="../favicon.ico">
+<title>QUAERO 数学実験室｜石坂宏樹</title>
+<meta name="description" content="証明のどこで仮定を使い，その仮定を外すと結論はどうなるのか．有限要素法の誤差保証を出発点に，厳密解と反例を使って調べます．">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e4f;--text:#283e52;--sea:#08685f;--hair:#cfdddf;--wash:#f2f7f7;--muted:#4b6372;--serif:Georgia,'Times New Roman','Hiragino Mincho ProN','Yu Mincho',serif}
+body{font:1rem/1.9 -apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans CJK JP',sans-serif;margin:0;background:white;color:var(--text);overflow-wrap:anywhere}
+html{scroll-padding-top:1.5rem}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:.26em}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{color:var(--ink);line-height:1.55}
+h2{font-size:clamp(1.35rem,2.1vw,1.78rem);letter-spacing:.025em}
+.wrap{width:min(1120px,90%);margin-inline:auto}
+.skip{position:absolute;top:-10rem;background:white;padding:10px}.skip:focus{top:0}
+.top,nav,.brand,.mainlinks,figcaption,.shead,.switch,.choices,.rangehead,.ends,.publinks,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.top{min-height:74px}
+header{border-bottom:1px solid var(--hair)}
+.brand,nav a,.primary,.item,.action,footer a{text-decoration:none}
+.brand{gap:10px;color:var(--ink);font-weight:700;letter-spacing:.01em}
+.mark,.mark svg{width:34px;height:34px;color:#111}
+nav{gap:clamp(1rem,3vw,2.8rem);font-size:.925rem}
+nav a{font-weight:550;color:var(--ink)}
+nav a:hover,.brand:hover,.item:hover h3,.pubtitle:hover,.action:hover,footer a:hover{color:var(--sea);text-decoration:underline}
+:focus-visible{outline:3px solid #bc611b;outline-offset:4px}
+.lead{background:linear-gradient(110deg,#fcfefe 12%,#edf5f5);border-bottom:1px solid var(--hair)}
+.hero{display:grid;grid-template-columns:1fr .94fr;align-items:center;gap:4.5%;padding:clamp(2.5rem,4.4vw,4rem) 0}
+.intro h1{display:flex;align-items:baseline;gap:1.25rem;margin-bottom:1.6rem}
+.serif{font:normal clamp(4rem,6.8vw,5.95rem)/1.12 var(--serif);letter-spacing:-.05em;white-space:nowrap}
+.ja{white-space:nowrap;font-family:var(--serif);font-weight:600;font-size:clamp(1.12rem,1.62vw,1.4rem);color:var(--sea);letter-spacing:.11em}
+.intro h2{font-size:clamp(1.25rem,1.9vw,1.59rem);margin-bottom:.9rem}
+.intro p{max-width:31em;margin-top:.55rem;line-height:1.95}
+.mainlinks{justify-content:flex-start;gap:1.6rem;margin-top:1.8rem}
+.primary,.quiet,.open,.action,.publinks{font-size:.94rem;font-weight:600}
+.primary{padding:.68rem 1.7rem;background:var(--ink);color:white;border-radius:5px}
+.primary:hover{background:#184872}
+figure{min-width:0}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+figcaption{border-top:1px solid #b9cecf;padding-top:12px;margin:0 8px;color:var(--muted);font-size:.82rem;line-height:1.6}
+.formula{font:italic 1.12rem/1.5 var(--serif);color:var(--ink);white-space:nowrap}
+button,summary,input{cursor:pointer}
+button{border:0;color:var(--ink);font-family:inherit;font-size:.9rem;font-weight:600;background:none}
+button[aria-pressed=true]{color:white;background:var(--sea)}
+button:not([aria-pressed=true]):hover{background:#daece8}
+.switch,.choices{gap:0;overflow:hidden;border-radius:5px;border:1px solid #acc4c4}
+.switch button{padding:7px 13px;white-space:nowrap}
+button:focus-visible{outline-offset:-3px}
+.over{display:block;font-size:.82rem;letter-spacing:.155em;color:var(--sea);font-weight:700;margin-bottom:.42rem}
+.library,.note,.endgrid{padding-block:clamp(2.8rem,4.6vw,4.4rem)}
+.shead{margin-bottom:1.5rem;align-items:baseline}
+.fixed{font-size:.9rem;color:var(--muted);align-self:flex-end}
+.rows{border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:1fr 3.15fr auto;align-items:center;gap:2.2rem;border-bottom:1px solid var(--hair);padding:1.7rem .4rem}
+.item:hover{background:#f5faf9}
+.cat{font:600 1.16rem/1.55 var(--serif);color:var(--sea)}
+.cat small{display:block;font:normal .91rem/1.8 -apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif;color:var(--muted);margin-top:.2rem}
+.item h3{font-size:1.17rem;margin-bottom:.46rem}
+.item p,.scope,.bib{color:var(--muted);line-height:1.8}
+.open{border-bottom:1px solid #95b4ac;white-space:nowrap}
+.note{background:var(--wash);border-block:1px solid var(--hair)}
+.study,.endgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5.25rem)}
+.study{align-items:start;margin-top:1.6rem}
+.prose p+p,.endgrid p{margin-top:.85rem}
+summary,.publinks a{color:var(--sea);font-weight:600}
+details{border-top:1px solid var(--hair);margin-top:1.3rem;padding-top:1rem}
+.mathline{font:1.15rem/1.6 var(--serif);margin:.7rem 0;color:var(--ink)}
+.experiment{padding:1.5rem 1.7rem;background:white;border:1px solid #c3d6d7;border-radius:10px}
+.choices button{padding:.75rem .2rem;flex:1}
+.rangehead{margin:1.25rem 0 .4rem;font-size:.94rem;font-weight:600}
+output.formula{font-size:1.3rem}
+#coef{margin:0;width:100%;height:1.55rem;accent-color:var(--sea);display:block}
+.ends{font-size:.84rem;color:var(--muted)}
+.compare{margin-top:1.2rem}
+.metric{display:grid;align-items:center;grid-template-columns:6rem 1fr 4.2rem;gap:.75rem;font-size:.9rem;color:var(--ink);margin:.54rem 0}
+.metric b{text-align:right;font:1.16rem var(--serif)}
+.track{height:15px;background:#eaf0f2;position:relative}
+.track i{display:block;height:100%;background:var(--ink);width:50%}
+#value{background:var(--sea);width:39.5833%}
+#message{font-size:.95rem;line-height:1.75;margin:1.15rem 0;padding-top:.9rem;border-top:1px solid var(--hair);min-height:5rem}
+#message b{color:#99411c}
+.action{display:inline-block;margin-top:.7rem;text-decoration:underline}
+.scope{font-size:.94rem;margin-top:1.8rem;max-width:64em}
+.endgrid h2{margin-bottom:1rem;font-size:1.38rem}
+.pubtitle{display:block;color:var(--ink);font:1.38rem/1.45 var(--serif);text-decoration-color:#a3b8b7}
+.publinks{justify-content:flex-start;margin-top:1rem;gap:1.8rem}
+footer{border-top:1px solid var(--hair);background:#f8fafb}
+footer .wrap{padding-block:1.6rem;color:var(--muted)}
+footer a{font-weight:600;color:var(--ink)}
+footer i{font-family:var(--serif)}
+sub{line-height:0}
+@media(max-width:1020px){.intro h1{gap:.8rem}.serif{font-size:clamp(3rem,6.45vw,4.4rem)}.ja{letter-spacing:.05em}.hero{gap:3%}.intro h2{font-size:1.12rem}.item{gap:1.5rem;grid-template-columns:1fr 3fr auto}.experiment{padding:1.15rem}.metric{gap:.4rem}.study{gap:1.7rem}}
+@media(max-width:800px){.hero,.study,.endgrid{grid-template-columns:1fr;gap:2rem}.intro p{max-width:36em}.serif{font-size:clamp(3.3rem,11.5vw,5.6rem)}.ja{font-size:1.25rem}.hero{padding:2.3rem 0 2rem}.hero figure{max-width:480px;width:100%;margin:auto}.intro h1{margin-bottom:1.15rem}.intro h2{font-size:1.25rem}.item{grid-template-columns:1fr auto;gap:10px}.item div{grid-row:2;grid-column:1/-1}.cat small{display:inline;margin-left:1rem}.shead{display:block}.fixed{margin-top:.65rem}.shead{margin-bottom:1rem}.mainlinks{margin-top:1.2rem}.intro p{line-height:1.85}}
+@media(max-width:590px){.top{min-height:0;flex-direction:column;gap:.65rem;padding:.8rem 0}.mark,.mark svg{width:26px;height:26px}nav{gap:1.6rem;font-size:.89rem}.item{padding:1.35rem 0}.item h3{font-size:1.08rem}.cat small{font-size:.84rem;margin-left:.55rem}.cat{font-size:1rem}.open{font-size:.88rem}.mainlinks{gap:1rem}.primary{padding:.6rem 1.3rem}.intro h2{font-size:1.17rem}.lead .ja{font-size:1rem}.intro h1{flex-wrap:wrap}.switch button{padding:7px 10px}figcaption{margin:0;gap:.45rem}.formula{font-size:1rem}.shead .fixed{font-size:.86rem}footer .wrap{flex-direction:column;gap:.4rem}.metric{font-size:.86rem;grid-template-columns:5.45rem 1fr 3.45rem}.choices button{font-size:.85rem}.experiment{padding:.9rem}.study{gap:1.4rem}.item p{font-size:1rem}.art{max-width:380px;margin:auto}.hero{gap:1rem}.pubtitle{font-size:1.22rem}}
+@media(max-width:375px){.hero h1{gap:.5rem}.serif{font-size:3.25rem}.lead .ja{font-size:.98rem}.cat small{display:block;margin:0}.item{gap:.5rem}.switch button{padding:7px}.quiet,.primary{font-size:.85rem}.intro h2{font-size:1.09rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header><div class="wrap top">
+<a class="brand" href="../" lang="en"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" focusable="false"><circle cx="22" cy="40" r="16" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="22" y="45" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="currentColor">16</text><path d="M34 29 L48 15 L41 9 M48 15 L57 7 L50 2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ISHIZAKA Hiroki</a>
+<nav aria-label="ページ案内"><a href="#experiments">実験を選ぶ</a><a href="#note">研究ノート</a><a href="#paper">関連論文</a></nav>
+</div></header>
+<main id="main">
+<div class="lead"><div class="wrap hero">
+<div class="intro">
+<h1><span class="serif" lang="la">QUAERO</span><span class="ja">数学実験室</span></h1>
+<h2>その仮定は，どこで必要になるのか．</h2>
+<p>仮定を一つ外すと，証明が途中で止まる．では，定理の結論も成り立たなくなるのでしょうか．</p>
+<p>QUAEROでは，その仮定を使った箇所に戻り，別の証明を試みたり，反例を組み立てたりします．</p>
+<div class="mainlinks"><a class="primary" href="#experiments">実験を選ぶ</a><a class="quiet" href="#about">QUAEROについて</a></div>
+</div>
+<figure>
+<div class="art"><svg id="surface" viewBox="0 0 520 339" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="meshTitle">
+<title id="meshTitle">同じ直角三角形分割で見た第一固有関数の区分線形補間</title>
+<g id="mesh"></g></svg></div>
+<figcaption><div><span class="formula">φ(x,y) = (√2/π) sin x sin y</span><br>正方形 (0, π)² 上の第一固有関数の区分線形補間</div>
+<div class="switch" role="group" aria-label="図の表示"><button class="draw" id="iso" aria-pressed="true">曲面</button><button class="draw" id="plan" aria-pressed="false">平面</button></div></figcaption>
+</figure>
+</div></div>
+<section class="wrap library" id="experiments">
+<div class="shead"><div><span class="over" lang="en">EXPERIMENTS</span><h2>問いから実験を選ぶ</h2></div>
+<p class="fixed">全実験で準正則条件を固定　<span class="formula">H<sub>T</sub> / h<sub>T</sub> = 2</span></p></div>
+<div class="rows">
+<a href="v3/" class="item">
+<span class="cat">定理3.3 <small>解の存在と一意性</small></span>
+<div><h3>二つの数値条件を満たせば，解は必ず存在するか．</h3><p>残差，可逆性，導関数の変動を一つずつ点検します．同じ判定値をもつ四つの方程式を比べてみてください．</p></div>
+<span class="open">ver.3で試す</span></a>
+<a href="v4/" data-trial="a83/8/4/0" class="item">
+<span class="cat">仮定8.3 <small>目的量の二次剰余</small></span>
+<div><h3>解の位置が分かれば，目的量の誤差も保証できるか．</h3><p>解の存在と一意性を保ったまま，目的量の二次項を見落としたときの影響を調べます．</p></div>
+<span class="open">ver.4で試す</span></a>
+<a href="v4/" data-trial="c3/8/8/0" class="item">
+<span class="cat">定理8.5 <small>随伴評価の限界</small></span>
+<div><h3>随伴問題を厳密に解けば，誤差は必ず保証できるか．</h3><p>随伴残差が消えたあと，方程式の非線形剰余が誤差評価にどう残るのかを確かめます．</p></div>
+<span class="open">ver.4で試す</span></a>
+</div></section>
+<section id="note" class="note"><div class="wrap">
+<span class="over" lang="en">RESEARCH NOTE</span>
+<h2>随伴解を正確にするほど，何が見えてくるか．</h2>
+<div class="study">
+<div class="prose">
+<p>検証半径を <span class="formula">ρ = 1</span> に固定します．厳密な随伴解を <span class="formula">z</span> とし，その近似を <span class="formula">z<sub>h</sub> = θz</span> と置きます．</p>
+<p>ここで比べるのは，主残差を小さく見積もった例（C1）と，方程式の非線形剰余を小さく見積もった例（C3）です．二つの方程式は異なります．どちらも，厳密解が球内にあることは別に確かめてあります．</p>
+<p><strong>θ = 1</strong> で随伴残差は零です．すると，C1の例では主残差の上界を使う項が消えます．一方，C3の例で不足しているのは，第2項の非線形剰余の見積もりです．</p>
+<details><summary>式(61)に戻って確かめる</summary>
+<div class="mathline">E = P + a ‖z<sub>h</sub>‖ + bg + d</div>
+<p>主残差の作用の絶対値を <i>P</i>，方程式と目的量の剰余上界をそれぞれ <i>a</i>，<i>d</i> とします．主残差の上界 <i>r</i> は <i>b = (r + a)/α</i> に現れます．随伴残差ノルム <i>g</i> が零なら第3項は消えますが，第2項は一般に残ります．</p>
+<p>解の位置が別に分かっていれば，主残差ノルムの上界 <i>r</i> を使わずに，随伴残差を誤差に直接作用させて <i>bg</i> を <i>ρg</i> に置き換えた評価が得られます．このときも，零にならない剰余項には正しい上界が必要です．</p><p>二つの例での式(61)の代入値は，次の通りです．</p><div class="mathline">C1　E = 7/16 + 3θ/8<br>C3　E = 7/16 − θ/24</div>
+<p>C1で代入値と真の誤差が一致するのは θ = 5/6 です．この値より大きいだけで仮定の誤りが解消されるわけではありません．</p>
+</details>
+</div>
+<div class="experiment">
+<div class="choices" role="group" aria-label="保証を省く入力"><button data-case="c1" aria-pressed="false">C1　主残差</button><button data-case="c3" aria-pressed="true">C3　非線形剰余</button></div>
+<div class="rangehead"><label for="coef">随伴近似の係数</label><output class="formula" for="coef" id="coeff">θ = 1</output></div>
+<input type="range" min="0" max="8" step="1" value="8" id="coef" aria-label="随伴近似の係数 θ">
+<div class="ends"><span>0　零近似</span><span>厳密な随伴解　1</span></div>
+<div class="compare" aria-live="polite" aria-atomic="true">
+<div class="metric"><span>真の誤差</span><div class="track"><i id="truth"></i></div><b id="trueNum">1/2</b></div>
+<div class="metric"><span>式(61)の値</span><div class="track"><i id="value"></i></div><b id="boundNum">19/48</b></div>
+<p id="message"></p>
+</div>
+<a id="deeplink" class="action" href="v4/">この条件で定理8.5の証明をたどる</a>
+<noscript>条件の切替にはJavaScriptが必要です．初期表示では真の誤差が代入値を5/48上回ります．</noscript>
+</div></div>
+<p class="scope">この反例が示すのは，入力値の正しさを確認せず，式に数値を代入するだけでは保証が得られないということです．原論文の定理は，それぞれの仮定の下で成立します．</p>
+</div></section>
+<div class="wrap endgrid">
+<section id="about"><span class="over" lang="en">ABOUT</span><h2>QUAEROについて</h2>
+<p>ラテン語の<i lang="la">quaerō</i>には「私は問う」「私は探し求める」という意味があります．</p>
+<p>論文を書いていると，証明の途中で一度だけ使った仮定が，最後の誤差評価を左右することがあります．その一箇所に戻って，何をどこまで弱められるかを考える．これがQUAEROの出発点です．</p>
+<p>数学実験室では，論文に沿って構成した例を公開しています．方程式や目的量を意図的に変え，提案した上界を厳密解と照らし合わせます．</p></section>
+<section id="paper"><span class="over" lang="en">PUBLICATION</span><h2>関連論文</h2>
+<a lang="en" class="pubtitle" href="https://doi.org/10.1016/j.cam.2026.118329">Low-order CR–RT equilibrated-flux certification for semilinear problems on anisotropic meshes</a>
+<p class="bib" lang="en">H. Ishizaka<br><i>Journal of Computational and Applied Mathematics</i> 495 (2027), 118329.</p>
+<div class="publinks"><a href="https://doi.org/10.1016/j.cam.2026.118329">出版社のページ</a><a href="../publications/#cr-rt-118329">論文一覧［12］</a></div></section>
+</div>
+</main>
+<footer><div class="wrap"><a href="../" lang="en">ISHIZAKA Hiroki</a><i lang="en">Mathematics for an Uncertain World</i></div></footer>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const lab = 'v4/';
+  // A v4 fragment encodes the experiment, not an HTML section.
+  document.querySelectorAll('a[data-trial]').forEach(a=>{ a.hash = a.dataset.trial; });
+  const buttons = document.querySelectorAll('[data-case]');
+  let mode = 'c3';
+
+  function fraction(n,d) {
+    let a = n, b = d;
+    while (b) [a,b] = [b,a%b];
+    return d === a ? String(n/a) : n/a + '/' + d/a;
+  }
+
+  // Common denominator 384 for both examples with rho = 1 and theta = k/8.
+  function update() {
+    const k = Number($('coef').value);
+    const isC1 = mode === 'c1';
+    const truth = isC1 ? 288 : 192;
+    const E = 168 + (isC1 ? 18 : -2)*k;
+    const label = fraction(k,8);
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case === mode)));
+    $('coeff').textContent = 'θ = ' + label;
+    $('coef').setAttribute('aria-valuetext','θ = ' + label);
+    $('trueNum').textContent = fraction(truth,384);
+    $('boundNum').textContent = fraction(E,384);
+    $('truth').style.width = (truth/384*100) + '%';
+    $('value').style.width = (E/384*100) + '%';
+    $('value').style.backgroundColor = E < truth ? '#b75129' : 'var(--sea)';
+    let text;
+    if (E < truth) {
+      text = '<b>真の誤差まで ' + fraction(truth-E,384) + ' 足りません．</b><br>';
+      if (isC1) text += '第3項に使った主残差の上界は3/8ですが，実際の残差ノルムは3/4です．';
+      else if (k === 8) text += '随伴残差は零です．それでも，第2項が非線形剰余を十分に見積もれていません．';
+      else if (k === 0) text += '第2項は零ですが，第3項の係数にも非線形剰余の上界が入ります．';
+      else text += '非線形剰余の過小評価は，第2項と第3項の両方に影響します．';
+    } else if (k === 8) {
+      text = '<strong>別の証明で上界を保証できます．</strong><br>第3項が消えます．解が球内にあることは別に分かっているので，誤った主残差上界を使わずに済みます．';
+    } else {
+      text = '<strong>代入値は真の誤差を ' + fraction(E-truth,384) + ' 上回ります．</strong><br>ただし，第3項には誤った主残差上界が残っています．大小関係だけでは保証になりません．';
+    }
+    $('message').innerHTML = text;
+    $('deeplink').href = lab + '#' + mode + '/8/' + k + '/0';
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.case; update(); }));
+  $('coef').addEventListener('input', update);
+  update();
+
+  // One triangulation of (0,pi)^2. Project the nodal interpolant or look straight down.
+  function draw(top) {
+    const n = 20, m = 14;
+    const project = (u,v,h) => top ? [121+279*u,300-279*v] : [232+263*u-209*v,95+81*u+122*v-151*h];
+    const point = (u,v) => {
+      const h = Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+      return {xy:project(u,v,h),h,u,v};
+    };
+    const fmt = p=>p.map(x=>x.toFixed(2)).join(',');
+    const path = ps=>ps.map(fmt).join(' ');
+    let svg = '';
+    const line = (points,style)=>'<polyline points="'+path(points)+'" fill="none" '+style+'/>';
+    const label = (s,x,y)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="17" fill="#1c4854" font-style="italic" font-family="Georgia,serif">'+s+'</text>';
+    if (!top) {
+      const floor = (u,v)=>project(u,v,-.115);
+      svg += '<g stroke="#96b7be" stroke-width=".65" opacity=".84">';
+      for(let i=0;i<=n;i+=2) svg += line([floor(i/n,0),floor(i/n,1)],'');
+      for(let j=0;j<=m;j++) svg += line([floor(0,j/m),floor(1,j/m)],'');
+      for (const [u,v] of [[0,1],[1,1],[1,0]]) svg += line([floor(u,v),project(u,v,0)],'stroke-dasharray="2 2"');
+      svg += '</g>';
+    }
+    const facets = [];
+    for(let i=0;i<n;i++) for(let j=0;j<m;j++) {
+      const a=point(i/n,j/m),b=point((i+1)/n,j/m),c=point(i/n,(j+1)/m),d=point((i+1)/n,(j+1)/m);
+      facets.push([a,b,c],[b,c,d]);
+    }
+    const mean = (t,key)=>(t[0][key]+t[1][key]+t[2][key])/3;
+    const depth = t=> mean(t,'u')+mean(t,'v');
+    if(!top) facets.sort((p,q)=>depth(p)-depth(q));
+    svg += '<g stroke="#144a58" stroke-linejoin="round" stroke-width=".75" stroke-opacity=".79">';
+    for (const t of facets) {
+      const h=mean(t,'h'),u=mean(t,'u'),v=mean(t,'v');
+      const light=top?0:Math.sin(Math.PI*(v-u))*10;
+      const colour='hsl('+(195-28*h)+', '+(37+23*h)+'%, '+(90-46*h+light)+'%)';
+      svg+='<polygon points="'+path(t.map(p=>p.xy))+'" fill="'+colour+'"/>';
+    }
+    svg += '</g>';
+    if (top) {
+      svg += label('0',109,317)+label('π',401,319)+label('π',108,27)+label('x',259,322)+label('y',103,165);
+    } else {
+      svg += line([project(0,1,0),project(1,1,0),project(1,0,0)],'stroke="#123e58" stroke-width="1.45"');
+      svg += label('x',144,290)+label('y',397,276);
+    }
+    $('mesh').innerHTML=svg;
+    $('iso').setAttribute('aria-pressed',String(!top));
+    $('plan').setAttribute('aria-pressed',String(top));
+    $('meshTitle').textContent = top ? '第一固有関数の節点補間を真上から見た図．濃い色ほど関数値が大きい．' : '正方形を直角三角形に分割し，第一固有関数を区分線形補間した曲面．';
+  }
+  $('iso').addEventListener('click',()=>draw(false));
+  $('plan').addEventListener('click',()=>draw(true));
+  draw(false);
+})();
+</script></body></html>
