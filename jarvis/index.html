@@ -154,7 +154,7 @@ footer{padding:25px 0 42px}
 <details><summary>随伴残差を誤差に直接作用させる導出</summary>
 <p>e = u − ũ<sub>h</sub>，A = F′(ũ<sub>h</sub>)，j = 𝒥′(ũ<sub>h</sub>)，G = j − A* z<sub>h</sub> とします．方程式と目的量の一次近似の剰余を R<sub>F</sub>，R<sub>𝒥</sub> と書くと，F(u) = 0 より</p>
 <div class="eq">𝒥(u) − 𝒥(ũ<sub>h</sub>) = −⟨F(ũ<sub>h</sub>), z<sub>h</sub>⟩ − ⟨R<sub>F</sub>, z<sub>h</sub>⟩ + G(e) + R<sub>𝒥</sub>．</div>
-<p>そこで |G(e)| ≤ ρ ‖G‖<sub>V*</sub> を直接使います．式(61)の第3項を ρ‖G‖ に置き換えた評価です．解の存在自体を証明する議論は別に要ります．C3と仮定8.3の剰余評価は引き続き使います．</p>
+<p>そこで |G(e)| ≤ ρ ‖G‖<sub>V*</sub> を直接使います．式(61)の第3項を ρ‖G‖ に置き換えた評価です．解の存在自体を証明する議論は別に要ります．一般にはC3と仮定8.3の剰余評価を使います．ただし z<sub>h</sub> = 0 なら方程式の剰余の項は消え，g = 0 なら随伴誤差の項は消えます．</p>
 <p>通常の証明で p ≤ 0 なら (r + Lρ²/2)/α ≤ ρ です．同じ残差上界を使う限り，式(61)の方が同等以上に鋭くなります．この別証明の利点は，必要な入力が少ない点にあります．</p>
 </details></section>
 <section class="panel notes" id="derivation"><div class="caption">04　 /　 数学ノート</div><h2>反例の構成と検算</h2>
@@ -219,8 +219,8 @@ const Lab4=(()=>{
     const E=terms.reduce((a,b)=>a.plus(b)),base=B.times(rho),direct=pair.plus(terms[1]).plus(rho.times(g)).plus(terms[3]);
     const nk=!off('c1')&&!off('c2')&&!off('c3')&&p.n<=0&&q.sub(1).n<0;
     const trueG=gh.sub(g).n===0,outputOK=!off('a83');
-    const onPaper=nk&&outputOK,cert=onPaper&&trueG,valid61=outputOK&&!off('c1')&&!off('c2')&&!off('c3')&&trueG;
-    const baseNK=nk&&!off('a81'),valid55=!off('a81'),validDirect=outputOK&&!off('c3');
+    const onPaper=nk&&outputOK,cert=onPaper&&trueG,valid61=outputOK&&!off('c3')&&trueG&&(g.n===0||(!off('c1')&&!off('c2')));
+    const baseNK=nk&&!off('a81'),valid55=!off('a81'),validDirect=outputOK&&(!off('c3')||zh.n===0);
     const gap=truth.sub(E),baseGap=truth.sub(base);
     const hit=gap.n>0,baseHit=baseGap.n>0;
     return {mode,i,k,fixed,rho,theta,t,z,zh,g,gh,r,alpha,L,M,B,p,q,truth,terms,E,base,direct,gap,baseGap,
@@ -293,16 +293,21 @@ if(typeof module!=='undefined')module.exports=Lab4;
     el('fixed').disabled=mode==='all';put('rhov',String(b.rho));put('thetav','θ = '+b.theta);
     el('rho').setAttribute('aria-valuetext',String(b.rho));el('theta').setAttribute('aria-valuetext',String(b.theta));
     const which=off('a81'),gap=which?b.baseGap:b.gap,hit=gap.n>0,cert=which?b.baseNK:b.cert;
-    const mark=hit?(off('g')?'残差の過小入力で超過':'保証を省いた推論への反例'):cert?'保証成立':'数値は範囲内・証明は要確認';
+    const bypass=b.g.n===0&&(off('c1')||off('c2'));
+    const mark=bypass?'別証明で保証':hit?(off('g')?'残差の過小入力で超過':'保証を省いた推論への反例'):cert?'保証成立':'数値は範囲内・証明は要確認';
     el('tag').className='badge '+(hit?'bad':cert?'ok':'stop');put('tag',mark);
     put('caseTitle',cases[mode][0]+'　'+(fixed?'上界を修正した場合':cases[mode][2]));
+    if(bypass)el('tag').className='badge ok';
     const col=(label,x,alert=false)=>'<div><span>'+label+'</span><b'+(alert?' class="alert"':'')+'>'+x+'</b></div>';
     put('status','<div class="summary">'+col('真の誤差 Δ',b.truth)+col(which?'式(55)の値':'式(61)の値',which?b.base:b.E)+col(hit?'超過量':'数値上の余裕',hit?gap:gap.times(-1),hit)+'</div>');
     put('bars',plot(b));
-    const invalid=[false,off('c3'),off('c1')||off('c2')||off('c3')||!b.trueG,off('a83')];
+    const invalid=[false,off('c3')&&b.zh.n!==0,b.g.n!==0&&(off('c1')||off('c2')||off('c3')||!b.trueG),off('a83')];
     put('terms',b.terms.map((n,j)=>'<div class="part '+(invalid[j]?'invalid':'')+'" style="border-color:'+widths[j]+'"><span>'+(invalid[j]?'× ':'')+(j+1)+' '+['主残差の作用','方程式の剰余','随伴誤差','目的量の剰余'][j]+'</span><b>'+n+'</b></div>').join(''));
     const eq=mode==='a83'?'𝒥(v) = Q(v) + 4∫v²':'𝒥(v) = Q(v)';
     let verdict=hit?'真の誤差が代入値を上回ります．':cert?'必要な条件を確認できました．':'この例では誤差は収まりますが，代入値だけでは保証できません．';
+    if(bypass)verdict='厳密な随伴解では第3項が消えます．解の位置が別に分かっているので，直接評価で同じ上界を得ます．';
+    if(off('c3')&&b.g.n===0)verdict+=' 随伴残差は零です．第2項の不足が残ります．';
+    if(off('c3')&&b.zh.n===0)verdict+=' 零近似では第2項が消え，直接評価には L が不要です．';
     if(!b.trueG)verdict+='式(61)自体は真の g で成立します．';
     if(off('a81'))verdict+=' 随伴評価は有効です．';
     if(off('g')&&b.trueG)verdict+=' θ = 1 では随伴残差は零です．';
@@ -312,7 +317,7 @@ if(typeof module!=='undefined')module.exports=Lab4;
     put('inputs',data.map(([l,x,err])=>'<div class="'+(err?'bad':'')+'"><span>'+l.replace('<','&lt;')+'</span><b>'+x+'</b></div>').join(''));
     put('explanation','<b>'+cases[mode][4]+'</b><p>'+explain(b)+'</p><p class="muted">p = (r + Lρ²/2)/α − ρ，q = Lρ/α．上図は原論文の証明経路です．× は入力の不備または不等式の不成立を示します．上流の停止だけで，下流の結論が偽とは決まりません．</p>');
     put('alternate',alt('式(55) の導出',b.base,b.valid55,'導関数ノルムの上界を使用．')+
-      alt('式(61) の導出',b.E,b.valid61,'解の位置から証明を再開．')+
+      alt('式(61) の値',b.E,b.valid61,bypass?'g = 0 なので直接評価と同じ．':'解の位置から証明を再開．')+
       alt('直接評価',b.direct,b.validDirect,'第3項を ρg に置換．真の g = '+b.g+' を使用．'));
     put('proof',proof(b));
     if(el('share'))el('shareField').value=location.href.split('#')[0]+'#'+[mode,i,k,+fixed].join('/');
