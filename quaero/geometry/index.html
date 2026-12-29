@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="石坂宏樹">
+<meta name="description" content="準正則な直角三角形で，対角線を変えると節点P1補間と辺平均CR補間の誤差はどう変わるか．三次までの一致と四次の反例を調べます．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/quaero/geometry/">
+<link rel="icon" href="../../favicon.ico">
+<title>同じ形の三角形，異なる補間誤差｜QUAERO 数学実験室</title>
+<link rel="stylesheet" href="lab.css">
+<script defer src="model.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#lab">実験へ</a>
+<header><div class="wrap top">
+<a class="brand" href="../../" lang="en"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" focusable="false"><circle cx="22" cy="40" r="16" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="22" y="45" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="currentColor">16</text><path d="M34 29 L48 15 L41 9 M48 15 L57 7 L50 2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ISHIZAKA Hiroki</a>
+<nav aria-label="関連ページ"><a href="../">QUAERO 数学実験室</a><a href="../../geo/">Geometry</a><a href="../../blog/#geometry">幾何連載</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="wrap">
+<div class="eyebrow">QUAERO　 /　 MESH GEOMETRY</div>
+<h1>どちらの対角線で切ると，<wbr>補間誤差が小さくなるか．</h1>
+<p>長方形の切り方を変えても，三角形の形も最大角も同じです．ところが，頂点の値を使うP1補間と，辺の平均値を使うCrouzeix–Raviart（CR）補間とでは，選ぶべき対角線が逆になることがあります．</p>
+<div class="jump"><a href="#lab">実験する</a><a href="#geometry">幾何条件を読む</a><a href="#proof">証明をたどる</a></div>
+</div></div>
+<section class="wrap workspace" id="lab">
+<div class="sectionhead"><h2>対角線を入れ替えてみる</h2><div class="lock">準正則条件は固定　<i>H<sub>T</sub> / h<sub>T</sub> = 2</i></div></div>
+<noscript>図と条件の切替にはJavaScriptが必要です．下の証明はそのまま読めます．</noscript>
+<div class="presets" role="group" aria-label="実験例">
+<button data-demo="1/1/0">二次式で比較</button><button data-demo="1/1/5">CRが同点</button><button data-demo="1/1/10" aria-pressed="true">四次式で逆転</button><button data-demo="2/1/10">同じ関数を細分化</button>
+</div>
+<div class="station">
+<aside>
+<h3>単位正方形の分割</h3>
+<div class="row"><label for="n">横の分割数 <i>N</i></label><select id="n"><option>1</option><option>2</option><option>4</option><option>8</option></select></div>
+<div class="row"><label for="r">セルの縦横比 <i>r</i></label><select id="r"><option>1</option><option>2</option><option>4</option><option>8</option><option value="N">Nと連動</option></select></div>
+<p class="muted" id="grid"></p>
+<div class="cell"><svg id="cell" role="img" aria-label="長方形セルの拡大図" viewBox="0 0 184 112"></svg>
+<div><div class="metric">Q<sub>T</sub> = <span id="qt"></span></div><p class="muted">最大角 90°</p></div></div>
+<hr>
+<h3>補間する関数</h3>
+<div class="formula">u<sub>λ</sub> = (x + y)² + λ g(x)(2y − 1)<br>g(x) = x(1 − x)(1 − 2x)</div>
+<div class="row"><label for="t">四次項を含む摂動</label><output id="param" for="t">λ = 10</output></div>
+<input type="range" min="0" max="80" step="1" value="10" id="t" aria-label="摂動の係数 λ">
+<div class="ends"><span>0</span><span>80</span></div>
+<p class="muted" id="edge"></p>
+<button id="share" type="button">この条件のリンクを表示</button>
+<input hidden id="url" type="text" readonly aria-label="この実験条件へのリンク">
+</aside>
+<div class="view">
+<div class="row"><h3>勾配誤差の分布</h3><div class="toggle" role="group" aria-label="図に表示する補間法"><button data-method="p" aria-pressed="false">P1</button><button data-method="cr" aria-pressed="true">CR</button></div></div>
+<div class="panes">
+<figure><figcaption>右上がり <b>／</b></figcaption><canvas width="384" height="384" id="plus" aria-label="右上がりの分割における勾配誤差"></canvas></figure>
+<figure><figcaption>右下がり <b>＼</b></figcaption><canvas width="384" height="384" id="minus" aria-label="右下がりの分割における勾配誤差"></canvas></figure>
+</div>
+<div class="scale"><span>0</span><i></i><span id="high"></span></div>
+<p class="muted" id="legend"></p>
+<table><caption>領域全体の勾配誤差 <i>E</i> と二乗差 <i>Δ</i></caption>
+<thead><tr><th>補間</th><th>／</th><th>＼</th><th>Δ</th><th>小さい方</th></tr></thead>
+<tbody><tr id="pRow"><th scope="row">P1</th><td></td><td></td><td></td><td></td></tr>
+<tr id="crRow"><th scope="row">CR</th><td></td><td></td><td></td><td></td></tr></tbody>
+</table>
+<p class="muted">Δ = E²<sub>／</sub> − E²<sub>＼</sub>．正なら右下がり，負なら右上がりが有利です．</p>
+<details class="exact"><summary>誤差の二乗を分数で見る</summary><div id="fractions"></div></details>
+</div></div>
+<div class="verdict" aria-live="polite" aria-atomic="true"><h3 id="verdict"></h3><p id="why"></p></div>
+<p class="muted">両図とも全セルを同じ向きで二分します．比較するのは補間誤差です．境界条件を課した有限要素解の誤差や離散最大値原理の判定は行いません．</p>
+</section>
+<section id="geometry" class="wash"><div class="wrap">
+<div class="eyebrow">GEOMETRY</div>
+<h2>細長くなると，何が変わるか．</h2>
+<div class="two">
+<div>
+<p>単位正方形を横 <i>N</i>，縦 <i>rN</i> に等分します．セルの横幅を <i>h = 1/N</i>，縦幅を <i>k = 1/(rN)</i> とすると，三角形の直径は <i>h<sub>T</sub> = √(h² + k²)</i>，面積は <i>|T| = hk/2</i> です．</p>
+<div class="eq">Q<sub>T</sub> = h<sub>T</sub>² / |T| = 2(r + 1/r)<br>H<sub>T</sub> / h<sub>T</sub> = hk / |T| = 2</div>
+<p>最大角の両側の辺が <i>h</i> と <i>k</i> です．どちらの対角線でも最大角は直角です．</p>
+</div>
+<div><table class="series"><caption>二つのメッシュ族を比べる</caption><thead><tr><th>N</th><th>Q<sub>T</sub>（r = 8）</th><th>Q<sub>T</sub>（r = N）</th><th>H<sub>T</sub>/h<sub>T</sub></th></tr></thead>
+<tbody><tr><td>1</td><td>65/4</td><td>4</td><td>2</td></tr><tr><td>2</td><td>65/4</td><td>5</td><td>2</td></tr><tr><td>4</td><td>65/4</td><td>17/2</td><td>2</td></tr><tr><td>8</td><td>65/4</td><td>65/4</td><td>2</td></tr><tr><td>∞ へ</td><td>65/4</td><td>∞ へ</td><td>2</td></tr></tbody></table>
+<p><strong>N = 8では同じメッシュです．</strong>それでも，比を8に固定した族は正則で，<i>r = N</i> とした族は正則ではありません．どちらも準正則です．条件の違いは，細分化を続けたときに現れます．</p>
+</div></div>
+</div></section>
+<section class="wrap reading" id="proof">
+<div class="eyebrow">PROOF &amp; COUNTEREXAMPLE</div>
+<h2>三次までは一致する．四次で何が変わるか．</h2>
+<p>長方形上で，右上がり（＋）と右下がり（−）の対角線を比べます．各三角形で頂点値を合わせる一次補間をP1，三辺の平均値を合わせる一次補間をCRとします．次の誤差は要素ごとに微分して測ります．</p>
+<div class="eq">E<sub>m,±</sub>² = ∑<sub>T</sub> ∫<sub>T</sub> |∇u − ∇I<sub>m,±</sub>u|²，　Δ<sub>m</sub> = E<sub>m,+</sub>² − E<sub>m,−</sub>²</div>
+<h3>三次以下の多項式</h3>
+<p>全次数が3以下なら，長方形の縦横比にかかわらず次の等式が成り立ちます．</p>
+<div class="eq strong">Δ<sub>P1</sub> = 3 Δ<sub>CR</sub></div>
+<p>したがって，どちらの対角線が有利かは両補間で一致し，同点になる場合も一致します．等しいのは選択の結果です．二乗誤差そのものに3倍の関係を主張しているわけではありません．</p>
+<details><summary>長方形一つで証明する</summary>
+<p><i>u</i> を閉長方形上のC¹関数とします．四隅の値を左下から <i>u₀₀, u₁₀, u₁₁, u₀₁</i> と反時計回りに並べ，左右の辺平均の和を <i>X</i>，上下の辺平均の和を <i>Y</i>，各対角線上の線平均を <i>d₊, d₋</i> と置きます．</p>
+<div class="eq">δ = u₀₀ + u₁₁ − u₁₀ − u₀₁<br>M = (X − d₊ − d₋)/h² + (Y − d₊ − d₋)/k²</div>
+<p>一つのセルでの二乗差を面積で割ると，二つの補間に共通の因子 <i>M</i> が現れます．</p>
+<div class="eq strong">Δ<sub>P1</sub> / (hk) = 2δM<br>Δ<sub>CR</sub> / (hk) = 4(d₊ − d₋)M</div>
+<p>実際，部分積分と辺平均の保存から，CR補間の勾配は三角形上の真の勾配の平均です．対角線より下の三角形，上の三角形の順で，P1の二つの勾配を <i>p ± w</i>，CRの二つの勾配を <i>c ± v</i> と書きます．<i>p</i> は平行な二辺での差分商の平均を各成分とするベクトル，<i>c</i> はセル上の真の勾配の平均です．いずれも切り方によらず，偏差は次の通りです．</p>
+<div class="eq">w₊ = (−δ/(2h), δ/(2k))<sup>⊤</sup><br>w₋ = (−δ/(2h), −δ/(2k))<sup>⊤</sup><br>v₊ = ((X − 2d₊)/h, (2d₊ − Y)/k)<sup>⊤</sup><br>v₋ = ((2d₋ − X)/h, (2d₋ − Y)/k)<sup>⊤</sup></div>
+<p>二乗誤差を面積で割って向きによらない項を除くと，P1は <i>|w|² − 2w·v</i>，CRは <i>−|v|²</i> です．上のベクトルを代入して差を取れば二つの式が得られます．</p>
+<p>一つのセルで両者の優劣が厳密に逆転するための必要十分条件は <i>M ≠ 0</i> かつ <i>δ(d₊ − d₋) &lt; 0</i> です．</p>
+<p>三次以下では対角線の平均をSimpson則で厳密に計算できます．二本の中点は同じなので，中点の項が相殺して <i>d₊ − d₋ = δ/6</i> となります．これを代入すれば証明が終わります．セルごとに足し合わせても等式は保たれます．</p>
+</details>
+<h3>四次の反例</h3>
+<p>実験の関数を単位正方形上で補間すると，全セルで対角線の向きを統一した二通りの分割について，次の式を得ます．</p>
+<div class="eq strong">Δ<sub>P1</sub> = 8hk / 3<br>Δ<sub>CR</sub> = 8hk (5 − λh²) / 45</div>
+<p><i>N = r = 1，λ = 10</i> とすれば，二乗差はP1で <i>8/3</i>，CRで <i>−8/9</i> です．同じ正方形に同じ関数を与えても，小さい誤差を与える対角線が逆になります．一方，<i>λ = 10</i> のまま <i>N = 2</i> にすれば逆転は消えます．</p>
+<details><summary>四次項と細分化の効果を計算する</summary>
+<p>セルの左下を <i>(xᵢ, yⱼ)<sup>⊤</sup></i>，中心を <i>(ξᵢ, ηⱼ)<sup>⊤</sup></i> とし，<i>Gᵢ = [g(xᵢ+h) − g(xᵢ)]/h</i> と置きます．辺と対角線の積分から</p>
+<div class="eq">δ = 2hk (1 + λGᵢ)<br>M = 2/3 + λ(2ξᵢ − 1)(2ηⱼ − 1)<br>d₊ − d₋ = δ/6 − λh³k/15</div>
+<p>を得ます．最後の補正は，区間 [0,1] 上で四次単項式の積分値とSimpson則の差が <i>−1/120</i> であり，二本の対角線に沿った四次の係数がそれぞれ <i>±4λh³k</i> になるためです．</p>
+<p>各列で <i>2ηⱼ − 1</i> の平均は零，また <i>g(1) = g(0)</i> なので <i>Gᵢ</i> の横方向の平均も零です．したがって，共通因子の式に代入し，全セルの面積を重みとして足すと上の二式を得ます．逆転の条件は，この関数族で <i>λ &gt; 5N²</i> です．</p>
+</details>
+<h3>幾何条件が保証するもの</h3>
+<p>準正則条件は異方性補間誤差の上界を導くときに使います．実際の誤差を小さくする対角線を選ぶには，関数をどのように測るかも関係します．この例では，頂点値の交差差分と二つの対角線上の平均の差が，その違いを示しています．</p>
+<details><summary>計算の精度と再現方法</summary>
+<p>表の二乗差と優劣は整数演算で求めています．平方根と色の分布は近似表示です．画面の全1,296通りについて，辺上の多項式を記号積分し，4種類の二乗誤差の有理数値を照合しました．Leanによる形式検証は行っていません．</p>
+<p><a href="https://github.com/teamfem/hiroki_ishizaka/blob/main/tests/quaero-geometry.md">英語の証明と検算記録</a>には，代数部分のLean 4用ソース（未実行）も付けています．</p><p>検算にはPython 3，SymPy 1.14.0とNode.js 24を使用しました．<a href="https://github.com/teamfem/hiroki_ishizaka/blob/main/tests/quaero-geometry.py">検算コード</a>をリポジトリのルートから <code>python3 tests/quaero-geometry.py</code> で実行できます．<a href="https://github.com/teamfem/hiroki_ishizaka/blob/main/quaero/geometry/model.js">実験の計算式</a>も公開しています．</p>
+</details>
+</section>
+<section class="wash"><div class="wrap reading">
+<h2>関連する記事と論文</h2>
+<p>幾何条件と補間の定義は以下の資料を参照してください．対角線の二乗差と四次の反例はこの実験で直接計算したものです．新規性は未調査です．</p>
+<ul>
+<li><a href="../../geo/">有限要素法における幾何条件の歴史</a></li>
+<li><a href="../../blog/posts/anisotropic-geometry-02.html">第2回　正則性と準正則性を角度を使わずに表す</a></li>
+<li><a href="../../blog/posts/anisotropic-geometry-06.html">第6回　長方形の三角形分割と幾何指標</a></li>
+<li><a href="../../blog/posts/anisotropic-geometry-12.html">第12回　幾何条件から補間・DMP・最大ノルム解析へ</a></li>
+<li lang="en">H. Ishizaka, K. Kobayashi and T. Tsuchiya, <a href="https://doi.org/10.1007/s13160-022-00535-w">Anisotropic interpolation error estimates using a new geometric parameter</a>, 2023.</li>
+<li lang="en">H. Ishizaka, <a href="https://doi.org/10.1007/s11075-025-02131-8">Nitsche’s method under a semi-regular mesh condition</a>, §3.5, 2026.</li>
+</ul>
+</div></section></main>
+<footer><div class="wrap"><a href="../">QUAERO 数学実験室</a>　／　石坂宏樹<br>作成支援　ChatGPT（OpenAI）</div></footer>
+</body></html>
