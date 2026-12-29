@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/jarvis/">
+<meta name="author" content="石坂宏樹">
+<meta name="description" content="準正則条件を固定した四つの例で，半線形楕円型方程式の解の存在と一意性を調べます．検証半径を変え，定理3.3の数値条件と実際の解を比較できます．">
+<title>解の存在保証には何が必要か | JARVIS 3 · Hiroki Ishizaka</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17233a;background:#f5f7fa;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;line-height:1.75}
+main,.top{width:min(920px,93%);margin:0 auto}
+header{background:white;border-bottom:1px solid #dce3eb}
+.top{padding:18px 0;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.top a{font:500 20px Georgia,serif;text-decoration:none;color:#15355b}
+.eyeline{font:bold 11px Arial,sans-serif;color:#166e69;letter-spacing:.145em}
+h1{font-size:clamp(23px,4vw,36px);line-height:1.4;letter-spacing:.02em;color:#15355b;margin:13px 0}
+.hero{padding:34px 0 19px}
+.hero p{font-size:15px;margin:0;color:#53667b}
+footer{margin:32px 0;padding:18px 0;border-top:1px solid #dce3eb;font-size:12px;color:#546174}
+button{touch-action:manipulation}
+@media print{.s-tabs,.s-range input,header{display:none}.s-section{break-inside:auto}.s-figs,.s-verdict,details{break-inside:avoid}}
+.slab{--s-line:#d6e1e8;--s-ink:#173454;--s-muted:#53667b;--s-teal:#0b7069;color:var(--s-ink);font:14px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-wrap:anywhere}
+.slab *{box-sizing:border-box}
+.slab p{margin:8px 0 13px}
+.slab button{font:inherit;cursor:pointer;color:inherit;border-radius:8px}
+.slab button:focus-visible,.slab summary:focus-visible{outline:3px solid #168e85;outline-offset:2px}
+.slab .s-page,.slab a{font-size:12px;color:var(--s-teal);background:none;border:0;padding:1px 2px}
+.slab button.s-page,.slab a{text-decoration:underline;text-underline-offset:3px}
+.s-intro,.s-head{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.s-intro strong{font-size:17px}
+.s-tabs,.s-verdict,.s-branch,.s-figs,.s-nums{display:grid;align-items:stretch;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.s-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:#e6eef3;border-radius:13px}
+.s-tabs button{border:0;background:transparent;font-size:13px;font-weight:600;padding:9px 4px}
+.s-tabs button[aria-pressed=true]{background:#153b57;color:white;box-shadow:0 2px 4px #19394b1a}
+.s-tabs button[aria-pressed=false]:hover{background:#fff}
+.s-condition{font-size:13px;color:var(--s-muted);min-height:1.8em}
+.s-verdict,.s-branch{margin:10px 0}
+.s-verdict>div,.s-branch>div{padding:13px 16px;background:var(--tint,#fff);border:1px solid var(--s-line);border-radius:12px}
+.s-verdict>div{border-color:var(--accent);border-width:0 0 0 3px}
+.s-verdict strong,.s-branch b{display:block;font-size:17px;color:var(--accent);line-height:1.5;padding-top:3px}
+.s-branch b{font-size:14px}
+.s-branch .s-page{padding-left:0}
+.s-verdict small,.s-head span,.s-val span{font-size:12px;color:var(--s-muted)}
+.s-red{--tint:#fff1e7;--accent:#964015}.s-blue{--tint:#eaf3ff;--accent:#164f83}.s-green{--tint:#e2f5ef;--accent:#126856}
+.s-section{background:white;border:1px solid var(--s-line);border-radius:15px;padding:17px 21px;margin:17px 0}
+.s-head h3{font-weight:600;line-height:1.4;margin:0;font-size:17px}
+.s-steps{list-style:none;padding:0;margin:12px 0 2px;counter-reset:pass}
+.s-steps li{position:relative;padding:10px 9px 10px 54px;background:var(--tint);border-radius:9px;counter-increment:pass}
+.s-steps li:before{content:"0"counter(pass);position:absolute;left:10px;top:10px;border-radius:50%;background:var(--accent,#e7f2f2);color:#125b5c;font:bold 12px/31px Arial;text-align:center;width:31px}
+.s-steps li[class]:before{color:white}
+.s-steps li p{margin:3px 0 0;color:var(--s-muted);font-size:13px}
+.s-note{color:var(--s-muted);font-size:12px}
+.s-range{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f0f5f8;border-radius:9px;padding:14px;font-size:13px}
+.s-range label{min-width:95px;font-weight:700}
+.s-range input{flex:1;min-width:92px;accent-color:#0b6e69}
+.s-figs{grid-template-columns:39fr 61fr;align-items:center}
+.s-figs svg{width:100%;height:auto}
+.s-nums{grid-template-columns:repeat(4,1fr)}
+.s-val{display:grid;padding:10px 12px;background:#f0f5f8;border-radius:9px}
+.s-val b{font:600 17px/1.6 ui-monospace,Menlo,monospace}
+.i2 b{color:#96430d}.i3 b{color:#006f67}
+.s-out{padding:9px 15px;background:#eaf3f6;border-radius:7px}
+.slab details{border:0;border-top:1px solid var(--s-line);padding-top:10px;margin-top:13px}
+.slab summary{font-weight:600;cursor:pointer;color:var(--s-teal);font-size:14px}
+.s-eq{padding:14px;background:#f5f7fa;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:2}
+@media(max-width:920px){.s-nums{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.s-figs,.s-verdict,.s-branch,.s-tabs{grid-template-columns:1fr}.s-section{padding:14px}.s-figs svg:first-child{max-width:240px;margin:auto}.s-steps li{padding-left:42px}.s-steps li:before{left:3px}.s-val b{font-size:15px}.s-range{gap:8px}.s-range b{width:100%}}
+.slab .s-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slab .s-reset{font-size:12px;color:#1b515b;padding:3px 11px;border:1px solid var(--s-line);background:white}
+.slab .s-range{margin-bottom:12px}
+.slab .s-steps li:not([class]):before{color:#225369}
+@media(max-width:660px){.slab .s-tabs{grid-template-columns:1fr 1fr}.slab .s-nums{grid-template-columns:1fr 1fr}}
+
+.s-wait{--tint:#f1f4f6;--accent:#576979}
+.s-steps li+li{margin-top:6px}
+.top .brand{display:flex;align-items:center;gap:10px;font:700 16px/1.4 -apple-system,BlinkMacSystemFont,sans-serif}
+.mark,.mark svg{display:block;width:34px;height:34px;color:#111}
+.top nav{display:flex;gap:20px}
+.top nav a,footer a{font-family:inherit;font-weight:600;font-size:14px;color:#166e69;line-height:1.6}
+.top a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.top a:focus-visible,footer a:focus-visible{outline:3px solid #166e69;outline-offset:4px}
+.s-intro h2{margin:0;color:#15355b;font-size:18px;line-height:1.5}
+.slab .fixed-mesh{border-left:3px solid #166e69;padding:5px 12px;margin:11px 0 16px;color:#164d49;background:#e5f3ef}
+.fixed-mesh span{font-family:Georgia,serif;font-size:17px;white-space:nowrap}
+.slab .s-verdict{margin-top:17px}
+.slab .s-page{font-size:13px}
+.slab .s-note{font-size:13px}
+.slab .s-nums{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slab .s-steps li:before{content:"0" counter(pass)}
+footer a{display:inline-block;margin-bottom:10px}
+@media(max-width:770px){.slab .s-nums{grid-template-columns:1fr 1fr}}
+@media(max-width:510px){.top{gap:8px;padding:14px 0}.top nav{gap:12px}.top nav a{font-size:12px}.top .brand{font-size:14px;gap:6px}.mark,.mark svg{width:28px;height:28px}.hero{padding:23px 0 18px}.slab .fixed-mesh{font-size:13px}.s-figs svg{min-width:0}.s-range input{min-height:34px}.s-intro h2{font-size:16px}}
+</style></head>
+<body><header><div class="top"><a class="brand" href="../" aria-label="石坂宏樹 ホームへ"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" focusable="false"><circle cx="22" cy="40" r="16" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="22" y="45" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="currentColor">16</text><path d="M34 29 L48 15 L41 9 M48 15 L57 7 L50 2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ISHIZAKA Hiroki</a><nav aria-label="関連ページ"><a href="../">ホーム</a><a href="../publications/#cr-rt-118329">論文［12］</a></nav></div></header>
+<main><div class="hero"><div class="eyeline" lang="en">JARVIS 3　 /　 INTERACTIVE DEMO</div><h1>解の存在保証には何が必要か</h1>
+<p>判定式に同じ数値を入れても，ある方程式では解が一意に存在し，別の方程式では解が存在しません．この違いはどこから生じるのでしょうか．</p></div>
+<div id="example"><noscript>比較にはJavaScriptを有効にしてください．</noscript></div>
+<footer><a href="../">← ホームに戻る</a>　·　<a href="../publications/#cr-rt-118329">関連論文［12］</a><br>Mathematics for an Uncertain World　·　数値解析の研究ノート<br>計算はこのページ内で行います．表示と検算は研究用の例です．Leanによる形式検証は行っていません．作成支援　ChatGPT（OpenAI）</footer></main>
+<script>'use strict';
+/* Fixed semiregular family. Only the analytic bounds and radius are examined. */
+const CertLab=(()=>{
+  const doi='https://doi.org/10.1016/j.cam.2026.118329';
+  const cases={
+    keep:{title:'全条件を維持',model:'c(s) = 0　／　f = Jφ/4',reason:'(8)・(9)・(11) は有効．補題3.2と式(15)–(16)で判定する．',link:'式(15)–(16)',repair:'真の残差は 1/4．線形化は J であり，逆作用素ノルムは1．導関数の変動は零なので L = 1/2 は有効な上界である．',output:'定理3.3が適用できる場合も，目的量には仮定8.3など別の点検が必要．'},
+    C1:{title:'C1　残差',model:'c(s) = 0　／　f = 2Jφ',reason:'式(8)の入力 r が実際の残差を抑えない．Step 1 で中心の移動量を r/α と評価できない．',link:'式(8) → Step 1',repair:'真の残差 2 を用い，半径と収縮率を再点検する．線形問題では写像が定数なので，直接計算でもよい．',output:'定理8.5では解の位置に加え，式(61)の随伴残差に掛かる r の根拠が必要．'},
+    C2:{title:'C2　可逆性',model:'c(s) = −2s　／　f = 0',reason:'(J − 2M)φ = 0．ここで M は L² のペアリング．式(9)が使えず，式(13)の逆作用素が定義できない．',link:'式(9) → 式(13)',repair:'核と直交する空間での可逆性や補助条件を調べる．元の空間での一意性は回復しない．',output:'補題8.4の随伴誤差評価にも逆作用素の保証が要る．随伴の可解性を別に調べる．'},
+    C3:{title:'C3　導関数',model:'c(s) = −16s²　／　f = Jφ/4',reason:'入力 L = 1/2 では式(11)が成り立たない．補題3.2の式(12)と，Step 2 の収縮率に同じ不足がある．',link:'式(11) → 補題3.2・Step 2',repair:'正しい上界を取り直す．この例での導関数はLipschitz連続だが，指定値では小さ過ぎる．',output:'定理8.5の非線形剰余の評価にも同じ上界が必要．解の存在から独立に点検する．'}
+  };
+  const modes=Object.keys(cases);
+  function run(mode,k){
+    if(!Object.hasOwn(cases,mode)||!Number.isInteger(k)||k<1||k>20)throw Error('設定が範囲外です');
+    // All arithmetic for the gate is integral. p = P/256, q = Q/16.
+    const P=64+k*k-32*k,Q=k,scalar=P<=0&&Q<16;
+    const radius=k/8;
+    let result,actual,inside;
+    if(mode==='keep'||mode==='C1'){
+      const norm=mode==='keep'?1/4:2;
+      inside=radius>=norm;result=inside?'球内に一意解あり':'球内に解なし';
+      actual='厳密解は '+(mode==='keep'?'φ/4':'2φ')+'，ノルムは '+norm+'．'+(inside?'閉球の中にある．':'指定した閉球の外にある．')+(mode==='C1'?' (C2)・(C3) は維持される．':'')
+    }else if(mode==='C2'){
+      result='球内に無数の解';actual='|t| ≤ ρ なら tφ がすべて解．残差は零で (C1) は有効，導関数は一定で (C3) も有効．'
+    }else{
+      result='弱解が存在しない';actual='(C1)・(C2) は維持される．φ を試験関数とすると左辺は 1/8 未満，右辺は 1/4 となり矛盾する．'
+    }
+    return {mode,k,radius,p:P/256,q:Q/16,scalar,certified:mode==='keep'&&scalar,result,actual,inside}
+  }
+  function grid(){
+    let lines='';
+    for(let j=0;j<=3;j++)lines+='M12 '+(10+40*j)+'h240';
+    for(let i=0;i<=12;i++){
+      lines+='M'+(12+20*i)+' 10v120';
+      if(i<12)for(let j=0;j<3;j++)lines+='M'+(12+20*i)+' '+(50+40*j)+'l20 -40'
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="264" height="175" viewBox="0 0 264 175" role="img" aria-label="直角三角形のメッシュの一部"><rect x="12" y="10" width="240" height="120" fill="#eef6fb"/><path d="M112 50v40l20-40z" fill="#9fdbca"/><path d="'+lines+'" fill="none" stroke="#477487" stroke-width=".95"/><path d="M112 57h7v-7" stroke="#105e58" fill="none"/><text x="132" y="155" text-anchor="middle" font-size="12" fill="#15355b">固定した分割族の一部　/　H_T / h_T = 2</text></svg>'
+  }
+  function chart(k){
+    const x=i=>29+i*16.5,y=v=>99-44*v;
+    const f=t=>.25+t*t/4-t,h=t=>t/2;
+    const line=(v,c)=>'<path fill="none" stroke="'+c+'" stroke-width="2.4" d="M'+Array.from({length:81},(_,i)=>x(i/4)+' '+y(v(i/32))).join(' L')+'"/><circle cx="'+x(k)+'" cy="'+y(v(k/8))+'" r="4" fill="'+c+'" stroke="white"/>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="394" height="175" viewBox="0 0 394 175" role="img" aria-label="検証半径と形式的なスカラー値．緑の帯は二つの不等式を満たす範囲"><g font-family="sans-serif" font-size="11.5" fill="#38586e"><rect x="'+x(8*(2-Math.sqrt(3)))+'" y="27" width="'+(x(16)-x(8*(2-Math.sqrt(3))))+'" height="112" fill="#e2f4ee"/><path d="M29 27V139H359 M29 99H359 M29 55H359" stroke="#8ba5b5" fill="none"/><path d="M293 27V139" stroke-dasharray="4 4" stroke="#678096"/><path d="M'+x(k)+' 27V139" stroke="#263e54"/>'+line(f,'#944112')+line(h,'#2065ae')+'<text x="12" y="103">0</text><text x="12" y="59">1</text><text x="31" y="16" fill="#944112">p(ρ) ≤ 0</text><text x="106" y="16" fill="#2065ae">q(ρ) &lt; 1</text><text x="201" y="16">緑帯の右端は除外</text>'+[0,4,8,12,16,20].map(i=>'<text x="'+x(i)+'" y="156" text-anchor="middle">'+i/8+'</text>').join('')+'<text x="378" y="156">ρ</text></g></svg>'
+  }
+  function mount(root,open,change){
+    let mode='C3',k=8;
+    const page=(i,l)=>open?'<button class="s-page" data-p="'+i+'">'+l+' ↗</button>':'<span class="s-page">'+l+'</span>';
+    root.innerHTML='<div class="slab"><div class="s-intro"><h2>定理3.3　解の存在と球内一意性</h2>'+page(5,'pp.5–6')+'</div>'+
+      '<p class="fixed-mesh">準正則条件は固定　<span>H<sub>T</sub>/h<sub>T</sub> = 2</span>　全例で同じ直角三角形分割を用います．</p>'+
+      '<div class="s-tabs" role="group" aria-label="検証する条件">'+modes.map(m=>'<button data-mode="'+m+'">'+cases[m].title+'</button>').join('')+'</div>'+
+      '<p class="s-condition">「全条件を維持」とC1～C3を切り替えてください．各例で方程式を変え，式(15)への入力値は固定します．C1～C3では，選択した入力の保証だけを省きます．</p>'+
+      '<div data-role="summary" aria-live="polite"></div>'+
+      '<section class="s-section"><div class="s-head"><h3>半径を変えて確かめる</h3>'+page(4,'仮定 (C1)–(C3)　p.4')+'</div>'+
+      '<p>中心 ũₕ = 0，入力 r = 1/4，α = 1，L(ρ) = 1/2．常に同じ値を式(15)へ代入します．</p>'+
+      '<div class="s-range"><label>半径 ρ　<output data-role="radius"></output></label><input type="range" aria-label="検証半径 ρ" min="1" max="20" value="8" step="1" data-role="range"><button class="s-reset" data-one="1">ρ = 1</button></div>'+
+      '<div data-role="plot"></div><p class="s-note">p(ρ) = 1/4 + ρ²/4 − ρ，q(ρ) = ρ/2．緑帯は形式的に式(16)を満たす範囲 2 − √3 ≤ ρ &lt; 2．仮定の裏付けは別に点検します．</p></section>'+
+      '<section class="s-section"><div class="s-head"><h3>証明のどこで使うか</h3>'+page(5,'定理3.3　p.5')+'</div><ol class="s-steps" data-role="steps"></ol>'+
+      '<details open><summary>反例の導出と点検範囲</summary><div data-role="math"></div></details>'+
+      '<details><summary>共通の設定と準正則条件</summary><p>Ω = (0,π)²，V = H₀¹(Ω)，‖u‖ᵥ = ‖∇u‖₂，J はエネルギー内積のリース写像です．⟨Ju,v⟩ = ∫Ω ∇u·∇v．求める方程式は Ju + c(u) = f で，関数項は L² のペアリングで作用します．</p>'+
+      '<p>φ = (√2/π) sin x sin y は正の第一固有関数です．M を L² のペアリングとすると Jφ = 2Mφ，‖φ‖ᵥ = 1，∫φ² = 1/2，∫φ = 4√2/π &lt; 2 です．中心は有限要素空間に含まれる零関数を初期反復値として用います．</p>'+
+      '<p>長方形格子を対角線で二分します．各三角形の脚を a,b とすれば H<sub>T</sub>/h<sub>T</sub> = ab/|T| = 2．全例で同じ準正則分割族です．定理3.3そのものは抽象的な作用素の定理です．ここでの準正則性は実験の共通設定です．</p></details>'+
+      '<details><summary>反例が否定するもの</summary><p>入力値を固定し，対応する不等式または可逆性を検証せずにスカラー条件だけで結論を出す推論を調べています．仮定をすべて満たす原定理は反例の対象ではありません．保証できないことと，不成立であることを区別します．例えば「全条件を維持」で ρ = 2 とすると q = 1 で判定は通りませんが，実際の解は球内で一意です．</p></details></section>'+
+      '<p class="s-note">参照　<a href="'+doi+'" target="_blank" rel="noopener noreferrer">H. Ishizaka, Low-order CR–RT equilibrated-flux certification for semilinear problems on anisotropic meshes</a>　§§2, 3, 8．ここでのテスト問題は本デモ用に構成しました．</p></div>';
+    const field=t=>root.querySelector('[data-role="'+t+'"]');
+    if(!field('summary'))return;
+    function draw(){
+      const a=cases[mode],v=run(mode,k);
+      root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+      field('range').value=k;field('range').setAttribute('aria-valuetext','ρ = '+v.radius);field('radius').textContent=v.radius;
+      const reason=mode!=='keep'?'入力の保証なし':v.scalar?'球内一意解を保証':'式(16)を満たさない';
+      field('summary').innerHTML='<div class="s-verdict '+(v.certified?'s-green':mode==='keep'?'s-blue':'s-red')+'"><div><small>定理3.3による判定</small><strong>'+reason+'</strong></div><div><small>例題を直接解いた結果</small><strong>'+v.result+'</strong></div></div><p><b>Ju + c(u) = f　　'+a.model+'</b><br>'+v.actual+'</p>';
+      field('plot').innerHTML='<div class="s-figs">'+grid()+chart(k)+'</div><div class="s-nums">'+[['p(ρ)',v.p],['q(ρ)',v.q],['式(16)の数値',v.scalar?'適合':'不適合'],['定理の適用',v.certified?'可':'保留']].map(([l,x])=>'<div class="s-val"><span>'+l+'</span><b>'+x+'</b></div>').join('')+'</div>';
+      field('steps').innerHTML=[['中心で線形化する　式(9)・(13)','C2','逆作用素の存在とノルム上界を使う．'],['閉球を自分自身に写す　Step 1','C1','式(8)の残差と補題3.2の二次剰余を合わせる．'],['収縮写像になることを示す　Step 2','C3','式(11)の導関数の変動を抑えて，式(9)と合わせる．']].map(([h,m,t])=>'<li class="'+(mode===m||mode==='C3'&&m==='C1'?'s-red':mode==='C2'?'s-wait':'s-blue')+'"><strong>'+h+'</strong><p>'+(mode===m?a.reason:mode==='C2'?'式(13)の写像を定義できないため，この段階に進めない．':mode==='C3'&&m==='C1'?'補題3.2の式(12)を指定した L で使えない．':t)+'</p></li>').join('')+
+        '<li><strong>目的量保証への波及</strong> '+page(15,'定理8.5　p.15')+'<p>'+a.output+' 上流の破綻だけで目的量の不等式を偽とは判定しない．</p></li>';
+      field('math').innerHTML='<p>'+({
+        keep:'F(u) = Ju − Jφ/4 なら Newton 写像は定数 φ/4．ρ ≥ 1/4 で球内に一意解がある．',
+        C1:'残差ノルムは 2 で，入力値 1/4 を超える．Newton 写像は定数 2φ なので，ρ = 1 では閉球の外へ出る．正しい r を用意できないという主張ではない．',
+        C2:'φ は零でない核要素である．Newton 写像は式(13)では定義できず，球内一意性も失われる．',
+        C3:'F′(0) = J，‖F(0)‖ = 1/4．φ ≥ 0 を試験関数にすると，解は ∫Ω (2u − 16u²)φ = 1/4 を満たすはずである．ところが 2s − 16s² = 1/16 − 16(s − 1/16)² ≤ 1/16．よって左辺は (∫φ)/16 &lt; 1/8．これは矛盾．<br>さらに t &gt; 0 に対し，φ 方向で測った導関数変動の商は 32∫φ³．Cauchy–Schwarz により ∫φ³ ≥ (∫φ²)²/∫φ &gt; 1/8 なので，商は 4 を超える．L = 1/2 は式(11)に使えない．'
+      })[mode]+'</p><p>'+a.repair+'</p>'
+    }
+    root.onclick=e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.mode){mode=b.dataset.mode;draw();change?.(mode)}
+      else if(b.dataset.one){k=8;draw()}
+      else if(open&&b.dataset.p)open(+b.dataset.p)
+    };
+    field('range').oninput=e=>{k=+e.target.value;draw()};draw();
+    return {scenario:()=>run(mode,k),set:(x,j=8)=>{run(x,j);mode=x;k=j;draw()}}
+  }
+  return {cases,run,grid,chart,mount,doi}
+})();
+if(typeof module!=='undefined')module.exports=CertLab;
+
+CertLab.mount(document.getElementById('example'));
+</script></body></html>
