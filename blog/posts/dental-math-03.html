@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前回より，よくなりましたか？｜歯科の記録と情報の欠落｜石坂宏樹</title>
+<meta name="description" content="歯科医院で前回と今回の写真を並べたとき，何が言えるでしょうか．保管済みの別角度の写真と測定記録が，変化の見方をどう変えるかを考えます．Vision ZZの数学実験．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="前回より，よくなりましたか？">
+<meta property="og:description" content="前回と今回の口腔内写真を，患者と歯科医師，歯科衛生士が一緒に見る．写真に写らなかった部分を，数学ではどう扱うか．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"前回より，よくなりましたか？　歯科の記録から考える情報の欠落","inLanguage":"ja","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+</script>
+<style>
+.dental :is(h2,li,section){scroll-margin-top:92px}
+.dental{--ocean:#105f62;--berry:#963f53;--navy:#172f48;--quiet:#475e6b;--edge:#d2e1e3;padding-top:34px;max-width:100%;color:var(--navy);font-feature-settings:"palt" 0;line-break:strict;overflow-wrap:anywhere}
+.dental .trail{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;letter-spacing:.025em;color:var(--quiet);font-size:.86rem}
+.dental .trail a{color:var(--ocean);font-weight:750}
+.dental .cover{padding:34px 0 10px}
+.dental h1{font-size:clamp(1.75rem,5.4vw,3rem);line-height:1.35;letter-spacing:-.04em;margin:12px 0 10px;text-wrap:balance}
+.dental .deck{font-size:clamp(1.03rem,2.7vw,1.25rem);font-weight:600;color:var(--quiet);margin:0 0 16px}
+.dental .ser{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.dental .byline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;font-weight:600;color:var(--quiet);padding:0 0 20px;border-bottom:1px solid var(--edge)}
+.dental .tagline,.dental .label{color:var(--ocean);font-size:.78rem;font-weight:800;letter-spacing:.09em}
+.dental .article-prose{line-height:1.95}
+.dental h2{font-size:clamp(1.28rem,3vw,1.64rem);line-height:1.5;margin:2.1em 0 .85em;text-wrap:pretty}
+.dental p{margin:0 0 1em}
+.dental .intro{margin-top:16px;font-size:1.08rem}
+.dental .minor{font-size:.88rem;color:var(--quiet);line-height:1.75}
+.dental .lab{padding:clamp(14px,4vw,30px);background:white;border-radius:18px;border:1px solid var(--edge);box-shadow:0 10px 26px rgba(20,32,51,.05);margin:1.5em 0}
+.lab h2{margin:.32em 0;font-size:clamp(1.2rem,3vw,1.55rem)}
+.lab .compare{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,5vw,42px);margin:18px auto;max-width:540px}
+.lab .view{min-width:0}
+.lab .topline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 7px;align-items:baseline}
+.topline span{font-size:.87rem;color:var(--quiet)}
+.lab .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:9px 0}
+.lab .tile,.lab .chip{background:#f5f9fb;border:1px solid #a4b8c1;border-radius:4px;display:grid;place-items:center;color:#586f81;line-height:1;font-size:.87rem;aspect-ratio:1}
+.lab .on{background:var(--berry);border-color:var(--berry);color:white}
+.lab .hidden{background:repeating-linear-gradient(135deg,#e5ecf1 0 3px,#f5f8fa 3px 7px);color:#2e4657}
+.lab .extra{outline:2px solid var(--ocean);outline-offset:1px}
+.lab .legend{display:flex;gap:5px 15px;flex-wrap:wrap;justify-content:center;font-size:.78rem;color:var(--quiet)}
+.lab .legend>span{display:flex;gap:6px;align-items:center}
+.lab .chip{width:18px;font-size:.69rem}
+.lab .measure{font-size:.86rem;line-height:1.65}
+.lab .measure strong{font-size:1.1rem;display:block;font-variant-numeric:tabular-nums}
+.lab fieldset{border:0;padding:0;margin:19px 0 10px;min-inline-size:0}
+.lab legend{font-weight:720;font-size:.97rem;margin-bottom:8px;padding:0}
+.lab .controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.lab label{display:flex;align-items:center;gap:8px;cursor:pointer;border:1px solid #b6cccd;border-radius:10px;background:#fff;padding:10px 12px;font-size:.92rem;font-weight:650;line-height:1.55}
+.lab label:has(:checked){background:#e4f4f0;border-color:var(--ocean);color:var(--ocean)}
+.lab input{margin:0;width:18px;height:18px;accent-color:var(--ocean);flex:none}
+.lab label:focus-within,.dental summary:focus-visible{outline:3px solid #326aa2;outline-offset:3px}
+.lab .result{background:#f2f5fa;padding:14px 17px;border-radius:12px;margin-top:16px}
+.lab .settled{background:#e7f5f2}
+.lab .result strong{display:block;font-size:clamp(1.16rem,3.4vw,1.55rem);line-height:1.5;font-variant-numeric:tabular-nums}
+.lab .scale{height:13px;border-radius:6px;background:#d5dee6;margin:17px 2px 7px;position:relative}
+.lab .scale::after{content:"";width:2px;position:absolute;height:23px;top:-5px;left:80%;background:#182f47}
+.lab #strip{position:absolute;height:100%;border-radius:6px;background:#657897;top:0}
+.lab .settled #strip{background:var(--ocean)}
+.lab .axis{display:flex;justify-content:space-between;color:var(--quiet);font-size:.73rem;position:relative;margin:0 2px 10px}
+.lab .axis span:nth-child(2){position:absolute;left:80%;transform:translateX(-50%)}
+.lab .caption{font-size:.92rem;line-height:1.7}
+.dental details{padding:14px 18px;background:white;border:1px solid var(--edge);border-radius:12px;margin:20px 0}
+.dental summary{color:var(--ocean);font-weight:720;cursor:pointer}
+.dental details[open] summary{margin-bottom:12px}
+.dental .eq{padding:13px;background:#eef4f6;line-height:1.8;text-align:center;font-size:1.03rem;font-weight:650;border-radius:10px}
+.dental .refs{font-size:.9rem;line-height:1.75}
+.dental .refs li{margin-bottom:10px}
+.dental .dialog{padding:20px 22px;border-left:4px solid var(--ocean);background:#edf5f5;border-radius:0 12px 12px 0;margin:1.4em 0}
+.dental .dialog p:last-child,.dental details p:last-child{margin-bottom:0}
+@media (max-width:520px){.dental{padding-top:20px}.dental .cover{padding-top:24px}.dental .article-prose{font-size:1rem}.lab .controls{grid-template-columns:1fr}.lab .measure{font-size:.78rem}.lab .measure strong{font-size:.94rem}.lab .tile{font-size:.76rem}.lab .tiles{gap:5px}.lab .result{padding:13px}.lab .compare{gap:18px}.lab .topline span{font-size:.74rem}.dental .byline{font-size:.8rem}}
+@media print{.topbar,.dental .trail,.lab fieldset,.footer{display:none}.lab,.dental .dialog{break-inside:avoid;box-shadow:none}.dental{padding:0}.lab .tile,.lab .result{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main" class="article-shell dental">
+<article>
+<nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>歯科と数学</nav>
+<header class="cover">
+<div class="tagline">VISION ZZ　/　歯科と数学　03</div>
+<h1 class="ser">前回より，よくなりましたか？</h1>
+<p class="deck">口腔内写真に写っていない部分をどう考えるか</p>
+<div class="byline"><span>石坂宏樹</span><time datetime="2026-12-31">2026年12月31日</time><span>数学実験付き</span></div>
+</header>
+<div class="article-prose">
+<p class="intro">歯科医院で，前回と今回の口腔内写真を並べて，歯科医師や歯科衛生士と一緒に見る．「ここは随分きれいになりましたね」と言われると，患者の立場ではやはりうれしい．</p>
+<p>ところで，その「ここ」とは，どこまでのことだろうか．</p>
+<p><a href="./dental-math-02.html">前回の記事</a>では，治療履歴から将来を予測できるかを考えました．今回は，少し手前に戻ります．そもそも，前回から今日までに何が変わったのか．私が数値解析の立場から気になるのは，この点です．</p>
+<p class="minor">以下は架空の数値による数学の話です．個人の診断や治療の判断，必要な検査を省くための基準には使えません．</p>
+<section class="lab" aria-labelledby="experiment">
+<div class="label">数学実験　01</div>
+<h2 id="experiment">見えている所では，60％から40％へ</h2>
+<p>一つの歯面を，同じ面積の20区画に分けます．染め出した歯垢がある区画を●で表します．同じ15区画が写り，前回は9区画，今回は6区画に●があります．残りの5区画は写っていません．</p>
+<div id="demo" hidden>
+<div class="compare">
+<div class="view"><div class="topline"><b>前回</b><span>最初の写真　9 / 15 ＝ 60％</span></div><div class="tiles" id="oldGrid" role="img"></div><div class="measure" id="oldRange"></div></div>
+<div class="view"><div class="topline"><b>今回</b><span>最初の写真　6 / 15 ＝ 40％</span></div><div class="tiles" id="newGrid" role="img"></div><div class="measure" id="newRange"></div></div>
+</div>
+<div class="legend"><span><span class="chip on">●</span>着色あり</span><span><span class="chip">−</span>着色なし</span><span><span class="chip hidden">?</span>不明</span><span><span class="chip extra">＋</span>別角度で確認</span></div>
+<fieldset><legend>同じ受診日に撮ってあった別角度の写真を加える</legend>
+<div class="controls"><label><input type="checkbox" id="oldExtra">前回の別の写真を見る</label><label><input type="checkbox" id="newExtra">今回の別の写真を見る</label></div></fieldset>
+<div class="result" id="result" role="status" aria-live="polite" aria-atomic="true">
+<div class="minor">歯面全体の着色率の変化（今回 − 前回）</div>
+<strong id="gap"></strong>
+<div aria-hidden="true"><div class="scale"><span id="strip"></span></div><div class="axis"><span>−40</span><span>0</span><span>＋10</span></div></div>
+<div id="explain" class="caption"></div></div>
+</div>
+<noscript><p>基本の2枚では全体の差は−40〜＋10ポイント．前回の別画像だけを加えると−30〜0，今回の別画像だけなら−35〜−5，両方では−25〜−15ポイントです．</p></noscript>
+</section>
+<p>最初の2枚だけなら，前回の見えなかった5区画が全て白く，今回の5区画が全て着色していたとしても，写真とは矛盾しません．その場合，歯面全体では9区画から11区画に<strong>増えています</strong>．逆に，14区画から6区画に減った可能性もあります．</p>
+<p>ここで，今回の別の写真だけを開いてみてください．新たに4区画が見え，そのうち3区画は白い．これで，今回の着色は多くても8区画です．前回は少なくとも9区画．全ての区画を写した写真がなくても，この歯面の着色割合が減ったことは確かめられます．</p>
+<p>前回の別の写真だけでは，前回の着色は少なくとも11区画，今回は多くても11区画です．双方が11区画で，変化がない可能性が残ります．</p>
+<details><summary>なぜ別の写真の価値が違うのか，式で考える</summary>
+<p>着色が確認できた区画数を前回・今回の順に <i>a</i>₀，<i>a</i>₁，不明な区画数を <i>m</i>₀，<i>m</i>₁とします．減少を確かめたい時に最も不利な場合を考えると，必要十分条件は</p>
+<p class="eq"><i>a</i>₁ ＋ <i>m</i>₁ ＜ <i>a</i>₀</p>
+<p>です．前回の不明部分に着色が一つ見つかると，右辺が1増えます．今回の不明部分で白い区画を一つ確認すると，左辺が1減ります．この例の最初の差は11−9＝2ですから，合わせて3区画分の確認があれば十分です．同じ区画の重複は数えません．増加を調べたい時は逆になります．</p>
+<p>この式は，区画の対応と分類が正しく，どの不明区画にも両方の可能性があるという仮定に依存します．実際の画像で，歯面の面積と写真の画素数がそのまま比例するわけではありません．</p></details>
+<h2>撮影の向きが変わると，増減は逆転し得る</h2>
+<p>歯の表面には丸みがあります．カメラに正面を向いた部分と，斜めを向いた部分では，同じ面積でも写真に写る大きさが異なります．歯垢の撮影に関する研究でも，一枚では見えにくい部分や，角度・距離をそろえる難しさが指摘されています<a href="#ref2">［2］</a>．</p>
+<p>例えば，着色部が白い部分に比べて，単位面積当たり前回は2倍，今回は半分の大きさで写ったと仮定します．この場合，写真上で60％から40％に下がっていても，実際の面積割合は約43％から約57％に上がっています．この倍率は反例を作るために置いた数です．</p>
+<p>それなら，同じ位置から撮った写真は全て使えるでしょうか．撮影位置をそろえても，照明や染め出しの条件が変われば，色の見え方も変わります．どの範囲なら比較に使えるかを，指標ごとに考える必要があります．</p>
+<h2>同じ歯でも，測った場所は同じか</h2>
+<p>たとえば，歯周ポケットの深さが5 mmから4 mmになったとします．歯の番号しか残っていなかったら，前回と同じ場所を測ったのかが分かりません．日本歯周病学会の指針では，1歯6点の計測が基本です<a href="#ref1">［1］</a>．プローブを当てる角度や力，炎症の程度も測定値に影響します<a href="#ref3">［3］</a>．</p>
+<p>さらに，歯肉の縁そのものが移動することもあります．ポケットの深さが変化したことと，歯の決まった位置を基準にした付着の状態が変化したことは区別しておきたい．一枚の写真から歯肉の内側まで分かったつもりになってはいけません．</p>
+<p>測定者が交代した場合にも，過去に同じ時点・同じ部位を両者が測った記録があれば，測定のくせの違いを見積もる手掛かりになります．ただし，その違いが時間とともにどれだけ変わるかは別の問題です．</p>
+<details><summary>5 mmから4 mmになっても，増加を否定できない例</summary>
+<p>同じ部位で，前回の値5 mmにはずれがないと仮定します．今回の担当者にもずれがなければ，差は−1 mmです．仮に今回の測定値が実際より1.2 mm小さく記録されるとしたら，実際は5.2 mmですから，差は＋0.2 mmになります．</p>
+<p>1.2 mmは数学的な反例のための仮定です．測定者間の典型的な誤差を示す値ではありません．この二通りを区別するには，ずれがどこまであり得るかについて根拠が要ります．</p></details>
+<h2>もう一度，患者の立場に戻ってみる</h2>
+<div class="dialog"><p>「前より噛みやすくなりました．でも右の奥は，まだ気になります」</p><p>「そうですか．写真で見える所はきれいになっていますね．右の奥というのは，この辺りですか」</p></div>
+<p>これは架空の会話です．私が医療AIに期待したい仕事の一つは，こういう時に，前回どこが気になっていたのか，その後どのような処置を受けたのか，今回と比べられる記録はどれかを，患者と歯科医師，歯科衛生士がすぐに確認できるようにすることです．</p>
+<p>古い写真の写っていない部分をAIがもっともらしく補っても，当時そこに何があったのかを観測したことにはなりません．一方，別の角度から撮った古い写真が一枚見つかると，先ほどの計算は変わります．</p>
+<p>治療後に変化があったこと，その治療が変化の原因であったこと，患者がよくなったと感じること．この三つを一緒にしないで，それぞれを大切にしたいと思います．</p>
+<h2>次の受診のために，何を記録しておくか</h2>
+<p>写真をもう一枚残すなら，どの部分が写っていると，半年後の自分にとって役に立つでしょうか．あるいは，写真を増やすよりも，どこを，どの条件で測ったかという一行の方が役に立つ場合もあるのではないでしょうか．</p>
+<p>欠けた情報があるときでも，何をどこまで確かめられるのか．私はこの問題を，情報の欠落を扱う研究テーマ<strong>Vision ZZ</strong>の一例として，歯科医療に携わる方や患者の立場から関心をもつ方と考えていきたいと思っています．</p>
+<p class="minor">個別の診療相談を受け付ける記事ではありません．患者さんの写真や診療記録を送らないでください．この実験は架空のデータだけを使い，入力内容を外部に送信しません．</p>
+<h2>参考文献</h2>
+<ol class="refs">
+<li id="ref1">日本歯周病学会『<a href="https://www.perio.jp/publication/upload_file/guideline_perio_2022.pdf">歯周治療のガイドライン2022</a>』第4章，27頁．</li>
+<li id="ref2">Jung et al. (2022). <a href="https://doi.org/10.1371/journal.pone.0276686">Visualization of dental plaque with a 3D-intraoral-scanner—A tool for whole mouth planimetry</a>. PLOS ONE, 17, e0276686.</li>
+<li id="ref3">European Workshop on Periodontology (2025). <a href="https://doi.org/10.1111/jcpe.14152">Contemporary and emerging technologies in periodontal diagnosis</a>. Journal of Clinical Periodontology, 52 (Suppl. 29), 4–33.</li>
+</ol>
+</div>
+<nav class="related" aria-label="関連する読み物"><a href="./dental-math-01.html">01　数学で虫歯・歯周病に何ができるか</a><a href="./dental-math-02.html">02　治療履歴から虫歯・歯周病の未来を予測できるか</a><a href="../../fem/#vision19">関連する研究構想　Vision 19</a><a href="../#applications">ブログの応用研究一覧へ</a></nav>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2026 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function(){
+'use strict';
+const byId=id=>document.getElementById(id);
+const visits=[
+  {label:'前回',seen:[1,1,0,1,0,1,0,1,1,1,0,1,0,1,0],archive:[1,0,1,0],key:'old'},
+  {label:'今回',seen:[0,1,0,0,1,1,0,1,0,1,0,1,0,0,0],archive:[0,0,1,0],key:'new'}
+];
+function fill(v){
+  const add=byId(v.key+'Extra').checked;
+  const mask=v.seen.concat(add?v.archive:[]);
+  const grid=byId(v.key+'Grid');
+  grid.replaceChildren();
+  for(let i=0;i<20;i++){
+    const cell=document.createElement('span');
+    const known=i<mask.length;
+    cell.className='tile'+(known?(mask[i]?' on':''):' hidden')+(known&&i>=15?' extra':'');
+    cell.textContent=known?(mask[i]?'●':'−'):'?';
+    cell.setAttribute('aria-hidden','true');
+    grid.appendChild(cell);
+  }
+  const count=mask.reduce((s,x)=>s+x,0), missing=20-mask.length;
+  const lo=5*count, hi=lo+5*missing;
+  grid.setAttribute('aria-label',v.label+'，着色あり'+count+'，着色なし'+(mask.length-count)+'，不明'+missing+'区画');
+  const range=byId(v.key+'Range');
+  range.textContent='全体で'+count+'〜'+(count+missing)+'区画';
+  const val=document.createElement('strong');val.textContent=lo+'〜'+hi+'％';range.appendChild(val);
+  return {lo,hi};
+}
+function signed(x){return x<0?'−'+(-x):x>0?'＋'+x:'0'}
+function render(){
+  const a=fill(visits[0]), b=fill(visits[1]), lo=b.lo-a.hi, hi=b.hi-a.lo;
+  byId('gap').textContent=signed(lo)+' 〜 '+signed(hi)+' ポイント';
+  byId('strip').style.left=((lo+40)*2)+'%';
+  byId('strip').style.width=((hi-lo)*2)+'%';
+  byId('result').classList.toggle('settled',hi<0);
+  byId('explain').textContent=hi<0?'どの場合も，全体の着色率は少なくとも'+(-hi)+'ポイント減っています．':hi===0?'増えてはいません．同じ割合の可能性が残ります．':'全体では減った場合も増えた場合もあり，向きは決まりません．';
+}
+visits.forEach(v=>byId(v.key+'Extra').addEventListener('change',render));
+render();byId('demo').hidden=false;
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
