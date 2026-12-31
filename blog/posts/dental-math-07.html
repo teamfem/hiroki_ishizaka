@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前の写真を見れば，分かりますか？｜歯科と数学 第7回｜石坂宏樹</title>
+<meta name="description" content="私は医学者ではありません．数学者の視点から，前の写真を見れば分かることと，全部残しても分からないことを，20マスの図で一緒に考えます．赤が9マスから10マスに増えたら，広さも増えたのでしょうか．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-07.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="数学者の視点から｜前の写真を見れば，分かりますか？">
+<meta property="og:description" content="私は医学者ではありません．数学者の視点から，前の写真を見れば分かることと，全部残しても分からないことを，20マスの図で一緒に考えます．赤が9マスから10マスに増えたら，広さも増えたのでしょうか．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-07.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta name="twitter:description" content="私は医学者ではありません．数学者の視点から，前の写真を見れば分かることと，全部残しても分からないことを，20マスの図で一緒に考えます．赤が9マスから10マスに増えたら，広さも増えたのでしょうか．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第7回　前の写真を見れば，分かりますか？","inLanguage":"ja","description":"私は医学者ではありません．数学者の視点から，前の写真を見れば分かることと，全部残しても分からないことを，20マスの図で一緒に考えます．赤が9マスから10マスに増えたら，広さも増えたのでしょうか．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-07.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+</script>
+<style>
+.dental :is(h2,li,section){scroll-margin-top:92px}
+.dental{--ocean:#105f62;--berry:#963f53;--navy:#172f48;--quiet:#475e6b;--edge:#d2e1e3;padding-top:34px;max-width:100%;color:var(--navy);font-feature-settings:"palt" 0;line-break:strict;overflow-wrap:anywhere}
+.dental .trail{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;letter-spacing:.025em;color:var(--quiet);font-size:.86rem}
+.dental .trail a{color:var(--ocean);font-weight:750}
+.dental .cover{padding:34px 0 10px}
+.dental h1{font-size:clamp(1.75rem,5.4vw,3rem);line-height:1.35;letter-spacing:-.04em;margin:12px 0 10px;text-wrap:balance}
+.dental .deck{font-size:clamp(1.03rem,2.7vw,1.25rem);font-weight:600;color:var(--quiet);margin:0 0 16px}
+.dental .ser{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.dental .byline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;font-weight:600;color:var(--quiet);padding:0 0 20px;border-bottom:1px solid var(--edge)}
+.dental .tagline,.dental .label{color:var(--ocean);font-size:.78rem;font-weight:800;letter-spacing:.09em}
+.dental .article-prose{line-height:1.95}
+.dental h2{font-size:clamp(1.28rem,3vw,1.64rem);line-height:1.5;margin:2.1em 0 .85em;text-wrap:pretty}
+.dental p{margin:0 0 1em}
+.dental .intro{margin-top:16px;font-size:1.08rem}
+.dental .minor{font-size:.88rem;color:var(--quiet);line-height:1.75}
+.dental .lab{padding:clamp(14px,4vw,30px);background:white;border-radius:18px;border:1px solid var(--edge);box-shadow:0 10px 26px rgba(20,32,51,.05);margin:1.5em 0}
+.lab h2{margin:.32em 0;font-size:clamp(1.2rem,3vw,1.55rem)}
+.lab .result{background:#f2f5fa;padding:14px 17px;border-radius:12px;margin-top:16px}
+.lab .settled{background:#e7f5f2}
+.lab .result strong{display:block;font-size:clamp(1.16rem,3.4vw,1.55rem);line-height:1.5;font-variant-numeric:tabular-nums}
+.lab .caption{font-size:.92rem;line-height:1.7}
+.dental details{padding:14px 18px;background:white;border:1px solid var(--edge);border-radius:12px;margin:20px 0}
+.dental summary{color:var(--ocean);font-weight:720;cursor:pointer}
+.dental details[open] summary{margin-bottom:12px}
+.dental .refs{font-size:.9rem;line-height:1.75}
+.dental .refs li{margin-bottom:10px}
+.dental .dialog{padding:20px 22px;border-left:4px solid var(--ocean);background:#edf5f5;border-radius:0 12px 12px 0;margin:1.4em 0}
+.dental .dialog p:last-child,.dental details p:last-child{margin-bottom:0}
+.dental .math-author{margin:16px 0 20px;padding:16px 19px;border-left:4px solid #995020;background:#faf1e5;color:#342a24;border-radius:0 10px 10px 0;line-height:1.85;font-size:.96rem}
+.dental .math-author strong{display:block;color:#763317;font-size:clamp(1.04rem,3.5vw,1.2rem);line-height:1.6;font-weight:800}
+.dental .math-author p{margin:6px 0 0}
+@media (max-width:380px){.dental .math-author{padding:12px 13px}.dental .math-author strong{font-size:1rem}}
+.dental .lab [hidden]{display:none!important}
+.dental .lab p:last-child{margin-bottom:0}
+.dental .jump{display:flex;gap:6px 18px;flex-wrap:wrap;margin:1.2em 0;font-size:.9rem;font-weight:650}
+.dental .lab fieldset{border:0;min-inline-size:0;padding:0;margin:1.15em 0 .9em}
+.dental .lab legend{font-size:.95rem;line-height:1.6;padding:0;font-weight:750;margin:0 0 .6em}
+.dental .choices{display:flex;gap:8px;flex-wrap:wrap}
+.dental .choices label{position:relative;flex:1 1 auto;cursor:pointer}
+.dental .choices input{position:absolute;opacity:0;top:0;left:0;margin:0;width:100%;height:100%;cursor:pointer}
+.dental .choices span{border:1px solid #a8c0c6;color:var(--navy);background:white;min-height:45px;height:100%;border-radius:8px;padding:8px 9px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;font-weight:650;font-size:.94rem}
+.dental .choices input:checked+span{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.dental .choices input:focus-visible+span,.dental summary:focus-visible{outline:3px solid #2462a2;outline-offset:3px}
+.dental .choices input:not(:checked):hover+span{background:#f1f6fa}
+.dental .cover{padding-top:23px}
+.dental h1{letter-spacing:-.045em;margin:12px 0 18px}
+.dental .ser span{display:inline-block}
+.dental .math-author{margin-bottom:16px;line-height:1.7}
+.dental .purpose{color:var(--navy);line-height:1.8;margin-bottom:14px}
+.dental .purpose b{display:block;color:var(--ocean);font-weight:800;letter-spacing:.05em;font-size:.94rem;margin-bottom:3px}
+.dental .purpose p{font-size:clamp(1.05rem,2.75vw,1.24rem);font-weight:680;margin:0}
+.dental .quote{font-size:clamp(1.05rem,3.3vw,1.4rem);line-height:1.8;color:var(--ocean);font-weight:700;margin:1.2em 0}
+.dental .lab h2{font-size:clamp(1.24rem,3vw,1.55rem);margin:.25em 0 .65em;line-height:1.5}
+.dental .lab .minor{margin:1.1em 0 0}
+.dental [hidden]{display:none!important}
+.dental button:focus-visible{outline:3px solid #275bb8;outline-offset:3px}
+.dental #retrieve{display:block;background:var(--ocean);color:#fff;border:0;padding:12px 15px;max-width:365px;width:100%;margin:17px auto 21px;cursor:pointer;font:inherit;font-weight:730;line-height:1.55;border-radius:9px}
+.dental #retrieve:hover{background:#0b5053}
+.dental .control{max-width:525px;margin:auto}
+.dental .lab .panel{padding:0;border:0;border-radius:0;box-shadow:none}
+.dental #oldphoto:has(#firstPic[hidden])+.plate .spot{background:#fcf0f3;box-shadow:inset 0 0 0 1px #e6bcc9}
+.dental .memo{padding:13px 10px;border-radius:8px;color:#574421;text-align:center;background:#fbf4e5;line-height:1.65}
+.dental #oldphoto,.dental .plate{max-width:495px;margin:0 auto 16px}
+.dental .plate header{font-weight:750;font-size:.97rem;display:flex;justify-content:space-between;align-items:baseline;line-height:1.6;margin-bottom:6px;flex-wrap:wrap;gap:0 .4em}
+.dental .plate header span{font-size:.9rem;color:var(--quiet);font-weight:560;font-variant-numeric:tabular-nums}
+.dental .sheet{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,.65vw,6px)}
+.dental .sheet i{border-radius:10%;background:#f1f5f7;box-shadow:inset 0 0 0 1px #bdcdd6;display:grid;place-items:center;position:relative;min-width:0;aspect-ratio:1;color:#743800;line-height:1;font-size:clamp(.9rem,3.6vw,1.24rem);font-weight:800;font-style:normal}
+.dental .sheet i.red{background:#fcf0f3;box-shadow:inset 0 0 0 1px #e6bcc9}
+.dental .sheet i.red:after{content:"";width:52%;aspect-ratio:1;border-radius:50%;background:var(--berry)}
+.dental .sheet i.hole{background:#ffe4aa;box-shadow:inset 0 0 0 1px #d49b48}
+.dental .sheet i.spot{box-shadow:inset 0 0 0 2px var(--ocean);background-color:#def4ee}
+.dental .response{padding:14px 18px;border-radius:11px;background:#eaf4f3;line-height:1.78;margin-top:18px}
+.dental .response b{display:block;color:#124e52;font-size:1.07em;line-height:1.5;margin-bottom:6px}
+.dental .key{display:flex;align-items:center;gap:21px;margin:1em 0 1.3em;padding:12px 0}
+.dental .key p{margin:.3em 0 0}
+.dental .sample{display:flex;gap:9px;align-items:center}
+.dental .sample i{background:#d4ece9;border:1px solid var(--ocean);border-radius:5px;display:grid;place-items:center;font-weight:700;font-style:normal;color:var(--ocean);font-variant-numeric:tabular-nums;height:46px;width:50px}
+.dental .sample i:first-child:after{content:"10"}
+.dental .sample i:last-child{width:60px}
+.dental .sample i:last-child:after{content:"12"}
+.dental .setting{font-size:.92rem;font-weight:750;text-align:center;background:#f0f4f7;border-radius:8px;padding:8px 4px;line-height:1.6;margin:0 auto 13px;max-width:495px}
+.dental .sumup{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin:0 0 1.6em}
+.dental .sumup div{background:#e7f4f1;color:#125451;border-radius:12px;line-height:1.5;padding:12px 4px}
+.dental .sumup div+div{background:#faede7;color:#804226}
+.dental .sumup strong{display:block;font-size:clamp(1.21rem,5vw,1.65rem);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:.15em auto}
+.dental .sumup b,.dental .sumup span{font-size:.94rem}
+.dental .choices{display:grid;grid-template-columns:1.22fr 1fr 1fr}
+.dental .widths{margin:1.1em 0}
+.dental .widths div{display:grid;grid-template-columns:5em 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--edge);line-height:1.72}
+.dental .widths dt{font-weight:780;color:var(--ocean)}.dental .widths dd{margin:0}
+.dental details{scroll-margin-top:100px}
+.dental .return{display:none;font-size:.92rem;margin-top:18px}
+@media(max-width:955px){body .site-toplink{display:none!important}.dental .return{display:inline-block}}
+@media(max-width:540px){
+ .dental{padding-top:17px}.dental .cover{padding:18px 0 4px}.dental .byline{font-size:.8rem;gap:4px 13px}.dental .article-prose{font-size:1rem}
+ .dental .math-author{font-size:.92rem;padding:12px 13px;margin:12px 0 13px}.dental .purpose p{line-height:1.78}
+ .dental details,.dental .response{padding:13px}.dental .lab{padding:15px}
+ .dental .choices{gap:6px}.dental .choices span{font-size:.91rem;padding:8px 4px}
+ .dental .key{flex-direction:column;align-items:flex-start;gap:10px;padding:0}
+ .dental .plate header span{font-size:.86rem}.dental .setting{font-size:.86rem}
+ .dental .sumup{gap:8px}.dental .widths div{grid-template-columns:4.6em 1fr;gap:8px}
+}
+@media(max-width:365px){
+ .dental .lab{padding:11px}.dental .choices{gap:4px}.dental .choices span{font-size:.82rem;padding:6px 1px}
+ .dental .byline{font-size:.75rem;gap:4px 10px}.dental .sheet{gap:2px}.dental .setting{font-size:.8rem}
+ .dental .response{font-size:.95rem}.dental .plate header span{font-size:.79rem}
+}
+@media print{.topbar,.dental .trail,.footer,.dental .jump,.dental .return,.dental .control,.dental #memo,.dental #beforeHint{display:none!important}.dental .panel[hidden],.dental #firstPic[hidden],.dental #afterHint[hidden]{display:block!important}.dental .plate,.dental .panel{break-inside:avoid}.dental .lab{box-shadow:none}.dental{padding:0}.dental *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main" class="article-shell dental">
+<article>
+<nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>歯科と数学</nav>
+<header class="cover">
+<div class="tagline">歯科と数学　第7回</div>
+<h1 class="ser"><span>前の写真を見れば，</span><span>分かりますか？</span></h1>
+<div class="purpose"><b>この研究の目的</b><p>患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．</p></div>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong>
+<p>数値解析を専門とする数学者の視点から書いています．使うのは架空の20マスの図です．実際の病状や治療の効果を判断するものではありません．</p></aside>
+<div class="byline"><span>石坂宏樹</span><time datetime="2026-12-31">2026年12月31日</time><span>数学実験 3つ</span></div>
+</header>
+<div class="article-prose">
+<p class="intro">歯科医院で，歯科衛生士さんと一緒に，口の中の写真を見ているとします．</p>
+<p class="quote ser">「前より，色の付いた所は広くなりましたか？」</p>
+<p>私なら，前の写真も横に並べてもらいたいと思います．<a href="./dental-math-06.html">前回の記事</a>の最後にも，そんなことを書きました．</p>
+<p>書いた後で，少し気になりました．</p>
+<p><strong>前の写真を出してもらえば，それで分かるのでしょうか．</strong></p>
+<nav class="jump" aria-label="数学実験の目次"><a href="#photo">① 前の写真を出す</a><a href="#same">② 同じ写真を比べる</a><a href="#one">③ 一つだけ確かめる</a></nav>
+<noscript><p>このページでは，ボタンを使わなくても実験の内容を読めます．図を切り替えて試すには，JavaScriptを有効にしてください．</p></noscript>
+
+<section class="lab" aria-labelledby="photo">
+<div class="label">数学実験　01</div>
+<h2 id="photo">「前回は9マス」と書いてある</h2>
+<p>写真の代わりに，20マスの図を使います．赤い丸は色の付いたマスです．前回と今回で，それぞれのマスの場所も広さも変わりません．今回は，黄色の「？」が二つ．この二か所は，赤か白か分かりません．</p>
+<div class="control" hidden><button id="retrieve" type="button" aria-controls="oldphoto" aria-expanded="false">前の写真を出してみる</button></div>
+<div id="oldphoto">
+<div id="memo" class="memo" hidden>前回のメモ　<b>赤が9マス</b></div>
+<div id="firstPic"><div class="plate"><header>前回<span>赤が9マス</span></header><div role="img" class="sheet" aria-label="上の段は左から赤，赤，赤，赤，赤，赤，赤，赤，赤，白．下の段は左から白，白，白，白，白，白，白，白，白，白"><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i></div></div></div>
+</div>
+<div class="plate"><header>今回<span>見える赤が10マス</span></header><div role="img" class="sheet" aria-label="上の段は左から赤，赤，赤，赤，赤，赤，赤，赤，赤，赤．下の段は左から不明，不明，白，白，白，白，白，白，白，白"><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red spot"></i><i aria-hidden="true" class="hole">?</i><i aria-hidden="true" class="hole">?</i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i></div></div>
+<div class="response" aria-live="polite" aria-atomic="true">
+<div id="beforeHint" hidden><b>9マスから，見えているだけで10マスへ．</b>赤の数は増えました．でも，一つ一つのマスの広さが違うとしたら，赤い所の広さも増えたと言えるでしょうか．</div>
+<div id="afterHint"><b>この写真なら，広くなったと言えます．</b>前回の赤い9マスは，今回も全部赤です．その右隣の緑の枠に，赤が一つ増えました．下の「？」がどちらも白でも，答えは変わりません．</div>
+</div>
+</section>
+
+<p>ここで私が見たのは，前の写真の<strong>どこに</strong>赤があったかです．「9マス」というメモからは，そこが抜けています．</p>
+<p>では，もう一枚，前の写真を取り替えてみます．</p>
+<h2>同じ大きさに写っていても</h2>
+<p>丸いみかんに，同じ大きさのシールを二枚貼ります．一枚は正面，もう一枚は少し横の方．正面から写真を撮ると，横のシールは細く写りますね．</p>
+<p>反対に，写真の上で同じ大きさに見える二つのマスが，表面では違う広さを表しているかもしれません．そこで，次のように簡単にして考えます．</p>
+<div class="key">
+<div class="sample" aria-hidden="true"><i></i><i></i></div>
+<div><b>小さいマスの広さを10，大きいマスを12</b><p>それぞれ10個ずつ．合わせて，広さはいつも<b>220</b>です．</p></div>
+</div>
+<p>上の段には同じ広さのマスを10個，下の段にはもう一方を10個並べます．どちらの段が広いかは，写真を見ても分からないとします．</p>
+
+<section class="lab" aria-labelledby="same">
+<div class="label">数学実験　02</div>
+<h2 id="same">今度は，前の写真もあります</h2>
+<p>前回の赤は，下の段に9マス．今回の写真は先ほどと同じです．この二枚の写真に合う二通りの経過を用意しました．</p>
+<div class="control" hidden>
+<fieldset><legend>「経過 A」と「経過 B」を見比べてください．</legend>
+<div class="choices">
+<label><input type="radio" name="history" value="photo" checked><span>手元の写真</span></label>
+<label><input type="radio" name="history" value="a"><span>経過 A</span></label>
+<label><input type="radio" name="history" value="b"><span>経過 B</span></label>
+</div>
+</fieldset></div>
+<div id="compare" aria-live="polite" aria-atomic="true">
+<div class="panel" data-history="photo"><div class="setting">上の段と下の段，どちらが広いかは不明</div><div class="plate"><header>前回<span>赤が9マス</span></header><div role="img" class="sheet" aria-label="上の段は左から白，白，白，白，白，白，白，白，白，白．下の段は左から赤，白，赤，赤，赤，赤，赤，赤，赤，赤"><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i></div></div><div class="plate"><header>今回<span>見える赤が10マス</span></header><div role="img" class="sheet" aria-label="上の段は左から赤，赤，赤，赤，赤，赤，赤，赤，赤，赤．下の段は左から不明，不明，白，白，白，白，白，白，白，白"><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="hole">?</i><i aria-hidden="true" class="hole">?</i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i></div></div><div class="response"><b>二枚とも，手元にあります．</b>前回の赤は下の段に，今回見えている赤は上の段にあります．赤い所は広くなったでしょうか．</div></div>
+<div class="panel" data-history="a"><div class="setting">経過 A　上は1マス12，下は1マス10</div><div class="plate"><header>前回<span>9 × 10 ＝ 90</span></header><div role="img" class="sheet" aria-label="上の段は左から白，白，白，白，白，白，白，白，白，白．下の段は左から赤，白，赤，赤，赤，赤，赤，赤，赤，赤"><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i></div></div><div class="plate"><header>今回<span>10 × 12 ＋ 2 × 10 ＝ 140</span></header><div role="img" class="sheet" aria-label="上の段は左から赤，赤，赤，赤，赤，赤，赤，赤，赤，赤．下の段は左から赤，赤，白，白，白，白，白，白，白，白"><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red spot"></i><i aria-hidden="true" class="red spot"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i></div></div><div class="response"><b>90 → 140　50 増えました．</b>下の二つの「？」は両方とも赤でした．上の段の120に，下の段の20を足します．</div></div>
+<div class="panel" data-history="b"><div class="setting">経過 B　上は1マス10，下は1マス12</div><div class="plate"><header>前回<span>9 × 12 ＝ 108</span></header><div role="img" class="sheet" aria-label="上の段は左から白，白，白，白，白，白，白，白，白，白．下の段は左から赤，白，赤，赤，赤，赤，赤，赤，赤，赤"><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i></div></div><div class="plate"><header>今回<span>10 × 10 ＝ 100</span></header><div role="img" class="sheet" aria-label="上の段は左から赤，赤，赤，赤，赤，赤，赤，赤，赤，赤．下の段は左から白，白，白，白，白，白，白，白，白，白"><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="blank spot"></i><i aria-hidden="true" class="blank spot"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i></div></div><div class="response"><b>108 → 100　8 減りました．</b>下の二つの「？」は両方とも白でした．上の段の10マスだけを足します．</div></div>
+
+</div>
+<p class="minor">広さの数字と緑の枠の二か所の色を隠してみてください．AでもBでも，手元に残る写真は同じです．</p>
+</section>
+
+<div class="sumup" aria-label="二つの経過のまとめ">
+<div><b>経過 A</b><strong>90 → 140</strong><span>50 増えた</span></div>
+<div><b>経過 B</b><strong>108 → 100</strong><span>8 減った</span></div>
+</div>
+<p>少し不思議なのは，Bです．赤は9マスから10マスに増えました．ところが，広い所が9個で108，狭い所が10個で100．<strong>赤の数は増えて，広さは減りました．</strong></p>
+<p>ここで，AとBのどちらが本当に起きたかを，手元の写真だけで当ててくださいと言われても，私には分かりません．前の写真なら，もう出してあります．</p>
+<p>AIにもこの二枚だけを渡したとします．「増えました」と答えればBで間違えます．「減りました」と答えればAで間違えます．</p>
+<p class="quote ser">「それなら，あと何が分かればいいですか？」</p>
+
+<section class="lab" aria-labelledby="one">
+<div class="label">数学実験　03</div>
+<h2 id="one">「？」を一つだけ，開けてみる</h2>
+<p>AとBは，たくさんある可能性のうちの二つです．上の段が広くて，「？」が両方とも白ということもあります．</p>
+<p>下の段の左端だけ，色が分かったとしましょう．赤だった場合と白だった場合を試してみてください．もう一つは隠したままです．</p>
+<div class="control" hidden><fieldset><legend>左端の色はどうでしたか？</legend>
+<div class="choices">
+<label><input type="radio" name="peek" value="closed" checked><span>まだ不明</span></label>
+<label><input type="radio" name="peek" value="red"><span>赤だった</span></label>
+<label><input type="radio" name="peek" value="white"><span>白だった</span></label>
+</div></fieldset></div>
+<div id="peek" aria-live="polite" aria-atomic="true">
+<div class="panel" data-peek="closed"><div class="plate"><header>今回<span>見える赤が10マス</span></header><div role="img" class="sheet" aria-label="上の段は左から赤，赤，赤，赤，赤，赤，赤，赤，赤，赤．下の段は左から不明，不明，白，白，白，白，白，白，白，白"><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="hole spot">?</i><i aria-hidden="true" class="hole">?</i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i></div></div><div class="response"><b>前回は，下の段に赤が9マス．</b>今回は，左下の「？」を一つだけ開けてみます．緑の枠の所です．</div></div>
+<div class="panel" data-peek="red"><div class="plate"><header>今回<span>見える赤が11マス</span></header><div role="img" class="sheet" aria-label="上の段は左から赤，赤，赤，赤，赤，赤，赤，赤，赤，赤．下の段は左から赤，不明，白，白，白，白，白，白，白，白"><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red spot"></i><i aria-hidden="true" class="hole">?</i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i></div></div><div class="response"><b>増えたと分かります．</b>今回の赤は，いちばん小さくても 11 × 10 ＝ 110．前回の赤は，いちばん大きくても 9 × 12 ＝ 108 です．</div></div>
+<div class="panel" data-peek="white"><div class="plate"><header>今回<span>見える赤が10マス</span></header><div role="img" class="sheet" aria-label="上の段は左から赤，赤，赤，赤，赤，赤，赤，赤，赤，赤．下の段は左から白，不明，白，白，白，白，白，白，白，白"><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="red"></i><i aria-hidden="true" class="blank spot"></i><i aria-hidden="true" class="hole">?</i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i><i aria-hidden="true" class="blank"></i></div></div><div class="response"><b>まだ，どちらもあり得ます．</b>もう一つも白だとしましょう．上と下のどちらが広いかで，答えが逆になります．</div></div>
+
+</div>
+</section>
+<p>赤だったら，どんなに小さく見積もっても今回は110．前回はどんなに大きく見積もっても108．これなら，もう一つの「？」を開けずに「広くなりました」と言えます．</p>
+<p>白だったら，まだ分かりません．例えば残りも白なら，上の段が広ければ90から120へ増え，逆なら108から100へ減ります．</p>
+<details id="rule"><summary>それでも「一つ確かめれば足りる」とは，どういう意味？</summary>
+<p>ここだけ，比べるときの約束を一つ加えます．<strong>大きな変化は見逃さない．小さな変化なら「まだ分かりません」と答えてもよい．ただし，増減を答えるときは間違えない．</strong></p>
+<p>研究ノートでは，赤の割合が30％から52％になるような，22ポイント以上の変化を「大きな変化」と決めました．この数字に医学的な意味はありません．</p>
+<p>左端が白なら，残りが赤でも今回は最大11マス．一つを最大の12で数えても132です．前回は一つを最小の10で数えても90あります．増えても差は42まで．減る方も108から100までの差で，最大8です．</p>
+<p>全体が220なので，42は全体の2割にも届きません．増えたか減ったかは保留しても，22ポイント以上の変化を見逃すことはありません．</p>
+<p>赤なら増えたと言える．白なら，大きな変化ではないと言える．<strong>「一つで足りる」と言えるかどうかは，何を知りたいかで変わります．</strong></p>
+</details>
+
+<h2>次に，同じ写真を一緒に見るときに</h2>
+<p>最初の実験では，「9マス」というメモを見ていた私が，「前の写真を見せてください」と言うことに意味がありました．</p>
+<p>二つ目の実験では，前の写真を何度見直しても，そこに写っていないことが残りました．今度は「この『？』の所は，どうだったのでしょう」と，聞きたいことが変わります．</p>
+<p>もしAIが，これまでの写真や治療の経過を整理してくれるようになったら，私なら，歯科医師や歯科衛生士の方と同じ写真を見ながら，こんな話ができるとうれしい．</p>
+<p class="quote ser">「ここまでは，前の写真で分かりますね．<br>では，ここはどうでしょう？」</p>
+<p>その「ここまで」が，どこまでなのか．それを数学で考えています．</p>
+<p class="minor">以上は，数学者として考えた架空の図の話です．実際の写真や患者さんのデータは使っていません．診療記録の保存や廃棄，追加検査の要否についての提案ではありません．</p>
+<p><a href="#photo">最初の写真をもう一度見てみる ↑</a></p>
+<details id="bounds"><summary>もう少し詳しく　マスの広さが，ある程度分かっていたら？</summary>
+<p>ここからは研究ノート第6版の設定です．広さを10倍の目盛りで表して，どのマスも100から120までとします．上下の段でそろっているという条件を外し，一つ一つの広さが違ってもよいことにします．</p>
+<p>例えば一つのマスが「103から116の間」と分かったら，その幅は116から103を引いた13です．次に写真を見るとき，20マスの一つ一つについて，このような範囲だけが分かります．</p>
+<p>前回は全ての色が見え，今回は最大2マスの色が隠れるとします．<a href="#rule" class="open-rule">22ポイントの約束</a>を，どんな図が来ても守るには，前回の何を残せばよいでしょうか．</p>
+<dl class="widths">
+<div><dt>幅12以内</dt><dd>前回の赤の<strong>個数だけ</strong>で足ります．</dd></div>
+<div><dt>幅13以内</dt><dd>個数だけでは足りない例があります．<strong>位置まで</strong>残せば足ります．</dd></div>
+<div><dt>幅14以内</dt><dd><strong>前回の図を全部残しても</strong>，約束を守れない例があります．毎回困るという意味ではありません．</dd></div>
+</dl>
+<p>正確な境目は，100を基準にしたこの目盛りで，個数だけなら約12.468，図全体なら約13.408です．それぞれ境目より小さいときに保証でき，ちょうど境目で反例が現れます．</p>
+<p>どのマスも「100から120」としか分からない場合も調べました．前回の図を全部残しておけば，隠れた色を一つ確認する方法なら，最も難しい場合でも1回です．一方，色は確認できず，選んだマスの広さを一つずつ正確に測る方法なら，最も難しい場合は6回必要です．この回数は，実際の歯科検査の回数を表していません．</p>
+</details>
+<details id="note"><summary>数学に関心のある方へ　研究ノートと参考文献</summary>
+<p>研究ノート「前の写真が全部あっても，分からないこと」（第6版，2026年12月31日）をもとに，この記事では計算を追いやすいように，広さ10と12を10個ずつ使う例を作りました．二つ目の実験で赤の割合は，Aでは50 ÷ 220で約22.73ポイント増え，Bでは8 ÷ 220で約3.64ポイント減ります．全体の広さも，大小それぞれのマスの個数も同じです．</p>
+<p>第4節で，前回の記録を詳しくすると解決する場合と，同じ前回の図に対して異なる経過が残る場合を分けました．第6～8節の幅の境目は，広さの最小値を1とすると389/3120と478/3565です．追加観測の回数は第12～13節に記しました．</p>
+<p>第5節の，全てのマスで広さの範囲が共通の場合の必要十分条件をLean 4とmathlibで形式検証しました．幅の境目と追加観測回数の証明については，一部の不等式などを形式検証し，有理数による計算も行いました．</p>
+<p>情報をどこまで短く記録できるか，何回の問いで答えが分かるかを考える際の関連文献です．</p>
+<ol class="refs"><li>H. S. Witsenhausen (1976). <a href="https://doi.org/10.1109/TIT.1976.1055607">The zero-error side information problem and chromatic numbers</a>. IEEE Transactions on Information Theory, 22, 592–593.</li><li>H. Buhrman and R. de Wolf (2002). <a href="https://doi.org/10.1016/S0304-3975(01)00144-X">Complexity measures and decision tree complexity&#58; a survey</a>. Theoretical Computer Science, 288, 21–43.</li></ol>
+</details>
+</div>
+<nav class="related" aria-label="関連する読み物"><a href="./dental-math-06.html">前の記事　ここ，前も色が付いていましたか？</a><a href="../#applications">ブログの応用研究一覧へ</a></nav>
+<a class="return" href="#main">記事の先頭へ戻る ↑</a>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2026 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function(){
+'use strict';
+const id=name=>document.getElementById(name);
+function openPhoto(show) {
+ id('retrieve').setAttribute('aria-expanded', String(show));
+ id('retrieve').textContent=show?'9マスのメモに戻す':'前の写真を出してみる';
+ id('firstPic').hidden=id('afterHint').hidden=!show;
+ id('memo').hidden=id('beforeHint').hidden=show;
+}
+id('retrieve').addEventListener('click',()=>openPhoto(id('firstPic').hidden));
+openPhoto(false);
+function select(name) {
+ const group=document.querySelectorAll('input[name="'+name+'"]');
+ const panels=document.querySelectorAll('[data-'+name+']');
+ function update() {
+   const choice=Array.from(group).find(r=>r.checked).value;
+   panels.forEach(p=>{p.hidden=p.dataset[name]!==choice;});
+ }
+ group.forEach(el=>el.addEventListener('change',update));
+ window.addEventListener('pageshow',update);
+ update();
+}
+select('history');select('peek');
+document.querySelectorAll('.control').forEach(el=>el.hidden=false);
+document.querySelector('.open-rule').addEventListener('click',()=>{id('rule').open=true;});
+if(location.hash==='#rule'||location.hash==='#bounds'||location.hash==='#note')id(location.hash.slice(1)).open=true;
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
