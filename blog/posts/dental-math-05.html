@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>どちらも7マス．広さも同じですか？｜歯科と数学 第5回｜石坂宏樹</title>
+<meta name="description" content="私は医学者ではありません．数値解析を専門とする数学者として，写真のマス目と曲面の広さの関係を，架空の着色図を使った三つの数学実験で考えます．診断や治療についての助言はありません．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-05.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="数学者の視点から｜どちらも7マス．広さも同じですか？">
+<meta property="og:description" content="私は医学者ではありません．数値解析を専門とする数学者として，写真のマス目と曲面の広さの関係を，架空の着色図を使った三つの数学実験で考えます．診断や治療についての助言はありません．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-05.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta name="twitter:description" content="私は医学者ではありません．数値解析を専門とする数学者として，写真のマス目と曲面の広さの関係を，架空の着色図を使った三つの数学実験で考えます．診断や治療についての助言はありません．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第5回　どちらも7マス．広さも同じですか？","inLanguage":"ja","description":"私は医学者ではありません．数値解析を専門とする数学者として，写真のマス目と曲面の広さの関係を，架空の着色図を使った三つの数学実験で考えます．診断や治療についての助言はありません．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-05.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+</script>
+<style>
+.dental :is(h2,li,section){scroll-margin-top:92px}
+.dental{--ocean:#105f62;--berry:#963f53;--navy:#172f48;--quiet:#475e6b;--edge:#d2e1e3;padding-top:34px;max-width:100%;color:var(--navy);font-feature-settings:"palt" 0;line-break:strict;overflow-wrap:anywhere}
+.dental .trail{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;letter-spacing:.025em;color:var(--quiet);font-size:.86rem}
+.dental .trail a{color:var(--ocean);font-weight:750}
+.dental .cover{padding:34px 0 10px}
+.dental h1{font-size:clamp(1.75rem,5.4vw,3rem);line-height:1.35;letter-spacing:-.04em;margin:12px 0 10px;text-wrap:balance}
+.dental .deck{font-size:clamp(1.03rem,2.7vw,1.25rem);font-weight:600;color:var(--quiet);margin:0 0 16px}
+.dental .ser{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.dental .byline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;font-weight:600;color:var(--quiet);padding:0 0 20px;border-bottom:1px solid var(--edge)}
+.dental .tagline,.dental .label{color:var(--ocean);font-size:.78rem;font-weight:800;letter-spacing:.09em}
+.dental .article-prose{line-height:1.95}
+.dental h2{font-size:clamp(1.28rem,3vw,1.64rem);line-height:1.5;margin:2.1em 0 .85em;text-wrap:pretty}
+.dental p{margin:0 0 1em}
+.dental .intro{margin-top:16px;font-size:1.08rem}
+.dental .minor{font-size:.88rem;color:var(--quiet);line-height:1.75}
+.dental .lab{padding:clamp(14px,4vw,30px);background:white;border-radius:18px;border:1px solid var(--edge);box-shadow:0 10px 26px rgba(20,32,51,.05);margin:1.5em 0}
+.lab h2{margin:.32em 0;font-size:clamp(1.2rem,3vw,1.55rem)}
+.lab .result{background:#f2f5fa;padding:14px 17px;border-radius:12px;margin-top:16px}
+.lab .settled{background:#e7f5f2}
+.lab .result strong{display:block;font-size:clamp(1.16rem,3.4vw,1.55rem);line-height:1.5;font-variant-numeric:tabular-nums}
+.lab .caption{font-size:.92rem;line-height:1.7}
+.dental details{padding:14px 18px;background:white;border:1px solid var(--edge);border-radius:12px;margin:20px 0}
+.dental summary{color:var(--ocean);font-weight:720;cursor:pointer}
+.dental details[open] summary{margin-bottom:12px}
+.dental .refs{font-size:.9rem;line-height:1.75}
+.dental .refs li{margin-bottom:10px}
+.dental .dialog{padding:20px 22px;border-left:4px solid var(--ocean);background:#edf5f5;border-radius:0 12px 12px 0;margin:1.4em 0}
+.dental .dialog p:last-child,.dental details p:last-child{margin-bottom:0}
+.dental .math-author{margin:16px 0 20px;padding:16px 19px;border-left:4px solid #995020;background:#faf1e5;color:#342a24;border-radius:0 10px 10px 0;line-height:1.85;font-size:.96rem}
+.dental .math-author strong{display:block;color:#763317;font-size:clamp(1.04rem,3.5vw,1.2rem);line-height:1.6;font-weight:800}
+.dental .math-author p{margin:6px 0 0}
+@media (max-width:380px){.dental .math-author{padding:12px 13px}.dental .math-author strong{font-size:1rem}}
+.dental .lab [hidden]{display:none!important}
+.dental .lab p:last-child{margin-bottom:0}
+.dental .jump{display:flex;gap:6px 18px;flex-wrap:wrap;margin:1.2em 0;font-size:.9rem;font-weight:650}
+.dental .lab fieldset{border:0;min-inline-size:0;padding:0;margin:1.15em 0 .9em}
+.dental .lab legend{font-size:.95rem;line-height:1.6;padding:0;font-weight:750;margin:0 0 .6em}
+.dental .choices{display:flex;gap:8px;flex-wrap:wrap}
+.dental .choices label{position:relative;flex:1 1 auto;cursor:pointer}
+.dental .choices input{position:absolute;opacity:0;top:0;left:0;margin:0;width:100%;height:100%;cursor:pointer}
+.dental .choices span{border:1px solid #a8c0c6;color:var(--navy);background:white;min-height:45px;height:100%;border-radius:8px;padding:8px 9px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;font-weight:650;font-size:.94rem}
+.dental .choices input:checked+span{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.dental .choices input:focus-visible+span,.dental summary:focus-visible{outline:3px solid #2462a2;outline-offset:3px}
+.dental .choices input:not(:checked):hover+span{background:#f1f6fa}
+.lab .twins{max-width:520px;margin:1em auto .5em;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,5vw,48px)}
+.lab .pair{min-width:0;font-size:.95rem}
+.lab .pair header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;color:var(--navy)}
+.lab .pair header span{font-size:.86rem;color:var(--quiet)}
+.lab .grid20{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:7px 0 13px}
+.lab .square{display:grid;place-items:center;background:#f0f5f8;box-shadow:inset 0 0 0 1px #c7d4dd;border-radius:4px;aspect-ratio:1}
+.lab .square.marked{background:#fcecef;box-shadow:inset 0 0 0 1px #eac6ce}
+.lab .square.marked:after{content:"";width:49%;aspect-ratio:1;border-radius:50%;background:var(--berry)}
+.lab .square.wide{box-shadow:inset 0 0 0 2.5px var(--ocean)}
+.lab .track{height:10px;overflow:hidden;background:#e8eef2;border-radius:4px}
+.lab .track span{display:block;height:100%;background:var(--berry)}
+.lab .share{margin:.38em 0 0;line-height:1.45;color:var(--quiet);font-size:.86rem}
+.lab .share b{color:var(--navy);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.lab .legend{display:flex;gap:5px 18px;flex-wrap:wrap;justify-content:center;font-size:.86rem;line-height:1.6;color:var(--quiet);margin:12px auto}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .square{width:19px}
+.lab .profile{max-width:420px;margin:.7em auto}
+.lab .profile svg{display:block;width:100%;height:auto;border-radius:9px;background:#f4f8fa}
+.lab .scale{display:flex;justify-content:space-between;align-items:center;color:var(--quiet);gap:10px;font-size:.85rem;padding:4px 0}
+.lab .scale::before,.lab .scale::after{content:"";flex:1 1 auto;border-top:1px solid #8ca6b3}
+.lab .figures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.9em 0 0;line-height:1.6}
+.lab .figures div{padding:12px 16px;background:#edf4f5;border-radius:10px;font-size:.9rem}
+.lab .figures strong{display:block;font-size:1.32rem;color:var(--ocean);font-variant-numeric:tabular-nums}
+.lab .word{display:flex;gap:3px;flex-wrap:nowrap;max-width:540px;margin:13px 0;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.lab .word span{flex:0 1 23px;min-width:0;text-align:center;background:#e2e8ed;color:#21374c;border-radius:4px;font-size:1rem;font-weight:650;line-height:1.9}
+.lab .word .packed{background:var(--ocean);color:white}
+.lab .codebox{background:#f1f6f8;padding:17px 20px;border-radius:12px}
+.lab .codebox b{font-size:1.12rem}
+.lab .codebox .caption{margin:.6em 0 0}
+.lab .codebox .resultline{border-top:1px solid #c9dbe1;padding-top:.65em;margin-top:.8em;color:var(--ocean);font-weight:700;font-size:1rem;line-height:1.6}
+.dental .formula{font-variant-numeric:tabular-nums;padding:.6em .8em;border-radius:8px;background:#edf3f5;text-align:center}
+.dental .standpoint{font-weight:650;color:var(--navy)}
+@media(max-width:540px){
+ .dental{padding-top:20px}.dental .cover{padding-top:24px}.dental .byline{font-size:.8rem}.dental .article-prose{font-size:1rem}
+ .lab .grid20{gap:3px}.lab .square.wide{box-shadow:inset 0 0 0 2px var(--ocean)}
+ .lab .share b{display:block}.lab .pair header span,.lab .share{font-size:.78rem}
+ .lab .figures{gap:7px}.lab .figures div{padding:10px;font-size:.84rem}.lab .figures strong{font-size:1.12rem}
+ .lab .result,.lab .codebox{padding:12px}.lab .word{gap:2px}.lab .word span{font-size:.78rem;border-radius:2px;line-height:2}
+ .dental .choices{gap:6px}.dental .choices span{font-size:.88rem;padding:8px 5px}
+ .dental .factors,.dental .waves{display:grid;grid-template-columns:repeat(3,1fr)}
+ .dental .caps{display:grid;grid-template-columns:repeat(2,1fr)}
+ .dental .dialog,.dental details{padding:14px}
+}
+@media(max-width:360px){.lab .word{gap:1px}.lab .word span{font-size:.68rem}.lab .pair header span{display:none}.lab .figures div{padding:8px}.lab .figures strong{font-size:1rem}}
+@media print{.topbar,.dental .trail,.footer,.dental .jump{display:none}.dental .lab{break-inside:avoid;box-shadow:none}.dental{padding:0}.dental .lab *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.dental .ser span{display:inline-block}
+.dental .lab .minor{margin-top:1.15em}
+.dental .lab #waveWhy{margin-top:.8em}
+.dental .lab h2{text-wrap:balance}
+.dental .return{display:none;font-size:.92rem;margin-top:18px}
+@media(max-width:955px){body .site-toplink{display:none!important}.dental .return{display:inline-block}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main" class="article-shell dental">
+<article>
+<nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>歯科と数学</nav>
+<header class="cover">
+<div class="tagline">歯科と数学　第5回</div>
+<h1 class="ser"><span>どちらも7マス．</span><span>広さも同じですか？</span></h1>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong><p>数学者として，数値解析を研究しています．この記事では，歯科を例に，限られた情報から数学的に何が言えるかを考えます．医師・歯科医師としての見解や，診断・検査・治療に関する助言を述べるものではありません．</p></aside>
+<p class="deck">写真のマス目と，歯の表面に沿って測った広さ</p>
+<div class="byline"><span>石坂宏樹</span><time datetime="2026-12-31">2026年12月31日</time><span>数学実験 3つ</span></div>
+</header>
+<div class="article-prose">
+
+<p class="intro">「前回も，今回も，7マスですね」</p>
+<p>歯科医院で，歯科医師や歯科衛生士の方と一緒に，前回と今回の口腔内写真を見ているとします．色の付いた所を数えてみると，どちらも20マスのうち7マスです．</p>
+<p>7を20で割ると0.35．どちらも35％です．</p>
+<p>ところで，私は今，<strong>何の35％</strong>を計算したのでしょうか．</p>
+<p>今回は，歯の表面を真上から見たつもりで，二枚の図を用意しました．写っていない所はありません．色の付いたマスの見落としも，数え間違いもないとします．</p>
+<nav class="jump" aria-label="三つの数学実験"><a href="#area">① 7マスの広さ</a><a href="#surface">② 波を細かくする</a><a href="#record">③ 記録を短くする</a></nav>
+<section class="lab" aria-labelledby="area">
+<div class="label">数学実験　01</div>
+<h2 id="area">二枚の図はそのままで，面積を比べる</h2>
+<p>前回は左側の7マス，今回は右側の7マスに色が付いています．写真の上では，どのマスも同じ広さです．</p>
+<div id="areas" hidden>
+<fieldset><legend>歯の表面に沿って測ると，どこが広いでしょうか．三通りを試せます．</legend>
+<div class="choices factors">
+<label><input type="radio" name="area" value="0" checked><span>全部同じ</span></label>
+<label><input type="radio" name="area" value="-1"><span>左が1.9倍</span></label>
+<label><input type="radio" name="area" value="1"><span>右が1.9倍</span></label>
+</div></fieldset>
+<div class="twins">
+<div class="pair"><header><b>前回</b><span>7 / 20 マス</span></header><div class="grid20" id="before" role="img"></div>
+<div class="track" aria-hidden="true"><span id="bar0"></span></div><div class="share">面積の割合 <b id="share0"></b></div></div>
+<div class="pair"><header><b>今回</b><span>7 / 20 マス</span></header><div class="grid20" id="after" role="img"></div>
+<div class="track" aria-hidden="true"><span id="bar1"></span></div><div class="share">面積の割合 <b id="share1"></b></div></div>
+</div>
+<div class="legend" aria-hidden="true"><span><i class="square marked"></i>着色したマス</span><span><i class="square wide"></i>広さが1.9倍のマス</span></div>
+<div class="result settled" role="status" aria-live="polite" aria-atomic="true">
+<strong id="difference"></strong><div class="caption" id="arithmetic"></div></div>
+</div>
+<noscript><p>全て等面積なら35％から35％です．左の7マスだけが1.9倍なら約50.6％から約26.6％に減り，右の7マスだけが1.9倍なら約26.6％から約50.6％に増えます．</p></noscript>
+<p class="minor">一度選んだ面積の換算は，前回にも今回にも同じように使います．緑の枠は，仮定した広さを示すために重ねた印です．1.9は数学実験用に選んだ数です．</p>
+</section>
+<p>私が最初に計算した35％は，写真の上で色の付いた部分の割合です．この計算は合っています．</p>
+<p>一方，歯の表面に沿って測った面積を知りたいとすると，左の7マスが広ければ減り，右の7マスが広ければ増えます．どのマスが広いかを知らないままでは，二枚を隅々まで見ても，増減が逆の二通りが残ります．</p>
+<details><summary>1.9倍にすると，なぜ約24ポイントも変わるのか</summary>
+<p>左の7マスが広い場合を計算します．普通の1マスの面積を1とすると，左の7マスは合わせて7 × 1.9 ＝ 13.3．残りの13マスと合わせると，全体の面積は26.3です．</p>
+<p>前回は 13.3 ÷ 26.3 で約50.6％，今回は 7 ÷ 26.3 で約26.6％です．差は約24.0パーセントポイントです．右の7マスが広ければ，この二つの数が入れ替わります．</p></details>
+
+<h2>そんなに都合のよい曲面を作れるのか</h2>
+<p><a href="./dental-math-04.html">前回の記事</a>を書いたあと，私自身が引っ掛かったのは，ここです．マスごとに勝手に広さを決めてよいのなら，いくらでも例を作れそうです．しかし，歯の表面はひと続きです．</p>
+<p>そこで，いったん歯から離れて，紙を波打たせたような面を考えてみます．横から見た形が下の青緑の線です．奥行きはどこでも同じで，奥に向かって同じ形が続くとします．</p>
+<section class="lab" aria-labelledby="surface">
+<div class="label">数学実験　02</div>
+<h2 id="surface">山を低くすれば，面積も小さくなる？</h2>
+<p>まず「1山」を，次に「2山」「4山」と順に押してみてください．山を二倍に増やすたびに，一山の幅も高さも半分にします．</p>
+<div id="profiles" hidden>
+<fieldset><legend>同じ幅の中に作る山の数</legend><div class="choices waves">
+<label><input type="radio" name="waves" value="0"><span>平ら</span></label>
+<label><input type="radio" name="waves" value="1" checked><span>1山</span></label>
+<label><input type="radio" name="waves" value="2"><span>2山</span></label>
+<label><input type="radio" name="waves" value="4"><span>4山</span></label>
+<label><input type="radio" name="waves" value="8"><span>8山</span></label>
+<label><input type="radio" name="waves" value="16"><span>16山</span></label>
+</div></fieldset>
+<div class="profile">
+<svg role="img" id="crossSection" viewBox="0 0 420 228" aria-labelledby="waveTitle">
+<title id="waveTitle">波の断面</title>
+<defs><linearGradient id="fading" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#65bdb1" stop-opacity=".65"/><stop offset="1" stop-color="#9bd7d1" stop-opacity=".4"/></linearGradient></defs>
+<path d="M10 14H410 M10 64H410 M10 114H410 M10 164H410 M10 214H410 M10 14V214 M110 14V214 M210 14V214 M310 14V214 M410 14V214" fill="none" stroke="#d3dfe5" stroke-dasharray="4 4"/>
+<path id="waveFill" fill="url(#fading)"/>
+<path d="M10 214H410" stroke="#6f8595" stroke-width="1.5"/>
+<path id="profileLine" stroke="#096564" stroke-width="3.3" stroke-linejoin="round" fill="none"/>
+</svg>
+<div class="scale">真上から見た幅を1とする</div>
+</div>
+<div role="status" aria-live="polite" aria-atomic="true">
+<div class="figures"><div>一山の高さ<strong id="peak"></strong></div><div>平らな面との面積比<strong id="ratio"></strong></div></div>
+<p id="waveWhy" class="caption"></p></div>
+</div>
+<noscript><p>全体の幅を1とすると，1山の高さは1/2，16山なら1/32です．それでも，どちらも平らな面の約1.464倍の面積です．</p></noscript>
+<p class="minor">縦と横の縮尺は同じです．ここで比べているのは，表面に沿った広さです．図の線の下を塗った部分の面積とは異なります．</p>
+</section>
+<p>山が二つになると，一山をたどる長さは半分です．ところが，山も二つあります．半分が二つで，もとの長さに戻ります．奥行きは変えていないので，面積も同じです．</p>
+<p>このまま山の数を増やせば，横から見た形はいくらでも平らな面に近づきます．ところが，表面積は平らな面の約1.46倍のままです．</p>
+<p><strong>「ほとんど平らに見えるから，面積もほとんど同じだろう」</strong>と考えたくなるところです．私も数値計算をするときには，こういう所が気になります．</p>
+<details><summary>波の式と，ひと続きの滑らかな面を作る方法</summary>
+<p>山の数を n，横の位置を x（0 ≦ x ≦ 1）とします．図に使った高さは</p>
+<p class="formula">高さ ＝ (1 − cos(2πnx)) ÷ (4n)</p>
+<p>です．高さの最大値は 1/(2n) です．曲線の長さは，0から1まで √(1 ＋ (π sin(2πnx)/2)²) を積分した値で，どの正整数 n でも約1.463695です．ここで「平ら」を選んだ場合は，高さを常に0としています．</p>
+<p>この波の実験だけで，最初の7マスの例ができたわけではありません．そこで各マスの内側に小さな山を作り，縁の近くは平らに残します．山の角を滑らかに丸め，斜面の傾きを調節します．隣のマスとのつなぎ目は平らなままです．</p>
+<p>もう少し詳しく書くと，長方形の境界までの距離を使い，幅の狭い縁で高さが0になるようにしてから，それより小さな半径で平滑化します．縁と尾根の周りを除くと，傾きの大きさは1です．縁と平滑化の半径を十分小さくし，高さを一定倍すれば，平均の面積倍率を2にいくらでも近づけられます．平面から連続的に高さを変えれば，途中でちょうど1.9倍になります．</p>
+<p>こうして，一枚の滑らかな面でマスごとの平均の倍率を1以上2未満の範囲で別々に指定できます．傾きが変わる速さに共通の制限は置いていません．実際の歯の形がこのようになっているという主張はしていません．</p>
+</details>
+
+<h2>今日の図を，どこまで短く記録できるか</h2>
+<p>ここからは，<a href="./dental-math-04.html#exp1">第4回の問題</a>に戻ります．今日の20マスは全部見えています．今日の時点では各マスの広さは分かりません．ただし，<strong>次回には，隠れたマスも含めて全ての広さが正確に分かる</strong>と仮定します．最初の実験とは，ここが違います．</p>
+<p>マスの位置の対応と広さは二回とも同じです．次回は，最大2マスの着色の有無が分かりません．どんな並びが来ても，次の約束を守れるように，今日の図を記録します．</p>
+<ul><li>「増えた」「減った」と答えるときは，向きを間違えない．変化がなければ保留にする．</li><li>面積の割合が22ポイント以上変わったら，必ず向きを答える．それより小さい変化では保留もよい．</li></ul>
+<p>例えば，30％から52％へなら22ポイントの増加です．22という数は，この数学実験のために決めました．医学的な意味はありません．</p>
+<section class="lab" aria-labelledby="record">
+<div class="label">数学実験　03</div>
+<h2 id="record">20マスを何桁で記録できるか</h2>
+<p>最初の実験の左側7マスに色が付いた図を，今日の図として使います．左上から一行ずつ，着色ありを1，なしを0と書きます．この一桁が1ビットです．</p>
+<div id="encoding" hidden>
+<fieldset><legend>面積の下限を1として，最大で何倍まで許しますか</legend>
+<div class="choices caps">
+<label><input type="radio" name="cap" value="103" checked><span>最大1.03倍</span></label>
+<label><input type="radio" name="cap" value="194"><span>最大1.94倍</span></label>
+<label><input type="radio" name="cap" value="195"><span>最大1.95倍</span></label>
+<label><input type="radio" name="cap" value="200"><span>最大2倍</span></label>
+</div></fieldset>
+<div class="codebox">
+<div class="caption">今日の図をそのまま書くと</div><div class="word" id="rawWord" role="img"></div>
+<div role="status" aria-live="polite" aria-atomic="true">
+<b id="length"></b><div id="shortWord" class="word" role="img"></div>
+<p class="caption" id="method"></p><p class="resultline" id="minimum"></p>
+</div></div>
+</div>
+<noscript><p>最大1.03倍なら3ビットが最小です．最大1.94倍なら19ビットで足ります．最大1.95倍または2倍なら20ビットが必要です．</p></noscript>
+<p class="minor">各マスの倍率は1から選んだ上限まで，別々の値を取れます．ここで数えるのは，どの図にも同じ桁数を使うときの，この比較専用の情報量です．写真や診療録の容量を表していません．</p>
+</section>
+<p>1.94倍と1.95倍を行き来してみてください．1.94倍までなら，最初の3マスにいくつ色が付いていたかを覚えていれば，その3マスの並びは忘れてもよい．1.95倍まで許すと，この方法が使えません．ほかにどんな書き方を工夫しても，19ビットには収まりません．</p>
+<p>この境目を計算してみると，<strong>270 ÷ 139 ＝ 1.942446…</strong> になりました．ずいぶん半端な数です．20マス，見えない所は最大2マス，変化の幅は22ポイント．私がこう決めたために出てきた数です．</p>
+<details><summary>3ビットで足りる場合に，どんな計算をしたか</summary>
+<p>着色数を「0～2」「3～5」「6～8」「9～11」「12～14」「15～17」「18～20」の七組に分けます．順に000，001，010，011，100，101，110と書けば，7マスの図は010です．</p>
+<p>同じ組の二枚なら，マス数から出した割合の差は最大10ポイントです．倍率の上限が1.03なら，面積への換算で一枚につき最大0.75ポイントずれます．次回の2マスが隠れても，その面積は全体の 2.06 ÷ 20.06 以下です．</p>
+<p>全て足すと，変化量の幅は約21.77ポイント以下です．22ポイント以上増えた経過と，全く増えていない経過が同じ記録に入ることはありません．減少も同様です．一方，等面積のときだけでも七つの記号が必要です．その理由は<a href="./dental-math-04.html#exp1">第4回の実験の下</a>に書きました．</p>
+<p>1.03は3ビットで足りることを確かめた値です．3ビットで済む最大の倍率は，まだ求めていません．</p></details>
+<details><summary>270 ÷ 139 はどこから出てくるのか</summary>
+<p>倍率の上限を K とし，1.5 ≦ K ≦ 2 とします．20マスのうち，2マスの広さを K，別の1マスの広さを 3 − K，残り17マスを1とします．全部で 20 ＋ K です．次回は広さ K の2マスが両方隠れ，見える所では広さ1の3マスだけが着色しているとします．</p>
+<p><b>経過A</b>　今日の着色は広さ1と 3 − K の2マスです．次回の隠れた2マスも両方着色していたとすると，着色面積は 4 − K から 3 ＋ 2K に増えます．</p>
+<p><b>経過B</b>　今日の着色は広さ K と 3 − K の2マスです．次回の隠れた2マスが両方白なら，着色面積は3から3で変わりません．</p>
+<p>今日の着色はどちらも2マス．次回に見える図も同じです．経過Aで増えた割合がちょうど22ポイントになるのは，</p>
+<p class="formula">(3K − 1) ÷ (20 ＋ K) ＝ 22 ÷ 100</p>
+<p>を満たすときです．整理すると 139K ＝ 270 です．</p>
+<p>この二例だけから20ビットが必要とは言えません．ほかの二枚も調べると，この境目以上，2未満では，着色が1マスだけの図どうしと，白が1マスだけの図どうしを，それぞれ一組にまとめられます．残りは区別が要ります．必要な記号は1,048,538通り．19ビットの524,288通りでは足りません．上限を2まで許すと，例外も消えます．</p>
+<p>逆に，境目より小さいときには，一つの着色を別の白いマスに移しただけの二枚をまとめても，約束に反する例は作れません．最初の3マスの着色数が同じなら，そこで違うのは多くても一つの着色の移動です．これが19ビットで足りる理由です．</p></details>
+
+<h2>写真をもっと細かく分けたら</h2>
+<p>20マスを400マス，さらに1万マスと細かく分けたら，記録もそれだけ長くなるでしょうか．</p>
+<p>先ほどの山を思い出してください．山の高さは小さくなっても，斜面の向きは狭い所で何度も変わります．どれほど細かい山でも許すと，マス数に比例して記録を増やさなければならない場合があります．</p>
+<p>一方，近くの二点で傾きがどれくらい違ってよいかに，どの曲面にも共通の制限を付けると，事情が変わります．例えば，まず全体を見て，次に四つに分け，さらにそれぞれを四つに分ける．広い範囲の着色率は詳しく残し，狭い範囲では大まかに残す．十分に細かくなったら，そこでやめる．</p>
+<p>この方法で，マス数をいくら増やしても，必要な記録の長さを一定以下に抑えられる条件があります．ここでも比べるのは全体の着色面積の割合だけです．変化の幅は固定し，隠れた部分が十分小さく，次回に面積の換算が分かると仮定しています．</p>
+
+<h2>二枚の写真を一緒に見るときに</h2>
+<p>患者の立場であれば，私は多分，最初の図を見てこう聞きます．</p>
+<div class="dialog"><p>「前に色の付いていた，左の方はどうなりましたか」</p></div>
+<p>この図なら，左の7マスの色は全て消えています．右には新しく7マスの色が付いています．全体の面積が増えたか減ったかは分からなくても，ここまでは二枚を並べれば分かります．「前回も今回も35％」とだけ書いてしまうと，この話ができません．</p>
+<p>AIを使うのなら，患者さんと歯科医師，歯科衛生士の方が一緒に写真を見ながら，最初の実験のように，条件を少し変えてみることができたらと思います．どこまでが写真に写っていることで，どこからが計算するときに私たちが置いた仮定なのか．そこを一緒に確かめたいのです．</p>
+<p class="standpoint">私は医学者ではありません．数値解析を専門とする数学者として，二枚の図から，どこまで確かなことが言えるかを考えました．</p>
+<p class="minor">全て架空の図と数値です．着色面積の増減を，病状の改善・悪化や治療の効果に結び付けることはできません．診療記録の保存・廃棄や検査の要否を判断するための実験でもありません．</p>
+<details><summary>数学に関心のある方へ　研究ノートと参考文献</summary>
+<p>この記事の計算は，研究ノート「写真を要約すると，何が消えるか」（第4版，2026年12月31日）のうち，曲面の構成（第3節），20マスの問題（第4～7節），細分化と記録量（第8～11節），換算が分からない例（第12節）に基づいています．波の図は，面積と高さの関係を説明するために用意しました．</p>
+<p>区別しなければいけない二枚を線で結び，同じ記号にまとめられる図を調べる考え方には，次の文献があります．</p>
+<ol class="refs"><li>H. S. Witsenhausen (1976). <a href="https://doi.org/10.1109/TIT.1976.1055607">The zero-error side information problem and chromatic numbers</a>. IEEE Transactions on Information Theory, 22, 592–593.</li></ol>
+</details>
+</div>
+<nav class="related" aria-label="関連する読み物"><a href="./dental-math-04.html">第4回　次に来たとき，今日の何が分かればよいか</a><a href="./dental-math-03.html">第3回　前回より，よくなりましたか？</a></nav>
+<a class="return" href="#main">記事の先頭へ戻る ↑</a>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2026 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function(){
+  'use strict';
+  const byId = key => document.getElementById(key);
+  const put = (key, value) => { byId(key).textContent = value; };
+  const bits = [0,1,5,6,10,11,15];
+  const marks = [bits, bits.map(i=>i+4-2*(i%5))];
+  function bind(name, container, draw) {
+    const controls = [...document.querySelectorAll('input[name="'+name+'"]')];
+    function update() { draw(Number(controls.find(c=>c.checked).value)); }
+    controls.forEach(control => control.addEventListener('change',update));
+    window.addEventListener('pageshow',update);
+    update();
+    byId(container).hidden = false;
+  }
+  function compare(side){
+    const wide = side ? marks[side===-1 ? 0 : 1] : [];
+    // Integer tenths keep the direction and the zero case exact.
+    const weights = Array.from({length:20},(_,i)=>wide.includes(i)?19:10);
+    const total = weights.reduce((a,b)=>a+b,0);
+    const mass = marks.map(set=>set.reduce((a,i)=>a+weights[i],0));
+    const spread = mass[1]-mass[0];
+    const share = mass.map(s=>100*s/total);
+    ['before','after'].forEach((name,t)=>{
+      const panel = byId(name);
+      panel.replaceChildren();
+      for(let i=0;i<20;i++){
+        const tile = document.createElement('span');
+        tile.className='square'+(marks[t].includes(i)?' marked':'')+(wide.includes(i)?' wide':'');
+        panel.append(tile);
+      }
+      panel.setAttribute('aria-label',(t?'今回，右':'前回，左')+'側の7マスが着色．'+
+        (side ? (side<0?'左':'右')+'側の7マスが1.9倍．':'全て等面積．'));
+      byId('bar'+t).style.width = share[t]+'%';
+      put('share'+t,share[t].toFixed(1)+'％');
+    });
+    put('difference',spread===0?'面積の割合は同じです':
+      '約'+(100*Math.abs(spread)/total).toFixed(1)+'ポイント'+(spread>0?'増えます':'減ります'));
+    put('arithmetic','全体の面積を'+(total/10)+'とすると，色の付いた部分は前回が'+(mass[0]/10)+'，今回が'+(mass[1]/10)+'です．');
+  }
+  // The profile has width one. Its arc length equals the area per unit depth.
+  // Integrate one period by the midpoint rule. The ratio is independent of n.
+  const steps=8192;
+  let factor=0;
+  for(let i=0;i<steps;i++){
+    factor+=Math.hypot(1,Math.PI/2*Math.sin(2*Math.PI*(i+.5)/steps))/steps;
+  }
+  function changeWaves(n){
+    let path='M10 214';
+    const segments=n?128*n:1;
+    for(let j=1;j<=segments;j++){
+      const x=j/segments;
+      const y=n?(1-Math.cos(2*Math.PI*n*x))/(4*n):0;
+      path+=' L'+(10+400*x).toFixed(3)+' '+(214-400*y).toFixed(3);
+    }
+    byId('profileLine').setAttribute('d',path);
+    byId('waveFill').setAttribute('d',path+' Z');
+    put('waveTitle',n?'横から見た'+n+'個の山．全体の幅は1，高さは1/'+(2*n)+'．':'高さ0の平面を横から見た直線．');
+    put('peak',n?'1 / '+(2*n):'0');
+    put('ratio',n?'約'+factor.toFixed(3)+'倍':'1倍');
+    put('waveWhy',n===0?'平らにすると，表面をたどる長さと真上から見た幅は同じです．':
+      n===1?'この一山を端から端までたどる長さを，覚えておいてください．':
+      '一山をたどる長さは最初の1/'+n+'．それが'+n+'個あるので，全体の長さは最初の一山と同じです．');
+  }
+  const raw = Array.from({length:20},(_,i)=>bits.includes(i)?'1':'0').join('');
+  function showWord(key,word,prefix){
+    const el=byId(key);
+    el.replaceChildren();
+    el.setAttribute('aria-label',word.length+'ビット．'+word.split('').join(' '));
+    Array.from(word).forEach((digit,i)=>{
+      const chip=document.createElement('span');
+      chip.textContent=digit;
+      if(i<prefix) chip.className='packed';
+      el.append(chip);
+    });
+  }
+  function encode(k){
+    let word=raw, prefix=0, explanation, result;
+    if(k===103){
+      prefix=3;
+      word=Math.floor(bits.length/3).toString(2).padStart(3,'0');
+      explanation='着色したマスが6～8個なら，どの図も「010」と書きます．どの位置に色があったかは残りません．';
+      result='この条件では，最小は3ビットです．';
+    }else if(k===194){
+      prefix=2;
+      word=bits.filter(i=>i<3).length.toString(2).padStart(2,'0')+raw.slice(3);
+      explanation='先頭の「110」は着色が2個．個数の2を二進法で「10」と書き，残り17マスはそのまま残します．';
+      result='19ビットで足ります．最小が何ビットかは未確定です．';
+    }else{
+      explanation=k===195?'一部の図どうしはまとめられますが，19ビットで表せる数を超えます．この例では元の並びをそのまま残します．':
+        '二つの違う並びを同じ記録にすると，どの二つを選んでも，区別が必要になる例を作れます．';
+      result='この条件では，最小は20ビットです．';
+    }
+    put('length','記録の一例　'+word.length+'ビット');
+    showWord('shortWord',word,prefix);
+    put('method',explanation);
+    put('minimum',result);
+  }
+  bind('area','areas',compare);
+  bind('waves','profiles',changeWaves);
+  showWord('rawWord',raw,0);
+  bind('cap','encoding',encode);
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
