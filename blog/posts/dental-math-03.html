@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>前回より，よくなりましたか？｜歯科の記録と情報の欠落｜石坂宏樹</title>
-<meta name="description" content="歯科医院で前回と今回の写真を並べたとき，何が言えるでしょうか．保管済みの別角度の写真と測定記録が，変化の見方をどう変えるかを考えます．Vision ZZの数学実験．">
+<title>前回より，よくなりましたか？｜数学者の視点から考える歯科の記録｜石坂宏樹</title>
+<meta name="description" content="私は医学者ではありません．数値解析を専門とする数学者として，口腔内写真に写らなかった部分が比較に及ぼす影響を，架空の図で考えます．診療上の助言を目的とする記事ではありません．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="前回より，よくなりましたか？">
-<meta property="og:description" content="前回と今回の口腔内写真を，患者と歯科医師，歯科衛生士が一緒に見る．写真に写らなかった部分を，数学ではどう扱うか．">
+<meta property="og:title" content="数学者の視点から｜前回より，よくなりましたか？">
+<meta property="og:description" content="私は医学者ではありません．数値解析を専門とする数学者として，口腔内写真に写らなかった部分が比較に及ぼす影響を，架空の図で考えます．診療上の助言を目的とする記事ではありません．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta name="twitter:description" content="私は医学者ではありません．数値解析を専門とする数学者として，口腔内写真に写らなかった部分が比較に及ぼす影響を，架空の図で考えます．診療上の助言を目的とする記事ではありません．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"前回より，よくなりましたか？　歯科の記録から考える情報の欠落","inLanguage":"ja","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"前回より，よくなりましたか？　数学者の視点から考える歯科の記録","inLanguage":"ja","description":"私は医学者ではありません．数値解析を専門とする数学者として，口腔内写真に写らなかった部分が比較に及ぼす影響を，架空の図で考えます．診療上の助言を目的とする記事ではありません．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
 </script>
 <style>
 .dental :is(h2,li,section){scroll-margin-top:92px}
@@ -78,6 +79,10 @@
 .dental .dialog p:last-child,.dental details p:last-child{margin-bottom:0}
 @media (max-width:520px){.dental{padding-top:20px}.dental .cover{padding-top:24px}.dental .article-prose{font-size:1rem}.lab .controls{grid-template-columns:1fr}.lab .measure{font-size:.78rem}.lab .measure strong{font-size:.94rem}.lab .tile{font-size:.76rem}.lab .tiles{gap:5px}.lab .result{padding:13px}.lab .compare{gap:18px}.lab .topline span{font-size:.74rem}.dental .byline{font-size:.8rem}}
 @media print{.topbar,.dental .trail,.lab fieldset,.footer{display:none}.lab,.dental .dialog{break-inside:avoid;box-shadow:none}.dental{padding:0}.lab .tile,.lab .result{print-color-adjust:exact}}
+.dental .math-author{margin:16px 0 20px;padding:16px 19px;border-left:4px solid #995020;background:#faf1e5;color:#342a24;border-radius:0 10px 10px 0;line-height:1.85;font-size:.96rem}
+.dental .math-author strong{display:block;color:#763317;font-size:clamp(1.04rem,3.5vw,1.2rem);line-height:1.6;font-weight:800}
+.dental .math-author p{margin:6px 0 0}
+@media (max-width:380px){.dental .math-author{padding:12px 13px}.dental .math-author strong{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -86,8 +91,9 @@
 <article>
 <nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>歯科と数学</nav>
 <header class="cover">
-<div class="tagline">VISION ZZ　/　歯科と数学　03</div>
+<div class="tagline">数学者の視点から　/　歯科と数学　03　/　VISION ZZ</div>
 <h1 class="ser">前回より，よくなりましたか？</h1>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong><p>数学者として，数値解析を研究しています．この記事では，歯科を例に，限られた情報から数学的に何が言えるかを考えます．医師・歯科医師としての見解や，診断・検査・治療に関する助言を述べるものではありません．</p></aside>
 <p class="deck">口腔内写真に写っていない部分をどう考えるか</p>
 <div class="byline"><span>石坂宏樹</span><time datetime="2026-12-31">2026年12月31日</time><span>数学実験付き</span></div>
 </header>

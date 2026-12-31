@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>次に来たとき，今日の何が分かればよいか｜数学者の視点から考える歯科の記録｜石坂宏樹</title>
-<meta name="description" content="次の受診時の撮影条件や測定者が分からないとき，今日の情報をどこまで要約できるか．数学者の立場から，架空の歯面を使って考えます．">
+<meta name="description" content="私は医学者ではありません．数値解析を専門とする数学者として，次回の条件が分からないときの情報の残し方を，架空の図で考えます．診療上の助言を目的とする記事ではありません．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-04.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="次に来たとき，今日の何が分かればよいか">
-<meta property="og:description" content="次の受診時の撮影条件や測定者が分からないとき，今日の情報をどこまで要約できるか．数学者の立場から，架空の歯面を使って考えます．">
+<meta property="og:title" content="数学者の視点から｜次に来たとき，今日の何が分かればよいか">
+<meta property="og:description" content="私は医学者ではありません．数値解析を専門とする数学者として，次回の条件が分からないときの情報の残し方を，架空の図で考えます．診療上の助言を目的とする記事ではありません．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-04.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta name="twitter:description" content="私は医学者ではありません．数値解析を専門とする数学者として，次回の条件が分からないときの情報の残し方を，架空の図で考えます．診療上の助言を目的とする記事ではありません．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"次に来たとき，今日の何が分かればよいか　数学者の視点から考える歯科の記録","inLanguage":"ja","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-04.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"次に来たとき，今日の何が分かればよいか　数学者の視点から考える歯科の記録","inLanguage":"ja","description":"私は医学者ではありません．数値解析を専門とする数学者として，次回の条件が分からないときの情報の残し方を，架空の図で考えます．診療上の助言を目的とする記事ではありません．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-04.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
 </script>
 <style>
 .dental :is(h2,li,section){scroll-margin-top:92px}
@@ -85,9 +86,11 @@
 .lab .view small{font-variant-numeric:tabular-nums;display:block;line-height:1.65;font-size:.85rem;color:var(--quiet)}
 .lab [hidden]{display:none!important}
 .lab .tiles{gap:5px}
-.dental .scope{padding:16px 19px;margin:1.5em 0;background:#f8f1e6;border-left:4px solid #996424;border-radius:0 10px 10px 0;font-size:.94rem;line-height:1.85}
-.dental .scope p:last-child{margin:0}
 @media(max-width:410px){.lab .compare{gap:13px}.lab .tiles{gap:4px}.lab .tile{font-size:.67rem}.lab .view small{font-size:.78rem}.lab .loss{gap:4px}}
+.dental .math-author{margin:16px 0 20px;padding:16px 19px;border-left:4px solid #995020;background:#faf1e5;color:#342a24;border-radius:0 10px 10px 0;line-height:1.85;font-size:.96rem}
+.dental .math-author strong{display:block;color:#763317;font-size:clamp(1.04rem,3.5vw,1.2rem);line-height:1.6;font-weight:800}
+.dental .math-author p{margin:6px 0 0}
+@media (max-width:380px){.dental .math-author{padding:12px 13px}.dental .math-author strong{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -96,17 +99,18 @@
 <article>
 <nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>歯科と数学</nav>
 <header class="cover">
-<div class="tagline">VISION ZZ　/　歯科と数学　04</div>
+<div class="tagline">数学者の視点から　/　歯科と数学　04　/　VISION ZZ</div>
 <h1 class="ser">次に来たとき，今日の何が分かればよいか</h1>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong><p>数学者として，数値解析を研究しています．この記事では，歯科を例に，限られた情報から数学的に何が言えるかを考えます．医師・歯科医師としての見解や，診断・検査・治療に関する助言を述べるものではありません．</p></aside>
 <p class="deck">数学者の視点から，歯科の記録と将来の比較を考える</p>
 <div class="byline"><span>石坂宏樹</span><time datetime="2026-12-31">2026年12月31日</time><span>数学実験付き</span></div>
 </header>
 <div class="article-prose">
 
-<p class="intro">「次は，半年後に来てください」</p>
+<p class="intro">例えば，次の受診が半年後だとします．</p>
 <p>そのとき，今日と同じ場所を，同じ角度から撮った写真があるとは限りません．担当の歯科衛生士さんも替わっているかもしれません．それでも私は，前に気になっていた所が，その後どうなったのかを一緒に見てみたい．</p>
 <p><a href="./dental-math-03.html">前回</a>は，手元にある写真を何枚か見直しました．今回は，まだ次の写真が一枚もない今日の話です．</p>
-<div class="scope"><p><strong>ここからは，あくまで数学者として考えます．</strong></p><p>私は歯科医療の専門家ではありません．私の専門は数値解析です．ある情報を省いたとき，残った記録が全く同じでも，答えの違う二通りの経過を作れるか．これが私の問いです．診療記録の保存範囲や，検査・治療の方法を提案するものではありません．</p></div>
+<p>ある情報を省いたとき，残った記録が全く同じでも，答えの違う二通りの経過を作れるか．これが私の問いです．以下の「最小」という言葉は，この数学の問題だけに使います．実際の診療記録を削ってよい，という意味はありません．</p>
 <h2>「分かりません」で済ませないために</h2>
 <p>分からないときには，そう言える方がよい．しかし，いつでも「分かりません」と答えてよいなら，今日の情報を一つも残さずに済んでしまいます．そこで，数学の問題として二つの条件を付けます．</p>
 <ul><li>増えた，減ったと言う以上，その向きを間違えない．変化がないときに増減を言わない．</li><li>変化の大きさが，あらかじめ決めた値以上なら，必ず向きを答える．</li></ul>
@@ -171,7 +175,7 @@
 <p>この一言で，先ほどの3ビットでは足りなくなります．同じ着色数でも，右の奥に着色があるのか，別の所にあるのかは分かりません．</p>
 <p>数学で「最小」と言うとき，何を知りたいかを先に決めています．患者として半年後に知りたいことを，私は今日，どこまで決めておけるでしょうか．</p>
 <p>医療AIについて私が考えてみたいのは，患者と歯科医師，歯科衛生士が一緒に過去の記録を振り返るときに，何が比べられて，何がまだ分からないのかを，どう伝えるかということです．</p>
-<p class="minor">Vision ZZの数学的な思考実験です．個人の診療の判断には使えません．この実験に患者情報の入力は不要です．個別の診療記録や画像を送らないでください．</p>
+<p class="minor">Vision ZZの数学的な思考実験です．個人の診療の判断には使えません．実際の診療記録の保存や廃棄を勧めるものではありません．個別の診療記録や画像を送らないでください．</p>
 <h2>参考文献</h2>
 <ol class="refs"><li id="ref1">K. Jung et al. (2022). <a href="https://doi.org/10.1371/journal.pone.0276686">Visualization of dental plaque with a 3D-intraoral-scanner</a>. PLOS ONE, 17, e0276686.</li>
 <li id="ref2">European Workshop on Periodontology (2025). <a href="https://doi.org/10.1111/jcpe.14152">Contemporary and emerging technologies in periodontal diagnosis</a>. Journal of Clinical Periodontology, 52, 4–33.</li>
