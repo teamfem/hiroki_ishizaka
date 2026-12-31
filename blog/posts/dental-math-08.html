@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>そもそも，この研究は歯科医療の現場で意味があるのだろうか｜歯科と数学 第8回｜石坂宏樹</title>
-<meta name="description" content="私は医学者ではありません．数学者として，前回の「ここ」が今回の「どこ」か，初めから分かると仮定してきました．歯科医師や歯科衛生士の皆さんは，何を目印にされていますか．現場の方との対話から，問いの立て方を考えます．">
+<title>そもそも，この研究は歯科医療の現場で意味があるのだろうか｜歯科と数学 第8回</title>
+<meta name="description" content="私は医学者ではありません．歯科医院で，私が「前より，よくなりましたか」と尋ねるとしたら，何を知りたいのだろう．一人の患者として，数学者として，これまでの20マスの図を見直しました．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-08.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
@@ -12,13 +12,13 @@
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="数学者の視点から｜そもそも，この研究は歯科医療の現場で意味があるのだろうか">
-<meta property="og:description" content="私は医学者ではありません．数学者として，前回の「ここ」が今回の「どこ」か，初めから分かると仮定してきました．歯科医師や歯科衛生士の皆さんは，何を目印にされていますか．現場の方との対話から，問いの立て方を考えます．">
+<meta property="og:description" content="私は医学者ではありません．歯科医院で，私が「前より，よくなりましたか」と尋ねるとしたら，何を知りたいのだろう．一人の患者として，数学者として，これまでの20マスの図を見直しました．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-08.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
-<meta name="twitter:description" content="私は医学者ではありません．数学者として，前回の「ここ」が今回の「どこ」か，初めから分かると仮定してきました．歯科医師や歯科衛生士の皆さんは，何を目印にされていますか．現場の方との対話から，問いの立て方を考えます．">
+<meta name="twitter:description" content="私は医学者ではありません．歯科医院で，私が「前より，よくなりましたか」と尋ねるとしたら，何を知りたいのだろう．一人の患者として，数学者として，これまでの20マスの図を見直しました．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第8回　そもそも，この研究は歯科医療の現場で意味があるのだろうか","inLanguage":"ja","description":"私は医学者ではありません．数学者として，前回の「ここ」が今回の「どこ」か，初めから分かると仮定してきました．歯科医師や歯科衛生士の皆さんは，何を目印にされていますか．現場の方との対話から，問いの立て方を考えます．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-08.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第8回　そもそも，この研究は歯科医療の現場で意味があるのだろうか","inLanguage":"ja","description":"私は医学者ではありません．歯科医院で，私が「前より，よくなりましたか」と尋ねるとしたら，何を知りたいのだろう．一人の患者として，数学者として，これまでの20マスの図を見直しました．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-08.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
 </script>
 <style>
 .dental :is(h2,li,section){scroll-margin-top:92px}
@@ -46,10 +46,10 @@
 .dental .purpose{color:var(--navy);line-height:1.8;margin-bottom:14px}
 .dental .purpose b{display:block;color:var(--ocean);font-weight:800;letter-spacing:.05em;font-size:.94rem;margin-bottom:3px}
 .dental .purpose p{font-size:clamp(1.05rem,2.75vw,1.21rem);font-weight:680;margin:0}
-.dental .quote,.dental .ask{font-size:clamp(1.12rem,3vw,1.37rem);line-height:1.82;color:var(--ocean);font-weight:700;margin:1.15em 0}
-.dental .lab,.dental .questions{padding:clamp(16px,4vw,30px);border-radius:17px;margin:1.6em 0 1.45em;border:1px solid var(--edge)}
+.dental .quote{font-size:clamp(1.12rem,3vw,1.37rem);line-height:1.82;color:var(--ocean);font-weight:700;margin:1.15em 0}
+.dental .lab{padding:clamp(16px,4vw,30px);border-radius:17px;margin:1.6em 0 1.45em;border:1px solid var(--edge)}
 .dental .lab{background:white;box-shadow:0 10px 25px rgba(20,32,51,.045)}
-.dental .lab h2,.dental .questions h2{font-size:clamp(1.22rem,3.1vw,1.55rem);margin:.25em 0 .65em;line-height:1.5}
+.dental .lab h2{font-size:clamp(1.22rem,3.1vw,1.55rem);margin:.25em 0 .65em;line-height:1.5}
 .dental .lab fieldset{position:relative;min-inline-size:0;padding:0;border:0;margin:1.15em 0 .95em}
 .dental .lab legend{padding:0;font-size:.95rem;line-height:1.7;font-weight:670;margin-bottom:.75em}
 .dental .lab input{position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0;overflow:hidden}
@@ -69,10 +69,7 @@
 .dental .squares .red:before{background:var(--berry)}
 .dental .comment{padding:14px 18px;background:#eaf4f3;border-radius:11px;margin:19px 0 0;line-height:1.78}
 .dental .comment b{display:block;margin-bottom:3px;color:#134d51;line-height:1.57;font-size:1.07rem}
-.dental .lab p:last-child,.dental .questions p:last-child{margin-bottom:0}
-.dental .questions{background:#eff7f6}
-.dental .ask{margin:.65em 0 .9em}
-.dental .questions .minor{border-top:1px solid #c9dedc;padding-top:14px}
+.dental .lab p:last-child{margin-bottom:0}
 .dental .thanks{border-top:1px solid var(--edge);margin-top:2em;padding-top:1.6em}
 .dental .thanks h2{margin:0 0 .85em}
 .dental .return{display:none;font-size:.92rem;margin-top:18px}
@@ -80,7 +77,7 @@
 @media(max-width:540px){
  .dental{padding-top:16px}.dental .cover{padding:16px 0 3px}.dental .byline{font-size:.81rem;gap:4px 13px}.dental .article-prose{font-size:1rem}
  .dental .math-author{font-size:.92rem;padding:12px 13px;margin:12px 0 13px}.dental .purpose p{line-height:1.78}
- .dental .lab,.dental .questions{padding:15px}.dental .options{gap:5px;margin-bottom:16px}
+ .dental .lab{padding:15px}.dental .options{gap:5px;margin-bottom:16px}
  .dental .options label{padding:7px 2px;font-size:clamp(.78rem,3.64vw,.95rem);letter-spacing:-.025em}
  .dental .picture{grid-template-columns:2.4em 1fr;gap:6px;margin:8px auto}.dental .squares{gap:4px}
  .dental .squares i{gap:3px;font-size:.93rem;border-radius:5px}
@@ -100,29 +97,30 @@
 <h1 class="ser"><span>そもそも，この研究は</span><span>歯科医療の現場で</span><span>意味があるのだろうか</span></h1>
 <div class="purpose"><b>この研究の目的</b><p>患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．</p></div>
 <aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong>
-<p>数値解析を専門とする数学者の視点から書いています．今回は，私が数学の問題を立てるときに置いた仮定について，歯科医師や歯科衛生士の皆さんのご意見を伺いたいと思います．</p></aside>
-<div class="byline"><span>石坂宏樹</span><time datetime="2026-12-31">2026年12月31日</time><a href="#questions">現場の皆さんに伺いたいこと ↓</a></div>
+<p>数値解析を専門とする数学者です．自分が患者として知りたいことを，これまでの数学の問題でどこまで扱えていたのか，考え直してみました．</p></aside>
+<div class="byline"><time datetime="2026-12-31">2026年12月31日</time><a href="#window">赤い丸の数学実験へ ↓</a></div>
 </header>
 <div class="article-prose">
-<p class="intro">7回も書いておいて，今頃こんなことを言うのも何ですが，現場の方からすれば，机上の空論かもしれません．</p>
-<p>歯科医院で，患者さんが，</p>
 <p class="quote ser">「前より，よくなりましたか？」</p>
-<p>と尋ねたとします．これが，私の出発点でした．</p>
-<p>ところが，<a href="./dental-math-07.html">前回の記事</a>で私が一生懸命計算していたのは，20マスのうち，赤い所の面積が増えたか，減ったか，ということでした．</p>
-<p>さて，この患者さんは，面積を知りたかったのでしょうか．</p>
+<p>歯科医院で，私がこう尋ねたとします．</p>
+<p><a href="./dental-math-07.html">前回の記事</a>を書き終えてから，ふと，自分で描いた20マスの図を見直しました．</p>
+<p>赤い所の面積が増えたか，減ったか．あれこれ計算してきましたが，いざ自分が診察の椅子に座ったら，面積のことを聞くだろうか．</p>
+<p>例えば，前回，歯ブラシの当て方を教えていただいたとします．家に帰ってから，自分なりに気をつけて磨いてきた．それで，次に伺ったときに気になるのは，</p>
+<p class="quote ser">「この前，教えていただいた所は，どうですか？」</p>
+<p>ということかもしれません．</p>
 
-<h2>私が，勝手に決めたこと</h2>
-<p>数学の問題にするために，私の方でいくつかのことを決めました．例えば，赤い所の割合が22ポイント以上変わったら，その変化を見逃さないという約束です．22は，私が数学実験のために選んだ数字です．医学的な基準ではありません．</p>
-<p>もう一つ，ずいぶん都合のよいことを仮定していました．</p>
-<p><strong>前回の写真の「ここ」が，今回の写真の「どこ」に当たるか，初めから分かっている．</strong></p>
-<p>この仮定を一つ外してみます．</p>
+<h2>私の図では，すぐに指させるのですが</h2>
+<p>20マスの図なら，前回の左上のマスは，今回も左上です．右から二つ目なら，やはり右から二つ目です．私がそう決めて図を描いたからです．</p>
+<p>ところが，自分の口の中の写真を二枚並べてもらったら，私には，前回教えていただいた所が今回の写真のどこに当たるのか，すぐには分からない気がします．</p>
+<p>前回の数学実験では，赤い所の割合が22ポイント以上変わったら見逃さない，という約束を置きました．22は計算のために私が選んだ数字で，医学的な基準ではありません．</p>
+<p>この数字を変えると答えがどう変わるかは気になったのに，<strong>二枚の写真で同じ場所を見つけること</strong>は，最初からできるものとして話を進めていました．</p>
 
 <section class="lab" aria-labelledby="window">
 <div class="label">紙と鉛筆でできる数学実験</div>
 <h2 id="window">赤い丸は，右に一つ移った？</h2>
 <p>紙に横一列に6マス描き，そのうちの5マスだけを写真に撮ります．赤い丸は，前回の写真では左から3番目，今回の写真では4番目に写っています．</p>
 <fieldset>
-<legend>紙のマスに左から1～6の番号を振って，二通りの撮り方を比べてみてください．</legend>
+<legend>紙に付けた番号が見えると，二通りの撮り方を比べられます．</legend>
 <input type="radio" name="frame" value="plain" id="plain" checked>
 <input type="radio" name="frame" value="fixed" id="fixed">
 <input type="radio" name="frame" value="shifted" id="shifted">
@@ -134,48 +132,37 @@
 
 </div>
 </fieldset>
-<p class="minor">数字は紙の上のマスに付けた番号です．「写真だけ」に戻してみてください．番号を隠すと，二通りの見分けがつきません．</p>
+<p class="minor">番号は，紙の左端から順に1～6と付けました．「写真だけ」に戻すと，どちらも同じ二枚に見えます．</p>
 </section>
 
-<p>同じ範囲を撮ったのなら，赤い丸の位置は紙の上で4番から5番に変わっています．撮る範囲が左に一つずれたのなら，赤い丸は前回も今回も4番です．</p>
-<p>ここで，「番号を隠した二枚の写真だけでは，赤い丸の位置が変わったかどうか分からない」と，私は数学的に説明できます．</p>
-<p>ところが，歯科医師や歯科衛生士の方から，もし，</p>
-<p class="quote ser">「私たちは，ここを目印にしていますよ」</p>
-<p>と教えていただいたら，どうでしょう．</p>
-<p>口の中の写真を20マスの図に置き換えたときに，皆さんが普段頼りにしている目印まで，私自身が消してしまったのかもしれません．</p>
-<p><strong>記録から失われていたのか．それとも，数学の問題を作るときに，私が捨ててしまったのか．</strong></p>
-<p>この二つは，ずいぶん違います．</p>
+<p>赤い丸が移ったのか，撮る範囲がずれたのか．番号を隠した二枚の写真からは，どちらとも決められません．</p>
+<p>ここで，ふと気になりました．<strong>そもそも，その番号を隠したのは私です．</strong></p>
+<p>口の中の写真を20マスの図に置き換えたときにも，私は，これと同じことをしていたかもしれません．</p>
 
-<h2>「そこは，もう分かっていますよ」</h2>
-<p>私にとって，こういうご指摘はありがたいのです．</p>
-<p>例えば，目印が一つあれば同じ場所を見つけられると教わったら，先ほどの紙にその目印を一つだけ書き込んで，もう一度写真を撮ってみます．</p>
-<p>今度は，その目印が二枚の写真に共通して写っていればどうか．片方の写真で隠れていたらどうか．別の角度から撮った写真が一枚残っていたらどうか．</p>
-<p>そうして考え直した図を，もう一度，現場の方に見ていただきたい．「それなら確かに困ります」となるかもしれませんし，「いや，そのときは別の記録を見ますよ」となるかもしれません．</p>
-<p>後者であれば，次はその記録を加えたときに，どこまで分かるようになるかを考えます．</p>
-
-<h2>歯科に限った話でもありません</h2>
-<p>例えば，昨年と今年の写真を並べて，壁のひび割れが何センチ伸びたかを調べるとします．</p>
-<p>今年の写真には，ひび割れの先端まで写っている．ところが，昨年の写真では，ひび割れが写真の端で切れている．</p>
-<p>このとき，私がいくら細かく画像を分割して計算しても，昨年の写真の外にあった先端の位置は分かりません．ところが，撮影した方の「その続きなら，隣の写真に写っていますよ」という一言で，調べるべきことが変わります．</p>
-<p>数値解析を専門にしていると，どうすれば計算の精度を上げられるか，つい考えます．今回，現場の方とのやり取りを通して上げていきたいのは，<strong>私が立てる問いの精度</strong>です．</p>
-
-<section class="questions" id="questions" aria-labelledby="question-title">
-<div class="label">歯科医師・歯科衛生士の皆さんへ</div>
-<h2 id="question-title">一つ，伺ってもよいでしょうか</h2>
-<p class="ask ser">患者さんと一緒に前の写真を見返すとき，皆さんは，まずどこをご覧になりますか？</p>
-<p>前回と同じ場所だと確かめるときの目印でも，写真と一緒に見る記録でも結構です．</p>
-<p>あるいは，「前の記録はあるのに，この質問には答えにくい」「そもそも，私たちが比べたいのは面積ではない」といったお話も，ぜひ伺いたいです．</p>
-<p>歯科以外の分野で仕事をされている方も，過去の記録を見返すとき，何を手がかりにされていますか．</p>
-<p class="minor">個別の患者さんの情報や写真，診療記録は必要ありません．普段のお仕事で気づかれたことを，一言でもお聞かせいただければ幸いです．</p>
+<section id="questions" aria-labelledby="question-title">
+<h2 id="question-title">一緒に写真を見ながら</h2>
+<p>歯科医師の先生や歯科衛生士さんと一緒に写真を見る機会があったら，こんなふうに尋ねてみたいと思います．</p>
+<p class="quote ser">「ここは，前の写真では，どこになりますか？」</p>
+<p>二枚の写真を交互に指さしていただくうちに，それまで私が気にも留めなかった歯の形や，隣の歯との位置関係に，ふと目が行くかもしれません．実際にどこを手がかりにされているのか，私にはまだ分かりません．</p>
+<p>もとの写真にちゃんと写っているものを，私が図を描くときに省いてしまったのなら，まず描き直すのは，私の図の方です．</p>
 </section>
-<p>そもそも，この研究は歯科医療の現場で意味があるのだろうか．</p>
-<p>今の私には，まだ分かりません．</p>
-<p>ただ，次に私が20マスの図を描くとき，どこに何を描き込むかは，皆さんのお話を伺う前と後とで，きっと変わると思います．</p>
+
+<h2>もう一枚，隣の写真があったら</h2>
+<p>歯科に限らず，似たことがありそうです．</p>
+<p>例えば，壁のひび割れが一年でどれだけ伸びたかを，二枚の写真から調べるとします．今年の写真には先端まで写っていますが，昨年の写真では，ひび割れが写真の端で途切れています．</p>
+<p>昨年の写真をいくら拡大しても，写真の外にある先端は見えてきません．でも，壁を何枚かに分けて撮影していたとしたら，ひび割れの続きは，隣の一枚に写っているかもしれません．</p>
+<p>計算を始める前に，その壁をどんなふうに撮っていかれたのか，撮影した方のお話を伺ってみたくなります．</p>
+
+<h2>もう一度，20マスの図を眺めながら</h2>
+<p>そもそも，この研究は歯科医療の現場で意味があるのだろうか．今の私には，まだ分かりません．</p>
+<p>ただ，今，あの20マスの図を描き直すなら，前回，歯ブラシの当て方を教えていただいた所に，小さな目印を一つ付けておきたいと思います．</p>
+<p>普段，数値解析の研究では，どうすれば計算の精度を上げられるかを考えています．歯科をはじめ，さまざまな現場で仕事をされている方とお話しする機会があれば，そのたびに，私の問いの立て方も少しずつ見直していけたらと思います．</p>
+
 <section class="thanks" aria-labelledby="thanks">
 <h2 id="thanks">最後に，感謝を込めて</h2>
 <p>ここ数回，私は「前の記録がある」ところから話を始めてきました．</p>
-<p>考えてみれば，その一枚の写真を撮ってくださった方がいる．そのときの様子を書き残してくださった方がいる．そして，次に訪れたときに，その記録を一緒に見返してくださる方がいます．</p>
-<p>私も一人の患者として，日々，患者さんと向き合ってくださる歯科医師の先生方，歯科衛生士の皆さん，そして診療を支えてくださっている皆さんに，心から感謝しています．</p>
+<p>その一枚の写真を撮ってくださった方がいて，そのときの様子を書き残してくださった方がいる．次に伺ったときには，その記録を開いて，一緒に振り返ってくださる方がいます．</p>
+<p>歯科医師の先生方，歯科衛生士の皆さん，そして診療を支えてくださっている皆さんに，一人の患者として，心から感謝しています．</p>
 <p>歯科に限らず，さまざまな現場で私たちの暮らしを支えてくださっている皆さん，いつもありがとうございます．</p>
 </section>
 </div>
