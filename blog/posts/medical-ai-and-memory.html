@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医療AIの未来と記憶｜数学者の視点から</title>
+<meta name="description" content="私は医学者ではありません．肱川の計岩と，診療記録から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を数学者の視点から考えます．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-and-memory.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="医療AIの未来と記憶">
+<meta property="og:description" content="私は医学者ではありません．肱川の計岩と，診療記録から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を数学者の視点から考えます．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-and-memory.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:description" content="私は医学者ではありません．肱川の計岩と，診療記録から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を数学者の視点から考えます．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"医療AIの未来と記憶","inLanguage":"ja","description":"私は医学者ではありません．肱川の計岩と，診療記録から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を数学者の視点から考えます．","datePublished":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-and-memory.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+</script>
+<style>
+.memory{--sea:#105f62;--navy:#172f48;--quiet:#485f6d;--edge:#cfdee1;--rust:#934421;color:var(--navy);padding-top:32px;line-break:strict;overflow-wrap:anywhere;max-width:100%}
+.memory :is(section,h2,li){scroll-margin-top:90px}
+.memory .ser{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.memory .trail,.memory .byline,.memory .related{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:.86rem;font-weight:610;color:var(--quiet)}
+.memory :is(.trail,.byline,.related) a,.memory .return{color:var(--sea);font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+.memory h1{font-size:clamp(1.59rem,6vw,2.78rem);line-height:1.45;letter-spacing:-.035em;color:var(--navy);margin:27px 0 20px}
+.memory .math-author{margin:0 0 16px;border-left:4px solid #995020;padding:14px 20px;background:#fcf1e3;border-radius:0 11px 11px 0;color:#392a26;font-size:.97rem;line-height:1.8}
+.memory .math-author strong{color:#763317;font-size:clamp(1.06rem,3.5vw,1.2rem);font-weight:780}
+.memory .math-author p{margin:3px 0 0}
+.memory .byline{border-bottom:1px solid var(--edge);padding-bottom:18px;gap:8px 19px}
+.memory .article-prose{font-size:clamp(1rem,2.5vw,1.08rem);line-height:1.98;padding-top:24px}
+.memory .article-prose p{margin:0 0 1.05em}
+.memory .intro{font-weight:730;font-size:1.12em}
+.memory h2{font-size:clamp(1.24rem,3.2vw,1.68rem);line-height:1.55;margin:2em 0 .9em;color:var(--navy);text-wrap:pretty;letter-spacing:-.022em}
+.memory .quote{color:var(--sea);font-weight:700;font-size:clamp(1.13rem,3vw,1.32rem);line-height:1.8}
+.memory .paper{font-weight:620;line-height:1.9;font-size:1.09em;display:table;max-width:100%;color:#43341c;border-top:9px solid #fae59f;background:#fff5c8;padding:11px clamp(14px,4vw,28px) 18px;box-shadow:0 5px 7px #4f36120e}
+.memory .paper span{display:block;color:#66502a;font-size:.83em}
+.memory .small{font-size:.86rem;color:var(--quiet);line-height:1.72}
+.memory .ref{display:inline-block;white-space:nowrap;font-size:.8em}
+.memory .lab{background:white;border:1px solid var(--edge);border-radius:16px;padding:clamp(15px,3.65vw,28px);margin:1.5em 0;line-height:1.75}
+.memory .lab h3{margin:0 0 10px;color:var(--sea);font-size:clamp(1.08rem,3vw,1.25rem);line-height:1.6}
+.memory .lab .small:last-child{margin:15px 0 0}
+.memory fieldset{padding:0;margin:0;min-width:0;border:none;position:relative}
+.memory legend{padding:0;margin-bottom:8px;font-size:.98rem;font-weight:700}
+.memory .choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:17px}
+.memory .choices label{flex:1 0 auto;cursor:pointer;display:grid;place-items:center;background:white;border:1px solid #8baeb5;border-radius:8px;min-height:44px;font-size:.95rem;font-weight:700;line-height:1.45}
+.memory .choices label:hover{background:#eff6f6}
+.memory input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.memory .pair{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.memory .cup-card{padding:12px 4px 9px;text-align:center;border:1px solid #dce8ec;border-radius:11px;background:#f5fafb;line-height:1.55;font-variant-numeric:tabular-nums}
+.memory .cup-card b{font-size:clamp(.88rem,3.8vw,1.02rem);display:block}
+.memory .cup-card svg{display:block;width:100%;max-width:204px;margin:6px auto}
+.memory .cup-card strong{font-size:clamp(.9rem,3.8vw,1.08rem);color:var(--rust);display:block}
+.memory .key{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.82rem;color:var(--quiet);margin:4px 0 10px;font-weight:620}
+.memory .key span:before{content:"";display:inline-block;vertical-align:middle;width:.86em;height:.86em;margin-right:5px;border-radius:2px;background:var(--col)}
+.memory :is(summary,a):focus-visible{outline:3px solid #1b63aa;outline-offset:3px}
+.memory .record{background:#fff;border:1px solid #b5d5d8;border-radius:12px;margin:1.3em 0 .4em}
+.memory .record summary{display:flex;cursor:pointer;align-items:center;flex-wrap:wrap;gap:7px 17px;padding:14px 18px;line-height:1.6}
+.memory .record summary::-webkit-details-marker{display:none}
+.memory .record summary span{color:var(--quiet);font-size:.88rem}
+.memory .record summary strong{font-size:1.13rem}
+.memory .record summary :is(.show,.hide){color:#fff;background:var(--sea);font-weight:700;border-radius:8px;padding:10px 14px;margin-left:auto}
+.memory .record .hide,.memory .record[open] .show{display:none}
+.memory .record[open] .hide{display:inline}
+.memory .record>div{padding:16px 18px;border-top:1px solid var(--edge);background:#f0f8f7;border-radius:0 0 12px 12px}
+.memory .record p{margin:0}.memory .record p+p{margin-top:8px}.memory .record div strong{color:var(--rust);background:#ffefcf}
+.memory .sources{margin-top:2.4rem;border-top:1px solid var(--edge);color:var(--quiet);font-size:.9rem;line-height:1.78}
+.memory .sources h2{font-size:1.1rem;margin:1.45em 0 .65em}
+.memory .sources li{margin:0 0 .8em}
+.memory .related{align-items:flex-start;flex-direction:column;border-top:1px solid var(--edge);padding-top:21px}
+.memory .return{display:inline-block;margin-top:22px;font-size:.87rem}
+@media(max-width:520px){
+.memory .math-author{padding:12px 14px}
+.memory .byline{gap:8px 14px}.memory .byline time{width:100%}
+.memory .pair{gap:7px}.memory .choices{gap:6px}.memory .choices label{font-size:.87rem}
+.memory .record summary :is(.show,.hide){margin:4px 0 0;width:100%;text-align:center}
+.memory .cup-card{padding-inline:2px}
+.memory .key{font-size:.76rem;gap:3px 10px}
+}
+@media print{
+.memory .byline a,.memory .related,.memory .return,.memory .record .show,.memory .record .hide{display:none!important}
+.memory .record:not([open])>div{display:block!important}
+.memory .record,.memory .lab,.memory .paper{break-inside:avoid}
+}
+#level7:checked~.choices label[for=level7]{background:var(--sea);color:white;border-color:var(--sea)}
+#level7:focus-visible~.choices label[for=level7]{outline:3px solid #1b63aa;outline-offset:3px}
+#level7:checked~.n7{display:grid}
+#level8:checked~.choices label[for=level8]{background:var(--sea);color:white;border-color:var(--sea)}
+#level8:focus-visible~.choices label[for=level8]{outline:3px solid #1b63aa;outline-offset:3px}
+#level8:checked~.n8{display:grid}
+#level9:checked~.choices label[for=level9]{background:var(--sea);color:white;border-color:var(--sea)}
+#level9:focus-visible~.choices label[for=level9]{outline:3px solid #1b63aa;outline-offset:3px}
+#level9:checked~.n9{display:grid}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main" class="article-shell memory">
+<article>
+<nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>医療と数学</nav>
+<header class="cover">
+<h1 class="ser">医療AIの未来と記憶</h1>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong>
+<p>ここでは，あくまでも数値解析を専門とする数学者の視点から，医療AIにどんな手伝いをしてもらえたらうれしいか，考えてみます．</p></aside>
+<div class="byline"><time datetime="2027-01-01">2027年1月1日</time><a href="#rock">肱川の計岩</a><a href="#cup">コップの実験</a><a href="#together">診察室に戻って</a></div>
+</header>
+<div class="article-prose">
+<p class="intro">「歯が痛かったのは，いつでしたっけ」</p>
+<p>歯科医院で，こう聞かれたとします．</p>
+<p>「ええと，前回，ここに来た日の晩だったかなあ．いや，痛かったから予約を入れたんだっけ……」</p>
+<p>家で歯を磨いているときには，今度こそ聞いてみようと思っていたのに，いざ椅子に座ると，何を聞くつもりだったか，それすら怪しい．</p>
+<p>以前，<a href="./dental-math-09.html">「記憶の証人」</a>という記事で，予約カードに付箋を貼っておこうかと書きました．今回は，その付箋が，めでたく剥がれずに残っていたとしましょう．</p>
+<p class="paper ser">歯が痛かったことを聞く</p>
+<p>……いつの話だろう．日付も書いておけばよかった．</p>
+<p>AIが私の字を一字一句，間違えずに読んでくれても，これでは困ります．でも，当時の別の記録が一つ見つかれば，話は変わるかもしれません．</p>
+
+<h2 id="rock">肱川の水位を，どこで測ったのか</h2>
+<p>医療AIの話なのに，なぜか，愛媛県大洲市を流れる肱川の話になります．</p>
+<p>江戸時代，大洲藩では，お城の下にあった「計岩（はかりいわ）」で川の水位を測っていたそうです．1688年から1860年までの173年間にわたる洪水の記録が，加藤家の家譜に残っています．</p>
+<p>ところが，<strong>その計岩がどこにあったのかが，長い間，分からなかった</strong>そうです．同じ肱川でも，測った場所が分からないと，今の肱川橋で測った水位とどう比べたらよいのか，困ります．</p>
+<p>2004年，「計岩」と書かれた江戸時代の絵図が見つかり，場所が分かりました．さらに，水位を測る場所や川の様子がどう変わってきたかを調べ，昔と今の洪水の水位を比較できるようになったそうです．<a class="ref" href="#ref-rock" aria-label="参考資料1">［1］</a></p>
+<p>面白いなあと思いました．</p>
+<p class="quote ser">一枚の絵図で，それまで使えずにいた，百年以上にわたる記録が生きてくる．</p>
+
+<h2 id="cup">昨日の雨を，地面は覚えている？</h2>
+<p>川の話をもう少しだけ．</p>
+<p>今日の雨が同じでも，昨日までずっと雨が降っていた場合と，晴れ続きだった場合とでは，地面に残っている水の量が違います．気象庁も，土の中にどれくらい雨水が残っているかを，穴の開いたタンクを重ねた模型で見積もっています．<a class="ref" href="#ref-rain" aria-label="参考資料2">［2］</a></p>
+<p>では，雨の量が2倍になったら，流れ出る水の量も2倍になるでしょうか．台所にあるコップで，少し遊んでみます．</p>
+
+<section class="lab" aria-labelledby="cup-title">
+<h3 id="cup-title">コップに入るのは，10目盛りまで</h3>
+<p>同じ量の水を入れたコップを二つ用意します．片方には3目盛り，もう片方には6目盛り注ぎます．あふれた水は，小さな容器で受けます．</p>
+<fieldset>
+<legend>初めの水の量を変えてみてください</legend>
+<input type="radio" id="level7" name="level" value="7">
+<input type="radio" id="level8" name="level" value="8" checked>
+<input type="radio" id="level9" name="level" value="9">
+<div class="choices"><label for="level7">7目盛り</label><label for="level8">8目盛り</label><label for="level9">9目盛り</label></div>
+<div class="key" aria-hidden="true"><span style="--col:#217b82">初めの水</span><span style="--col:#8bcfd3">注いで残った分</span><span style="--col:#c66435">あふれた分</span></div>
+<div class="pair n7" role="group" aria-label="初めは7目盛り"><div class="cup-card"><b>3目盛り注ぐ</b><svg viewBox="0 0 185 119" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="38" width="64" height="70" fill="#217b82"/><rect x="24" y="8" width="64" height="30" fill="#8bcfd3"/><path d="M24 8V108H88V8" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M26 98h7" stroke="white" stroke-width="1.6"/><path d="M26 88h7" stroke="white" stroke-width="1.6"/><path d="M26 78h7" stroke="white" stroke-width="1.6"/><path d="M26 68h7" stroke="white" stroke-width="1.6"/><path d="M26 58h12" stroke="white" stroke-width="1.6"/><text x="19" y="62" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">5</text><path d="M26 48h7" stroke="white" stroke-width="1.6"/><path d="M26 38h7" stroke="white" stroke-width="1.6"/><path d="M26 28h7" stroke="white" stroke-width="1.6"/><path d="M26 18h7" stroke="white" stroke-width="1.6"/><path d="M26 8h12" stroke="white" stroke-width="1.6"/><text x="19" y="12" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">10</text><text x="56" y="77" fill="white" font-family="sans-serif" font-size="19" text-anchor="middle" font-weight="bold">7</text><rect x="111" y="108" width="64" height="0" fill="#c66435"/><path d="M111 48V108H175V48" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M113 98h6" stroke="#7c919c" stroke-width="1.4"/><path d="M113 88h6" stroke="#7c919c" stroke-width="1.4"/><path d="M113 78h6" stroke="#7c919c" stroke-width="1.4"/><path d="M113 68h6" stroke="#7c919c" stroke-width="1.4"/><path d="M113 58h6" stroke="#7c919c" stroke-width="1.4"/></svg><strong>あふれた量　0</strong></div><div class="cup-card"><b>6目盛り注ぐ</b><svg viewBox="0 0 185 119" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="38" width="64" height="70" fill="#217b82"/><rect x="24" y="8" width="64" height="30" fill="#8bcfd3"/><path d="M24 8V108H88V8" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M26 98h7" stroke="white" stroke-width="1.6"/><path d="M26 88h7" stroke="white" stroke-width="1.6"/><path d="M26 78h7" stroke="white" stroke-width="1.6"/><path d="M26 68h7" stroke="white" stroke-width="1.6"/><path d="M26 58h12" stroke="white" stroke-width="1.6"/><text x="19" y="62" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">5</text><path d="M26 48h7" stroke="white" stroke-width="1.6"/><path d="M26 38h7" stroke="white" stroke-width="1.6"/><path d="M26 28h7" stroke="white" stroke-width="1.6"/><path d="M26 18h7" stroke="white" stroke-width="1.6"/><path d="M26 8h12" stroke="white" stroke-width="1.6"/><text x="19" y="12" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">10</text><text x="56" y="77" fill="white" font-family="sans-serif" font-size="19" text-anchor="middle" font-weight="bold">7</text><rect x="111" y="78" width="64" height="30" fill="#c66435"/><path d="M111 48V108H175V48" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M113 98h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 88h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 78h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 68h6" stroke="#7c919c" stroke-width="1.4"/><path d="M113 58h6" stroke="#7c919c" stroke-width="1.4"/><path d="M90 9Q143 9 143 34m-5 -6 5 7 5 -7" stroke="#ae522d" fill="none" stroke-linecap="round" stroke-width="2.3"/></svg><strong>あふれた量　3</strong></div></div>
+<div class="pair n8" role="group" aria-label="初めは8目盛り"><div class="cup-card"><b>3目盛り注ぐ</b><svg viewBox="0 0 185 119" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="28" width="64" height="80" fill="#217b82"/><rect x="24" y="8" width="64" height="20" fill="#8bcfd3"/><path d="M24 8V108H88V8" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M26 98h7" stroke="white" stroke-width="1.6"/><path d="M26 88h7" stroke="white" stroke-width="1.6"/><path d="M26 78h7" stroke="white" stroke-width="1.6"/><path d="M26 68h7" stroke="white" stroke-width="1.6"/><path d="M26 58h12" stroke="white" stroke-width="1.6"/><text x="19" y="62" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">5</text><path d="M26 48h7" stroke="white" stroke-width="1.6"/><path d="M26 38h7" stroke="white" stroke-width="1.6"/><path d="M26 28h7" stroke="white" stroke-width="1.6"/><path d="M26 18h7" stroke="white" stroke-width="1.6"/><path d="M26 8h12" stroke="white" stroke-width="1.6"/><text x="19" y="12" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">10</text><text x="56" y="72" fill="white" font-family="sans-serif" font-size="19" text-anchor="middle" font-weight="bold">8</text><rect x="111" y="98" width="64" height="10" fill="#c66435"/><path d="M111 48V108H175V48" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M113 98h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 88h6" stroke="#7c919c" stroke-width="1.4"/><path d="M113 78h6" stroke="#7c919c" stroke-width="1.4"/><path d="M113 68h6" stroke="#7c919c" stroke-width="1.4"/><path d="M113 58h6" stroke="#7c919c" stroke-width="1.4"/><path d="M90 9Q143 9 143 34m-5 -6 5 7 5 -7" stroke="#ae522d" fill="none" stroke-linecap="round" stroke-width="2.3"/></svg><strong>あふれた量　1</strong></div><div class="cup-card"><b>6目盛り注ぐ</b><svg viewBox="0 0 185 119" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="28" width="64" height="80" fill="#217b82"/><rect x="24" y="8" width="64" height="20" fill="#8bcfd3"/><path d="M24 8V108H88V8" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M26 98h7" stroke="white" stroke-width="1.6"/><path d="M26 88h7" stroke="white" stroke-width="1.6"/><path d="M26 78h7" stroke="white" stroke-width="1.6"/><path d="M26 68h7" stroke="white" stroke-width="1.6"/><path d="M26 58h12" stroke="white" stroke-width="1.6"/><text x="19" y="62" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">5</text><path d="M26 48h7" stroke="white" stroke-width="1.6"/><path d="M26 38h7" stroke="white" stroke-width="1.6"/><path d="M26 28h7" stroke="white" stroke-width="1.6"/><path d="M26 18h7" stroke="white" stroke-width="1.6"/><path d="M26 8h12" stroke="white" stroke-width="1.6"/><text x="19" y="12" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">10</text><text x="56" y="72" fill="white" font-family="sans-serif" font-size="19" text-anchor="middle" font-weight="bold">8</text><rect x="111" y="68" width="64" height="40" fill="#c66435"/><path d="M111 48V108H175V48" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M113 98h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 88h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 78h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 68h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 58h6" stroke="#7c919c" stroke-width="1.4"/><path d="M90 9Q143 9 143 34m-5 -6 5 7 5 -7" stroke="#ae522d" fill="none" stroke-linecap="round" stroke-width="2.3"/></svg><strong>あふれた量　4</strong></div></div>
+<div class="pair n9" role="group" aria-label="初めは9目盛り"><div class="cup-card"><b>3目盛り注ぐ</b><svg viewBox="0 0 185 119" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="18" width="64" height="90" fill="#217b82"/><rect x="24" y="8" width="64" height="10" fill="#8bcfd3"/><path d="M24 8V108H88V8" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M26 98h7" stroke="white" stroke-width="1.6"/><path d="M26 88h7" stroke="white" stroke-width="1.6"/><path d="M26 78h7" stroke="white" stroke-width="1.6"/><path d="M26 68h7" stroke="white" stroke-width="1.6"/><path d="M26 58h12" stroke="white" stroke-width="1.6"/><text x="19" y="62" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">5</text><path d="M26 48h7" stroke="white" stroke-width="1.6"/><path d="M26 38h7" stroke="white" stroke-width="1.6"/><path d="M26 28h7" stroke="white" stroke-width="1.6"/><path d="M26 18h7" stroke="white" stroke-width="1.6"/><path d="M26 8h12" stroke="white" stroke-width="1.6"/><text x="19" y="12" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">10</text><text x="56" y="67" fill="white" font-family="sans-serif" font-size="19" text-anchor="middle" font-weight="bold">9</text><rect x="111" y="88" width="64" height="20" fill="#c66435"/><path d="M111 48V108H175V48" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M113 98h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 88h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 78h6" stroke="#7c919c" stroke-width="1.4"/><path d="M113 68h6" stroke="#7c919c" stroke-width="1.4"/><path d="M113 58h6" stroke="#7c919c" stroke-width="1.4"/><path d="M90 9Q143 9 143 34m-5 -6 5 7 5 -7" stroke="#ae522d" fill="none" stroke-linecap="round" stroke-width="2.3"/></svg><strong>あふれた量　2</strong></div><div class="cup-card"><b>6目盛り注ぐ</b><svg viewBox="0 0 185 119" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="18" width="64" height="90" fill="#217b82"/><rect x="24" y="8" width="64" height="10" fill="#8bcfd3"/><path d="M24 8V108H88V8" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M26 98h7" stroke="white" stroke-width="1.6"/><path d="M26 88h7" stroke="white" stroke-width="1.6"/><path d="M26 78h7" stroke="white" stroke-width="1.6"/><path d="M26 68h7" stroke="white" stroke-width="1.6"/><path d="M26 58h12" stroke="white" stroke-width="1.6"/><text x="19" y="62" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">5</text><path d="M26 48h7" stroke="white" stroke-width="1.6"/><path d="M26 38h7" stroke="white" stroke-width="1.6"/><path d="M26 28h7" stroke="white" stroke-width="1.6"/><path d="M26 18h7" stroke="white" stroke-width="1.6"/><path d="M26 8h12" stroke="white" stroke-width="1.6"/><text x="19" y="12" font-family="sans-serif" font-size="11" text-anchor="end" fill="#344b60">10</text><text x="56" y="67" fill="white" font-family="sans-serif" font-size="19" text-anchor="middle" font-weight="bold">9</text><rect x="111" y="58" width="64" height="50" fill="#c66435"/><path d="M111 48V108H175V48" fill="none" stroke="#28465b" stroke-width="2.5" stroke-linecap="round"/><path d="M113 98h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 88h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 78h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 68h6" stroke="#ffffff" stroke-width="1.4"/><path d="M113 58h6" stroke="#ffffff" stroke-width="1.4"/><path d="M90 9Q143 9 143 34m-5 -6 5 7 5 -7" stroke="#ae522d" fill="none" stroke-linecap="round" stroke-width="2.3"/></svg><strong>あふれた量　5</strong></div></div>
+</fieldset>
+<p class="small">単位はすべて同じ1目盛りです．実際の川の流量や体の変化を予測する模型ではありません．</p>
+</section>
+
+<p>初めに8目盛りの水が入っているとき，3目盛り注ぐと，あふれるのは1目盛り．同じところからやり直して6目盛り注ぐと，今度は4目盛りです．</p>
+<p>注ぐ量は2倍．あふれた量は4倍です．満杯になるまでは一滴もあふれず，満杯になれば，あとは注いだ分だけあふれます．ここに<strong>非線形</strong>な関係があります．</p>
+<p>では，過去の影響が残る現象は，どれも非線形なのでしょうか．</p>
+<p>例えば，「昨日降った雨の半分に，今日降った雨を足す」と決めても，昨日の雨の影響は残ります．こちらは線形です．昨日と今日の雨を両方とも2倍にすると，答えもちょうど2倍になります．過去を覚えていることと，非線形であることは，分けて考えられます．</p>
+
+<h2>初めの「8」は，どこまで正確なのか</h2>
+<p>私は，数値計算を研究しているので，こちらも気になります．</p>
+<p>コップの目盛りを横から読んだのか，少し上からのぞいたのか．8目盛りだと思っていた水の量が，実は7から9の間だったとします．3目盛りを正確に注いだとしても，あふれる量は<strong>0から2目盛り</strong>まであり得ます．</p>
+<p>計算機で小数点以下を何桁まで計算しても，初めの「8」が，どこまで正確だったかは分かりません．</p>
+<p><strong>では，実際の医療の現場ではどうでしょうか．</strong></p>
+<p>例えば，二枚の口の中の写真を比べるだけでも，撮る角度，距離，光の当たり方，どこを境目と見て測ったか，という違いがあります．前の写真を撮ってから今日まで，どんな治療を受け，家ではどう過ごし，どんなときに何が気になったのか．私には思いもつかないことも，随分あると思います．</p>
+<p>数学の言葉でいえば，考慮したいパラメーターがたくさんあります．そのうちの一つが少し変わったとき，ほかの条件によっては，結果が大きく変わるかもしれません．そこに非線形な関係があるのかどうかも，気になります．</p>
+<p>そもそも何を測ればよいのか．何と何が，どう関係しているのか．こうした問題を数学や計算で解決するのは，非常に難しいことです．</p>
+<p>現実の出来事を測り，その一部を取り出して数式にし，近似計算をする．私は，この過程のどこかで<strong>必ず誤差が入る</strong>ものとして考えます．</p>
+<p>そこで知りたいのは，「そのくらいの誤差があっても，前回と比べて変わったと言えるだろうか」ということです．</p>
+
+<h2 id="together">「今は」の二文字が消えたら</h2>
+<p>私が医療AIについて考え始めたきっかけは，集中治療室で働く医師の講演でした．キーボードに向かう時間を減らして，患者さんのそばで過ごす時間を取り戻したい．その話が，ずっと頭に残っています．</p>
+<p>少し先の歯科医院を想像してみます．歯科医師の先生と歯科衛生士さんと私が，一緒に画面を見ています．AIが前回の記録を短くまとめてくれました．</p>
+
+<details class="record">
+<summary><span>前回の要約</span><strong>痛みなし</strong><span class="show">もとの会話を読む</span><span class="hide">会話を閉じる</span></summary>
+<div><p>「今，痛みますか」</p><p>「<strong>今は</strong>，痛くないです．昨夜は痛くて，なかなか眠れませんでした」</p></div>
+</details>
+<p class="small">説明のために私が作った架空の会話と要約です．</p>
+<p>「今は，痛くないです」と，「昨夜は痛くて，なかなか眠れませんでした」．この二つは，少しも矛盾しません．</p>
+<p>半年後に「痛みなし」の四文字だけを読んだら，私は自分で「そうか，あの頃は痛くなかったんだ」と思い込んでしまうかもしれません．</p>
+<p>肱川で知りたかったのは，<strong>どこで</strong>測ったのか．この会話で私が残しておきたかったのは，<strong>いつの</strong>痛みの話をしていたのか．たった二文字の「今は」が，大事だったわけです．</p>
+<p>AIがまとめた文章の一文を押すと，もとの診療記録の該当箇所を確かめられる仕組みも，既に研究されています．この研究では，架空の診療記録を使って，その使い勝手を調べていました．<a class="ref" href="#ref-ai" aria-label="参考資料3">［3］</a></p>
+<p>もちろん，昨夜のことを私が話さず，記録にも残っていなければ，何回押しても出てきません．それなら，画面には「前の晩の痛みについては，記録に見当たりません」と出てほしい．</p>
+<p>そこで，</p>
+<p class="quote ser">「そういえば，ここに来る前の晩は，どうでしたか」</p>
+<p>と聞いてもらえたら，思い出すことがあるかもしれません．思い出せなければ，「ちょっと覚えていません」と答えてもいい．</p>
+<p>私が将来の医療AIに期待するのは，こんなやり取りをする時間を，少しでも増やしてくれることです．</p>
+<p>患者さんと医療に携わる方が，一緒に過去の記録を振り返るとき，何を確かめられ，何が既に失われているのか．その境目を，数学者として，もう少し考えていきたいと思います．</p>
+<p>日々，限られた時間の中で，患者さんの話に耳を傾けてくださっている医療現場の皆さんに，あらためて感謝いたします．</p>
+<p>さて，最初の付箋．さっきの例なら，こう書いておこうかな．</p>
+<p class="paper ser"><span>4月12日　朝</span>昨夜は痛かった．今は大丈夫．</p>
+
+<section class="sources" aria-labelledby="sources-title">
+<h2 id="sources-title">参考にした資料</h2>
+<ol>
+<li id="ref-rock"><a href="https://www.kagawa-u.ac.jp/files/4315/5478/4263/dpec_2019_bfs_01.pdf#page=37">「藩政期の水位観測　計岩（はかりいわ）」</a>，『防災風土資源の知恵・教訓＆ローテク防災術を活かす』，31–32頁（香川大学ウェブサイト，PDF）．絵図と河岸の写真は32頁にあります．</li>
+<li id="ref-rain">気象庁「<a href="https://www.jma.go.jp/jma/kishou/know/bosai/dojoshisu.html">土壌雨量指数</a>」．本文のコップは，あふれる量だけを考えるための簡単な模型です．</li>
+<li id="ref-ai" lang="en">A. Parambath, G. Pulpo and V. Hartman (2026). <a href="https://humanfactors.jmir.org/2026/1/e95644">Sentence-Level Provenance for AI Medical Record Summarization in a Click-to-Inspect Interface: Formative Usability Evaluation</a>. <i>JMIR Human Factors</i>, 13, e95644.</li>
+</ol>
+</section>
+</div>
+<nav class="related" aria-label="関連する読み物"><a href="./dental-math-09.html">歯科と数学　第9回　記憶の証人</a><a href="./dental-math-11.html">歯科と数学　第11回　写真では右へ．実際には左へ？</a><a href="../#applications">ブログの応用研究一覧へ</a></nav>
+<a class="return" href="#main">記事の先頭へ戻る ↑</a>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2027 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
