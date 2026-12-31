@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>付箋が剥がれたら，どうなるか｜歯科と数学 第10回</title>
+<meta name="description" content="私は医学者ではありません．歯科の予約カードに貼った付箋が剥がれたら？　数字が二つ読めなくなったら？　数学者の視点から，赤い丸と8桁の番号を使った二つの数学実験で考えます．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-10.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="数学者の視点から｜付箋が剥がれたら，どうなるか">
+<meta property="og:description" content="私は医学者ではありません．歯科の予約カードに貼った付箋が剥がれたら？　数字が二つ読めなくなったら？　数学者の視点から，赤い丸と8桁の番号を使った二つの数学実験で考えます．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-10.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta name="twitter:description" content="私は医学者ではありません．歯科の予約カードに貼った付箋が剥がれたら？　数字が二つ読めなくなったら？　数学者の視点から，赤い丸と8桁の番号を使った二つの数学実験で考えます．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第10回　付箋が剥がれたら，どうなるか","inLanguage":"ja","description":"私は医学者ではありません．歯科の予約カードに貼った付箋が剥がれたら？　数字が二つ読めなくなったら？　数学者の視点から，赤い丸と8桁の番号を使った二つの数学実験で考えます．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-10.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+</script>
+<style>
+.dental :is(h2,li,section){scroll-margin-top:92px}
+.dental{--ocean:#105f62;--berry:#963f53;--navy:#172f48;--quiet:#475e6b;--edge:#d2e1e3;padding-top:34px;max-width:100%;color:var(--navy);font-feature-settings:"palt" 0;line-break:strict;overflow-wrap:anywhere}
+.dental .trail{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;letter-spacing:.025em;color:var(--quiet);font-size:.86rem}
+.dental .trail a{color:var(--ocean);font-weight:750}
+.dental .cover{padding:34px 0 10px}
+.dental h1{font-size:clamp(1.75rem,5.4vw,3rem);line-height:1.35;letter-spacing:-.04em;margin:12px 0 10px;text-wrap:balance}
+.dental .deck{font-size:clamp(1.03rem,2.7vw,1.25rem);font-weight:600;color:var(--quiet);margin:0 0 16px}
+.dental .ser{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.dental .byline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;font-weight:600;color:var(--quiet);padding:0 0 20px;border-bottom:1px solid var(--edge)}
+.dental .tagline,.dental .label{color:var(--ocean);font-size:.78rem;font-weight:800;letter-spacing:.09em}
+.dental .article-prose{line-height:1.95}
+.dental h2{font-size:clamp(1.28rem,3vw,1.64rem);line-height:1.5;margin:2.1em 0 .85em;text-wrap:pretty}
+.dental p{margin:0 0 1em}
+.dental .intro{margin-top:16px;font-size:1.08rem}
+.dental .minor{font-size:.88rem;color:var(--quiet);line-height:1.75}
+.dental .cover{padding-top:23px}
+.dental h1{font-size:clamp(1.55rem,5.8vw,2.7rem);letter-spacing:-.042em;line-height:1.44;margin:12px 0 21px}
+.dental .ser span{display:inline-block}
+.dental .byline a{color:var(--ocean);text-decoration:underline;text-underline-offset:.22em}
+.dental .math-author{margin:17px 0 16px;line-height:1.7;padding:15px 20px;border-left:4px solid #995020;background:#faf1e5;color:#342a24;border-radius:0 10px 10px 0;font-size:.96rem}
+.dental .math-author strong{display:block;color:#763317;font-size:clamp(1.04rem,3.5vw,1.2rem);line-height:1.6;font-weight:800}
+.dental .math-author p{margin:6px 0 0}
+.dental .purpose{color:var(--navy);line-height:1.8;margin-bottom:14px}
+.dental .purpose b{display:block;color:var(--ocean);font-weight:800;letter-spacing:.05em;font-size:.94rem;margin-bottom:3px}
+.dental .purpose p{font-size:clamp(1.05rem,2.75vw,1.21rem);font-weight:680;margin:0}
+.dental .quote{font-size:clamp(1.12rem,3vw,1.37rem);line-height:1.82;color:var(--ocean);font-weight:700;margin:1.15em 0}
+.dental .lab{padding:clamp(16px,4vw,30px);border-radius:17px;margin:1.6em 0 1.45em;border:1px solid var(--edge)}
+.dental .lab{background:white;box-shadow:0 10px 25px rgba(20,32,51,.045)}
+.dental .lab h2{font-size:clamp(1.22rem,3.1vw,1.55rem);margin:.25em 0 .65em;line-height:1.5}
+.dental .lab fieldset{position:relative;min-inline-size:0;padding:0;border:0;margin:1.15em 0 .95em}
+.dental .lab legend{padding:0;font-size:.95rem;line-height:1.7;font-weight:670;margin-bottom:.75em}
+.dental .lab input{position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0;overflow:hidden}
+.dental [hidden]{display:none!important}
+.dental .slip{background:#fff3ba;color:#3b3821;padding:20px 19px 21px;box-shadow:0 4px 8px #63533115;border-top:12px solid #f5e79e;max-width:420px;font-size:clamp(1rem,3.3vw,1.25rem);font-weight:600;line-height:1.7;margin:1.3em auto 1.5em;text-align:center}
+.dental .choices{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:7px}
+.dental .choices label,.dental .lab button,.dental .selectwrap{color:var(--navy);font:inherit;font-size:.95rem;cursor:pointer;border:1px solid #92b0ba;background:white;border-radius:8px;min-height:46px;font-weight:650;line-height:1.5;padding:7px 9px}
+.dental .choices label{display:grid;place-items:center;text-align:center}
+.dental .lab button:hover,.dental .choices label:hover,.dental .selectwrap:hover{background:#f0f7f6}
+.dental .lab button:focus-visible,.dental summary:focus-visible,.dental .selectwrap:focus-within,#none:focus-visible~.choices [for=none],#odd:focus-visible~.choices [for=odd],#even:focus-visible~.choices [for=even]{outline:3px solid #995020;outline-offset:3px}
+#none:checked~.choices [for=none],#odd:checked~.choices [for=odd],#even:checked~.choices [for=even],.dental .lab #three{background:var(--ocean);color:white;border-color:var(--ocean)}
+.dental .lab #three:hover{background:#094246}
+.dental .grid20{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(3px,.55vw,6px);max-width:555px;margin:1.45em auto}
+.dental .grid20 i{display:grid;place-items:center;aspect-ratio:1;border:1px solid #b5cdd2;border-radius:5px;background:#f3f8f8}
+.dental .grid20 i.red:before,#even:checked~.grid20 i.missing:before{content:"";display:block;background:#b03942;border-radius:50%;width:58%;aspect-ratio:1}
+.dental .grid20 i.missing{border:2px solid #b56725;background:#fff5d3;font:700 clamp(.92rem,4vw,1.45rem)/1 system-ui;color:#753c10}
+#none:checked~.grid20 .missing:before{content:"?";font-family:Arial,"Liberation Sans",sans-serif;line-height:1}
+.dental .answer,.dental .result{line-height:1.68;background:#eaf5f2;border-radius:10px;padding:15px 18px}
+.dental .answer b,.dental .result strong{display:block;color:var(--ocean);font-size:1.05rem;margin-bottom:3px}
+.dental .answer{display:none}
+#none:checked~.none,#even:checked~.even,#odd:checked~.odd{display:block}
+.dental .lab fieldset{margin-bottom:0}
+.dental .extra{border:1px solid var(--edge);background:#fff;margin:1.4em 0;padding:0 18px;border-radius:12px;font-size:.96rem}
+.dental .extra summary{cursor:pointer;font-weight:700;line-height:1.7;padding:13px 0;color:var(--ocean)}
+.dental .extra[open] summary{border-bottom:1px solid var(--edge);margin-bottom:13px}
+.dental .groups{display:flex;flex-wrap:wrap;gap:7px;margin:1.3em 0}
+.dental .groups span{border:1px solid var(--edge);font-weight:700;font-size:.95rem;background:#fff;border-radius:8px;padding:.3em .75em;color:var(--ocean)}
+.dental .picker{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;font-size:1rem;font-weight:600}
+.dental .selectwrap{display:inline-flex;align-items:center;position:relative;min-width:11ch;justify-content:space-between;gap:14px;padding:6px 14px}
+.dental .selectwrap:after{content:"▾";color:var(--ocean)}
+.dental .selectwrap select{appearance:auto;cursor:pointer;opacity:0;position:absolute;inset:0;width:100%;height:100%;font-size:1rem}
+.dental .digits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1vw,10px);margin:18px 0 15px}
+.dental .digits button{padding:5px 0 7px;font-size:clamp(1.22rem,4vw,1.8rem);font-variant-numeric:tabular-nums;line-height:1.35;min-height:59px;background:#f0f7f6}
+.dental .digits button[aria-pressed=true]{background:#fff5d3;border:1px dashed #a65016;color:#743b17}
+.dental .digits small{display:block;font-size:.72rem;font-weight:550;line-height:1.4;color:var(--quiet)}
+.dental .result.unclear{background:#fff1de}.dental .result.unclear strong{color:#7b3815}
+.dental .result span{display:block;overflow-wrap:anywhere;line-height:1.65;font-size:.95rem}
+.dental .commands{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 12px}
+.dental .lab .extra{margin:1.2em 0 0}
+.dental .lab #message{margin-bottom:0}
+.dental .extra table{margin:12px 0 17px;line-height:1.5;font-size:.91rem}
+.dental .extra th,.dental .extra td{padding:7px 9px}
+.dental .extra tbody th{background:white;font-weight:500}
+.dental .extra .ok :is(td,th){background:#eaf5f2;color:var(--ocean);font-weight:750}
+.dental .extra td code{background:transparent;white-space:nowrap;letter-spacing:.07em;color:inherit}
+.dental .compare{margin:1.35em auto;max-width:410px;background:#fff;padding:11px 16px;border-radius:13px;border:1px solid var(--edge)}
+.dental .compare div{display:flex;align-items:center;justify-content:space-between;line-height:2.1;gap:5px}
+.dental .compare div+div{margin-top:.4em}
+.dental .compare code{letter-spacing:.2em;font-size:clamp(1.05rem,4vw,1.34rem);white-space:nowrap}
+.dental .compare mark{color:#773607;background:#ffebb1;padding:.12em 0}
+.dental .cost{margin:1.4em 0 12px;line-height:1.55}
+.dental caption{text-align:left;color:var(--ocean);font-weight:750;margin-bottom:9px}
+.dental .cost tr>*:not(:first-child){text-align:center;white-space:nowrap}
+.dental .cost tbody th{background:white;font-weight:500}
+.dental .cost .focus :is(th,td){background:#eaf5f2;font-weight:750;color:var(--ocean)}
+.dental .return{display:none;font-size:.92rem;margin-top:18px}
+@media(max-width:955px){body .site-toplink{display:none!important}.dental .return{display:inline-block}}
+@media(max-width:540px){
+ .dental{padding-top:16px}.dental .cover{padding:16px 0 3px}.dental .byline{font-size:.83rem;gap:4px 14px}.dental .article-prose{font-size:1rem}
+ .dental .math-author{font-size:.92rem;padding:12px 13px;margin:12px 0 13px}.dental .purpose p{line-height:1.78}
+ .dental .lab{padding:15px}.dental .choices{gap:4px}.dental .choices label{padding:7px 2px;font-size:.86rem}
+ .dental .lab legend{font-size:.91rem}.dental .lab .commands button{font-size:.86rem;padding:7px 9px}
+ .dental .lab .extra{padding:0 10px}.dental .extra th,.dental .extra td{font-size:.81rem;padding:7px 4px}
+ .dental .answer,.dental .result{padding:12px 14px}
+ .dental .groups{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center}
+ .dental .groups span:nth-child(3){grid-column:1/-1}
+ .dental .cost td,.dental .cost th{font-size:.91rem;padding:11px 6px}
+ .dental .slip{padding:14px 9px 18px}.dental .extra{padding:0 13px}
+ .dental .digits{gap:4px}.dental .digits button{border-radius:6px}
+}
+@media(max-width:359px){.dental .lab{padding:10px}.dental .choices label{font-size:.78rem}.dental .compare code{letter-spacing:.13em}.dental .extra td code{letter-spacing:0}.dental .cost :is(th,td){font-size:.83rem}}
+@media print{.topbar,.dental .trail,.footer,.dental .byline a,.dental .return,.dental .choices,.dental .commands,.dental .extra:not([open]){display:none}.dental .lab{box-shadow:none;break-inside:avoid}.dental{padding:0}.dental *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main" class="article-shell dental">
+<article>
+<nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>歯科と数学</nav>
+<header class="cover">
+<div class="tagline">歯科と数学　第10回</div>
+<h1 class="ser"><span>付箋が剥がれたら，</span><span>どうなるか</span></h1>
+<div class="purpose"><b>この研究の目的</b><p>患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．</p></div>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong>
+<p>数値解析を専門とする数学者の視点から，架空の20マスの図を使って考えます．実際の診断や治療，診療記録の残し方についての提案ではありません．</p></aside>
+<div class="byline"><time datetime="2026-12-31">2026年12月31日</time><a href="#one">赤い丸の実験へ ↓</a><a href="#two">数字を消す実験へ ↓</a></div>
+</header>
+<div class="article-prose">
+<p class="intro"><a href="./dental-math-09.html">前回</a>，歯を磨きながら，ふと気になったことを，付箋に書いて予約カードに貼っておこうか，という話をしました．</p>
+<p class="slip ser">「4月と7月の間にも，写真，あったかな」</p>
+<p>でも，次の受診日までに，この付箋，剥がれちゃいそうです．</p>
+<p>それなら，忘れないように，同じことを二度書いておけばどうだろう．</p>
+<p>……と思いましたが，同じ付箋に二度書いても，剥がれるときは一緒です．</p>
+<p>では，付箋は残っていて，書いた数字が一つだけ読めなくなっていたら，どうでしょうか．</p>
+
+<section class="lab" id="one" aria-labelledby="one-title">
+<div class="label">数学実験　1</div>
+<h2 id="one-title">「？」の所に，赤い丸はあったか</h2>
+<p>20マスのうち，赤い丸が七つ見えます．上の段の左から8番目だけ，インクがにじんで読めません．</p>
+<fieldset>
+<legend>書き添えたメモを切り替えてみます．</legend>
+<input type="radio" name="clue" id="none" checked><input type="radio" name="clue" id="even"><input type="radio" name="clue" id="odd">
+<div class="choices"><label for="none">メモなし</label><label for="even">全部で偶数個</label><label for="odd">全部で奇数個</label></div>
+<div class="grid20" aria-hidden="true"><i class="red"></i><i class="red"></i><i class="red"></i><i class="red"></i><i class="red"></i><i class="red"></i><i class="red"></i><i class="missing"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="answer none"><b>七つか，八つか．</b>「？」が空欄なら七つ，赤い丸があれば八つです．上の「全部で偶数個」を選ぶと，どうなるでしょう．</div>
+<div class="answer even"><b>八つ．ここにも赤い丸がありました．</b>七つでは奇数です．もう一つ丸があれば，偶数になります．</div>
+<div class="answer odd"><b>七つ．ここは空欄でした．</b>見えている七つで既に奇数です．もう一つ丸があると，偶数になってしまいます．</div>
+</fieldset>
+</section>
+<p>「全部で八つ」と書き残さなくても，「偶数」か「奇数」かが分かれば，一つだけ読めなくなったマスは元に戻せます．</p>
+<p>ただし，「偶数」と書けるのは，まだ全部見えていたときです．8番目が読めなくなってから，残りの19マスをいくら数え直しても，もう間に合いません．</p>
+<p>では，<strong>二つ</strong>読めなくなったら？</p>
+<p>例えば，赤い丸が六つ見えていて，メモには「偶数」とある．二つとも空欄なら六つ，二つとも赤い丸なら八つ．どちらも偶数です．今度は困りました．</p>
+
+<h2>そもそも，何を覚えておきたかったのか</h2>
+<p>歯科医院で歯科衛生士さんと前の写真を見返すとき，「この前，ここの磨き方を教えていただいたんだっけ」と思えば，その場所が写っているかどうかが気になります．</p>
+<p>ところで，<a href="./dental-math-07.html">第7回</a>で私が考えたのは，これとは少し違う問いでした．</p>
+<p class="quote ser">赤い所の面積が全体に占める割合は，前より増えたか，減ったか．</p>
+<p>ここからは，この一つの問いに絞ります．そのためなら，前の図をそっくり描き直せなくても，もう少し短いメモで済むかもしれません．</p>
+<p>赤い丸が付いたマスは，マス全体を赤く塗ったものとします．一つ一つのマスの広さには少し違いがあります．そこで，増減を答えるときは間違えないこと，例えば30％から52％へと，22ポイント以上変わったときには必ず答えることにしました．小さな変化なら保留しても構いません．</p>
+<details class="extra" id="rule">
+<summary>面積の比べ方と，実験で決めた約束</summary>
+<p>一つのマスの広さを100から120の間とします．同じマスの広さは二回とも同じです．ただし，各マスの広さは，次回になって初めて，「このマスは103から115の間」のように幅12以内の範囲で分かります．</p>
+<p>今日の図は20マスとも見えます．次回の図では，丸の有無が分からないマスが二つまであります．これとは別に，今日書き残した数字の一部が読めなくなります．読めない場所は分かるとします．</p>
+<p>増えたときも減ったときも，同じ約束です．変化がなければ保留します．22は私が数学実験のために選んだ数字です．</p>
+</details>
+<p>赤い丸の数は，0個から20個までの21通りです．上の約束で計算してみると，0個と1個は同じ組にまとめられます．2個と3個もそうです．反対の端でも二組まとめると，次の<strong>17組</strong>になります．</p>
+<div class="groups" aria-label="赤い丸の数の分け方"><span>0か1</span><span>2か3</span><span>4から16は一つずつ</span><span>17か18</span><span>19か20</span></div>
+<p>例えば，この分け方では，赤い丸が7個なら，どこに付いていても「7個」の組です．増減を比べるにはそれで足りますが，「どこに付いていたか」は，もう分かりません．</p>
+<p>この条件では，どう工夫しても16組にはまとめられません．</p>
+<details class="extra"><summary>どうやって「17組が最小」と確かめたのか</summary>
+<p>例えば，0個，2個，4個から16個までを一つずつ，それから18個，20個．これで17枚の図を作ります．偶数個なら左端から，奇数個なら右端から，順に丸を付けます．20マスは一列に並べたものとします．</p>
+<p>この中から二枚を選ぶ方法は136通りあります．それぞれについて，「もし今日の二枚に同じ番号を付けたら，次回，見えているものが同じなのに，片方では『増えた』と答える必要があり，もう片方ではそう答えると間違いになる場合があるか」を調べました．「減った」についても調べます．</p>
+<p>結果は，136通りのどの二枚にも，このように困る例がありました．17枚のうちどの二枚も同じ番号にはできません．この後，0個と2個で実際に困る例を一つ紹介します．</p></details>
+<p>そこで，17組それぞれに，0と1だけを使った番号を付けてみました．今度は，赤い丸の図の代わりに，この番号だけを付箋に書いておきます．</p>
+
+<section class="lab" id="two" aria-labelledby="two-title">
+<div class="label">数学実験　2</div>
+<h2 id="two-title">好きな2桁を消してみる</h2>
+<div id="interactive" hidden>
+<p>8桁の番号のうち，好きな2桁を押して隠してみてください．もう一度押すと戻ります．</p>
+<div class="picker"><label for="group">赤い丸の数</label><span class="selectwrap"><span id="picked" aria-hidden="true"></span><select id="group"><option value="0">0個か1個</option><option value="1">2個か3個</option><option value="2">4個</option><option value="3">5個</option><option value="4">6個</option><option value="5" selected>7個</option><option value="6">8個</option><option value="7">9個</option><option value="8">10個</option><option value="9">11個</option><option value="10">12個</option><option value="11">13個</option><option value="12">14個</option><option value="13">15個</option><option value="14">16個</option><option value="15">17個か18個</option><option value="16">19個か20個</option></select></span></div>
+<div class="digits" id="digits" role="group" aria-label="数字を押すと，その桁を隠したり戻したりできます"></div>
+<div class="result" role="status" aria-live="polite" aria-atomic="true"><strong id="status"></strong><span id="possible"></span></div>
+<div class="commands"><button id="reset" type="button">元に戻す</button><button id="three" type="button">3桁で困る例</button><button id="all" type="button">付箋が剥がれたら</button></div>
+<p id="message" class="minor"></p>
+</div>
+<noscript><p>下の表で，左から1桁目と2桁目を紙で隠してみてください．残りが全部0なのは，どの組でしょう．さらに5桁目を隠すとどうでしょうか．</p></noscript>
+<details class="extra" id="records"><summary>17組の番号を見比べる</summary>
+<p class="minor" id="table-hint">先頭の0も一桁です．</p>
+<table><thead><tr><th scope="col">赤い丸の数</th><th scope="col">8桁の番号</th><th scope="col" class="judgement" hidden>候補</th></tr></thead><tbody><tr><th scope="row">0個か1個</th><td><code>00000000</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">2個か3個</th><td><code>11001000</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">4個</th><td><code>00110010</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">5個</th><td><code>00010101</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">6個</th><td><code>11100010</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">7個</th><td><code>01011010</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">8個</th><td><code>00111001</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">9個</th><td><code>00101111</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">10個</th><td><code>11111100</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">11個</th><td><code>10001110</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">12個</th><td><code>10100101</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">13個</th><td><code>01001101</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">14個</th><td><code>01100100</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">15個</th><td><code>11010111</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">16個</th><td><code>11110001</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">17個か18個</th><td><code>10011011</code></td><td class="judgement" hidden></td></tr><tr><th scope="row">19個か20個</th><td><code>01000011</code></td><td class="judgement" hidden></td></tr></tbody></table></details>
+</section>
+<p>仕掛けは，二つの番号を比べると分かります．</p>
+<div class="compare" role="img" aria-label="0個か1個の組は00000000．2個か3個の組は11001000．違うのは左から1桁目，2桁目，5桁目です．">
+<div aria-hidden="true"><b>0個か1個</b><code><mark>00</mark>00<mark>0</mark>000</code></div>
+<div aria-hidden="true"><b>2個か3個</b><code><mark>11</mark>00<mark>1</mark>000</code></div>
+</div>
+<p>違うのは，左から1，2，5桁目の三つ．このうち二つを隠しても，違いが一つ残ります．三つとも隠すと，どちらも「<code>??00?000</code>」です．</p>
+<p>ほかの番号も，どの二つを比べても，少なくとも3か所で違うように作ってあります．これが，好きな2桁を消しても元の組が分かる理由です．</p>
+<details class="extra"><summary>0個と2個を取り違えると，何が困るのか</summary>
+<p>次回の図には赤い丸が二つ見え，ほかに二つのマスが隠れているとします．この4マスの広さは各120，残り16マスは各100です．</p>
+<p>今日が0個で，次回は隠れた二つにも丸があれば，0個から4個へ．赤い所は全体の約23％になり，22ポイントを超えるので「増えた」と答える必要があります．</p>
+<p>今日が2個で，次回も同じ二つにだけ丸があれば，変化はありません．「増えた」と答えると間違いです．次回に見える図は同じでも，今日の記録が違えば，答えが変わります．</p></details>
+
+<h2>2桁消えるなら，2桁足せばよい？</h2>
+<p>0と1の並べ方は，4桁では16通り，5桁なら32通りです．17組を区別するには，全部読めるなら5桁で足ります．0か1かを記録する一桁が，1ビットです．</p>
+<p>私が面白いと思ったのは，どちらも「2桁まで」なのに，必要な桁数が違うことです．</p>
+<table class="cost"><caption>今日の記録に必要な最小の桁数</caption>
+<thead><tr><th scope="col">どこが読めなくなるか</th><th scope="col">合計</th><th scope="col">追加分</th></tr></thead>
+<tbody><tr><th scope="row">全部読める</th><td>5桁</td><td>なし</td></tr>
+<tr><th scope="row">どこか1桁まで</th><td>6桁</td><td>1桁</td></tr>
+<tr class="focus"><th scope="row">隣り合う2桁まで</th><td>7桁</td><td>2桁</td></tr>
+<tr class="focus"><th scope="row">どの2桁でも</th><td>8桁</td><td>3桁</td></tr>
+<tr><th scope="row">2枚のうち1枚を失う</th><td>計10桁</td><td>5桁</td></tr></tbody></table>
+<p class="minor">それぞれの行で，記録の作り方を変えています．</p>
+<p>「隣同士」と分かっていると，少し得をします．左から奇数番目と偶数番目に分けてみると，隣り合う2桁は，必ずそれぞれの組から一つずつです．</p>
+<p>そこで，奇数番目と偶数番目のそれぞれで，1の個数が偶数になるようにします．偶数番目の分を6桁目，奇数番目の分を7桁目に書き足します．どちらの組でも消えるのは一つまでですから，最初の赤い丸と同じやり方で戻せます．</p>
+<details class="extra"><summary>離れた2桁も消えるとき，なぜ7桁では足りないのか</summary>
+<p>仮に，7桁の番号を17組に割り当てられたとします．二つの番号が1か所か2か所でしか違わなければ，そこを消されると見分けが付きません．ですから，どの二つも3か所以上違う必要があります．</p>
+<p>一つの番号について，元の番号と，どこか1桁だけ0と1を入れ替えた七つの番号を，ひとまとめにします．これで八つです．</p>
+<p>別の組から作った八つと，一つでも重なったらどうでしょう．その重なった番号から，それぞれ高々1桁直せば元の二つの番号に戻ります．すると，元の二つは多くても2か所しか違いません．これでは困ります．</p>
+<p>重ならないようにするには，17組で17 × 8 ＝ 136通り必要です．7桁で作れるのは128通り．8通り足りません．</p></details>
+
+<h2>ところで，付箋はどうなったか</h2>
+<p>ずいぶん遠回りをしましたが，最初の付箋に戻ります．</p>
+<p>今度は，同じ番号を別々の付箋に一度ずつ書いておきます．2枚のうち，どちらか1枚は必ず残るとします．どちらが残っても，その1枚だけで17組を区別できるようにするには，1枚につき5桁．合わせて10桁です．</p>
+<p>私の用事なら，予約カードに貼る付箋のほかに，手帳にも「4月と7月の間の写真」と書いておけばよさそうです．</p>
+<p>ただ，もう一つ，計算をしていて気付いたことがあります．</p>
+<p>次の受診日，手元の予約カードに付箋が付いていなかったら，私は，最初から何も貼らなかったのか，途中で剥がれてしまったのか，分かるだろうか．</p>
+<p>今回の数学実験では，私がご丁寧に，消えた所に「？」を付けておきました．</p>
+<p class="quote ser">付箋は，剥がれても「？」を残してくれませんね．</p>
+</div>
+<nav class="related" aria-label="関連する読み物"><a href="./dental-math-09.html">前の記事　記憶の証人</a><a href="../#applications">ブログの応用研究一覧へ</a></nav>
+<a class="return" href="#main">記事の先頭へ戻る ↑</a>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2026 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function(){
+  'use strict';
+  const get=id=>document.getElementById(id);
+  const group=get('group'), digits=get('digits');
+  const rows=Array.from(get('records').querySelectorAll('tbody tr'));
+  const words=rows.map(row=>row.querySelector('code').textContent);
+  const names=Array.from(group.options,opt=>opt.textContent);
+  const missing=new Set();
+  function paint(){
+    const current=group.selectedIndex;
+    const word=words[current], possible=[];
+    get('picked').textContent=names[current];
+    Array.from(digits.children).forEach((button,i)=>{
+      const lost=missing.has(i);
+      button.lastElementChild.textContent=lost?'?':word[i];
+      button.setAttribute('aria-pressed',String(lost));
+      button.setAttribute('aria-label','左から'+(i+1)+'桁目，'+(lost?'読めません．押すと戻ります':word[i]+'．押すと隠れます'));
+    });
+    rows.forEach((row,k)=>{
+      const fits=Array.from(word).every((c,i)=>missing.has(i)||c===words[k][i]);
+      if(fits)possible.push(k);
+      row.classList.toggle('ok',fits);
+      row.lastElementChild.textContent=fits?'候補':'—';
+    });
+    get('status').textContent=missing.size?missing.size+'桁が読めないとき，候補は'+possible.length+'組':'全部読めるので，候補は1組です．';
+    get('status').parentElement.classList.toggle('unclear',possible.length!==1);
+    get('possible').textContent=possible.length>4?'下の一覧で候補を確認できます．':possible.map(k=>names[k]).join(' ／ ');
+    get('message').textContent=missing.size===8?'17組全部が残ります．同じ付箋に二度書いても，ここで読めるのは0桁です．':
+      !missing.size?'上の小さな数字は左から何桁目かを表しています．':
+      possible.includes(0)&&possible.includes(1)?'「0個か1個」と「2個か3個」を見分けられません．左から1，2，5桁目のどれかを戻してみてください．':
+      possible.length>1?'読める数字だけでは，元の組を一つに絞れません．':
+      missing.size>2?'今回は一組に決まりました．3桁以上消えても，どこが消えたかによっては分かります．':
+      '読める数字と合うのは，この一組だけです．「赤い丸の数」を変えて，同じ所を隠したまま試せます．';
+  }
+  function hide(indices){
+    missing.clear();
+    indices.forEach(i=>missing.add(i));
+    paint();
+  }
+  for(let i=0;i<8;i++){
+    const btn=document.createElement('button');
+    btn.type='button';
+    const num=document.createElement('small');
+    num.textContent=i+1;
+    btn.append(num,document.createElement('span'));
+    btn.addEventListener('click',()=>{if(missing.has(i))missing.delete(i);else missing.add(i);paint()});
+    digits.appendChild(btn);
+  }
+  group.addEventListener('change',paint);
+  get('reset').addEventListener('click',()=>hide([]));
+  get('three').addEventListener('click',()=>{group.selectedIndex=0;hide([0,1,4])});
+  get('all').addEventListener('click',()=>hide([...words[0]].map((_,i)=>i)));
+  get('records').querySelectorAll('.judgement').forEach(t=>t.hidden=false);
+  get('table-hint').textContent='先頭の0も一桁です．読める数字が全部一致する組に「候補」と付けました．';
+  paint();
+  get('interactive').hidden=false;
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
