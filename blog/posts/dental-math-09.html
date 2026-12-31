@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>記憶の証人｜歯科と数学 第9回</title>
-<meta name="description" content="私は医学者ではありません．「前にもあった」と「前からずっとあった」は，どこが違うのでしょうか．歯科医院で一緒に見返す写真と，冷蔵庫の赤い磁石を題材に，数学者の視点から考えます．">
+<meta name="description" content="私は医学者ではありません．4月と7月の写真で，同じ場所に色が付いていたら，3か月間ずっと付いていたと言えるでしょうか．数学者の視点から，冷蔵庫の赤い磁石を使って考えます．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-09.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
@@ -12,13 +12,13 @@
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="数学者の視点から｜記憶の証人">
-<meta property="og:description" content="私は医学者ではありません．「前にもあった」と「前からずっとあった」は，どこが違うのでしょうか．歯科医院で一緒に見返す写真と，冷蔵庫の赤い磁石を題材に，数学者の視点から考えます．">
+<meta property="og:description" content="私は医学者ではありません．4月と7月の写真で，同じ場所に色が付いていたら，3か月間ずっと付いていたと言えるでしょうか．数学者の視点から，冷蔵庫の赤い磁石を使って考えます．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-09.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
-<meta name="twitter:description" content="私は医学者ではありません．「前にもあった」と「前からずっとあった」は，どこが違うのでしょうか．歯科医院で一緒に見返す写真と，冷蔵庫の赤い磁石を題材に，数学者の視点から考えます．">
+<meta name="twitter:description" content="私は医学者ではありません．4月と7月の写真で，同じ場所に色が付いていたら，3か月間ずっと付いていたと言えるでしょうか．数学者の視点から，冷蔵庫の赤い磁石を使って考えます．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第9回　記憶の証人","inLanguage":"ja","description":"私は医学者ではありません．「前にもあった」と「前からずっとあった」は，どこが違うのでしょうか．歯科医院で一緒に見返す写真と，冷蔵庫の赤い磁石を題材に，数学者の視点から考えます．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-09.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第9回　記憶の証人","inLanguage":"ja","description":"私は医学者ではありません．4月と7月の写真で，同じ場所に色が付いていたら，3か月間ずっと付いていたと言えるでしょうか．数学者の視点から，冷蔵庫の赤い磁石を使って考えます．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-09.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
 </script>
 <style>
 .dental :is(h2,li,section){scroll-margin-top:92px}
@@ -57,10 +57,14 @@
 .dental .options label{font-size:.96rem;background:white;border:1px solid #99b5bd;min-height:46px;border-radius:9px;font-weight:690;line-height:1.45;text-align:center;display:grid;place-items:center;padding:7px;cursor:pointer}
 .dental .options label:hover{background:#eff6f6}
 .dental .talk{padding:15px 22px;margin:1.3em 0;border-left:4px solid var(--ocean);border-radius:0 11px 11px 0;background:#ebf4f4}
-.dental .talk p,.dental .words p{margin:0}
+.dental .talk p{margin:0}.dental .talk time{display:inline-block;font-weight:750;min-width:4.1em;color:var(--ocean)}
 .dental .talk p+p{margin-top:.55em}
-.dental .words{margin:1.3em 0;line-height:2.1;font-size:clamp(1.03rem,3.55vw,1.3rem)}
-.dental .words strong{color:var(--ocean);background:linear-gradient(transparent 68%,#cce9e3 0)}
+.dental .june{margin:1.25em 0 1.6em;background:#fff;border:1px solid var(--edge);padding:0 clamp(14px,3.7vw,22px);border-radius:12px;line-height:1.75}
+.dental .june div{padding:15px 0}
+.dental .june div+div{border-top:1px solid var(--edge)}
+.dental .june dt{font-weight:750;color:var(--ocean)}
+.dental .june dd{margin:3px 0 0}
+
 .dental .options{grid-template-columns:repeat(3,1fr);max-width:490px}
 #unknown:checked~.options [for=unknown],#present:checked~.options [for=present],#absent:checked~.options [for=absent]{background:var(--ocean);color:white;border-color:var(--ocean)}
 #unknown:focus-visible~.options [for=unknown],#present:focus-visible~.options [for=present],#absent:focus-visible~.options [for=absent],.dental summary:focus-visible{outline:3px solid #275bb8;outline-offset:3px}
@@ -114,75 +118,71 @@
 <h1 class="ser">記憶の証人</h1>
 <div class="purpose"><b>この研究の目的</b><p>患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．</p></div>
 <aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong>
-<p>数値解析を専門とする数学者の視点から，写真や記録をもとに，過去のことをどこまで確かめられるかを考えます．診断や治療についての話ではありません．</p></aside>
+<p>数値解析を専門とする数学者の視点から，何枚かの写真でどこまで分かるかを考えます．日付も写真の内容も，説明のために作った例です．</p></aside>
 <div class="byline"><time datetime="2026-12-31">2026年12月31日</time><a href="#magnet">赤い磁石の数学実験へ ↓</a></div>
 </header>
 <div class="article-prose">
-<p class="intro">歯科医院で，歯科衛生士さんと一緒に，前に撮った写真を見ているとします．例えば，こんな会話を想像してみてください．</p>
-<div class="talk"><p>「あのとき，気にされていたのは，ここでしたね」</p>
-<p>「ああ，そうでした．あの頃，ちょうど旅行に出かける前で，旅行先で歯が痛くなったらどうしようかと，心配していたんですよ」</p></div>
-<p>歯の写真に，旅行の予定は写っていません．</p>
-<p>それでも，その一枚を一緒に見ているうちに，当時の自分が何を心配していたのかまで思い出す．</p>
-<p>そして，私なら，もう一つ，うれしく思うことがあります．</p>
-<p class="quote ser">「よく覚えていてくださいましたね」</p>
-<p><a href="./dental-math-08.html#thanks">前回の記事の最後</a>に，写真を撮り，記録を残し，次の受診のときに一緒に見返してくださる方々への感謝を書きました．その方々も，残してくださった一枚の写真も，私にとっては，いわば<strong>「記憶の証人」</strong>です．</p>
+<p class="intro"><a href="./dental-math-08.html">前回のブログ</a>に，こんなことを書きました．</p>
+<p class="quote ser">「ここは，前の写真では，どこになりますか？」</p>
+<p>ブログだと，すらすら書けます．いざ歯科医院で同じことを聞けるかというと，なかなかそうもいきません．</p>
+<p>そもそも，聞きたいことがその場で思い浮かぶとも限りません．</p>
 
-<h2>「前にも」と「ずっと」</h2>
-<p>さて，ここで少々，数学者の癖が出てきます．</p>
-<div class="words ser"><p>「ここ，<strong>前にも</strong>ありましたね」</p><p>「ここ，<strong>前からずっと</strong>ありましたね」</p></div>
-<p>私自身，何気なく「前からずっと」と言ってしまいそうです．ところで，前回の写真と今回の写真を見比べただけで，この「ずっと」まで分かるのでしょうか．</p>
-<p>いったん歯科医院を出て，家の冷蔵庫の前に移動しましょう．</p>
+<h2>家に帰って，歯を磨いているときに</h2>
+<p>例えば，今日は7月10日．歯科医院で，歯科衛生士さんに「こちらが4月の写真で，こちらが今日の写真です」と，口の中の写真を二枚見せていただいたとします．</p>
+<p>今回は，二枚とも同じ場所がはっきり写っていて，そこに色が付いているのが分かります．</p>
+<div class="talk" aria-label="二枚の写真で確認できたこと"><p><time datetime="04-10">4月10日</time>　色が付いている．</p><p><time datetime="07-10">7月10日</time>　色が付いている．</p></div>
+<p>その晩，歯を磨いていて，ふと気になります．</p>
+<p class="quote ser">「あれ，あそこ，3か月間ずっと色が付いていたのかな」</p>
+<p>仮に5月に一度色が落ちて，6月にまた付いたとしても，4月と7月の写真には，どちらにも色が写ります．</p>
+<p>「4月にも付いていたっけ」と思ったら，4月の写真を見れば確かめられます．その意味で，写真は私にとって「記憶の証人」です．</p>
+<p>では，<strong>「ずっと付いていた」かどうか</strong>を確かめるには，どんな写真があればよいのでしょうか．</p>
 
 <section class="lab" id="magnet" aria-labelledby="magnet-title">
 <div class="label">小さな数学実験</div>
 <h2 id="magnet-title">冷蔵庫の赤い磁石</h2>
-<p>歯科医院の次の予約日を書いた紙を，赤い磁石で冷蔵庫に留めました．月曜日と金曜日，朝8時に撮った写真には，どちらにも赤い磁石が写っています．</p>
+<p>もう少し短い期間で試してみます．歯科医院の予約票を，赤い磁石で冷蔵庫に留めました．月曜と金曜の朝8時に冷蔵庫を撮ったところ，どちらの写真にも磁石が写っています．</p>
 <p><strong>月曜日から金曜日まで，毎朝8時に赤い磁石は付いていたでしょうか．</strong></p>
-<p>写真を撮れば，その時に磁石が付いているかどうかは，はっきり分かるとします．</p>
+<p>ここでは，冷蔵庫の扉全体がはっきり写っていて，磁石の有無が分かるとします．</p>
 <fieldset>
-<legend>水曜日の朝8時にも写真が一枚あったら？</legend>
+<legend>水曜の朝8時の記録を切り替えられます．</legend>
 <input type="radio" name="wed" value="unknown" id="unknown" checked>
 <input type="radio" name="wed" value="present" id="present">
 <input type="radio" name="wed" value="absent" id="absent">
 <div class="options"><label for="unknown">写真なし</label><label for="present">磁石あり</label><label for="absent">磁石なし</label></div>
 <div class="view" aria-live="polite" aria-atomic="true">
-<div class="week unknown"><div class="calendar"><div class="day marked"><em>月曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>火曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day missing"><em>水曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day missing"><em>木曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>金曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div></div><p class="comment"><b>二枚だけでは，まだ分かりません．</b>火・水・木の三日間は，それぞれ「あり」か「なし」．全部で8通りの並びが考えられます．</p></div>
-<div class="week present"><div class="calendar"><div class="day marked"><em>月曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>火曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>水曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>木曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>金曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div></div><p class="comment"><b>水曜日もあり．まだ分かりません．</b>火曜と木曜の分が残っています．4通りのうち，5日とも付いていたのは1通りです．</p></div>
-<div class="week absent"><div class="calendar"><div class="day marked"><em>月曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>火曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day empty"><em>水曜</em><span aria-hidden="true" class="icon">ー</span><small>なし</small></div><div class="day missing"><em>木曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>金曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div></div><p class="comment"><b>水曜日はなし．これで答えが出ました．</b>残った4通りのどれを選んでも，水曜日には付いていません．「5日とも付いていた」という答えは消えました．</p></div>
+<div class="week unknown"><div class="calendar"><div class="day marked"><em>月曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>火曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day missing"><em>水曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day missing"><em>木曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>金曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div></div><p class="comment"><b>月曜と金曜の二枚だけでは，まだ分かりません．</b>火・水・木は，それぞれ「あり」か「なし」．2 × 2 × 2 で，8通りあります．</p></div>
+<div class="week present"><div class="calendar"><div class="day marked"><em>月曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>火曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>水曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>木曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>金曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div></div><p class="comment"><b>水曜にもあった．では，火曜と木曜は？</b>火曜と木曜の組み合わせは4通り．そのうち，5日とも付いていたことになるのは，火曜も木曜も「あり」の1通りです．</p></div>
+<div class="week absent"><div class="calendar"><div class="day marked"><em>月曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>火曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day empty"><em>水曜</em><span aria-hidden="true" class="icon">ー</span><small>なし</small></div><div class="day missing"><em>木曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>金曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div></div><p class="comment"><b>水曜の朝は外れていました．</b>これで，5日とも付いていたわけではないと分かります．火曜と木曜の組み合わせは4通りありますが，どの場合でも答えは同じです．</p></div>
 
 </div>
 <p class="hint">「？」は，その日の写真がないという意味です．</p>
-<details class="patterns"><summary>あり得る並びを全部見てみる</summary>
-<p>赤い丸は「付いていた」，横線は「付いていなかった」です．選んだ写真と矛盾しないものだけを並べます．</p>
+<details class="patterns"><summary>5日分の組み合わせを見る</summary>
+<p>赤い丸は「あり」，横線は「なし」です．上の写真に合う組み合わせを並べました．</p>
 <table aria-label="記録と矛盾しない月曜から金曜の並び"><thead><tr><th scope="col">月曜</th><th scope="col">火曜</th><th scope="col">水曜</th><th scope="col">木曜</th><th scope="col">金曜</th></tr></thead><tbody><tr class="yesWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="yesWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="noWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="noWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="yesWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="yesWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="noWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="noWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr></tbody></table>
 </details>
 </fieldset>
 </section>
-<p>水曜日の写真にも磁石が写っていれば，月・水・金の三日分がそろいます．でも，火曜日の朝だけは，外して机の上に置いていたかもしれません．</p>
-<p>反対に，水曜日に磁石が付いていなければ，火曜日と木曜日がどうであれ，<strong>「毎朝付いていたわけではない」と，この一枚で分かります．</strong></p>
-<p>面白いのは，水曜日に磁石があっても，なくても，考えられる並びは8通りから4通りに減ることです．どちらも半分です．ところが，最初の問いに答えが出るのは，片方だけです．</p>
-<p class="minor">ここでいう「毎朝」は，5日間の朝8時のことです．仮に5枚全部に磁石が写っていても，昼間に一度も外さなかったかどうかは，また別の問いです．</p>
+<p>私が面白いと思ったのは，水曜が「あり」でも「なし」でも，<strong>8通りが4通りに減る</strong>ことです．</p>
+<p>どちらも半分です．ところが，「5日とも付いていたか」という問いに答えが出るのは，水曜に磁石がなかった場合だけです．</p>
+<p class="minor">この実験で比べたのは，朝8時の5回です．5枚全部に磁石が写っていても，火曜のお昼に一度外したかどうかまでは分かりません．</p>
 
-<h2>二枚の写真の間のことを，誰に聞くか</h2>
-<p>冷蔵庫の話でしたら，もっと簡単な方法がありそうです．</p>
-<p class="quote ser">「火曜日の朝，あの磁石，どこかで使った？」</p>
-<p>家にいる人に聞いてみればいい．「ああ，あの日は私が朝7時に外して，お昼まで机の上に置いていたよ」と，覚えている人がいるかもしれません．</p>
-<p>そう考えていたら，最初の歯科医院での会話を，もう少し続けたくなりました．</p>
-<p>前の写真を撮ってもらった日から，次に診察の椅子に座る日まで．その間，食事をし，歯を磨き，ときには旅行に出かけて，毎日を過ごしてきたのは，患者さん自身です．</p>
-<p>例えば，歯科医師や歯科衛生士の方が，前の写真を見せながら，</p>
-<p class="quote ser">「あれから，どうでしたか？」</p>
-<p>と尋ねる．今度は，患者である私の方が，二枚の写真の間のことをお話しする番です．</p>
-<p>もちろん，私の記憶もあやふやです．旅行の前だと思っていた写真が，日付を見たら旅行から帰った後のものだった，ということだってあり得ます．</p>
-<p>写真を見て，私が思い出す．私の話を聞いて，歯科衛生士さんが別の日の記録を開く．その日付を見て，今度は私が記憶違いに気づく．</p>
-<p><strong>患者さんもまた，記憶の証人なのですね．</strong></p>
+<h2>6月の写真がもう一枚あったら</h2>
+<p>さて，口の中の写真に戻ります．6月にも一枚，撮ってもらっていたとします．</p>
+<p>4月と7月に色が付いていた所を，6月の写真で探してみます．</p>
+<dl class="june">
+<div><dt>6月にも色が付いている</dt><dd>これで三回分です．それでも，5月に一度色が落ちていた可能性は残ります．</dd></div>
+<div><dt>6月には色が付いていない</dt><dd>少なくとも，4月から7月まで，ずっと付いていたわけではないと分かります．</dd></div>
+<div><dt>6月の写真では，その場所が隠れている</dt><dd>写真は一枚増えましたが，そこに色が付いていたかどうかは分かりません．</dd></div>
+</dl>
+<p>三つ目の例が，少し気になります．</p>
+<p>私が三枚の写真を見ながら，パソコンで表を作るとします．6月の欄に，色が見えないからといって「色なし」と入力したらどうなるか．</p>
+<p>半年後にその表を見た私は，「そうか，6月にはいったん色が落ちたんだ」と思うでしょう．自分で作った表に，自分がだまされそうです．</p>
+<p>そこで，6月の欄には<strong>「写真では確認できず」</strong>と書いて，その欄をクリックすると，もとの写真が開くようにしておきたいです．</p>
+<p>もしAIに手伝ってもらえるなら，同じ場所が写っていそうな写真を探して，日付順に並べてもらえると助かります．</p>
+<p>ところで，家で歯を磨きながら気になったことを，次の受診まで覚えていられるか．私には，あまり自信がありません．</p>
+<p>冷蔵庫に留めてある予約票の裏に，一行，書いておきましょうか．</p>
+<p class="quote ser">「4月と7月の間にも，写真，あったかな」</p>
 
-<h2>写真を並べてくれるAIに望むこと</h2>
-<p>もし，AIがこれまでの写真や記録を整理してくれるようになったら，私には一つ，お願いがあります．</p>
-<p>先ほどの冷蔵庫の写真が月曜日と金曜日の二枚しかないとき，火・水・木の「？」は，そのまま残しておいてほしいのです．</p>
-<p>写真から確かめられることと，写真を見て私が思い出したこと．この二つを区別しておけば，後でまた一緒に確かめることができます．</p>
-<p>数学者として，二枚の写真からどこまで分かるかを考えていたら，最後は，ごく普通の問いにたどり着きました．</p>
-<p class="quote ser">「あれから，どうでしたか？」</p>
-<p>今度，歯科医院でそう聞かれたら，いつもより少し丁寧に，その間のことを思い出してみようと思います．</p>
 </div>
 <nav class="related" aria-label="関連する読み物"><a href="./dental-math-08.html">前の記事　そもそも，この研究は歯科医療の現場で意味があるのだろうか</a><a href="../#applications">ブログの応用研究一覧へ</a></nav>
 <a class="return" href="#main">記事の先頭へ戻る ↑</a>
