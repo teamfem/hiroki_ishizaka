@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ここ，前も色が付いていましたか？｜歯科と数学 第6回｜石坂宏樹</title>
+<meta name="description" content="私は医学者ではありません．数学者の視点から，前回7マス，今回2マスという架空の図で考えます．全体で減ったことが分かっても，指さした場所のことは分かるでしょうか．患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-06.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="数学者の視点から｜ここ，前も色が付いていましたか？">
+<meta property="og:description" content="私は医学者ではありません．数学者の視点から，前回7マス，今回2マスという架空の図で考えます．全体で減ったことが分かっても，指さした場所のことは分かるでしょうか．患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-06.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta name="twitter:description" content="私は医学者ではありません．数学者の視点から，前回7マス，今回2マスという架空の図で考えます．全体で減ったことが分かっても，指さした場所のことは分かるでしょうか．患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第6回　ここ，前も色が付いていましたか？","inLanguage":"ja","description":"私は医学者ではありません．数学者の視点から，前回7マス，今回2マスという架空の図で考えます．全体で減ったことが分かっても，指さした場所のことは分かるでしょうか．患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-06.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+</script>
+<style>
+.dental :is(h2,li,section){scroll-margin-top:92px}
+.dental{--ocean:#105f62;--berry:#963f53;--navy:#172f48;--quiet:#475e6b;--edge:#d2e1e3;padding-top:34px;max-width:100%;color:var(--navy);font-feature-settings:"palt" 0;line-break:strict;overflow-wrap:anywhere}
+.dental .trail{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;letter-spacing:.025em;color:var(--quiet);font-size:.86rem}
+.dental .trail a{color:var(--ocean);font-weight:750}
+.dental .cover{padding:34px 0 10px}
+.dental h1{font-size:clamp(1.75rem,5.4vw,3rem);line-height:1.35;letter-spacing:-.04em;margin:12px 0 10px;text-wrap:balance}
+.dental .deck{font-size:clamp(1.03rem,2.7vw,1.25rem);font-weight:600;color:var(--quiet);margin:0 0 16px}
+.dental .ser{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.dental .byline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;font-weight:600;color:var(--quiet);padding:0 0 20px;border-bottom:1px solid var(--edge)}
+.dental .tagline,.dental .label{color:var(--ocean);font-size:.78rem;font-weight:800;letter-spacing:.09em}
+.dental .article-prose{line-height:1.95}
+.dental h2{font-size:clamp(1.28rem,3vw,1.64rem);line-height:1.5;margin:2.1em 0 .85em;text-wrap:pretty}
+.dental p{margin:0 0 1em}
+.dental .intro{margin-top:16px;font-size:1.08rem}
+.dental .minor{font-size:.88rem;color:var(--quiet);line-height:1.75}
+.dental .lab{padding:clamp(14px,4vw,30px);background:white;border-radius:18px;border:1px solid var(--edge);box-shadow:0 10px 26px rgba(20,32,51,.05);margin:1.5em 0}
+.lab h2{margin:.32em 0;font-size:clamp(1.2rem,3vw,1.55rem)}
+.lab .result{background:#f2f5fa;padding:14px 17px;border-radius:12px;margin-top:16px}
+.lab .settled{background:#e7f5f2}
+.lab .result strong{display:block;font-size:clamp(1.16rem,3.4vw,1.55rem);line-height:1.5;font-variant-numeric:tabular-nums}
+.lab .caption{font-size:.92rem;line-height:1.7}
+.dental details{padding:14px 18px;background:white;border:1px solid var(--edge);border-radius:12px;margin:20px 0}
+.dental summary{color:var(--ocean);font-weight:720;cursor:pointer}
+.dental details[open] summary{margin-bottom:12px}
+.dental .refs{font-size:.9rem;line-height:1.75}
+.dental .refs li{margin-bottom:10px}
+.dental .dialog{padding:20px 22px;border-left:4px solid var(--ocean);background:#edf5f5;border-radius:0 12px 12px 0;margin:1.4em 0}
+.dental .dialog p:last-child,.dental details p:last-child{margin-bottom:0}
+.dental .math-author{margin:16px 0 20px;padding:16px 19px;border-left:4px solid #995020;background:#faf1e5;color:#342a24;border-radius:0 10px 10px 0;line-height:1.85;font-size:.96rem}
+.dental .math-author strong{display:block;color:#763317;font-size:clamp(1.04rem,3.5vw,1.2rem);line-height:1.6;font-weight:800}
+.dental .math-author p{margin:6px 0 0}
+@media (max-width:380px){.dental .math-author{padding:12px 13px}.dental .math-author strong{font-size:1rem}}
+.dental .lab [hidden]{display:none!important}
+.dental .lab p:last-child{margin-bottom:0}
+.dental .jump{display:flex;gap:6px 18px;flex-wrap:wrap;margin:1.2em 0;font-size:.9rem;font-weight:650}
+.dental .lab fieldset{border:0;min-inline-size:0;padding:0;margin:1.15em 0 .9em}
+.dental .lab legend{font-size:.95rem;line-height:1.6;padding:0;font-weight:750;margin:0 0 .6em}
+.dental .choices{display:flex;gap:8px;flex-wrap:wrap}
+.dental .choices label{position:relative;flex:1 1 auto;cursor:pointer}
+.dental .choices input{position:absolute;opacity:0;top:0;left:0;margin:0;width:100%;height:100%;cursor:pointer}
+.dental .choices span{border:1px solid #a8c0c6;color:var(--navy);background:white;min-height:45px;height:100%;border-radius:8px;padding:8px 9px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;font-weight:650;font-size:.94rem}
+.dental .choices input:checked+span{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.dental .choices input:focus-visible+span,.dental summary:focus-visible{outline:3px solid #2462a2;outline-offset:3px}
+.dental .choices input:not(:checked):hover+span{background:#f1f6fa}
+.dental .cover{padding-top:24px}
+.dental h1{letter-spacing:-.045em}
+.dental .ser span{display:inline-block}
+.dental .math-author{margin-bottom:16px;line-height:1.7}
+.dental .purpose{color:var(--navy);padding:.2em 0 0;line-height:1.85;margin-bottom:19px}
+.dental .purpose b{display:block;color:var(--ocean);font-weight:800;letter-spacing:.05em;font-size:.94rem;margin-bottom:2px}
+.dental .purpose p{font-size:clamp(1.05rem,2.75vw,1.27rem);font-weight:680;margin:0}
+.dental .quote{font-size:clamp(1.05rem,3.3vw,1.4rem);line-height:1.75;color:var(--ocean);font-weight:700;margin:1.25em 0}
+.dental .rules{background:#edf4f6;border-left:4px solid #146568;border-radius:0 12px 12px 0;padding:18px 23px;margin:1.5em 0}
+.rules ul{margin:9px 0}.rules p:last-child{color:#435565;font-size:.91rem;margin-bottom:0}
+.dental [hidden]{display:none!important}
+.dental .lab h2{font-size:clamp(1.2rem,3vw,1.55rem);margin:.25em 0 .7em;line-height:1.5}
+.dental .lab .minor{margin:1.15em 0 0}
+.dental .quiet{color:var(--quiet);text-align:center;line-height:1.65}
+.dental .twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;gap:clamp(10px,5vw,55px);max-width:510px;margin:12px auto}
+.dental .twins b,.dental .figureTitle{font-size:.96rem;font-weight:700;line-height:1.55}
+.dental .twins strong{display:block;color:var(--ocean);line-height:1.55}
+.dental .current{text-align:center;max-width:227px;margin:1em auto}
+.dental .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:9px auto 10px}
+.dental .tile{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;min-width:0;border-radius:5px;padding:0;background:#eef3f6;box-shadow:inset 0 0 0 1px #c7d5dd;color:var(--navy);border:0;font-size:1rem;font-style:normal;line-height:1;font-weight:780}
+.dental .tile.inked{background:#fcf0f3;box-shadow:inset 0 0 0 1px #e7c3cc}
+.dental .tile.inked:after{content:"";width:50%;aspect-ratio:1;background:var(--berry);border-radius:50%}
+.dental .tile.focus{box-shadow:inset 0 0 0 3px var(--ocean);background-color:#d3f2eb}
+.dental .tile.big{box-shadow:inset 0 0 0 2px var(--ocean);background-color:#e2f5ef}
+.dental .tile.veil{background-color:#ffe4aa;color:#683b04}
+.dental .tile.veil:before{content:'';position:absolute;inset:3px;border:1.5px dashed #925511;border-radius:2px}
+.dental #today button{cursor:pointer;appearance:none}
+@media(hover:hover){.dental #today button:not(.focus):hover{outline:2px dotted #6b7893;outline-offset:0}}
+.dental .past{background:#f3f7f8;border-radius:12px;padding:13px clamp(9px,3vw,20px) 6px;margin-bottom:14px}
+.dental .past .tile:not(.focus):not(.inked){background:white}
+.dental #where{text-align:center;line-height:1.55;font-size:.96rem}
+.dental button:focus-visible,.dental select:focus-visible{outline:3px solid #275bb8;outline-offset:3px;z-index:3}
+.dental .asks label{flex:1 1 170px}
+.dental .bitrow{margin:12px 0 15px;display:flex;gap:5px;flex-wrap:wrap;max-width:520px}
+.dental .bitrow span{display:block;flex:0 0 clamp(15px,3.2vw,21px);aspect-ratio:1;background:var(--ocean);border-radius:3px}
+.dental #bitWhy,.dental #whyArea{margin:0;line-height:1.75}
+.dental .reveal{display:block;background:var(--ocean);color:#fff;border:0;padding:12px 20px;max-width:420px;width:100%;margin:16px auto 24px;line-height:1.55;cursor:pointer;font:inherit;font-weight:730;line-height:1.5;border-radius:9px}
+.dental .reveal:hover{background:#0c5053}
+.dental #areaLab .board{max-width:198px}
+.dental #areaLab .current{margin:12px auto;padding-top:12px}
+.dental #areaLab .after,.dental #areaLab .current{border-top:1px solid var(--edge);padding-top:12px}
+.dental .mathline{display:grid;grid-template-columns:1.2em 1fr 1fr;gap:.2em .7em;margin:.25em 0 .55em;line-height:1.55;align-items:center;font-variant-numeric:tabular-nums}
+.dental .mathline strong{font-size:1.1rem;color:var(--ocean)}
+.dental #whyArea{padding-top:10px;border-top:1px solid #bfd3da}
+.dental .formula{font-weight:650;font-variant-numeric:tabular-nums;background:#eff5f8;color:var(--navy);padding:12px;border-radius:8px;text-align:center}
+.dental .nine{max-width:600px;padding:10px clamp(8px,3vw,26px);margin:1.25em auto .6em;border:1px solid var(--edge);background:#fff;border-radius:12px}
+.dental .strip{display:grid;grid-template-columns:3.6em 1fr;gap:10px;line-height:1.55;align-items:center;font-size:.91rem;font-variant-numeric:tabular-nums;padding:4px 0}
+.dental .ruler{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.dental .ruler i{border-radius:2px;min-width:0;height:21px;display:grid;place-items:center;background:#edf2f5;box-shadow:inset 0 0 0 1px #d0dee4;font-weight:760;font-size:.9em;font-style:normal;line-height:1}
+.dental .ruler i.fill:after{content:"";background:var(--berry);width:61%;max-width:14px;aspect-ratio:1;border-radius:50%}
+.dental .ruler i.wider{box-shadow:inset 0 0 0 1.5px var(--ocean);background-color:#e2f5ef}
+.dental .ruler i.miss{background-color:#ffdf9e;color:#703c03}
+.dental .nine+.minor{text-align:center}
+.dental #pair{color:var(--navy);font:inherit;font-weight:650;border:1px solid #8fabb1;background:white;border-radius:7px;margin:0 0 8px 6px;padding:8px;max-width:100%;min-height:44px}
+.dental #paired{font-size:.95rem;line-height:1.65}
+.dental .step{background:#f3f7f8;padding:10px 15px;border-radius:9px;margin:9px 0}
+.dental .step p{margin:2px 0 0}
+.dental .bins{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;text-align:center;font-size:.9rem;margin:1em 0}
+.dental .bins>*{background:#edf5f5;color:var(--navy);padding:5px 0;border-radius:5px}
+.dental .bins b{background:var(--ocean);color:white}
+.dental .return{display:none;font-size:.92rem;margin-top:18px}
+@media(max-width:955px){body .site-toplink{display:none!important}.dental .return{display:inline-block}}
+@media(max-width:650px){
+ .dental .bins{grid-template-columns:repeat(4,1fr)}
+ .dental .asks label{flex-basis:100%}
+ .dental .mathline{grid-template-columns:1em 1fr;font-size:.95rem}
+ .dental .mathline strong{grid-column:2;font-size:1.03rem}
+ .dental .ruler{gap:2px}
+}
+@media(max-width:540px){
+ .dental{padding-top:18px}.dental .cover{padding:18px 0 4px}.dental .byline{font-size:.8rem;gap:4px 13px}.dental .article-prose{font-size:1rem}
+ .dental .math-author{font-size:.91rem;padding:12px 13px;margin:12px 0 13px}.dental .purpose p{line-height:1.78}
+ .dental .board{gap:3px}.dental .twins{gap:13px}.dental .twins b{font-size:.87rem}.dental .twins strong{font-size:.94rem}
+ .dental .rules,.dental details,.dental .result{padding:14px}.dental .lab{padding:15px}
+ .dental #areaLab .current{max-width:none}.dental #areaLab .current .board{width:calc((100% - 13px) / 2)}
+ .dental .choices{gap:6px}.dental .choices span{font-size:.91rem;padding:8px 6px}
+ .dental .bitrow{max-width:210px;gap:4px}
+ .dental .strip{font-size:.82rem;gap:5px;grid-template-columns:3.5em 1fr}
+ .dental .step{padding:8px}.dental .ruler{gap:1px}.dental .ruler i{height:17px}
+ .dental .ruler i.wider{box-shadow:inset 0 0 0 1px var(--ocean)}
+ .dental .ruler i.fill:after{width:74%}.dental .tile.veil:before{inset:2px;border-width:1px}
+ .dental .twins .tile.focus{box-shadow:inset 0 0 0 2px var(--ocean)}
+}
+@media(max-width:370px){.dental .lab{padding:12px}.dental .twins b{font-size:.77rem}.dental .tile{font-size:.84rem}.dental .past{padding:11px 6px 5px}.dental .byline{font-size:.76rem}.dental .choices span{font-size:.86rem}.dental .ruler i{font-size:.75em}.dental .tile.big{box-shadow:inset 0 0 0 1.5px var(--ocean)}}
+@media print{.topbar,.dental .trail,.footer,.dental .jump,.dental .return{display:none}.dental .lab,.dental .nine,.dental .purpose{break-inside:avoid;box-shadow:none}.dental{padding:0}.dental *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main" class="article-shell dental">
+<article>
+<nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>歯科と数学</nav>
+<header class="cover">
+<div class="tagline">歯科と数学　第6回</div>
+<h1 class="ser"><span>ここ，前も</span><span>色が付いていましたか？</span></h1>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong>
+<p>数値解析を専門とする数学者です．ここでは，架空の図を使って考えます．実際の患者さんの写真や診療データは使っていません．診断や治療についての助言もありません．</p></aside>
+<div class="purpose"><b>この研究の目的</b><p>患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．</p></div>
+<div class="byline"><span>石坂宏樹</span><time datetime="2026-12-31">2026年12月31日</time><span>数学実験 3つ</span></div>
+</header>
+<div class="article-prose">
+<p class="intro">「前回は7か所，今回は2か所ですね」</p>
+<p>歯科医院で，歯科医師や歯科衛生士の方と一緒に，口の中の写真を見ているとします．私なら，残った二つのうちの一つを指さして，こう聞きそうです．</p>
+<p class="quote ser">「ここ，前も色が付いていましたか？」</p>
+<p>書いてから，ふと気になりました．私は今，<strong>「残った」</strong>と書きました．前回が7で今回が2．これだけで，二つが「残った」と言ってよかったのでしょうか．</p>
+<nav class="jump" aria-label="数学実験の目次"><a href="#spot">① 一か所を指さす</a><a href="#when">② いつ選ぶか</a><a href="#area">③ 隠れた2マス</a></nav>
+
+<section class="lab" aria-labelledby="spot">
+<div class="label">数学実験　01</div>
+<h2 id="spot">気になる所を一つ，押してみてください</h2>
+<p>写真の代わりに，同じ広さの20マスを使います．赤い丸が，色の付いた所です．前回のメモには「7マス」とだけ書いてあります．</p>
+<div id="spotLab" hidden>
+<div class="current">
+<div class="figureTitle">今回の図　2マス</div>
+<div id="today" class="board" role="group" aria-label="今回の20マスから一か所を選ぶ"></div>
+</div>
+<p class="caption quiet">白い所も選べます．緑の枠が，あなたの指さした所です．</p>
+<div class="past" aria-live="polite" aria-atomic="true">
+<div id="where"></div>
+<div class="twins">
+<div><b>前回の例 A　7マス</b><div class="board" id="oldA" role="img"></div><strong id="historyA"></strong></div>
+<div><b>前回の例 B　7マス</b><div class="board" id="oldB" role="img"></div><strong id="historyB"></strong></div>
+</div></div>
+<p class="caption">場所を選ぶたびに，「7マス」というメモに合う前回の図を二枚作ります．どちらもあり得る例です．</p>
+</div>
+<noscript><p>今回，左上と右下に色が付いています．前回，ほかの6マスに加えて左上に色が付いていても，左上の代わりに右下に付いていても，メモは「7マス」です．</p></noscript>
+</section>
+
+<p>左上を選んでみてください．全体では，AもBも7マスから2マスに減りました．でも，左上の丸が「残った」と言えるのは，前回もそこに色が付いていたAの方だけです．</p>
+<p>7という数字は正確です．ただ，私の質問は，いつのまにか<strong>「いくつ」から「どこ」</strong>に変わっていました．</p>
+
+<h2>一か所のことなら，一つメモを足せばよい？</h2>
+<p>前の受診のときに「今度，左上を見比べましょう」と決めていれば，「左上に色あり」と書き添えておけます．</p>
+<p>では，今回の写真を見て，初めて右下が気になったら？</p>
+<p>この違いを，メモの長さで比べてみます．「あり」を1，「なし」を0と書き，この一桁を<strong>1ビット</strong>と呼びます．</p>
+<div class="rules">
+<b>全体の比較について，三つの約束をします</b>
+<ul>
+<li>前回は全て見えました．今回は，色が付いているかどうか分からない所が最大2マスあります．</li>
+<li>「増えた」「減った」と答えるときは，向きを間違えません．変化がなければ，答えを保留します．</li>
+<li>色の付いた面積の割合が<strong>22ポイント以上</strong>変わったら，必ず増減を答えます．それより小さな変化なら，保留しても構いません．</li>
+</ul>
+<p>例えば30％から52％へ増えたら，差は22ポイントです．22は，私がこの実験のために決めた数字です．医学的な意味はありません．</p>
+</div>
+<p>最初の実験では，7マスは35％，2マスは10％ですから，25ポイント減りました．この場合は「減った」と答えなければなりません．</p>
+
+<section class="lab" aria-labelledby="when">
+<div class="label">数学実験　02</div>
+<h2 id="when">一か所を選ぶのは，いつですか？</h2>
+<p>まず，全体の増減だけを尋ねます．次に，一か所についても尋ねてみます．メモの長さはどう変わるでしょうか．</p>
+<div id="whenLab" hidden>
+<fieldset><legend>どの質問に答えられるようにしますか</legend>
+<div class="choices asks">
+<label><input type="radio" name="ask" value="total" checked><span>全体の増減だけ</span></label>
+<label><input type="radio" name="ask" value="known"><span>一か所を前回決めた</span></label>
+<label><input type="radio" name="ask" value="later"><span>一か所を今回選ぶ</span></label>
+</div></fieldset>
+<div class="result settled" role="status" aria-atomic="true">
+<div class="caption">必要なメモの最短の長さ</div>
+<strong id="bitCount"></strong>
+<div class="bitrow" id="marks" aria-hidden="true"></div>
+<p id="bitWhy"></p>
+</div>
+<p class="minor">小さな四角一つが，0か1を書く一桁です．どんな前回の図にも同じ桁数を使います．ここで数えるのは，この質問に答えるための情報量です．写真のファイルサイズではありません．</p>
+</div>
+<noscript><p>全体だけなら3ビット，前回決めた一か所も尋ねるなら4ビット，今回どこを選んでも答えるなら20ビットです．</p></noscript>
+</section>
+<p>3ビット，4ビット，そしていきなり20ビットです．</p>
+<p>一か所しか尋ねないのに，どうして20マス分も必要なのでしょうか．</p>
+<p>前回の違う図を二枚，同じメモにまとめたとします．違う図ですから，どこか一か所は色が違います．<strong>よりによって，そこを指さされたらどうでしょう．</strong>今回の写真が同じなら，前回どちらだったのか，答えられません．</p>
+<p>どの一か所を選んでも答えられるようにするには，結局，20マス全ての並びを区別できるだけの情報が要ります．</p>
+<p class="minor">ここで尋ねたのは「前回，色が付いていたか」です．今回そこが隠れていれば，前回の図が全部あっても，その場所の今回の色までは分かりません．</p>
+
+<details><summary>全体の増減だけなら，なぜ3ビットで足りるのか</summary>
+<p>同じ広さの20マスなら，1マスは5ポイント．22ポイント以上の変化が起きるには，少なくとも5マスの差が必要です．</p>
+<p>前回の個数を「0～2」「3～5」「6～8」「9～11」「12～14」「15～17」「18～20」の七組に分けます．3ビットなら000から111まで八通り書けるので，七組に一つずつ記号を付けられます．例えば「6～8」を010と決めます．</p>
+<p>前回の個数は同じ組の中で最大2マス違います．今回見えないのも最大2マス．同じメモと同じ見え方から考えられる増減の幅は，大きくても合わせて4マスです．</p>
+<p>例えば前回は「6～8」，今回は9マスに色が見え，あと2マスは不明とします．少なくとも9 − 8 ＝ 1マス，多くても11 − 6 ＝ 5マスの増加です．どちらにせよ，増えたと言えます．</p>
+<p>このように，5マス以上増えた可能性があるときには，増えなかった可能性は残りません．減ったときも同じです．向きが決まらなければ保留します．</p>
+<p>一方，前回が0，3，6，9，12，15，18マスの七つは，どの二つも区別が要ります．例えば6と9なら，今回9マスに色が見え，2マスが隠れているとします．6から11へ増えた場合と，9から9で変わらない場合が同じに見えます．ほかの組でも，大きい方の個数を今回見せれば同じ理屈です．2ビットの四通りでは足りません．</p>
+<p>一か所を前回決めたときは，その答えの1桁を足せば足ります．その場所が白の場合と赤の場合は区別が必要で，残り19マスの個数にそれぞれ七組が必要です．計14通りなので，3桁では足りず4桁になります．</p>
+</details>
+
+<h2 id="limit">全体だけを聞く場合にも，続きがあります</h2>
+<p><a href="./dental-math-05.html#record">第5回の最後の実験</a>では，写真の上で同じ大きさのマスでも，歯の表面に沿って測ると，広さが違う場合を考えました．</p>
+<p>全体の増減だけなら，広さの違いをどこまで許しても，3ビットで足りるでしょうか．第5回で，まだ答えが分からなかった問題です．</p>
+<p>3ビットで書けるのは，000，001，010，011，100，101，110，111の八通り．そこで，例えば6，7，8マスを一緒にして，どれも「010」と書くことにします．</p>
+<p>ここでは，前回のメモを書いた時点では各マスの広さは分からず，<strong>今回になって，隠れたマスも含め，全ての広さが正確に分かる</strong>とします．それぞれのマスの位置と広さは，二回とも同じです．</p>
+
+<section class="lab" aria-labelledby="area">
+<div class="label">数学実験　03</div>
+<h2 id="area">「6～8マス」とだけ書いておいたら</h2>
+<p>前回が6マスでも8マスでも，メモは同じです．今回見えている赤い丸は8個．「？」の2マスを開いて，二通りの経過を比べてみてください．</p>
+<div id="areaLab" hidden>
+<div class="twins before">
+<div><b>前回 A　6マス</b><div class="board" id="priorA" role="img"></div></div>
+<div><b>前回 B　8マス</b><div class="board" id="priorB" role="img"></div></div>
+</div>
+<div class="current" id="coverGrid"><div class="figureTitle">今回見えている図</div><div id="common" class="board" role="img"></div></div>
+<div class="twins after" id="openGrid" hidden>
+<div><b>今回 A　10マス</b><div class="board" id="afterA" role="img"></div></div>
+<div><b>今回 B　8マス</b><div class="board" id="afterB" role="img"></div></div>
+</div>
+<p class="caption quiet" id="key"></p>
+<button type="button" class="reveal" id="uncover" aria-expanded="false" aria-controls="openGrid amount">「？」の下を見てみる</button>
+<fieldset><legend>図の並びはそのままで，マスの広さを変える</legend><div class="choices">
+<label><input type="radio" name="weight" value="same" checked><span>全て同じ広さ</span></label>
+<label><input type="radio" name="weight" value="wide"><span>半分を少し広く</span></label>
+</div></fieldset>
+<div role="status" aria-atomic="true">
+<div id="amount" class="result" hidden>
+<div class="mathline"><b>A</b><span id="calcA"></span><strong id="deltaA"></strong></div>
+<div class="mathline"><b>B</b><span id="calcB"></span><strong>変化なし</strong></div>
+<p id="whyArea"></p>
+</div></div>
+</div>
+<noscript><p>Aは6から10マス，Bは8から8マスです．等面積ならAは20ポイントの増加．Aの前回の6マスを広さ39，今回の10マスを広さ41，残りを39とすると，Aは22ポイント増加します．Bの変化はどちらもゼロです．</p></noscript>
+</section>
+
+<p>全て同じ広さなら，Aは30％から50％へ，20ポイントの増加です．Bは変化なし．どちらも保留で約束を守れます．</p>
+<p>ところが「半分を少し広く」にすると，Aは<strong>ちょうど22ポイントの増加</strong>です．もう保留はできません．Bは変化がないので，「増えた」と答えると間違いです．</p>
+<p>同じメモを読み，今回見えている所も同じなのに，一方には「増えた」，もう一方には「保留」と答えなければなりません．これは困ります．</p>
+
+<details><summary>22ポイントを，かけ算と割り算で確かめる</summary>
+<p>小さいマスの広さを39，大きいマスの広さを41とします．10マスずつあるので，全体の広さは 39 × 10 ＋ 41 × 10 ＝ 800 です．</p>
+<p>Aで色が付いていたのは，前回は小さい6マス，今回は大きい10マスです．</p>
+<p class="formula">前回　39 × 6 ＝ 234<br>今回　41 × 10 ＝ 410<br>差は　410 − 234 ＝ 176</p>
+<p>全体の800のうち176ですから，176 ÷ 800 ＝ 0.22．ちょうど22ポイントです．Bはどちらも大きい8マスなので，差は0です．</p>
+</details>
+
+<h2>それなら，6マスと8マスを別々に書いたら？</h2>
+<p>私も，まずそう考えました．これで今の二枚は区別できます．では，ほかの二枚を一緒にすれば，うまくいくでしょうか．</p>
+<p>そこで，前回の図を九枚用意しました．3ビットで書ける記号は八つ．九枚に一つずつ配ると，どうしても同じ記号になる二枚があります．</p>
+<div class="nine" id="nine" role="img" aria-label="0，3，6，8，10，12，14，17，20マスを左端と右端から交互に塗った九枚の図"><div class="strip"><b>0マス</b><div class="ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="strip"><b>3マス</b><div class="ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="fill"></i><i class="fill"></i><i class="fill"></i></div></div><div class="strip"><b>6マス</b><div class="ruler"><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="strip"><b>8マス</b><div class="ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i></div></div><div class="strip"><b>10マス</b><div class="ruler"><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="strip"><b>12マス</b><div class="ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i></div></div><div class="strip"><b>14マス</b><div class="ruler"><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="strip"><b>17マス</b><div class="ruler"><i></i><i></i><i></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i></div></div><div class="strip"><b>20マス</b><div class="ruler"><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i><i class="fill"></i></div></div></div>
+<p class="minor">20マスを一列に並べました．一行が一枚の図です．</p>
+<p>この九枚は，左端と右端から交互に塗りました．<strong>どの二枚を選んでも</strong>，先ほどのように，一方は変化なし，もう一方は22ポイント以上の増加か減少になる例を作れます．これでは，位置を使って記号の付け方をどんなに工夫しても，八つに収まりません．</p>
+<details id="pairs"><summary>好きな二枚で試す（全36通り）</summary>
+<p>二枚に同じ記号を付けたつもりで，組を選んでください．選んだ二枚に合わせて，広さや隠す場所を決めます．一組の中では，広さも今回見える所も共通です．</p>
+<div id="pairTool" hidden>
+<label for="pair">前回の二枚</label>
+<select id="pair"></select>
+<div id="paired" role="status" aria-atomic="true"></div>
+</div>
+<noscript><p>例えば3マスと6マスの場合は，全て等面積にして，今回6マスに色が見え，2マスを隠します．3から8なら25ポイント増えますが，6から6なら変化はありません．</p></noscript>
+</details>
+<p>実験③で，大きいマスの広さは，小さいマスの何倍だったでしょうか．41 ÷ 39 ＝ 1.051282…．約5.13％の違いです．</p>
+<p>実は，これがちょうど境目です．小さいマスの広さを1としたとき，<strong>広さの上限が41 ÷ 39より小さければ，3ビットで足ります．ちょうどその値になると，4ビット必要です．</strong></p>
+<details><summary>境目の手前で，どうやって3ビットに収めるのか</summary>
+<p>七組に分けたとき，八つ目の記号が一つ余っていました．そこで，真ん中の「9～11」を「9～10」と「11」に分けます．</p>
+<div class="bins"><span>0～2</span><span>3～5</span><span>6～8</span><b>9～10</b><b>11</b><span>12～14</span><span>15～17</span><span>18～20</span></div>
+<p>例として，広さを最大1.05倍まで許します．「変化なし」と見分けが付かなくなる増加は，七組では最大約22.14ポイント，この八組では最大約21.95ポイントです．22ポイントを境にする今回の約束を守れるのは，八組の方です．</p>
+<p>境目ちょうどで九つあれば足りることも，0～2，3～5，6～7，8～9，10，11～12，13～14，15～17，18～20 の九組で確かめられます．</p>
+</details>
+<details><summary>マスの数を正確に書けば，位置はいつも省ける？</summary>
+<p>全体の増減だけを尋ねても，広さの上限を1.25倍まで許すと，個数だけでは足りません．どちらも「10マス」という例を作れます．</p>
+<p>広さ4のマスと広さ5のマスを10個ずつ用意します．全体の広さは90．前回のAは小さい10個に色が付いていて合計40，Bは大きい10個で合計50です．</p>
+<p>今回は小さい5個と大きい6個に色が見え，その合計は50．さらに，大きい2個が隠れています．そこに両方とも色が付いていれば60，両方とも白なら50です．</p>
+<p>Aで40から60なら，20 ÷ 90 で約22.22ポイントの増加．Bで50から50なら変化なし．「10マス」と正確に書いても区別できません．</p>
+<p>1.25倍より小さい範囲では，個数をうまくまとめれば，位置を使ってもそれ以上には記号を減らせないところまで短くできます．ちょうど1.25倍では，10マスの図に限って，決めておいた一か所に色が付いていたかどうかで二組に分ければ足ります．</p>
+</details>
+
+<h2>もう一度，左上を指さしてみる</h2>
+<p>最初の図に戻ると，左上の丸が前にもあったかどうかは，前回の図と今回の図を並べれば，すぐに確かめられます．ところが，「7マス」というメモだけが残っていたら，全体で減ったことは確かめられても，左上がどうだったかは，もう分かりません．</p>
+<p>前回の私には，今回の写真を見た私が，どこを気にするかまでは分かりません．</p>
+<p>もしAIが過去の写真や治療の経過を整理してくれるのなら，「7から2に減りました」と表示された所から，その7か所を写した前回の写真に戻れるといい．そうすれば，患者さんも歯科医師も歯科衛生士の方も，同じ場所を指さしながら話ができます．</p>
+<p class="quote ser">「ここ，前も色が付いていましたか？」</p>
+<p><a href="#spot">最初の実験で，別の場所を選んでみる ↑</a></p>
+<p class="minor">私は医学者ではありません．以上は数学者の視点から考えた，架空の図についての話です．色の増減から病状の改善・悪化や治療の効果は判断できません．診療記録の保存・廃棄や検査の要否を決めるための実験でもありません．</p>
+<details><summary>数学に関心のある方へ　研究ノートと参考文献</summary>
+<p>研究ノート「次回，何を一緒に確かめたいか」（第5版，2026年12月31日）に基づきます．場所を選ぶ時期は第3節，3ビットの境目と九枚の図は第4～6節，1.25倍の例は第7節，最小記号数は第8～12節で扱いました．</p>
+<p>この20マスの問題で，3ビットの記録法と判定法が存在する必要十分条件をLean 4とmathlibで形式検証しました．第3節の結果や最小記号数の全表までは形式検証していません．実験の数値は必要に応じて丸めて表示しています．</p>
+<p>どの二枚を同じ記号にしてはいけないかを調べる考え方に関連する文献を挙げます．</p>
+<ol class="refs"><li>H. S. Witsenhausen (1976). <a href="https://doi.org/10.1109/TIT.1976.1055607">The zero-error side information problem and chromatic numbers</a>. IEEE Transactions on Information Theory, 22, 592–593.</li><li>A. Orlitsky and J. R. Roche (2001). <a href="https://doi.org/10.1109/18.915643">Coding for computing</a>. IEEE Transactions on Information Theory, 47, 903–917.</li></ol>
+</details>
+</div>
+<nav class="related" aria-label="関連する読み物"><a href="./dental-math-05.html">前の記事　どちらも7マス．広さも同じですか？</a><a href="../#applications">ブログの応用研究一覧へ</a></nav>
+<a class="return" href="#main">記事の先頭へ戻る ↑</a>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2026 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function(){
+'use strict';
+const get=id=>document.getElementById(id);
+const make=(tag,text,kind)=>{
+  const el=document.createElement(tag);
+  if(text!=null) el.textContent=text;
+  if(kind) el.className=kind;
+  return el;
+};
+const masks=["00000000000000000000","00000000000000000111","11111100000000000000","00000000000011111111","11111111110000000000","00000000111111111111","11111111111111000000","00011111111111111111","11111111111111111111"];
+const pairs={"0,1":{"missing":"11000000000000000000","heavy":"00000000000000000000","future":["11000000000000000111","00000000000000000111"],"mass":[[0,195],[117,117]],"total":780},"0,2":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111100000000000000","11111100000000000000"],"mass":[[0,234],[234,234]],"total":780},"0,3":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000000011111111","00000000000011111111"],"mass":[[0,312],[312,312]],"total":780},"0,4":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111111110000000000","11111111110000000000"],"mass":[[0,390],[390,390]],"total":780},"0,5":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000111111111111","00000000111111111111"],"mass":[[0,468],[468,468]],"total":780},"0,6":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111111111111000000","11111111111111000000"],"mass":[[0,546],[546,546]],"total":780},"0,7":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00011111111111111111","00011111111111111111"],"mass":[[0,663],[663,663]],"total":780},"0,8":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111111111111111111","11111111111111111111"],"mass":[[0,780],[780,780]],"total":780},"1,2":{"missing":"00000011000000000000","heavy":"00000000000000000000","future":["11111111000000000000","11111100000000000000"],"mass":[[117,312],[234,234]],"total":780},"1,3":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000000011111111","00000000000011111111"],"mass":[[117,312],[312,312]],"total":780},"1,4":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111111110000000000","11111111110000000000"],"mass":[[117,390],[390,390]],"total":780},"1,5":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000111111111111","00000000111111111111"],"mass":[[117,468],[468,468]],"total":780},"1,6":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111111111111000000","11111111111111000000"],"mass":[[117,546],[546,546]],"total":780},"1,7":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00011111111111111111","00011111111111111111"],"mass":[[117,663],[663,663]],"total":780},"1,8":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000000000000111","00000000000000000111"],"mass":[[117,117],[780,117]],"total":780},"2,3":{"missing":"00000011000000000000","heavy":"00000011000011111111","future":["00000011000011111111","00000000000011111111"],"mass":[[234,410],[328,328]],"total":800},"2,4":{"missing":"00000000001100000000","heavy":"00000000000000000000","future":["11111111111100000000","11111111110000000000"],"mass":[[234,468],[390,390]],"total":780},"2,5":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000111111111111","00000000111111111111"],"mass":[[234,468],[468,468]],"total":780},"2,6":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111111111111000000","11111111111111000000"],"mass":[[234,546],[546,546]],"total":780},"2,7":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111100000000000000","11111100000000000000"],"mass":[[234,234],[663,234]],"total":780},"2,8":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111100000000000000","11111100000000000000"],"mass":[[234,234],[780,234]],"total":780},"3,4":{"missing":"00000000001100000000","heavy":"11111111110000000000","future":["11111111111100000000","11111111110000000000"],"mass":[[312,488],[410,410]],"total":800},"3,5":{"missing":"11000000000000000000","heavy":"00000000000000000000","future":["11000000111111111111","00000000111111111111"],"mass":[[312,546],[468,468]],"total":780},"3,6":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000000011111111","00000000000011111111"],"mass":[[312,312],[546,312]],"total":780},"3,7":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000000011111111","00000000000011111111"],"mass":[[312,312],[663,312]],"total":780},"3,8":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000000011111111","00000000000011111111"],"mass":[[312,312],[780,312]],"total":780},"4,5":{"missing":"00000000110000000000","heavy":"00000000111111111100","future":["11111111110000000000","11111111000000000000"],"mass":[[394,394],[488,312]],"total":800},"4,6":{"missing":"11000000000000000000","heavy":"00000000000000000000","future":["11111111110000000000","00111111110000000000"],"mass":[[390,390],[546,312]],"total":780},"4,7":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111111110000000000","11111111110000000000"],"mass":[[390,390],[663,390]],"total":780},"4,8":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111111110000000000","11111111110000000000"],"mass":[[390,390],[780,390]],"total":780},"5,6":{"missing":"00000000110000000000","heavy":"11111111110000000000","future":["00000000111111111111","00000000001111111111"],"mass":[[472,472],[566,390]],"total":800},"5,7":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000111111111111","00000000111111111111"],"mass":[[468,468],[663,468]],"total":780},"5,8":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["00000000111111111111","00000000111111111111"],"mass":[[468,468],[780,468]],"total":780},"6,7":{"missing":"11000000000000000000","heavy":"00000000000000000000","future":["11111111111111000000","00111111111111000000"],"mass":[[546,546],[663,468]],"total":780},"6,8":{"missing":"00000000000000000000","heavy":"00000000000000000000","future":["11111111111111000000","11111111111111000000"],"mass":[[546,546],[780,546]],"total":780},"7,8":{"missing":"00011000000000000000","heavy":"00000000000000000000","future":["00011111111111111111","00000111111111111111"],"mass":[[663,663],[780,585]],"total":780}};
+const bits=Array.from({length:20},(_,i)=>i);
+const total=s=>s.split('1').length-1;
+const where=i=>i===0?'左上':i===19?'右下':'上から'+(1+Math.floor(i/5))+'行目，左から'+(i%5+1)+'番目';
+const desc=(s,i)=>s[i]==='1'?'色あり':'白';
+function draw(name,s,selected=-1,heavy='',missing='',closed=false){
+  const box=get(name),labels=[];
+  box.replaceChildren();
+  bits.forEach(i=>{
+    const blind=missing[i]==='1',show=blind&&closed;
+    const node=make('span',show?'？':'','tile');
+    if(!show&&s[i]==='1') node.classList.add('inked');
+    if(i===selected)node.classList.add('focus');
+    if(heavy[i]==='1')node.classList.add('big');
+    if(blind)node.classList.add('veil');
+    labels.push((i===selected?'選択位置，':'')+(heavy[i]==='1'?'広い，':'')+(show?'不明':desc(s,i)));
+    box.append(node);
+  });
+  box.setAttribute('aria-label','左上から行ごとに，'+labels.join('，'));
+}
+const now='10000000000000000001';
+function spot(i){
+  [...get('today').children].forEach((el,j)=>{
+    el.setAttribute('aria-pressed',String(i===j));
+    el.classList.toggle('focus',i===j);
+  });
+  const other=i===19?0:19;
+  const shared=[1,5,7,11,15,16,13].filter(n=>n!==i&&n!==other).slice(0,6);
+  const pattern=extra=>bits.map(j=>Number(shared.includes(j)||j===extra)).join('');
+  draw('oldA',pattern(i),i);draw('oldB',pattern(other),i);
+  get('where').textContent='選んだ所は'+where(i)+'．今回は'+(now[i]==='1'?'色が付いています．':'白です．');
+  get('historyA').textContent=now[i]==='1'?'前回も赤':'前回は赤';
+  get('historyB').textContent=now[i]==='1'?'前回は白':'前回も白';
+}
+bits.forEach(i=>{
+  const el=make('button',null,'tile'+(now[i]==='1'?' inked':''));
+  el.type='button';el.setAttribute('aria-label',where(i)+'，今回'+desc(now,i));
+  el.addEventListener('click',()=>spot(i));
+  get('today').append(el);
+});
+spot(0);get('spotLab').hidden=false;
+function bind(name,action){
+  const choices=document.querySelectorAll('input[name="'+name+'"]');
+  choices.forEach(el=>el.addEventListener('change',()=>action(el.value)));
+  action([...choices].find(el=>el.checked).value);
+}
+bind('ask',val=>{
+  const [n,why]={
+    total:[3,'全体だけなら，前回の個数を「6～8マス」のようにまとめて書けます．どこに色が付いていたかは書きません．'],
+    known:[4,'全体のための3桁に，前回決めた一か所の「あり・なし」を1桁だけ書き足します．'],
+    later:[20,'今回どこを指さすか，前回の自分には分かりません．どこを聞かれても答えるには，20マス分の「あり・なし」が必要です．']
+  }[val];
+  get('bitCount').textContent=n+'ビット';
+  get('marks').replaceChildren(...Array.from({length:n},()=>make('span')));
+  get('bitWhy').textContent=why;
+});
+get('whenLab').hidden=false;
+const example=pairs['2,3'];
+let wide=false,uncovered=false;
+function area(){
+  const heavy=wide?example.heavy:'',gap=example.missing;
+  draw('priorA',masks[2],-1,heavy);draw('priorB',masks[3],-1,heavy);
+  draw('common',example.future[0],-1,heavy,gap,true);
+  draw('afterA',example.future[0],-1,heavy,gap);draw('afterB',example.future[1],-1,heavy,gap);
+  get('coverGrid').hidden=uncovered;
+  get('openGrid').hidden=!uncovered;get('amount').hidden=!uncovered;
+  get('key').textContent=(uncovered?'黄色は，隠れていた2マスです．':'黄色の「？」は，隠れた2マスです．')+(wide?'緑枠の10マスは広さ41，ほかは39です．':'全てのマスが同じ広さです．');
+  get('uncover').textContent=uncovered?'もう一度，2マスを隠す':'「？」の下を見てみる';
+  get('uncover').setAttribute('aria-expanded',String(uncovered));
+  const pct=s=>{
+    const m=bits.reduce((n,i)=>n+(s[i]==='1'?(heavy[i]==='1'?41:39):0),0);
+    return m*100/(wide?800:780);
+  };
+  example.future.forEach((f,i)=>{
+    const a=pct(masks[i+2]),b=pct(f);
+    get(i?'calcB':'calcA').textContent=a+'％ → '+b+'％';
+    if(!i)get('deltaA').textContent=(b-a)+'ポイント増';
+  });
+  get('whyArea').textContent=wide?'Aは22ポイント増えました．Aでは「増えた」と答え，Bでは保留する必要があります．':'Aの増加は22ポイント未満です．どちらも保留で構いません．今度は「半分を少し広く」を押してください．';
+  get('amount').classList.toggle('settled',!wide);
+}
+bind('weight',val=>{wide=val==='wide';if(wide)uncovered=true;area()});
+get('uncover').addEventListener('click',()=>{uncovered=!uncovered;area()});
+get('areaLab').hidden=false;
+const select=get('pair');
+for(const key of Object.keys(pairs)){
+  const [i,j]=key.split(',');
+  const opt=make('option',total(masks[i])+'マス と '+total(masks[j])+'マス');
+  opt.value=key;select.append(opt);
+}
+select.value='2,3';
+function pair(){
+  const [i,j]=select.value.split(',');
+  const r=pairs[select.value],out=get('paired');
+  out.replaceChildren();
+  function line(label,s,cover=false){
+    const strip=make('div',null,'strip');
+    const row=make('div',null,'ruler'),alt=[];
+    strip.append(make('b',label),row);
+    bits.forEach(k=>{
+      const miss=cover&&r.missing[k]==='1',large=r.heavy[k]==='1';
+      const box=make('i',miss?'？':'');
+      if(large)box.classList.add('wider');
+      if(miss)box.classList.add('miss');
+      else if(s[k]==='1')box.classList.add('fill');
+      alt.push((large?'広い':'')+(miss?'不明':desc(s,k)));
+      row.append(box);
+    });
+    row.setAttribute('role','img');row.setAttribute('aria-label',alt.join('，'));
+    return strip;
+  }
+  const missing=total(r.missing);
+  out.append(make('p',(total(r.heavy)?'緑枠の広さは41，ほかは39です．':'全て同じ広さです．')+(missing?'今回は「？」の2マスが隠れています．':'今回は全て見えます．'),'minor'));
+  const entry=make('div',null,'step');
+  entry.append(make('b','二つの経過に共通する見え方'),line('今回',r.future[0],true));out.append(entry);
+  [i,j].forEach((idx,k)=>{
+    const panel=make('div',null,'step');
+    const [a,b]=r.mass[k],diff=Math.round(Math.abs(b-a)*100/r.total);
+    const msg=b===a?'変化なし':diff+'ポイント'+(a<b?'増加':'減少');
+    panel.append(make('b','経過'+(k?'B':'A')+'　'+msg),line('前回',masks[idx]),line('今回',r.future[k]));
+    panel.append(make('p','着色面積の割合　'+(a*100/r.total)+'％ → '+(b*100/r.total)+'％','caption'));
+    out.append(panel);
+  });
+}
+select.addEventListener('change',pair);pair();get('pairTool').hidden=false;
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
