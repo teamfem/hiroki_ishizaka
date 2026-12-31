@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>土日のことを聞いたのに，なぜ金曜日？｜医療AIの未来と記憶 続編</title>
+<meta name="description" content="土日のメモが見つからない．それでも金曜日の記録から，どこまで確かめられるでしょうか．「医療AIの未来と記憶」の続編で，数学者の視点から3日間の小さな実験をします．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="土日のことを聞いたのに，なぜ金曜日？">
+<meta property="og:description" content="土日のメモが見つからない．それでも金曜日の記録から，どこまで確かめられるでしょうか．「医療AIの未来と記憶」の続編で，数学者の視点から3日間の小さな実験をします．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:description" content="土日のメモが見つからない．それでも金曜日の記録から，どこまで確かめられるでしょうか．「医療AIの未来と記憶」の続編で，数学者の視点から3日間の小さな実験をします．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"土日のことを聞いたのに，なぜ金曜日？","inLanguage":"ja","description":"土日のメモが見つからない．それでも金曜日の記録から，どこまで確かめられるでしょうか．「医療AIの未来と記憶」の続編で，数学者の視点から3日間の小さな実験をします．","datePublished":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+</script>
+<style>
+.memory{--sea:#105f62;--navy:#172f48;--quiet:#485f6d;--edge:#cfdee1;--rust:#934421;color:var(--navy);padding-top:32px;line-break:strict;overflow-wrap:anywhere;max-width:100%}
+.memory :is(section,h2,li){scroll-margin-top:90px}
+.memory .ser{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.memory .trail,.memory .byline,.memory .related{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:.86rem;font-weight:610;color:var(--quiet)}
+.memory :is(.trail,.byline,.related) a,.memory .return{color:var(--sea);font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+.memory h1{font-size:clamp(1.59rem,6vw,2.78rem);line-height:1.45;letter-spacing:-.035em;color:var(--navy);margin:27px 0 20px}
+.memory .math-author{margin:0 0 16px;border-left:4px solid #995020;padding:14px 20px;background:#fcf1e3;border-radius:0 11px 11px 0;color:#392a26;font-size:.97rem;line-height:1.8}
+.memory .math-author strong{color:#763317;font-size:clamp(1.06rem,3.5vw,1.2rem);font-weight:780}
+.memory .math-author p{margin:3px 0 0}
+.memory .byline{border-bottom:1px solid var(--edge);padding-bottom:18px;gap:8px 19px}
+.memory .article-prose{font-size:clamp(1rem,2.5vw,1.08rem);line-height:1.98;padding-top:24px}
+.memory .article-prose p{margin:0 0 1.05em}
+.memory .intro{font-weight:730;font-size:1.12em}
+.memory h2{font-size:clamp(1.24rem,3.2vw,1.68rem);line-height:1.55;margin:2em 0 .9em;color:var(--navy);text-wrap:pretty;letter-spacing:-.022em}
+.memory .quote{color:var(--sea);font-weight:700;font-size:clamp(1.13rem,3vw,1.32rem);line-height:1.8}
+.memory .paper{font-weight:620;line-height:1.9;font-size:1.09em;display:table;max-width:100%;color:#43341c;border-top:9px solid #fae59f;background:#fff5c8;padding:11px clamp(14px,4vw,28px) 18px;box-shadow:0 5px 7px #4f36120e}
+.memory .paper span{display:block;color:#66502a;font-size:.83em}
+.memory .small{font-size:.86rem;color:var(--quiet);line-height:1.72}
+.memory .ref{display:inline-block;white-space:nowrap;font-size:.8em}
+.memory .lab{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:clamp(14px,3.5vw,28px);margin:1.25em 0 1.5em;line-height:1.7}
+.memory h3{font-size:1.16rem;margin:0 0 15px;color:var(--sea)}
+.memory .days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1em 0}
+.memory .days>div{padding:13px 2px 14px;border:1px solid #dde5e9;border-radius:9px;background:#f4f7f9;text-align:center}
+.memory .days .fri{background:#fff7de;border:1px solid #e7d49e}
+.memory .days b{display:block;font-size:.88em;color:var(--quiet);padding-bottom:5px}
+.memory .days span{display:block;font-size:1.09em;font-weight:700}
+.memory button{font:inherit;color:white;background:var(--sea);border:1px solid var(--sea);border-radius:10px;font-weight:700;cursor:pointer;min-height:46px;padding:9px 16px}
+.memory button:hover{background:#08484b}
+.memory #open-note{width:100%}
+.memory #reply{margin:18px 0 0;border-left:4px solid var(--sea);padding:12px 15px;background:#ecf7f4}
+.memory #reply.unknown{border-color:var(--rust);background:#fff3e9}
+.memory #reply p{margin:0}
+.memory #reply .answer{font-weight:730;margin-bottom:4px}
+.memory fieldset{margin:18px 0 0;border:0;padding:0;position:relative;min-width:0}
+.memory legend{font-size:.93em;font-weight:700;padding:0 0 7px;line-height:1.6}
+.memory .choices{display:flex;gap:7px;flex-wrap:wrap}
+.memory input[type=radio]{position:absolute;clip-path:inset(50%);width:1px;height:1px;opacity:0;overflow:hidden}
+.memory .choices label{flex:1 1 auto;font-size:.9em;min-height:44px;cursor:pointer;display:grid;place-items:center;border-radius:7px;padding:7px 10px;text-align:center;border:1px solid #94b1ba;background:#fff;font-weight:690}
+.memory input:checked+label{background:var(--sea);border-color:var(--sea);color:white}
+.memory :is(button,summary,a):focus-visible,.memory input:focus-visible+label{outline:3px solid #28598d;outline-offset:3px}
+.memory details{margin:1.4em 0 .8em}
+.memory summary{font-weight:680;color:var(--sea);cursor:pointer;line-height:1.6;padding:5px 0}
+.memory table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9rem;background:white}
+.memory td,.memory th{text-align:center;color:var(--quiet);padding:6px 1px;border-bottom:1px solid var(--edge)}
+.memory td.pain{font-weight:760;color:var(--rust);background:#fff3e9}
+.memory .reset{font-size:.88em;background:white;color:var(--sea);padding:6px 13px}
+.memory .reset:hover{background:#edf6f5}
+.memory .more{padding:11px clamp(14px,3.3vw,22px);background:white;border:1px solid var(--edge);border-radius:12px}
+.memory .more>div{border-top:1px solid var(--edge);margin-top:.65em;padding-top:1em}
+.memory .more>div p:last-child{margin-bottom:.4em}
+.memory .related{align-items:flex-start;flex-direction:column;border-top:1px solid var(--edge);padding-top:21px;margin-top:36px}
+.memory .return{display:inline-block;margin-top:22px;font-size:.87rem}
+@media(max-width:540px){.memory .math-author{padding:12px 14px}.memory .byline{gap:7px 10px}.memory .days{gap:6px}.memory .days span{font-size:.94em}.memory .choices label{font-size:.86rem;padding:6px 4px}.memory .choices{gap:5px}.memory #reply{padding:10px}.memory .byline{font-size:.8rem}}
+@media print{.memory .byline,.memory .choices,.memory button,.memory .related,.memory .return{display:none}.memory .paper,.memory .lab{break-inside:avoid}}
+
+.memory .paper{margin:1.45em 0 1.6em}.memory button[hidden]{display:none}
+</style>
+<noscript><style>#open-note,#reply{display:none}</style></noscript>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main" class="article-shell memory">
+<article>
+<nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>医療と数学</nav>
+<header class="cover">
+<h1 class="ser">土日のことを聞いたのに，<wbr>なぜ金曜日？</h1>
+<aside class="math-author" aria-label="筆者の立場と研究の目的">
+<strong>私は医学者ではありません．</strong>
+<p>患者さんと医療に携わる方が，一緒に過去の記録を振り返るとき，何を確かめられ，何が既に失われているのか．その境目を，数値解析を専門とする数学者の立場から考えています．</p>
+</aside>
+<div class="byline"><time datetime="2027-01-01">2027年1月1日</time><a href="./medical-ai-and-memory.html">「医療AIの未来と記憶」続編</a><a href="#experiment">3日間の数学実験</a><a href="#year">1年分なら？</a></div>
+</header>
+<div class="article-prose">
+<p><a href="./medical-ai-and-memory.html">前回</a>に続いて，歯科医院での，あくまでも私の妄想です．</p>
+<p class="intro">「この週の土日，歯が痛かったんでしたっけ」</p>
+<p>歯科医師の先生と歯科衛生士さんと私で，少し前の記録を画面で見ているとします．私が毎晩つけていたメモを，AIが週明けにまとめてくれていました．</p>
+<div class="paper ser"><span>月曜日に作った，金・土・日のまとめ</span>歯が痛かったのは，1日だけ．</div>
+<p>そうそう，痛かったんです．それは私も覚えています．で，土日だったかなあ．</p>
+<p>ところが，土曜日と日曜日のメモが，どこを探しても見当たりません．</p>
+<p>そこで，AIが画面に出してくれたのが，</p>
+<p class="quote">「金曜日のメモが残っています．開きますか」</p>
+<p>いや，私が聞いたのは，土日のことなんだけど……．</p>
+<section id="experiment" aria-labelledby="labtitle">
+<h2 class="ser" id="labtitle">ちょっと，開いてみましょうか</h2>
+<p>ここでは話を簡単にして，一日のうち一度でも歯が痛ければ「痛みあり」と書いたことにします．メモも，3日間のまとめも，正しいと仮定します．</p>
+<div class="lab">
+<h3>土日のどちらかで，歯が痛かった？</h3>
+<div class="days">
+<div class="fri"><b>金曜日</b><span id="entry">未確認</span></div>
+<div><b>土曜日</b><span>メモなし</span></div>
+<div><b>日曜日</b><span>メモなし</span></div>
+</div>
+<button type="button" id="open-note" aria-controls="reply">金曜日のメモを開く</button>
+<div id="reply" aria-live="polite" aria-atomic="true">
+<p class="answer">まだ，どちらとも言えません．</p>
+<p>痛かった一日は，金・土・日のどの日でもあり得ます．</p>
+</div>
+<div id="change" hidden>
+<fieldset><legend>もし，金曜日のメモにこう書いてあったら？</legend>
+<div class="choices"><input type="radio" name="fri" id="none" value="0" checked><label for="none">痛みなし</label><input type="radio" name="fri" id="some" value="1"><label for="some">痛みあり</label><input type="radio" name="fri" id="lost" value="?"><label for="lost">メモも紛失</label></div></fieldset>
+<fieldset><legend>3日間のまとめも，変えてみてください．</legend>
+<div class="choices"><input type="radio" id="one" name="memo" value="1" checked><label for="one">痛みは1日だけ</label><input type="radio" id="any" name="memo" value="+" ><label for="any">痛みあり</label></div></fieldset>
+<details id="versions"><summary>記録に合うすべての場合を見る</summary><div id="patterns"></div></details>
+<button type="button" class="reset" id="reset">初めに戻す</button>
+</div>
+<noscript><p>金曜日に「痛みなし」とあれば，痛かった一日は土日のどちらかです．「痛みあり」なら，その一日は金曜日で，土日はどちらも痛くありませんでした．</p></noscript>
+</div>
+<p>金曜日に「痛みなし」と書いてあれば，痛かった一日は，土曜日か日曜日です．</p>
+<p>これで，最初の質問には答えられました．</p>
+<p>では，もう一つ．</p>
+<p class="intro">「土曜日でしたっけ．日曜日でしたっけ」</p>
+<p>今度は困ります．土曜日だけ痛かったとしても，日曜日だけ痛かったとしても，手元に残っている記録は，まったく同じです．</p>
+<p>土日のメモは，どちらも見つかっていません．それでも，一つ目の質問には答えられて，二つ目には答えられない．</p>
+</section>
+<h2 class="ser">「1日だけ」を消してみる</h2>
+<p>金曜日のメモを「痛みあり」にして，3日間のまとめを「痛みは1日だけ」から「痛みあり」に変えてみてください．</p>
+<p>金曜日に歯が痛かったのは確かです．でも，土日も痛かったかもしれません．金曜日のメモを何度読み返しても，そこは分かりません．</p>
+<p>前回は「今は」の二文字でした．今回は「1日だけ」．月曜日に要約を作ったとき，この言葉が，あとでこんなふうに役に立つと，私なら気づいただろうか．</p>
+<section id="year" aria-labelledby="yeartitle">
+<h2 id="yeartitle" class="ser">1年分の記録だったら，どこを開く？</h2>
+<p>最初の質問には，金曜日のメモを一枚開けば答えられました．これが1年分，10年分となったら，どの記録から見ていけばよいでしょうか．</p>
+<p>私の研究では，残っている記録とつじつまが合う過去に，どんな可能性があるかを考えます．その中に，質問への答えが「はい」になる過去と「いいえ」になる過去が両方あれば，まだ決められません．</p>
+<p>では，どのメモを開けば，その二つを見分けられるだろうか．なるべく少ない手間で済ませたい．ここから，数学の問題になります．</p>
+<details class="more">
+<summary>数学に少し興味のある方へ　365日分の計算</summary>
+<div>
+<p>今度は一日ごとに，ある出来事があれば1，なければ0と記録します．「最近何日間に何回あったか」に，その期間より古い一日の分を足すことにします．期間も，追加する日も，後から自由に決めます．答えは1回分までずれてもよいとします．</p>
+<p>365日分を，累計が3の倍数に届いたかどうかを使って，121個の「はい・いいえ」にまとめました．日ごとの原記録は別に残します．</p>
+<p>追加したい日が読めるなら，そこを一度確かめれば足ります．ところが，その一日だけが失われると，このまとめ方では，最も手間のかかる場合に<strong>ちょうど180日分</strong>の確認が必要になります．</p>
+<p>そこで，あらかじめ19日おきに，今日からそこまでの累計を3で割った余りが2かどうかも記録しておきます．20日目から343日目まで，合わせて18か所です．</p>
+<p>これで，一日分が失われても，確認は<strong>最大9日分</strong>で済みます．18か所が一番少ないかどうかは，まだ分かりません．この数字は，ここで決めた数学の問題についてのものです．</p>
+</div>
+</details>
+</section>
+<h2 class="ser">それで，土曜日だったのかなあ</h2>
+<p>さて，妄想の中の歯科医院に戻ります．</p>
+<p>「土日に痛かったことは分かります．ただ，どちらの日だったかは，この記録では分かりません」</p>
+<p>そう言われて，ふと，</p>
+<p>「あっ，そういえば，あの日，出掛けていたような……」</p>
+<p>今度は，私の方が，スマホのカレンダーを開き始めるかもしれません．</p>
+<p>予定が書いてあったところで，歯が痛かった証拠にはなりません．でも，その日のことを少し思い出すきっかけにはなるかもしれません．</p>
+<p>そんな話を，先生や歯科衛生士さんと一緒にできる時間が，少しでも増えたらいいなあと思います．</p>
+</div>
+<nav class="related" aria-label="関連する読み物">
+<a href="./medical-ai-and-memory.html">前の記事　医療AIの未来と記憶</a>
+<a href="./dental-math-09.html">歯科と数学　第9回　記憶の証人</a>
+<a href="../#applications">ブログの応用研究一覧へ</a>
+</nav>
+<a class="return" href="#main">記事の先頭へ戻る ↑</a>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2027 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>(function(){
+'use strict';
+const $=id=>document.getElementById(id),lab=document.querySelector('.memory .lab');
+const label=v=>v?'痛みあり':'痛みなし';
+const days=['金曜日','土曜日','日曜日'];
+function change(){
+ const f=lab.querySelector('input[name=fri]:checked').value,one=$('one').checked;
+ const reply=$('reply');
+ const cases=Array.from({length:8},(_,x)=>[x&1,(x>>1)&1,(x>>2)&1]).filter(r=>{
+    const count=r[0]+r[1]+r[2];
+    return (f==='?'||r[0]===Number(f))&&(one?count===1:count>=1);
+ });
+ const yes=cases.every(r=>r[1]+r[2]>0),no=cases.every(r=>!r[1]&&!r[2]);
+ const title=yes?'はい．土日の少なくとも一日は痛かった．':no?'いいえ．土日はどちらも痛くなかった．':'土日に痛みがあったかは，分かりません．';
+ let msg='';
+ if(no)msg='痛かった一日は金曜日です．これで，土日についても分かりました．';
+ else if(yes)msg=one?'痛かった一日は，土曜か日曜です．どちらだったかまでは，この記録からは分かりません．':'金曜日は痛くなかったので，土曜か日曜，あるいは両方とも痛かったことになります．';
+ else if(f==='?')msg='金曜日だけ痛かった場合も，土曜日だけ痛かった場合も，残っているまとめと合います．';
+ else msg='金曜日だけ痛かった場合も，金曜日と土曜日に痛かった場合も，「痛みあり」と書けます．';
+ $('entry').textContent=f==='?'?'メモなし':label(Number(f));
+ reply.firstElementChild.textContent=title;reply.lastElementChild.textContent=msg;
+ reply.classList.toggle('unknown',!yes&&!no);
+ $('versions').querySelector('summary').textContent='記録に合う '+cases.length+' 通りを見る';
+ $('patterns').innerHTML='<table><thead><tr>'+days.map(d=>'<th scope="col">'+d+'</th>').join('')+'</tr></thead><tbody>'+cases.map(r=>'<tr>'+r.map(k=>'<td class="'+(k?'pain':'')+'">'+label(k)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+let open=$('open-note'),panel=$('change');
+open.addEventListener('click',()=>{panel.hidden=false;open.hidden=true;change();$('none').focus({preventScroll:true})});
+panel.addEventListener('change',change);
+$('reset').onclick=()=>{
+ $('none').checked=$('one').checked=true;$('versions').open=false;
+ $('entry').textContent='未確認';$('reply').classList.remove('unknown');
+ $('reply').firstElementChild.textContent='まだ，どちらとも言えません．';
+ $('reply').lastElementChild.textContent='痛かった一日は，金・土・日のどの日でもあり得ます．';
+ panel.hidden=true;open.hidden=false;open.focus({preventScroll:true});
+};
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
