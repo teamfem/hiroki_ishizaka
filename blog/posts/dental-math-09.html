@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>記憶の証人｜歯科と数学 第9回</title>
+<meta name="description" content="私は医学者ではありません．「前にもあった」と「前からずっとあった」は，どこが違うのでしょうか．歯科医院で一緒に見返す写真と，冷蔵庫の赤い磁石を題材に，数学者の視点から考えます．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-09.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="数学者の視点から｜記憶の証人">
+<meta property="og:description" content="私は医学者ではありません．「前にもあった」と「前からずっとあった」は，どこが違うのでしょうか．歯科医院で一緒に見返す写真と，冷蔵庫の赤い磁石を題材に，数学者の視点から考えます．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-09.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta name="twitter:description" content="私は医学者ではありません．「前にもあった」と「前からずっとあった」は，どこが違うのでしょうか．歯科医院で一緒に見返す写真と，冷蔵庫の赤い磁石を題材に，数学者の視点から考えます．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第9回　記憶の証人","inLanguage":"ja","description":"私は医学者ではありません．「前にもあった」と「前からずっとあった」は，どこが違うのでしょうか．歯科医院で一緒に見返す写真と，冷蔵庫の赤い磁石を題材に，数学者の視点から考えます．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-09.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+</script>
+<style>
+.dental :is(h2,li,section){scroll-margin-top:92px}
+.dental{--ocean:#105f62;--berry:#963f53;--navy:#172f48;--quiet:#475e6b;--edge:#d2e1e3;padding-top:34px;max-width:100%;color:var(--navy);font-feature-settings:"palt" 0;line-break:strict;overflow-wrap:anywhere}
+.dental .trail{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;letter-spacing:.025em;color:var(--quiet);font-size:.86rem}
+.dental .trail a{color:var(--ocean);font-weight:750}
+.dental .cover{padding:34px 0 10px}
+.dental h1{font-size:clamp(1.75rem,5.4vw,3rem);line-height:1.35;letter-spacing:-.04em;margin:12px 0 10px;text-wrap:balance}
+.dental .deck{font-size:clamp(1.03rem,2.7vw,1.25rem);font-weight:600;color:var(--quiet);margin:0 0 16px}
+.dental .ser{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.dental .byline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;font-weight:600;color:var(--quiet);padding:0 0 20px;border-bottom:1px solid var(--edge)}
+.dental .tagline,.dental .label{color:var(--ocean);font-size:.78rem;font-weight:800;letter-spacing:.09em}
+.dental .article-prose{line-height:1.95}
+.dental h2{font-size:clamp(1.28rem,3vw,1.64rem);line-height:1.5;margin:2.1em 0 .85em;text-wrap:pretty}
+.dental p{margin:0 0 1em}
+.dental .intro{margin-top:16px;font-size:1.08rem}
+.dental .minor{font-size:.88rem;color:var(--quiet);line-height:1.75}
+.dental .cover{padding-top:23px}
+.dental h1{font-size:clamp(1.55rem,5.8vw,2.7rem);letter-spacing:-.042em;line-height:1.44;margin:12px 0 21px}
+.dental .ser span{display:inline-block}
+.dental .byline a{color:var(--ocean);text-decoration:underline;text-underline-offset:.22em}
+.dental .math-author{margin:17px 0 16px;line-height:1.7;padding:15px 20px;border-left:4px solid #995020;background:#faf1e5;color:#342a24;border-radius:0 10px 10px 0;font-size:.96rem}
+.dental .math-author strong{display:block;color:#763317;font-size:clamp(1.04rem,3.5vw,1.2rem);line-height:1.6;font-weight:800}
+.dental .math-author p{margin:6px 0 0}
+.dental .purpose{color:var(--navy);line-height:1.8;margin-bottom:14px}
+.dental .purpose b{display:block;color:var(--ocean);font-weight:800;letter-spacing:.05em;font-size:.94rem;margin-bottom:3px}
+.dental .purpose p{font-size:clamp(1.05rem,2.75vw,1.21rem);font-weight:680;margin:0}
+.dental .quote{font-size:clamp(1.12rem,3vw,1.37rem);line-height:1.82;color:var(--ocean);font-weight:700;margin:1.15em 0}
+.dental .lab{padding:clamp(16px,4vw,30px);border-radius:17px;margin:1.6em 0 1.45em;border:1px solid var(--edge)}
+.dental .lab{background:white;box-shadow:0 10px 25px rgba(20,32,51,.045)}
+.dental .lab h2{font-size:clamp(1.22rem,3.1vw,1.55rem);margin:.25em 0 .65em;line-height:1.5}
+.dental .lab fieldset{position:relative;min-inline-size:0;padding:0;border:0;margin:1.15em 0 .95em}
+.dental .lab legend{padding:0;font-size:.95rem;line-height:1.7;font-weight:670;margin-bottom:.75em}
+.dental .lab input{position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0;overflow:hidden}
+.dental .options{display:grid;grid-template-columns:.82fr 1.16fr 1.16fr;gap:8px;max-width:560px;margin:0 auto 20px}
+.dental .options label{font-size:.96rem;background:white;border:1px solid #99b5bd;min-height:46px;border-radius:9px;font-weight:690;line-height:1.45;text-align:center;display:grid;place-items:center;padding:7px;cursor:pointer}
+.dental .options label:hover{background:#eff6f6}
+.dental .talk{padding:15px 22px;margin:1.3em 0;border-left:4px solid var(--ocean);border-radius:0 11px 11px 0;background:#ebf4f4}
+.dental .talk p,.dental .words p{margin:0}
+.dental .talk p+p{margin-top:.55em}
+.dental .words{margin:1.3em 0;line-height:2.1;font-size:clamp(1.03rem,3.55vw,1.3rem)}
+.dental .words strong{color:var(--ocean);background:linear-gradient(transparent 68%,#cce9e3 0)}
+.dental .options{grid-template-columns:repeat(3,1fr);max-width:490px}
+#unknown:checked~.options [for=unknown],#present:checked~.options [for=present],#absent:checked~.options [for=absent]{background:var(--ocean);color:white;border-color:var(--ocean)}
+#unknown:focus-visible~.options [for=unknown],#present:focus-visible~.options [for=present],#absent:focus-visible~.options [for=absent],.dental summary:focus-visible{outline:3px solid #275bb8;outline-offset:3px}
+.dental .week{display:none}
+#unknown:checked~.view .unknown,#present:checked~.view .present,#absent:checked~.view .absent{display:block}
+.dental .calendar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 auto 18px;max-width:490px}
+.dental .day{text-align:center;line-height:1.5;background:#f5f8fb;border:1px solid #d3dfe3;border-radius:9px;display:grid;justify-items:center;align-items:center;padding:9px 0;font-weight:650}
+.dental .day em{font-style:normal;font-size:.88rem}
+.dental .day small{font-size:.83rem}
+.dental .day.missing{color:#7d4c12;background:#fff7e6;border:1px dashed #c79551}
+.dental .day.marked{background:#fcf1f3;border-color:#e6c8cd;color:#753545}
+.dental .icon{font:700 1.55rem/1 system-ui;display:grid;place-items:center;height:39px;width:100%;margin:1px 0 3px}
+.dental .marked .icon:before,.dental .spot:before{display:block;content:"";width:24px;height:24px;border-radius:50%;background:var(--berry);box-shadow:inset 0 -3px 0 #783245}
+.dental .caption{font-size:.9rem;color:var(--quiet);margin:1.05em 0 .45em}
+.dental .comment{padding:14px 18px;background:#eaf4f3;border-radius:11px;line-height:1.75;margin:0}
+.dental .comment b{display:block;margin-bottom:5px;color:#134d51;line-height:1.57;font-size:1.09rem}
+.dental .lab .hint{font-size:.87rem;color:var(--quiet);margin:.9em 0 .8em}
+.dental .lab fieldset{margin-bottom:0}
+.dental .lab p:last-child{margin-bottom:0}
+.dental .patterns{padding:11px 0 0;border-top:1px solid var(--edge);margin-top:12px}
+.dental .patterns summary{font-size:.95rem;cursor:pointer;color:var(--ocean);font-weight:760;padding:5px 0}
+.dental .patterns p{font-size:.91rem;margin:.5em 0 .7em}
+.dental .patterns table{max-width:455px;margin:.6em auto 0;font-size:.88rem;line-height:1.6;border-radius:0}
+.dental .patterns table th,.dental .patterns table td{text-align:center;vertical-align:middle;padding:5px 1px;width:20%;font-weight:700}
+.dental .patterns table td{height:33px}
+.dental .patterns tr td:nth-child(3),.dental .patterns tr th:nth-child(3){background:#edf6f5}
+.dental .spot:before{width:13px;height:13px;margin:auto;box-shadow:none}
+#present:checked~.patterns .noWed,#absent:checked~.patterns .yesWed{display:none}
+.dental .return{display:none;font-size:.92rem;margin-top:18px}
+@media(max-width:955px){body .site-toplink{display:none!important}.dental .return{display:inline-block}}
+@media(max-width:540px){
+ .dental{padding-top:16px}.dental .cover{padding:16px 0 3px}.dental .byline{font-size:.83rem;gap:4px 15px}.dental .article-prose{font-size:1rem}
+ .dental .math-author{font-size:.92rem;padding:12px 13px;margin:12px 0 13px}.dental .purpose p{line-height:1.78}
+ .dental .talk{padding:12px 14px}.dental .lab{padding:15px}.dental .options{gap:5px;margin-bottom:15px}
+ .dental .options label{padding:7px 2px;font-size:.92rem}
+ .dental .calendar{gap:4px;margin-bottom:14px}.dental .day{padding:7px 0}.dental .day small{font-size:.77rem}.dental .day em{font-size:.84rem}
+ .dental .icon{height:32px;font-size:1.27rem}.dental .marked .icon:before{width:21px;height:21px}
+ .dental .comment{padding:12px 13px;line-height:1.68}.dental .comment b{font-size:1rem}
+}
+@media(max-width:359px){.dental .lab{padding:11px}.dental .day small{font-size:.71rem}.dental .options label{font-size:.86rem}}
+@media print{.topbar,.dental .trail,.footer,.dental .byline a,.dental .return,.dental .options,.dental .patterns,.dental .hint{display:none}.dental .week{display:block;break-inside:avoid;margin:0 0 22px}.dental .lab{box-shadow:none}.dental{padding:0}.dental *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main" class="article-shell dental">
+<article>
+<nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>歯科と数学</nav>
+<header class="cover">
+<div class="tagline">歯科と数学　第9回</div>
+<h1 class="ser">記憶の証人</h1>
+<div class="purpose"><b>この研究の目的</b><p>患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．</p></div>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong>
+<p>数値解析を専門とする数学者の視点から，写真や記録をもとに，過去のことをどこまで確かめられるかを考えます．診断や治療についての話ではありません．</p></aside>
+<div class="byline"><time datetime="2026-12-31">2026年12月31日</time><a href="#magnet">赤い磁石の数学実験へ ↓</a></div>
+</header>
+<div class="article-prose">
+<p class="intro">歯科医院で，歯科衛生士さんと一緒に，前に撮った写真を見ているとします．例えば，こんな会話を想像してみてください．</p>
+<div class="talk"><p>「あのとき，気にされていたのは，ここでしたね」</p>
+<p>「ああ，そうでした．あの頃，ちょうど旅行に出かける前で，旅行先で歯が痛くなったらどうしようかと，心配していたんですよ」</p></div>
+<p>歯の写真に，旅行の予定は写っていません．</p>
+<p>それでも，その一枚を一緒に見ているうちに，当時の自分が何を心配していたのかまで思い出す．</p>
+<p>そして，私なら，もう一つ，うれしく思うことがあります．</p>
+<p class="quote ser">「よく覚えていてくださいましたね」</p>
+<p><a href="./dental-math-08.html#thanks">前回の記事の最後</a>に，写真を撮り，記録を残し，次の受診のときに一緒に見返してくださる方々への感謝を書きました．その方々も，残してくださった一枚の写真も，私にとっては，いわば<strong>「記憶の証人」</strong>です．</p>
+
+<h2>「前にも」と「ずっと」</h2>
+<p>さて，ここで少々，数学者の癖が出てきます．</p>
+<div class="words ser"><p>「ここ，<strong>前にも</strong>ありましたね」</p><p>「ここ，<strong>前からずっと</strong>ありましたね」</p></div>
+<p>私自身，何気なく「前からずっと」と言ってしまいそうです．ところで，前回の写真と今回の写真を見比べただけで，この「ずっと」まで分かるのでしょうか．</p>
+<p>いったん歯科医院を出て，家の冷蔵庫の前に移動しましょう．</p>
+
+<section class="lab" id="magnet" aria-labelledby="magnet-title">
+<div class="label">小さな数学実験</div>
+<h2 id="magnet-title">冷蔵庫の赤い磁石</h2>
+<p>歯科医院の次の予約日を書いた紙を，赤い磁石で冷蔵庫に留めました．月曜日と金曜日，朝8時に撮った写真には，どちらにも赤い磁石が写っています．</p>
+<p><strong>月曜日から金曜日まで，毎朝8時に赤い磁石は付いていたでしょうか．</strong></p>
+<p>写真を撮れば，その時に磁石が付いているかどうかは，はっきり分かるとします．</p>
+<fieldset>
+<legend>水曜日の朝8時にも写真が一枚あったら？</legend>
+<input type="radio" name="wed" value="unknown" id="unknown" checked>
+<input type="radio" name="wed" value="present" id="present">
+<input type="radio" name="wed" value="absent" id="absent">
+<div class="options"><label for="unknown">写真なし</label><label for="present">磁石あり</label><label for="absent">磁石なし</label></div>
+<div class="view" aria-live="polite" aria-atomic="true">
+<div class="week unknown"><div class="calendar"><div class="day marked"><em>月曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>火曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day missing"><em>水曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day missing"><em>木曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>金曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div></div><p class="comment"><b>二枚だけでは，まだ分かりません．</b>火・水・木の三日間は，それぞれ「あり」か「なし」．全部で8通りの並びが考えられます．</p></div>
+<div class="week present"><div class="calendar"><div class="day marked"><em>月曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>火曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>水曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>木曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>金曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div></div><p class="comment"><b>水曜日もあり．まだ分かりません．</b>火曜と木曜の分が残っています．4通りのうち，5日とも付いていたのは1通りです．</p></div>
+<div class="week absent"><div class="calendar"><div class="day marked"><em>月曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div><div class="day missing"><em>火曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day empty"><em>水曜</em><span aria-hidden="true" class="icon">ー</span><small>なし</small></div><div class="day missing"><em>木曜</em><span aria-hidden="true" class="icon">？</span><small>不明</small></div><div class="day marked"><em>金曜</em><span aria-hidden="true" class="icon"></span><small>あり</small></div></div><p class="comment"><b>水曜日はなし．これで答えが出ました．</b>残った4通りのどれを選んでも，水曜日には付いていません．「5日とも付いていた」という答えは消えました．</p></div>
+
+</div>
+<p class="hint">「？」は，その日の写真がないという意味です．</p>
+<details class="patterns"><summary>あり得る並びを全部見てみる</summary>
+<p>赤い丸は「付いていた」，横線は「付いていなかった」です．選んだ写真と矛盾しないものだけを並べます．</p>
+<table aria-label="記録と矛盾しない月曜から金曜の並び"><thead><tr><th scope="col">月曜</th><th scope="col">火曜</th><th scope="col">水曜</th><th scope="col">木曜</th><th scope="col">金曜</th></tr></thead><tbody><tr class="yesWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="yesWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="noWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="noWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="yesWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="yesWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="noWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr><tr class="noWed"><td><span role="img" class="spot" aria-label="あり"></span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" aria-label="なし">ー</span></td><td><span role="img" class="spot" aria-label="あり"></span></td></tr></tbody></table>
+</details>
+</fieldset>
+</section>
+<p>水曜日の写真にも磁石が写っていれば，月・水・金の三日分がそろいます．でも，火曜日の朝だけは，外して机の上に置いていたかもしれません．</p>
+<p>反対に，水曜日に磁石が付いていなければ，火曜日と木曜日がどうであれ，<strong>「毎朝付いていたわけではない」と，この一枚で分かります．</strong></p>
+<p>面白いのは，水曜日に磁石があっても，なくても，考えられる並びは8通りから4通りに減ることです．どちらも半分です．ところが，最初の問いに答えが出るのは，片方だけです．</p>
+<p class="minor">ここでいう「毎朝」は，5日間の朝8時のことです．仮に5枚全部に磁石が写っていても，昼間に一度も外さなかったかどうかは，また別の問いです．</p>
+
+<h2>二枚の写真の間のことを，誰に聞くか</h2>
+<p>冷蔵庫の話でしたら，もっと簡単な方法がありそうです．</p>
+<p class="quote ser">「火曜日の朝，あの磁石，どこかで使った？」</p>
+<p>家にいる人に聞いてみればいい．「ああ，あの日は私が朝7時に外して，お昼まで机の上に置いていたよ」と，覚えている人がいるかもしれません．</p>
+<p>そう考えていたら，最初の歯科医院での会話を，もう少し続けたくなりました．</p>
+<p>前の写真を撮ってもらった日から，次に診察の椅子に座る日まで．その間，食事をし，歯を磨き，ときには旅行に出かけて，毎日を過ごしてきたのは，患者さん自身です．</p>
+<p>例えば，歯科医師や歯科衛生士の方が，前の写真を見せながら，</p>
+<p class="quote ser">「あれから，どうでしたか？」</p>
+<p>と尋ねる．今度は，患者である私の方が，二枚の写真の間のことをお話しする番です．</p>
+<p>もちろん，私の記憶もあやふやです．旅行の前だと思っていた写真が，日付を見たら旅行から帰った後のものだった，ということだってあり得ます．</p>
+<p>写真を見て，私が思い出す．私の話を聞いて，歯科衛生士さんが別の日の記録を開く．その日付を見て，今度は私が記憶違いに気づく．</p>
+<p><strong>患者さんもまた，記憶の証人なのですね．</strong></p>
+
+<h2>写真を並べてくれるAIに望むこと</h2>
+<p>もし，AIがこれまでの写真や記録を整理してくれるようになったら，私には一つ，お願いがあります．</p>
+<p>先ほどの冷蔵庫の写真が月曜日と金曜日の二枚しかないとき，火・水・木の「？」は，そのまま残しておいてほしいのです．</p>
+<p>写真から確かめられることと，写真を見て私が思い出したこと．この二つを区別しておけば，後でまた一緒に確かめることができます．</p>
+<p>数学者として，二枚の写真からどこまで分かるかを考えていたら，最後は，ごく普通の問いにたどり着きました．</p>
+<p class="quote ser">「あれから，どうでしたか？」</p>
+<p>今度，歯科医院でそう聞かれたら，いつもより少し丁寧に，その間のことを思い出してみようと思います．</p>
+</div>
+<nav class="related" aria-label="関連する読み物"><a href="./dental-math-08.html">前の記事　そもそも，この研究は歯科医療の現場で意味があるのだろうか</a><a href="../#applications">ブログの応用研究一覧へ</a></nav>
+<a class="return" href="#main">記事の先頭へ戻る ↑</a>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2026 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
