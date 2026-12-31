@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写真では右へ．実際には左へ？｜歯科と数学 第11回</title>
+<meta name="description" content="私は医学者ではありません．数値解析を専門とする数学者の視点から，口腔内写真の撮り方と実際の変化を考えます．二つの数学実験で，写真の目印から熱方程式の逆問題，観測可能性へと進みます．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-11.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="数学者の視点から｜写真では右へ．実際には左へ？">
+<meta property="og:description" content="私は医学者ではありません．数値解析を専門とする数学者の視点から，口腔内写真の撮り方と実際の変化を考えます．二つの数学実験で，写真の目印から熱方程式の逆問題，観測可能性へと進みます．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-11.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta name="twitter:description" content="私は医学者ではありません．数値解析を専門とする数学者の視点から，口腔内写真の撮り方と実際の変化を考えます．二つの数学実験で，写真の目印から熱方程式の逆問題，観測可能性へと進みます．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第11回　写真では右へ．実際には左へ？","inLanguage":"ja","description":"私は医学者ではありません．数値解析を専門とする数学者の視点から，口腔内写真の撮り方と実際の変化を考えます．二つの数学実験で，写真の目印から熱方程式の逆問題，観測可能性へと進みます．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-11.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+</script>
+<style>
+.dental :is(h2,li,section){scroll-margin-top:92px}
+.dental{--ocean:#105f62;--berry:#963f53;--navy:#172f48;--quiet:#475e6b;--edge:#d2e1e3;padding-top:34px;max-width:100%;color:var(--navy);font-feature-settings:"palt" 0;line-break:strict;overflow-wrap:anywhere}
+.dental .trail{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;letter-spacing:.025em;color:var(--quiet);font-size:.86rem}
+.dental .trail a{color:var(--ocean);font-weight:750}
+.dental .cover{padding:34px 0 10px}
+.dental h1{font-size:clamp(1.75rem,5.4vw,3rem);line-height:1.35;letter-spacing:-.04em;margin:12px 0 10px;text-wrap:balance}
+.dental .deck{font-size:clamp(1.03rem,2.7vw,1.25rem);font-weight:600;color:var(--quiet);margin:0 0 16px}
+.dental .ser{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.dental .byline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;font-weight:600;color:var(--quiet);padding:0 0 20px;border-bottom:1px solid var(--edge)}
+.dental .tagline,.dental .label{color:var(--ocean);font-size:.78rem;font-weight:800;letter-spacing:.09em}
+.dental .article-prose{line-height:1.95}
+.dental h2{font-size:clamp(1.28rem,3vw,1.64rem);line-height:1.5;margin:2.1em 0 .85em;text-wrap:pretty}
+.dental p{margin:0 0 1em}
+.dental .intro{margin-top:16px;font-size:1.08rem}
+.dental .minor{font-size:.88rem;color:var(--quiet);line-height:1.75}
+.dental .cover{padding-top:23px}
+.dental h1{font-size:clamp(1.55rem,5.8vw,2.7rem);letter-spacing:-.042em;line-height:1.44;margin:12px 0 21px}
+.dental .ser span{display:inline-block}
+.dental .byline a{color:var(--ocean);text-decoration:underline;text-underline-offset:.22em}
+.dental .math-author{margin:17px 0 16px;line-height:1.7;padding:15px 20px;border-left:4px solid #995020;background:#faf1e5;color:#342a24;border-radius:0 10px 10px 0;font-size:.96rem}
+.dental .math-author strong{display:block;color:#763317;font-size:clamp(1.04rem,3.5vw,1.2rem);line-height:1.6;font-weight:800}
+.dental .math-author p{margin:6px 0 0}
+.dental .purpose{color:var(--navy);line-height:1.8;margin-bottom:14px}
+.dental .purpose b{display:block;color:var(--ocean);font-weight:800;letter-spacing:.05em;font-size:.94rem;margin-bottom:3px}
+.dental .purpose p{font-size:clamp(1.05rem,2.75vw,1.21rem);font-weight:680;margin:0}
+.dental .quote{font-size:clamp(1.12rem,3vw,1.37rem);line-height:1.82;color:var(--ocean);font-weight:700;margin:1.15em 0}
+.dental .lab{padding:clamp(16px,4vw,30px);border-radius:17px;margin:1.6em 0 1.45em;border:1px solid var(--edge)}
+.dental .lab{background:white;box-shadow:0 10px 25px rgba(20,32,51,.045)}
+.dental .lab h2{font-size:clamp(1.22rem,3.1vw,1.55rem);margin:.25em 0 .65em;line-height:1.5}
+.dental [hidden]{display:none!important}
+.dental .slip{background:#fff3ba;color:#3b3821;padding:18px 15px 21px;box-shadow:0 4px 8px #63533115;border-top:12px solid #f5e79e;max-width:410px;font-size:clamp(1rem,3.2vw,1.22rem);font-weight:600;line-height:1.7;margin:1.25em auto 1.45em;text-align:center}
+.dental .result{line-height:1.7;background:#eaf5f2;border-radius:10px;padding:14px 18px;margin:1em 0 .9em}
+.dental .result strong{display:block;color:var(--ocean);font-size:1.05rem;margin-bottom:3px}
+.dental .extra{border:1px solid var(--edge);background:#fff;margin:1.4em 0;padding:0 18px;border-radius:12px;font-size:.97rem}
+.dental .extra summary{cursor:pointer;font-weight:700;line-height:1.7;padding:13px 0;color:var(--ocean)}
+.dental .extra[open] summary{border-bottom:1px solid var(--edge);margin-bottom:13px}
+.dental :is(summary,button,input):focus-visible{outline:3px solid #a34f20;outline-offset:3px}
+.dental .lab p:last-child{margin-bottom:0}
+.dental .ctrl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:10px 0}
+.dental .ctrl button{color:var(--navy);font:inherit;font-size:.96rem;cursor:pointer;border:1px solid #92b0ba;background:white;border-radius:9px;min-height:45px;font-weight:650;line-height:1.45;padding:8px}
+.dental .ctrl button[aria-pressed=true]{color:white;background:var(--ocean);border-color:var(--ocean);box-shadow:inset 0 -3px 0 #07444a}
+.dental .ctrl button:hover{border-color:var(--ocean)}
+.dental .pair,.dental .temp-view{margin:22px 0 15px;font-variant-numeric:tabular-nums}
+.dental .row{display:grid;align-items:center;grid-template-columns:3em minmax(0,1fr) 4em;line-height:1.5;gap:14px;margin:15px 0;font-size:.96rem}
+.dental .row> :last-child{text-align:right;white-space:nowrap}
+.dental .row b:last-child{color:#93431f}
+.dental .ruler{font-size:.92rem;color:var(--quiet);margin-bottom:8px}
+.dental .ruler b{color:var(--ocean)}
+.dental .ruler div{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:.82rem}
+.dental .ruler div span:nth-child(2){text-align:center}
+.dental .ruler div span:last-child{text-align:right}
+.dental .rail{height:24px;background:linear-gradient(90deg,#75bbb1 var(--p),#e3eeed var(--p));border-inline:1px solid #859d9e;position:relative}
+.dental .rail:after{content:"";background:#9e3716;position:absolute;left:var(--p);top:-3px;bottom:-3px;width:3px;transform:translateX(-50%)}
+.dental .marked .rail i{position:absolute;left:var(--m);top:-3px;bottom:-3px;border-left:2px dashed var(--navy)}
+.dental .marked .rail i:before{content:"";position:absolute;background:var(--navy);width:8px;height:8px;transform:rotate(45deg);left:-5px;top:-2px}
+.dental .lab input{cursor:pointer;accent-color:var(--ocean)}
+.dental .mark-check{display:flex;align-items:center;gap:10px;cursor:pointer;line-height:1.62;font-weight:650;font-size:.96rem;min-height:44px}
+.dental .mark-check input{width:20px;height:20px;flex-shrink:0;margin:0}
+.dental .bridge{max-width:560px;margin:1.5em auto}
+.dental .bridge table{margin:0 0 .35em;font-size:.96rem;line-height:1.55;font-variant-numeric:tabular-nums}
+.dental .bridge :is(th,td){padding:10px 4px;text-align:center;vertical-align:middle}
+.dental .bridge caption{text-align:left;font-weight:700;color:var(--ocean);margin-bottom:9px}
+.dental .bridge tbody tr:nth-child(2)>*{background:#e3f3ef;color:var(--ocean);font-weight:750}
+.dental .bridge tbody th{background:white}
+.dental .time-line,.dental .time-ends{display:flex;justify-content:space-between;align-items:center}
+.dental .time-line{font-weight:700;margin-top:20px;font-variant-numeric:tabular-nums}
+.dental .time-ends{color:var(--quiet);font-size:.83rem}
+.dental #elapsed{display:block;width:100%;margin:0;height:28px}
+.dental .temp-view .row{grid-template-columns:2.4em minmax(0,1fr) 5.2em}
+.dental .temp-view .row b:last-child{color:var(--navy)}
+.dental .bar{height:33px;position:relative;border-radius:4px;box-shadow:inset 0 0 0 1px #192b4926;background:linear-gradient(90deg,#dca78d,#f8f1d8,#90aeca)}
+.dental .cold{background:linear-gradient(90deg,#90aeca,#f8f1d8,#dca78d)}
+.dental .bar:after{content:"";position:absolute;left:var(--sensor,50%);top:-4px;bottom:-4px;width:3px;background:#132a42;box-shadow:0 0 0 1px white;transform:translateX(-50%)}
+.dental .scale{display:flex;gap:8px;justify-content:center;align-items:center;font-size:.81rem;color:var(--quiet)}
+.dental .scale i{display:block;width:22%;height:9px;background:linear-gradient(90deg,#286bab,#f8f1d8,#b93c24);border-radius:4px}
+.dental .formula{font-family:"Times New Roman",Georgia,serif;line-height:1.9;font-size:1.08rem;margin:1em 0;text-align:center;background:#f4f8f8;padding:.65em .15em}
+.dental .formula :is(sub,sup){line-height:0}
+.dental .refs{font-size:.92rem}
+.dental .return{display:none;font-size:.92rem;margin-top:18px}
+@media(max-width:955px){body .site-toplink{display:none!important}.dental .return{display:inline-block}}
+@media(max-width:540px){
+ .dental{padding-top:16px}.dental .cover{padding:16px 0 3px}.dental .byline{font-size:.83rem;gap:4px 14px}.dental .article-prose{font-size:1rem}
+ .dental .math-author{font-size:.92rem;padding:12px 13px;margin:12px 0 13px}.dental .purpose p{line-height:1.78}
+ .dental .lab{padding:15px}.dental .ctrl{gap:5px}.dental .ctrl button{font-size:.89rem;padding:7px 2px}
+ .dental .result{padding:12px 14px}.dental .result strong{font-size:1rem}
+ .dental .slip{padding:13px 5px 17px}.dental .extra{padding:0 13px}
+ .dental .row,.dental .temp-view .row{font-size:.87rem;gap:8px;grid-template-columns:2.3em minmax(0,1fr) 4.5em}
+ .dental .temp-view .row{grid-template-columns:1.75em minmax(0,1fr) 4.75em}
+ .dental .mark-check{font-size:.9rem}.dental .bridge table{font-size:.9rem}
+}
+@media(max-width:359px){.dental .lab{padding:10px}.dental .ctrl button{font-size:.8rem}.dental .bridge table{font-size:.83rem}}
+@media print{.topbar,.dental .trail,.footer,.dental .byline a,.dental .return,.dental .ctrl,.dental .extra:not([open]),#heat-tools,#toggle{display:none}.dental .lab{box-shadow:none;break-inside:avoid}.dental{padding:0}.dental *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main" class="article-shell dental">
+<article>
+<nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>歯科と数学</nav>
+<header class="cover">
+<div class="tagline">歯科と数学　第11回</div>
+<h1 class="ser"><span>写真では右へ．</span><span>実際には左へ？</span></h1>
+<div class="purpose"><b>この研究の目的</b><p>患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．</p></div>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong>
+<p>あくまでも，数値解析を専門とする数学者の視点から書いています．ここで使うのは，私が数学実験のために作った図です．実際の患者さんの写真は使っていません．病状の改善や悪化を判断するものでもありません．</p></aside>
+<div class="byline"><time datetime="2026-12-31">2026年12月31日</time><a href="#photo">写真の実験へ ↓</a><a href="#heat">温度計の実験へ ↓</a><a href="#pde">数学の話へ ↓</a></div>
+</header>
+<div class="article-prose">
+<p class="intro"><a href="./dental-math-10.html">前回</a>，予約カードに貼る付箋に，こんなことを書いておこうか，という話をしました．</p>
+<p class="slip ser">「4月と7月の間にも，写真，あったかな」</p>
+<p>仮に，5月の写真が一枚，見つかったとします．</p>
+<p>ところが，私が見たかった所が，ちょうど写っていない．</p>
+<p>「ああ，これは使えないなあ」</p>
+<p>と思いそうです．でも，この写真，ちょっと取っておいてください．あとで使います．</p>
+
+<h2>写真を二枚，並べてみる</h2>
+<p>例えば，歯と歯ぐきの境目が，前と比べて動いたかどうか，歯科衛生士さんと一緒に写真を見ているとします．</p>
+<p>歯の形をそのまま扱うのは難しいので，まず，同じ歯の同じ場所に一本の線を引いたつもりで，その線と境目が交わる所だけを見ます．線の両端を，どちらの写真でも0と100にそろえました．</p>
+
+<section class="lab" id="photo" aria-labelledby="photo-title">
+<div class="label">数学実験　1</div>
+<h2 id="photo-title">40から50へ．どちらに動いた？</h2>
+<p>茶色の縦線が境目です．上の二本が写真，下の二本が，その写真とつじつまの合う模型です．</p>
+<div class="ctrl" id="shots" role="group" aria-label="7月の撮り方を選ぶ" hidden>
+<button type="button" data-shot="0" aria-pressed="true">撮り方 A</button><button type="button" data-shot="1" aria-pressed="false">撮り方 B</button><button type="button" data-shot="2" aria-pressed="false">撮り方 C</button>
+</div>
+<div id="strips">
+<div class="pair">
+<div class="row ruler" aria-hidden="true"><b>写真</b><div><span>0</span><span>50</span><span>100</span></div><span>位置</span></div>
+<div class="row"><span>4月</span><div class="rail" style="--p:40%;--m:60%" aria-hidden="true"><i></i></div><b>40</b></div>
+<div class="row"><span>7月</span><div class="rail" id="on-film" style="--p:50%;--m:60%" aria-hidden="true"><i></i></div><b>50</b></div>
+</div>
+<div class="pair">
+<div class="row ruler" aria-hidden="true"><b>模型</b><div><span>0</span><span>50</span><span>100</span></div><span>位置</span></div>
+<div class="row"><span>4月</span><div class="rail" style="--p:40%;--m:60%" aria-hidden="true"><i></i></div><b>40</b></div>
+<div class="row"><span>7月</span><div class="rail" id="on-tooth" style="--p:50%;--m:60%" aria-hidden="true"><i></i></div><b id="tooth-value">50</b></div>
+</div>
+</div>
+<label class="mark-check" id="toggle" hidden><input type="checkbox" id="landmark"> 模型の60の所に，動かない目印を付ける</label>
+<div class="result" role="status" aria-live="polite" aria-atomic="true"><strong id="shift">A　模型でも右へ10動きました．</strong><span id="shift-note">撮り方を B，C と変えて，上の写真と下の模型を見比べてみてください．</span></div>
+<noscript><p>撮り方 B では模型の境目は40のまま，C では約33.3です．どちらも7月の写真では50に写ります．</p></noscript>
+<p class="minor">4月は模型の目盛りどおりに写るとしました．7月は，撮り方ごとに，写真でちょうど50に写るように模型の境目の位置を選んでいます．撮影したために境目が動く，という意味ではありません．</p>
+</section>
+
+<p>写真では，どれも40から50へ．ところが，模型の上では，A は右へ，B は動かず，C は左へ．</p>
+<p>では，写真にもう一つ，動かない目印が写っていたらどうでしょう．実験で「動かない目印を付ける」にチェックを入れてみます．</p>
+<p>模型の上で60にある目印が，7月の写真では，A なら60，B なら約69.2，C なら75に写ります．</p>
+<p class="quote ser">目印が75に写っていたら，三つのうち残るのは C です．</p>
+<p>境目は写真では右に動いたように見えて，実際には左に動いていた．そんな例が作れるわけです．</p>
+<p>もちろん，実際の歯には丸みがあります．この模型のように写るという仮定を外すと，同じ目印が写っていても，また三通りの答えが出てきます．口腔内写真の撮影角度と画像の歪みについては，歯科の分野でも<a href="#ref-photo">研究されています</a>．</p>
+
+<details class="extra"><summary>もう少し数学を．なぜ75で分かるのか</summary>
+<p>線の左端から境目までの長さと，境目から右端までの長さの比をとります．位置が40なら，40 ÷ 60 ＝ 2/3 です．</p>
+<p>一直線上の点を，向きを保つ射影変換で写し，両端をそろえると，この比はどの点でも同じ倍率で変わります．これがここで使った撮り方の約束です．</p>
+<p>固定した目印が60から75に写ると，その比は 60 ÷ 40 ＝ 1.5 から，75 ÷ 25 ＝ 3 へ．撮り方の影響で2倍になりました．</p>
+<p>7月の写真で境目は50ですから，比は 50 ÷ 50 ＝ 1．これを2で割って戻せば 1/2．左と右の長さが 1 対 2 になる所，つまり約33.3です．</p>
+<p>一方，場所によって伸び縮みが違ってよいとします．4月の位置 0，40，60，100 が，動かなければ7月に 0，45，75，100 と写るように，隣同士を直線で結びます．45を50や60に変えても，左右の順序と三つの固定点の対応は変わりません．今の境目は50ですから，右へ動いた，不変，左へ動いた，がいずれも可能です．</p>
+</details>
+
+<details class="extra"><summary>1目盛り，読み違えていたら？</summary>
+<p>写真を読むとき，境目だけでなく，目印も，両端も，少しずつずれるかもしれません．先ほどの C で，4月は左から 0，40，60，100，7月は 0，50，75，100 と読んだとします．</p>
+<p>八つの位置を，それぞれ前後1目盛りまで，どのようにずらしても，この射影の模型では答えは左です．ところが，前後2目盛りまで許すと，右，左，動いていない，の全てが可能になります．</p>
+<p>どこで変わるのかを計算すると，1.3167目盛りほどでした．これは，私が作ったこの二枚の図だけの話です．写真一般の精度の基準には使えません．</p>
+</details>
+
+<h2>さて，5月の写真です</h2>
+<p>4月の写真には小さな丸が，7月の写真には小さな三角が写っていたとします．丸も三角も同じ測定線上にあって，動かない目印です．両端は毎回写っています．</p>
+<figure class="bridge">
+<table><caption>三枚の写真に写っていたもの（別の例）</caption><thead><tr><th scope="col">写真</th><th scope="col">境目</th><th scope="col">丸の位置</th><th scope="col">三角の位置</th></tr></thead>
+<tbody><tr><th scope="row">4月</th><td>40</td><td>25</td><td>―</td></tr>
+<tr><th scope="row">5月</th><td>―</td><td>33⅓</td><td>60</td></tr>
+<tr><th scope="row">7月</th><td>50</td><td>―</td><td>66⅔</td></tr></tbody></table>
+<figcaption class="minor">「―」は，そこが写っていなかったという意味です．</figcaption>
+</figure>
+<p>4月と5月なら，丸で比べられる．5月と7月なら，三角で比べられる．</p>
+<p>それぞれの目印について，左端までの長さと右端までの長さの比をとります．さきほどの撮り方の約束では，この比が，4月から5月で1.5倍，5月から7月で4/3倍になります．掛けると，ちょうど2倍です．先ほどの C と同じ答えになりました．</p>
+<p>境目が写っていない5月の写真が，4月と7月の撮り方の違いを教えてくれました．</p>
+<p>ただ，もし4月の境目の位置も分からなかったら，倍率だけ分かっても，何と比べたらいいのか困ります．</p>
+
+<h2 id="pde">偏微分方程式では，何に相当するのか</h2>
+<p>そろそろ，私が普段考えている数学の話も少し．</p>
+<p>金属の棒の左の方を温めて，しばらく置いておくと，熱が右の方にも伝わります．最初の温度が分かっていて，あとで何度になるかを計算する．このときに使うのが，偏微分方程式（PDE）の一つ，<strong>熱方程式</strong>です．</p>
+<p>今日は，これを逆にたどってみます．</p>
+<p class="quote ser">今，温度計が30℃を指している．初めに熱かったのは，棒の左端だろうか，右端だろうか．</p>
+
+<section class="lab" id="heat" aria-labelledby="heat-title">
+<div class="label">数学実験　2</div>
+<h2 id="heat-title">温度計を置く場所を変えてみる</h2>
+<p>外へ熱が逃げない，一様な棒を二本用意します．最初，甲は左端が40℃，右端が20℃．乙はその逆です．温度計は一本ずつ，同じ場所に置きます．</p>
+<div id="heat-tools" hidden>
+<div class="ctrl" id="probe" role="group" aria-label="温度計の位置">
+<button type="button" data-probe="0.5" aria-pressed="true">中央で測る</button><button type="button" data-probe="0" aria-pressed="false">左端で測る</button></div>
+<div class="ctrl" id="pattern" role="group" aria-label="初めの温度の分布">
+<button type="button" data-mode="1" aria-pressed="true">緩やかな温度差</button><button type="button" data-mode="3" aria-pressed="false">細かな温度差</button></div>
+<div class="time-line"><label for="elapsed">経過時間</label><output for="elapsed" id="clock">1</output></div>
+<input type="range" min="0" max="100" step="1" value="100" id="elapsed" aria-label="経過時間，0から1まで">
+<div class="time-ends"><span>0　初め</span><span>1　しばらく後</span></div>
+</div>
+<div class="temp-view" id="temp-view">
+<div class="row ruler" aria-hidden="true"><b>棒</b><div><span>左端</span><span>中央</span><span>右端</span></div><span>温度計</span></div>
+<div class="row"><b>甲</b><div class="bar hot" id="first" aria-hidden="true"></div><b id="read-a">30℃</b></div>
+<div class="row"><b>乙</b><div class="bar cold" id="second" aria-hidden="true"></div><b id="read-b">30℃</b></div>
+<div class="scale"><span>20℃</span><i aria-hidden="true"></i><span>40℃</span></div>
+</div>
+<div class="result" role="status" aria-live="polite" aria-atomic="true"><strong id="measured">中央はどちらも30℃です．</strong><span id="inference">初めからずっと同じです．温度計を左端に移してみてください．</span></div>
+<p class="minor">縦線が温度計です．棒全体の色は，実験の答え合わせのために見せています．判断に使えるのは温度計の数字だけです．温度は概数，時間は実験用の目盛りです．</p>
+</section>
+
+<p>この二本は，いつ中央で測っても，どちらもぴったり30℃です．一秒ごとに測っても，千回測っても，この二本の区別はつきません．</p>
+<p>ところが，「緩やかな温度差」で，時間を1にして左端で測ると，甲は35℃，乙は25℃です．この二通りのどちらかなら，一度で分かります．</p>
+<p>では，そのまま「細かな温度差」に切り替えると，どうなるか．</p>
+<p>左端は約30.02℃と約29.98℃です．差はわずか約0.04℃．もし温度計に最大で±0.1℃の誤差があったら，どちらの棒でも30℃と表示され得ます．時間を0に戻せば，左端は初めは40℃と20℃．こんなに違っていたのに，です．</p>
+<p><strong>中央では，どれほど正確に測っても区別がつかない．左端では，違いは残っていても，測定誤差に埋もれてしまうことがある．</strong></p>
+<p>数学では，前者は答えが一つに決まるかという「一意性」，後者は測定値が少しずれたときに答えがどれだけ変わるかという「安定性」の問題です．</p>
+
+
+<h2>私が数学の研究で知りたいこと</h2>
+<p>現在の温度から初めの温度を求める問題を，<strong>熱方程式の逆問題</strong>といいます．棒の一部で測った温度から，どこまで初めの状態を知ることができるか．これは，偏微分方程式の<strong>観測可能性</strong>に関わる問いです．</p>
+<p>歯の写真では，さらに，撮り方まで分からないことがあります．温度計でいえば，目盛りのずれまで一緒に調べるような話です．歯ぐきの変化を熱方程式で表したわけではありません．</p>
+<p>私は普段，方程式を計算機で解くために，領域を小さな三角形などに分ける有限要素法を研究しています．棒なら，小さな区間に分けます．</p>
+<p>では，棒を百に分け，千に分け，百万に分ければ，中央の温度計だけで，初めにどちらの端が熱かったか，分かるようになるでしょうか．</p>
+<p>困ったことに，先ほどの二本では，方程式を厳密に解いても，中央はどちらも30℃です．</p>
+<p class="quote ser">計算をもっと正確にすれば分かるのか．それとも，測る場所を一つ変えた方がよいのか．</p>
+<p>これを，計算に取りかかる前に，知りたいことに応じて判別できないだろうか．ここが，私の数値解析の研究とつながっています．</p>
+
+<details class="extra" id="formula"><summary>数式で確かめる　熱方程式と二本の棒</summary>
+<p>長さを1，熱の伝わりやすさを表す定数を κ &gt; 0 とします．熱源はなく，両端を断熱します．位置を <i>x</i>，時刻を <i>t</i>，温度を <i>u</i> とすると，</p>
+<div class="formula"><i>u</i><sub>t</sub> ＝ κ<i>u</i><sub>xx</sub>，　<i>u</i><sub>x</sub>(0, <i>t</i>) ＝ <i>u</i><sub>x</sub>(1, <i>t</i>) ＝ 0．</div>
+<p>最も緩やかな温度差が半分になる時間を1とした目盛りを τ ＝ κπ²<i>t</i> / log 2 としました．甲，乙に対して，それぞれプラス，マイナスをとると，</p>
+<div class="formula"><i>u</i><sub>±</sub>(<i>x</i>, <i>t</i>) ＝ 30 ± 10 × 2<sup>−<i>n</i>²τ</sup> cos(<i>n</i>π<i>x</i>)．</div>
+<p>これは上の方程式を満たす厳密解です．「緩やか」は <i>n</i> ＝ 1，「細かい」は <i>n</i> ＝ 3．どちらも中央では cos(<i>n</i>π/2) ＝ 0 です．左端での二本の差は，τ ＝ 1 でそれぞれ 20/2 ＝ 10℃ と 20/512 ≈ 0.039℃ になります．</p>
+<p>さらに奇数 <i>n</i> をいくらでも大きくしてみます．初めの左端の温度差は20℃のままですが，任意の正の時刻における二本の温度差は，棒全体でいくらでも小さくなります．</p>
+<p>この模型で，ある正の時刻の温度を棒全体で厳密に知ることができれば，初めの温度分布は一意に決まります．各余弦成分に掛かる係数はゼロにならないからです．一方，その係数で割って過去に戻すと，細かな成分ほど誤差が増幅されます．これが熱方程式を時間をさかのぼって解く難しさです．</p>
+</details>
+
+<details class="extra" id="adjoint"><summary>研究の話をもう一歩　目的量と随伴作用素</summary>
+<p>例えば，初めの棒全体の平均温度だけを知りたかったとします．この棒では，両端から熱が出入りせず，熱源もないので，平均温度は変わりません．今の棒全体の平均を測れば，初めの平均が分かります．中央一点の温度が，どんな棒でも平均になるという意味ではありません．</p>
+<p>このように，何を知りたいのかを一つ決めます．これを<strong>目的量</strong>と呼びます．</p>
+<p>初期温度を <i>f</i>，そこから測定値を得る有界線形作用素を <i>A</i>，知りたい量を <i>J</i>(<i>f</i>) ＝ ⟨<i>f</i>, <i>g</i>⟩ とします．実ヒルベルト空間で，全ての初期値を許す場合を考えます．</p>
+<p>二つの初期値の差 <i>h</i> が <i>Ah</i> ＝ 0 なのに <i>J</i>(<i>h</i>) ≠ 0 なら，同じ測定値から違う答えが出ます．今回の中央の温度計がその例です．例えば，緩やかな温度差の場合，初めの左半分の平均温度から右半分の平均温度を引くと，甲は 40/π ℃，乙は −40/π ℃ です．中央の観測値は同じでも，この目的量は符号まで変わります．</p>
+<p>では，どのくらいの誤差で目的量を求められるか．随伴作用素 <i>A</i><sup>∗</sup> を使って，<i>A</i><sup>∗</sup><i>w</i> ＝ <i>g</i> を満たす重み <i>w</i> が見つかると，</p>
+<div class="formula"><i>J</i>(<i>f</i>) ＝ ⟨<i>Af</i>, <i>w</i>⟩．</div>
+<p>測定値の誤差がノルムで ε 以下なら，この重みで求めた目的量の誤差は高々 ε‖<i>w</i>‖ です．初期温度を全て復元する計算は要りません．</p>
+<p>一般には，一意に決まる条件は <i>g</i> が <i>A</i><sup>∗</sup> の値域の<strong>閉包</strong>に入ることです．全ての <i>h</i> について |<i>J</i>(<i>h</i>)| ≤ <i>C</i>‖<i>Ah</i>‖ となる有限の <i>C</i> が存在する条件は，<i>g</i> が値域そのものに入ることです．前者は核の直交補空間の公式，後者は <i>Ah</i> に <i>J</i>(<i>h</i>) を対応させる有界線形汎関数を値域の閉包に延長し，リースの表現定理を用いると分かります．</p>
+<p>ここでは観測方法が既知の場合を扱いました．写真ごとに撮り方まで未知なら，その不確かさも含めて，同じ観測を与える経過を調べる必要があります．</p>
+</details>
+
+<h2>4月の写真が見つからなかったら</h2>
+<p>前の写真もない．何を話したのか，私も覚えていない．</p>
+<p>それでも，仮に，4月に描いた図が残っていて，こう書いてあったらどうでしょう．</p>
+<p class="slip ser">「境目は，丸の少し左」</p>
+<p>今日，同じ丸の右に境目がある．同じ場所を同じ向きで見ていて，丸が動いていなければ，右へ移ったことは分かります．何ミリかは分かりません．</p>
+<p>反対に，昔の位置が丸の左でも右でも，今の状態も，今後調べられることも全く同じなら，AIに昔の絵を描いてもらっても，どちらだったかを確かめたことにはなりません．そのときは，今日を，次に一緒に振り返るための出発点にできます．</p>
+<p>ところで，最初の付箋に書いたのは，「4月と7月の間にも，写真，あったかな」でした．</p>
+<p>5月の写真が見つかったら，今度は，私が見たかった所の，少し隣も見てみようと思います．</p>
+
+<details class="extra refs"><summary>参考にした文献と数学実験について</summary>
+<p>二つの実験は，説明のために作った数学の模型です．写真の実験では直線上の射影変換を，棒の実験では熱方程式の厳密解を使いました．実際の口腔内画像や歯の模型を使って検証した結果ではありません．</p>
+<ul>
+<li id="ref-photo"><a href="https://pubmed.ncbi.nlm.nih.gov/32368811/" lang="en">S. Kerner et al., Image distortion of intra-oral photographs: The root coverage model</a>（2020）．口腔内写真の撮影角度と歪みについて．</li>
+<li><a href="https://www-users.cse.umn.edu/~jwcalder/5587F16/lecture2.pdf#page=2" lang="en">The heat equation: Neumann, Dirichlet, and Robin conditions</a>（第1.3.1節）．棒の断熱条件について．</li>
+<li><a href="https://galton.uchicago.edu/~guillaumebal/PAPERS/IntroductionInverseProblems.pdf#page=139" lang="en">G. Bal, Introduction to Inverse Problems</a>（第7.4節）．時間をさかのぼって熱方程式を解く問題について．</li>
+</ul>
+</details>
+</div>
+<nav class="related" aria-label="関連する読み物"><a href="./dental-math-10.html">前の記事　付箋が剥がれたら，どうなるか</a><a href="../#applications">ブログの応用研究一覧へ</a></nav>
+<a class="return" href="#main">記事の先頭へ戻る ↑</a>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2026 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ let k=1, probe=0.5, mode=1;
+ const buttons=(id,attr,update)=>{
+   const group=$(id), list=group.querySelectorAll('button');
+   for(const b of list) b.addEventListener('click',()=>{
+     for(const c of list)c.setAttribute('aria-pressed',String(b===c));
+     update(Number(b.dataset[attr]));
+   });
+ };
+ function scene(){
+   const shown=$('landmark').checked, x=100/(1+k), m=300*k/(2+3*k);
+   const rounded=a=>Number.isInteger(a)?String(a):'約'+a.toFixed(1);
+   $('strips').classList.toggle('marked',shown);
+   $('on-film').style.setProperty('--m',m+'%');
+   $('on-tooth').style.setProperty('--p',x+'%');
+   $('tooth-value').textContent=rounded(x);
+   $('shift').textContent=k===1?'A　模型でも右へ10動きました．':k===1.5?'B　模型の境目は40のままです．':'C　模型では左へ約6.7動きました．';
+   $('shift-note').textContent=shown?
+    '紺色の目印は，模型では60に固定しています．写真では，4月は60，7月は'+rounded(m)+'です．':
+    (k===1?'撮り方を B，C と変えて，上の写真と下の模型を見比べてみてください．':'上の写真は40から50のままです．今度は下の模型に目印を付けてみます．');
+ }
+ buttons('shots','shot',i=>{k=[1,1.5,2][i];scene()});
+ $('landmark').addEventListener('change',scene);
+ scene();
+ $('shots').hidden=false;$('toggle').hidden=false;
+ const tint=v=>{
+   const a=[248,241,216], b=v<0?[40,107,171]:[185,60,36];
+   return 'rgb('+a.map((s,i)=>Math.round(s+Math.abs(v)*(b[i]-s))).join(',')+')';
+ };
+ function heat(){
+   const tau=Number($('elapsed').value)/100, gain=Math.pow(2,-mode*mode*tau);
+   const v=probe===0?10*gain:0;
+   const fmt=s=>s.toFixed(2).replace(/\.?0+$/,'')+'℃';
+   $('clock').textContent=tau.toFixed(2);
+   $('elapsed').setAttribute('aria-valuetext',tau.toFixed(2));
+   $('temp-view').style.setProperty('--sensor',probe*100+'%');
+   for(const [id,sign] of [['first',1],['second',-1]]){
+     const stops=Array.from({length:97},(_,i)=>tint(sign*gain*Math.cos(mode*Math.PI*i/96)));
+     $(id).style.background='linear-gradient(90deg,'+stops.join(',')+')';
+   }
+   $('read-a').textContent=fmt(30+v);$('read-b').textContent=fmt(30-v);
+   $('measured').textContent=probe===0.5?'中央はどちらも30℃です．':'左端は，甲が'+fmt(30+v)+'，乙が'+fmt(30-v)+'です．';
+   $('inference').textContent=probe===0.5?
+     '初めからずっと同じです．温度計を左端に移してみてください．':
+     v<=.1?'差は約'+fmt(2*v)+'．誤差が最大±0.1℃なら，どちらも30℃と表示され得ます．':
+     '差は'+(tau===0||mode===1&&tau===1?'':'約')+fmt(2*v)+'．誤差が最大±0.1℃でも，この二本なら区別できます．';
+ }
+ buttons('probe','probe',i=>{probe=i;heat()});
+ buttons('pattern','mode',i=>{mode=i;heat()});
+ $('elapsed').addEventListener('input',heat);
+ heat();$('heat-tools').hidden=false;
+ function reveal(){
+    if(location.hash==='#ref-photo') $('ref-photo').closest('details').open=true;
+ }
+ const ref=document.querySelector('a[href="#ref-photo"]');
+ ref.addEventListener('click',()=>{$('ref-photo').closest('details').open=true});
+ reveal();window.addEventListener('hashchange',reveal);
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
