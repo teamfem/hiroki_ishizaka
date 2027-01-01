@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水曜日のことは，覚えていません．｜医療AIの未来と記憶 第3回</title>
+<meta name="description" content="五日分の記憶で，一日だけ思い出せない．一つは思い違いかもしれない．一日だけ記録を開くなら，何曜日にしよう．歯科を例にした小さな数学実験．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-wednesday.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="水曜日のことは，覚えていません．">
+<meta property="og:description" content="五日分の記憶で，一日だけ思い出せない．一つは思い違いかもしれない．一日だけ記録を開くなら，何曜日にしよう．歯科を例にした小さな数学実験．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-wednesday.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:description" content="五日分の記憶で，一日だけ思い出せない．一つは思い違いかもしれない．一日だけ記録を開くなら，何曜日にしよう．歯科を例にした小さな数学実験．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"水曜日のことは，覚えていません．","inLanguage":"ja","description":"五日分の記憶で，一日だけ思い出せない．一つは思い違いかもしれない．一日だけ記録を開くなら，何曜日にしよう．歯科を例にした小さな数学実験．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-wednesday.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+</script>
+<style>
+*{box-sizing:border-box}body{background:#faf9f5}main{margin:0;color:#1f3741;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:2;line-break:strict;overflow-wrap:anywhere}
+main{max-width:770px;padding:30px 25px 70px;margin:auto}.trail,.sources{font-size:.87rem;color:#445e68}.trail{border-top:3px solid #246663;padding-top:14px;display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:space-between}
+main a{text-decoration:underline;color:#086361;text-underline-offset:.19em}h1,h2,blockquote,.ser{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP",serif}
+h1{font-size:clamp(1.68rem,5.45vw,2.62rem);line-height:1.52;letter-spacing:-.04em;margin:.55em 0}
+h2{font-size:clamp(1.26rem,3.84vw,1.62rem);margin:2.1em 0 .55em;line-height:1.6}p{margin:1.05em 0}
+aside{border-left:3px solid #2b6d68;padding:10px 16px;background:#edf3ef;font-size:.95rem;margin:20px 0 32px}aside p{margin:.35em 0}
+blockquote{font-size:1.14rem;margin:1.35em 0 1.35em 1em;color:#135b59;font-weight:650}
+.lab{background:#fff;border:1px solid #cfdeda;border-radius:14px;padding:clamp(12px,4vw,26px);margin:1.9em 0}
+.lab h2{margin:.12em 0 .5em}.lab p{margin:.7em 0} .labtag{font-size:.8rem;font-weight:700;color:#326a68;letter-spacing:.07em}
+fieldset{padding:0;border:0;margin:16px 0;min-width:0}legend{font-weight:650;font-size:.94rem;padding:0;margin-bottom:7px}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.week label,.opts label{position:relative;cursor:pointer;min-width:0}
+input{position:absolute;clip-path:inset(50%);height:1px;width:1px}.week span,.opts span{display:block;text-align:center;border:1px solid #91a9a6;border-radius:8px;min-height:46px;background:#fbfbf8;padding:5px 2px;font-size:.97rem}
+.week b{display:block;font-size:1.36rem;line-height:1.5}.week small{display:block;color:#495f67;font-size:.78rem}.week label:nth-child(3) b{color:#984423}
+input:checked+span{background:#155e5b;color:#fff;border-color:#155e5b}input:checked+span b,input:checked+span small{color:#fff!important}
+:focus-visible,input:focus-visible+span{outline:3px solid #bc5f27;outline-offset:3px}.opts{display:flex;gap:7px;flex-wrap:wrap}.opts label{flex:1 1 105px}.opts span{font-size:.91rem}
+#out{background:#edf5f3;padding:13px 16px;border-radius:9px}#out.warn{background:#fff3e9}#range{font-size:1.13rem;font-weight:700}#why{font-size:.95rem}
+details{margin-top:1.35em;font-size:.92rem}summary{cursor:pointer;color:#095f5d;font-weight:650}main button{font:inherit;background:#fff;border:1px solid #9cb7af;border-radius:7px;font-size:.87rem;color:#115953;padding:6px 14px;cursor:pointer}
+.sources{border-top:1px solid #bdcdcc;margin-top:2.3em}.sources h2{margin-top:1.2em}ol{padding-left:1.55em}li{margin:.62em 0}.last{font-size:.91rem;color:#4c626d}sup{font-size:.75em;line-height:0}
+@media(max-width:500px){main{padding:22px 15px 45px}.week{gap:4px}.week small{font-size:.72rem}.opts{gap:5px}.opts label{flex-basis:72px}.opts span{font-size:.83rem;padding:8px 1px}aside{padding:7px 12px}blockquote{margin-left:.48em}}
+@media print{body{background:white;font-size:10pt}main{padding:0}.lab,blockquote{break-inside:avoid}main button{display:none}h2{break-after:avoid}input:checked+span{border:2px solid black;color:black;background:white}input:checked+span b,input:checked+span small{color:black!important}}
+
+main :is(h2,li,section,footer){scroll-margin-top:96px}
+.trail{align-items:baseline;justify-content:flex-start;line-height:1.65}
+.trail time{margin-left:auto}
+.byline,.postlinks{font-size:.9rem;display:flex;gap:6px 18px;flex-wrap:wrap;line-height:1.8}
+.byline{margin:-9px 0 24px}
+.postlinks{padding-top:15px;border-top:1px solid #bdcdcc}
+main :is(h2,h1){letter-spacing:-.02em}
+main .week label span{display:block}
+main .week input:checked+span small,main .week input:checked+span b{color:white}
+@media(max-width:540px){.trail time{margin-left:0}.site-toplink{width:36px!important;height:36px!important;right:6px!important;bottom:6px!important}}
+@media print{.topbar,.byline,.postlinks,.site-toplink,.footer{display:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main">
+<nav class="trail" aria-label="現在位置"><a href="../">Blog</a><a href="./medical-ai-and-memory.html">医療AIの未来と記憶</a><span>第3回</span><time datetime="2027-01-01">2027年1月1日</time></nav>
+<article>
+<h1>水曜日のことは，<wbr>覚えていません．</h1>
+<aside aria-label="研究の目的と筆者の立場"><p><strong>研究の目的</strong>　患者さんと医療に携わる方が，一緒に過去を振り返るとき，残っている記録から何を確かめられるか．分からないことがあれば，次に何を一つ確かめたらよいか．それを数学で考えています．</p>
+<p>私は医学者ではありません．ここからは，数学者である私の妄想です．実際に歯科医院で交わした会話ではありません．</p></aside>
+<nav class="byline" aria-label="記事内の案内"><a href="#experiment">五日間の数学実験</a><a href="#offline">画面が開かない日</a><a href="#references">参考にした記事と論文</a></nav>
+<p><a href="./medical-ai-friday.html">前回</a>は金曜日の記録を開きました．今度は，水曜日です．</p>
+<p>歯科衛生士さんに，こう聞かれたとします．</p>
+<blockquote>「この前，一緒に練習した右下の奥，おうちで歯間ブラシを使えましたか」</blockquote>
+<p>「はい．使いましたよ」</p>
+<p>……と，答えてから，ちょっと考えました．</p>
+<p>歯間ブラシを使ったことは覚えています．ところで，右下の奥まで使ったかな．</p>
+<p>自分のことなのに，早くもあやしくなってきました．</p>
+<h2>一日だけ，昔の記録を開くとしたら</h2>
+<p>月曜日から金曜日までの五日間だけ，思い出してみます．右下の奥で使えた日は○，使えなかった日は×．水曜日のことは覚えていません．</p>
+<p>しかも，答えた四日のうち，一日くらいは思い違いがあるかもしれません．今回はここまでを数学の実験の約束にします．人の記憶の正確さを調べた数字ではありません．</p>
+<p>思い出せたのは，月曜日と木曜日の二回です．でも，どちらかが思い違いで，水曜日も使っていなければ，一回です．逆に，×の一つが本当は○で，水曜日にも使っていれば，四回になります．</p>
+<section class="lab" id="experiment" aria-labelledby="labtitle">
+<div class="labtag">小さな数学実験　／　五日間</div>
+<h2 id="labtitle">何曜日を開きますか．</h2>
+<p>今のところ，答えは<strong>1～4回</strong>．その日のことが確実に分かる資料を，一日分だけ開けると仮定します．曜日と，そこに何が残っていたかを選んでみてください．</p>
+<form id="trial" autocomplete="off">
+<fieldset><legend>① 確かめる曜日を選ぶ（下の記号は私の記憶）</legend>
+<div class="week">
+<label><input type="radio" name="day" value="0"><span>月<b>○</b><small>使えた</small></span></label>
+<label><input type="radio" name="day" value="1"><span>火<b>×</b><small>使えず</small></span></label>
+<label><input type="radio" name="day" value="2" checked><span>水<b>？</b><small>不明</small></span></label>
+<label><input type="radio" name="day" value="3"><span>木<b>○</b><small>使えた</small></span></label>
+<label><input type="radio" name="day" value="4"><span>金<b>×</b><small>使えず</small></span></label>
+</div></fieldset>
+<fieldset><legend>② その日の資料を開いてみたら</legend>
+<div class="opts">
+<label><input type="radio" name="fact" value="1" checked><span>○ 使えた</span></label>
+<label><input type="radio" name="fact" value="0"><span>× 使えず</span></label>
+<label><input type="radio" name="fact" value="?"><span>資料なし</span></label>
+</div></fieldset>
+<div id="out" role="status" aria-live="polite" aria-atomic="true"><div id="range">水曜日が○なら，2～4回．</div><p id="why">3回と答えれば，どの場合でも誤差は1回以内です．</p></div>
+<p><button type="reset">最初の例に戻す</button></p>
+<noscript><p>選択を切り替えるにはJavaScriptが必要です．水曜日が○なら2～4回，×なら1～3回．記録が失われていれば1～4回のままです．</p></noscript>
+</form>
+<details><summary>少しだけ数学を</summary><p>五日分の○と×の並びは，全部で32通りあります．四つの記憶と二つ以上違う並びを消します．次に，資料があれば，それと違う並びも消します．残った並びの○を数えて，一番少ない回数と一番多い回数を表示しています．</p><p>両端の差が2回以内なら，真ん中を答えれば誤差は1回以内です．差が3回なら，どんな数を答えても，どちらかで少なくとも1.5回ずれます．</p></details>
+</section>
+<p>月曜日を開いて，記憶どおり○だったら，まだ1～4回です．月曜日は合っていても，ほかの曜日のどこかで勘違いしているかもしれません．</p>
+<p>ところが，水曜日なら，○でも×でも，誤差を一回以内にできます．</p>
+<p>「覚えていません」と言っておいたおかげで，どこを確かめるとよいか分かりました．</p>
+<h2>では，水曜日の資料もなかったら．</h2>
+<p>ここでAIに，もう一度，水曜日のことを聞かれたとします．</p>
+<p>いや，ですから，覚えていませんって．😌</p>
+<p>例えば，月曜日と木曜日の○を両方とも資料で確認できたら，残りの二つの×のうち，思い違いは多くても一つ．水曜日を足しても，全体は2～4回に絞れます．水曜日がどうだったかは，最後まで分からないままです．</p>
+<p>ところで，歯科衛生士さんが最初に聞きたかったのは，何回使ったか，だったのでしょうか．</p>
+<blockquote>「右下の奥だけ，家でやるとうまくいかないんです．いつものブラシで，一緒にやってみてもいいですか」</blockquote>
+<p>ひょっとすると，私が最初に伝えたかったのは，この一言だったかもしれません．</p>
+<p>今日，一緒にやってみて，どこで手が止まるかは分かるかもしれません．それで先週の水曜日を思い出せるわけでもありません．この二つは，数学の問題としても違います．</p>
+<h2>医療AIに，何を残してもらいたいか</h2>
+<p>歯みがきの日記と電動歯ブラシの記録を比べた研究では，両者に違いがありました<sup><a href="#r1">[1]</a></sup>．もっとも，電源が入っていた時間が分かっても，私の右下の奥のことまでは分かりません．</p>
+<p>歯周病検診の問診には，日頃困っていることや清掃用具の使い方に関する項目があります<sup><a href="#r2">[2]</a></sup>．歯科衛生士の松澤澄枝さんの文章を読むと，その人に合わせて，一緒に続けていける方法を考える大切さを感じます<sup><a href="#r3">[3]</a></sup>．</p>
+<p>歯周炎の患者さん98人を対象にした無作為化比較試験もあります．全員が治療と清掃指導を受けた上で，AIによる経過の確認を加えた二つのグループ（一方は個別相談も併用）では，半年後のセルフケアと歯垢の管理に，対照群より大きな改善がみられました<sup><a href="#r4">[4]</a></sup>．健康な人の発症をどこまで防げるかは，この研究だけでは分かりません．</p>
+<p>私だったら，次に歯科医院に行ったとき，AIが前回の記録から，この一行を見つけてくれたら助かります．</p>
+<blockquote>「右下の奥．家で使うとき，どこが難しいか，次に一緒にやってみる」</blockquote>
+<p>前回，何の話をしていたか．そこから話を続けられるだけでも，ずいぶんありがたい気がします．</p>
+<h2>数学のことも，少しだけ．</h2>
+<p>AIで数学者の仕事はどうなるのか．近頃，私もそんなことを考えます．そのうち，AIを使い始めるのが遅れた大学や企業の方が，先に立ち行かなくなることもあるのだろうか．</p>
+<p>11か国の企業を調べたOECDの報告では，AIを使う企業の生産性を考える上で，働く人の技能や通信環境なども重要だとされています<sup><a href="#r5">[5]</a></sup>．大学や病院の将来まで，この調査からは分かりません．</p>
+<p>私が数学の証明をAIに手伝ってもらったとします．途中の一行がどうしても分からない．その一行に「ここはまだ分かっていません」と書いて，次の人と一緒に考えられるようにしておきたい．</p>
+<p>水曜日の「？」を，誰かが親切に×に書き換えてくれたら，もう水曜日の記録を探しに行かないかもしれませんね．</p>
+<h2 id="offline">その日，画面が開かなかったら．</h2>
+<p>ここまで書いて，肝心なことを一つ忘れていました．</p>
+<p>「前回の話をAIに出してもらいましょう」</p>
+<p>その日に限って，AIが使えない．それどころか，電子カルテも開かない．さて，私は何を覚えているでしょうか．</p>
+<p>今度は簡単な数学の問題です．月曜日から日曜日までの七日間．まだ記録を読めるうちに，右下の奥で使えた日数を確かめておきます．後で何も思い出せなくても，誤差一日以内で答えられるようにするには，紙に何を残しておけばよいでしょう．</p>
+<details><summary>答えを考えてから，ここを開いてください．</summary>
+<p>「0～2日」「3～5日」「6～7日」のどれかに丸を付けておけば，後でそれぞれ1日，4日，6日と答えられます．二つの選択肢では足りません．0日，3日，6日のうち二つに同じ印を付けると，その二つは3日以上離れているからです．</p>
+<p>ただ，せっかく紙に書くのなら，私なら「4日」とそのまま書きそうです．😌　この実験で節約したいのは，鉛筆の芯ではありません．日数を知りたいと決めたからこそ，これだけで済んだのです．</p></details>
+<p>もう一つ，紙に「4」とだけ書いてあったらどうでしょう．</p>
+<p>4日使えたのか，4日使えなかったのか．そもそも，何を数えた4だったっけ．</p>
+<p>数字は消えていないのに，意味の方を忘れてしまう．私には，こちらの方が起こりそうです．</p>
+<p>それに，次の受診で私が伝えたいのは，あの一行かもしれません．</p>
+<blockquote>「右下の奥．家では難しい．次に一緒にやってみたい」</blockquote>
+<p>日付も書いておこう．それから，予約のカードに付箋を貼るのは……当日までに剥がれそうです．</p>
+<p>医療機関では，システムが止まった間の対応や復旧後の記録の扱いも，あらかじめ考えておく課題です<sup><a href="#r6">[6]</a></sup>．ここでの紙の話は，私が持つ相談用のメモのことです．</p>
+<p>AIが使えるうちに，AIがなくても話の続きを始められるようにしておきたい．</p>
+<p>毎日，患者さんと向き合ってくださっている歯科医師や歯科衛生士の皆さんに，改めて感謝いたします．</p>
+<footer class="sources" id="references"><h2>参考にした記事と論文</h2>
+<ol>
+<li id="r1">McCracken G ほか（2005）．<a href="https://doi.org/10.1038/sj.bdj.4811954" lang="en">Assessing adherence with toothbrushing instructions using a data logger toothbrush</a>．British Dental Journal 198，29–32．<a href="https://www.nature.com/articles/4811967">同誌の解説</a>．</li>
+<li id="r2">厚生労働省．<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/shikakoukuuhoken/periodontal_disease.html">歯周病検診について</a>．<a href="https://www.pref.nara.lg.jp/documents/4039/manual2023.pdf">歯周病検診マニュアル2023</a>「問診」（奈良県掲載版）．</li>
+<li id="r3">松澤澄枝（2010）．<a href="https://doi.org/10.2329/perio.52.434">モチベーションをするために</a>．日本歯周病学会会誌 52，434–437．DOI 10.2329/perio.52.434．</li>
+<li id="r4">Hu Y-J ほか（2025）．<a href="https://www.jmir.org/2025/1/e78211/" lang="en">Effects of Mobile-Based AI-Enhanced Health Counseling on Protection Motivation, Self-Care Behaviors, and Periodontal Treatment Outcomes in Patients With Periodontitis: Randomized Controlled Trial</a>．Journal of Medical Internet Research 27，e78211．</li>
+<li id="r5">Calvino F，Fontanelli L（2023）．<a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/04/a-portrait-of-ai-adopters-across-countries_76004dec/0fb79bb9-en.pdf" lang="en">A portrait of AI adopters across countries: Firm characteristics, assets’ complementarities and productivity</a>．OECD Science, Technology and Industry Working Papers 2023/02（PDF）．DOI 10.1787/0fb79bb9-en．</li>
+<li id="r6">厚生労働省．<a href="https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html">医療情報システムの安全管理に関するガイドライン 第7.0版・事業継続計画関連資料</a>．米国ASTP/ONC．<a href="https://www.healthit.gov/wp-content/uploads/2025/06/SAFER-Guide-2.-Contingency-Planning-Final.pdf" lang="en">SAFER Guide: Contingency Planning</a>，2.3．</li>
+</ol><p class="last">数学実験は架空の記録を使います．個人の情報を入力する必要はありません．計算はお使いのブラウザの中で行います．</p>
+</footer>
+<nav class="postlinks" aria-label="関連する読み物"><a href="./medical-ai-friday.html">前回　土日のことを聞いたのに，なぜ金曜日？</a><a href="../#applications">ブログ一覧へ</a></nav>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2027 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function(){
+'use strict';
+const form = document.getElementById('trial'), names = '月火水木金', recall = [1,0,null,1,0];
+function update(){
+  const day = Number(form.elements.day.value), fact=form.elements.fact.value;
+  const possibilities=[];
+  for(let mask=0; mask<32; mask++){
+    const x=recall.map((_,j)=>(mask>>j)&1);
+    if(recall.filter((r,j)=>r!==null && r!==x[j]).length>1) continue;
+    if(fact!=='?' && x[day]!==Number(fact)) continue;
+    possibilities.push(x.reduce((a,b)=>a+b,0));
+  }
+  const lo=Math.min(...possibilities),hi=Math.max(...possibilities);
+  const yes=hi-lo<=2, mid=Math.floor((hi+lo)/2);
+  const title=names[day]+'曜日'+(fact==='?'?'の資料がないと':('が'+(fact==='1'?'○':'×')+'なら'))+'，'+lo+'～'+hi+'回．';
+  let why= fact==='?'?'この日については新しい情報が増えず，1回以内の保証はまだできません．':
+    (day===2?'水曜日の分が決まりました．':(Number(fact)!==recall[day]?'ここで一つの思い違いが分かったので，残り三つの記憶は合っていると仮定できます．':'ほかの曜日に思い違いが残っているかもしれません．'));
+  if(fact!=='?') why+=yes?mid+'回と答えれば，誤差は1回以内です．':'まだ，誤差を1回以内に抑えられません．';
+  document.getElementById('range').textContent=title;
+  document.getElementById('why').textContent=why;
+  document.getElementById('out').classList.toggle('warn',!yes);
+}
+form.addEventListener('change',update);
+form.addEventListener('reset',()=>setTimeout(update,0));
+update();
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
