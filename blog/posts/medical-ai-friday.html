@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>土日のことを聞いたのに，なぜ金曜日？｜医療AIの未来と記憶 続編</title>
-<meta name="description" content="土日のメモが見つからない．それでも金曜日の記録から，どこまで確かめられるでしょうか．「医療AIの未来と記憶」の続編で，数学者の視点から3日間の小さな実験をします．">
+<meta name="description" content="医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．数学者の視点で，金曜日のメモと365日分の記録を使って試します．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="土日のことを聞いたのに，なぜ金曜日？">
-<meta property="og:description" content="土日のメモが見つからない．それでも金曜日の記録から，どこまで確かめられるでしょうか．「医療AIの未来と記憶」の続編で，数学者の視点から3日間の小さな実験をします．">
+<meta property="og:description" content="医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．数学者の視点で，金曜日のメモと365日分の記録を使って試します．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta property="article:published_time" content="2027-01-01">
-<meta name="twitter:description" content="土日のメモが見つからない．それでも金曜日の記録から，どこまで確かめられるでしょうか．「医療AIの未来と記憶」の続編で，数学者の視点から3日間の小さな実験をします．">
+<meta name="twitter:description" content="医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．数学者の視点で，金曜日のメモと365日分の記録を使って試します．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"土日のことを聞いたのに，なぜ金曜日？","inLanguage":"ja","description":"土日のメモが見つからない．それでも金曜日の記録から，どこまで確かめられるでしょうか．「医療AIの未来と記憶」の続編で，数学者の視点から3日間の小さな実験をします．","datePublished":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"土日のことを聞いたのに，なぜ金曜日？","inLanguage":"ja","description":"医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．数学者の視点で，金曜日のメモと365日分の記録を使って試します．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
 </script>
 <style>
 .memory{--sea:#105f62;--navy:#172f48;--quiet:#485f6d;--edge:#cfdee1;--rust:#934421;color:var(--navy);padding-top:32px;line-break:strict;overflow-wrap:anywhere;max-width:100%}
@@ -78,6 +78,42 @@
 @media print{.memory .byline,.memory .choices,.memory button,.memory .related,.memory .return{display:none}.memory .paper,.memory .lab{break-inside:avoid}}
 
 .memory .paper{margin:1.45em 0 1.6em}.memory button[hidden]{display:none}
+.memory .lab [hidden]{display:none!important}
+.memory .archive-lab,.memory .bit-lab{font-size:1rem}
+.memory :is(.archive-lab,.bit-lab) p{margin-bottom:.6em}
+.memory .figures{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1.05em 0 .7em}
+.memory .figures>div{font-size:.91em;background:#f0f4f7;padding:12px 14px;border-radius:9px;color:var(--quiet)}
+.memory .figures>div+div{background:#e6f5f0}
+.memory .figures b{font-size:clamp(1.13rem,3.8vw,1.45rem);color:var(--sea);display:block;font-variant-numeric:tabular-nums}
+.memory .figures>div:first-child b{color:var(--navy)}
+.memory .squares{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:clamp(2px,.57vw,5px);margin:17px 0 11px}
+.memory .squares i{display:block;aspect-ratio:1.5;border-radius:2px;background:#dfe7ed}
+.memory .squares .read{background:#087567}
+.memory .lab .result{margin:1em 0 0;background:#ecf7f4;border-left:4px solid var(--sea);padding:12px 15px}
+.memory #conclusion.unknown{background:#fff3e9;border-color:var(--rust)}
+.memory .relation{font-weight:600;color:var(--quiet);font-size:.94em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center}
+.memory #bit-result{padding-top:1.15em}
+.memory .relation span{display:flex;gap:5px}
+.memory .relation b{font-size:1rem;display:inline-block;color:var(--navy);border:1px solid #cddde2;border-radius:6px;padding:2px 8px}
+.memory .more h3{font-size:1rem;margin:1.45em 0 .55em}
+.memory .more h3:first-child{margin-top:.3em}
+.memory .more div{font-size:.96em}
+.memory .archive-lab .choices label{padding:8px 5px}
+.memory .fallback th,.memory .fallback td{font-size:clamp(.76rem,3vw,.88rem)}
+.memory .ready .fallback{display:none}
+@media(max-width:510px){
+ .memory .figures{gap:6px}
+ .memory .figures>div{padding:8px;font-size:.86em}
+ .memory .figures b{font-size:clamp(.98rem,4.65vw,1.16rem)}
+ .memory .squares i{aspect-ratio:1}
+ .memory .bit-lab .choices{display:grid;grid-template-columns:1fr}
+ .memory .archive-lab .choices label{font-size:.82rem}
+ .memory .lab .result{padding:10px}
+}
+@media print{
+ .memory .ready .fallback{display:block}
+ .memory #storage-controls,.memory #bit-controls{display:none}
+}
 </style>
 <noscript><style>#open-note,#reply{display:none}</style></noscript>
 </head>
@@ -88,20 +124,25 @@
 <nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>医療と数学</nav>
 <header class="cover">
 <h1 class="ser">土日のことを聞いたのに，<wbr>なぜ金曜日？</h1>
-<aside class="math-author" aria-label="筆者の立場と研究の目的">
+<aside class="math-author" aria-label="研究の目的と筆者の立場">
 <strong>私は医学者ではありません．</strong>
-<p>患者さんと医療に携わる方が，一緒に過去の記録を振り返るとき，何を確かめられ，何が既に失われているのか．その境目を，数値解析を専門とする数学者の立場から考えています．</p>
+<p>患者さんと医療に携わる方が，将来，一緒に過去の記録を振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにすることが，この研究の目的です．</p>
+<p>今回は，医療AIが扱う膨大なデータの保存と読み出しを，数値解析を専門とする数学者の立場から考えます．</p>
 </aside>
-<div class="byline"><time datetime="2027-01-01">2027年1月1日</time><a href="./medical-ai-and-memory.html">「医療AIの未来と記憶」続編</a><a href="#experiment">3日間の数学実験</a><a href="#year">1年分なら？</a></div>
+<div class="byline"><time datetime="2027-01-01">2027年1月1日</time><a href="./medical-ai-and-memory.html">「医療AIの未来と記憶」続編</a><a href="#experiment">金曜日のメモ</a><a href="#year">365日分の実験</a><a href="#onebit">一つの印の働き</a></div>
 </header>
 <div class="article-prose">
-<p><a href="./medical-ai-and-memory.html">前回</a>に続いて，歯科医院での，あくまでも私の妄想です．</p>
-<p class="intro">「この週の土日，歯が痛かったんでしたっけ」</p>
-<p>歯科医師の先生と歯科衛生士さんと私で，少し前の記録を画面で見ているとします．私が毎晩つけていたメモを，AIが週明けにまとめてくれていました．</p>
+<p>歯科医院で撮っていただいた写真に，治療の記録．一人分でも，何年もたてば，かなりの量になりそうです．</p>
+<p>ちょっと，仮の数字で計算してみます．写真が1枚2メガバイト，年に12枚．10年分で120枚．これが千人分あったら，写真だけで240ギガバイトになります．</p>
+<p>では，私の10年分の写真をAIに読み込んでもらうと，どれくらいになるでしょう．120枚全部なら240メガバイト．治療の前と後で見比べたい2枚がすぐに分かれば，4メガバイトで済みます．</p>
+<p>AIが短くまとめてくれたら，読むのはずいぶん楽になりそうです．でも，後になって，そのまとめから抜け落ちたことを聞きたくなったら，どうしましょう．</p>
+<p class="intro">今日，何をどれだけ残しておけば，後で読み直す量を減らせるだろうか．</p>
+<p>いきなり千人分は大変なので，私一人の，たった3日間の話から始めます．<a href="./medical-ai-and-memory.html">前回</a>に続き，ここからは，歯科医院での私の妄想です．</p>
+<p class="quote">「この週の土日，歯が痛かったんでしたっけ」</p>
+<p>歯科医師の先生と歯科衛生士さんと私で，画面を見ているとします．私が毎晩つけていたメモを，AIが週明けにまとめてくれていました．</p>
 <div class="paper ser"><span>月曜日に作った，金・土・日のまとめ</span>歯が痛かったのは，1日だけ．</div>
-<p>そうそう，痛かったんです．それは私も覚えています．で，土日だったかなあ．</p>
-<p>ところが，土曜日と日曜日のメモが，どこを探しても見当たりません．</p>
-<p>そこで，AIが画面に出してくれたのが，</p>
+<p>そうそう，痛かったんです．で，土日だったかなあ．</p>
+<p>ところが，土曜日と日曜日のメモが見当たりません．そこで，AIが画面に出してくれたのが，</p>
 <p class="quote">「金曜日のメモが残っています．開きますか」</p>
 <p>いや，私が聞いたのは，土日のことなんだけど……．</p>
 <section id="experiment" aria-labelledby="labtitle">
@@ -129,41 +170,97 @@
 </div>
 <noscript><p>金曜日に「痛みなし」とあれば，痛かった一日は土日のどちらかです．「痛みあり」なら，その一日は金曜日で，土日はどちらも痛くありませんでした．</p></noscript>
 </div>
-<p>金曜日に「痛みなし」と書いてあれば，痛かった一日は，土曜日か日曜日です．</p>
-<p>これで，最初の質問には答えられました．</p>
-<p>では，もう一つ．</p>
-<p class="intro">「土曜日でしたっけ．日曜日でしたっけ」</p>
-<p>今度は困ります．土曜日だけ痛かったとしても，日曜日だけ痛かったとしても，手元に残っている記録は，まったく同じです．</p>
-<p>土日のメモは，どちらも見つかっていません．それでも，一つ目の質問には答えられて，二つ目には答えられない．</p>
+<p>金曜日に「痛みなし」とあれば，痛かったのは土日のどちらか．土日のメモを二つとも失くしても，金曜日のメモを一枚開くだけで答えられました．</p>
+<p>では，「土曜日でしたっけ．日曜日でしたっけ」と聞かれたら．</p>
+<p>今度は困ります．土曜だけ痛くても，日曜だけ痛くても，手元にはまったく同じ記録が残るからです．</p>
+<p>もう一つ，金曜日を「痛みあり」にして，まとめの「痛みは1日だけ」を「痛みあり」に変えてみてください．</p>
+<p>前回は「今は」の二文字でした．今回は<strong>「1日だけ」</strong>．これを省くと，金曜日のメモを何度読み返しても，土日も痛かったのかどうかは分かりません．</p>
 </section>
-<h2 class="ser">「1日だけ」を消してみる</h2>
-<p>金曜日のメモを「痛みあり」にして，3日間のまとめを「痛みは1日だけ」から「痛みあり」に変えてみてください．</p>
-<p>金曜日に歯が痛かったのは確かです．でも，土日も痛かったかもしれません．金曜日のメモを何度読み返しても，そこは分かりません．</p>
-<p>前回は「今は」の二文字でした．今回は「1日だけ」．月曜日に要約を作ったとき，この言葉が，あとでこんなふうに役に立つと，私なら気づいただろうか．</p>
 <section id="year" aria-labelledby="yeartitle">
-<h2 id="yeartitle" class="ser">1年分の記録だったら，どこを開く？</h2>
-<p>最初の質問には，金曜日のメモを一枚開けば答えられました．これが1年分，10年分となったら，どの記録から見ていけばよいでしょうか．</p>
-<p>私の研究では，残っている記録とつじつまが合う過去に，どんな可能性があるかを考えます．その中に，質問への答えが「はい」になる過去と「いいえ」になる過去が両方あれば，まだ決められません．</p>
-<p>では，どのメモを開けば，その二つを見分けられるだろうか．なるべく少ない手間で済ませたい．ここから，数学の問題になります．</p>
-<details class="more">
-<summary>数学に少し興味のある方へ　365日分の計算</summary>
+<h2 id="yeartitle" class="ser">残す量を少し増やすと，読み直す量はどうなる？</h2>
+<p>今度は一年分です．写真のことはいったん脇に置いて，痛かった日は1，痛くなかった日は0と書きます．0か1かを一つ書くのに必要な量を，1ビットと呼びます．</p>
+<p>毎日のメモは365ビット．これはそのまま取っておきます．別に，最近の何日間で痛かった日が何日あったかを，おおよそ知るための要約を121ビットで作ります．</p>
+<p>後から，こんなことが気になったとします．</p>
+<p class="quote">「最近の30日間に，その前に旅行したあの日も加えたら，歯が痛かったのは全部で何日だろう」</p>
+<p>30日を何日にするかも，それより前のどの一日を加えるかも，後から自由に決めます．今回は，どこか一日分のメモがなくなり，その日付は分かっているとします．要約と，これから付け足す情報は残っています．</p>
+<p>この数学実験では，<strong>答えは1日分までずれてもよい</strong>ことにします．例えば，正しい日数が10日，11日，12日のどれかなら，「11日」と答えれば，どの場合も誤差は1日以内です．</p>
+<div class="lab archive-lab" id="storage">
+<h3>要約に手掛かりを付け足してみる</h3>
+<p>AIが要約と手掛かりを読んだ後，元のメモを何日分開くかを数えます．「追加なし」から「17ビット」へ切り替えると，緑のマスはいくつになるでしょうか．</p>
+<div id="storage-controls" hidden>
+<fieldset><legend>要約に追加する量</legend>
+<div class="choices">
+<input type="radio" name="extra" value="0" id="extra0" checked><label for="extra0">追加なし</label>
+<input type="radio" name="extra" value="17" id="extra17"><label for="extra17">17ビット</label>
+<input type="radio" name="extra" value="18" id="extra18"><label for="extra18">18ビット</label>
+</div></fieldset>
+<div id="capacity" aria-live="polite" aria-atomic="true">
+<div class="figures"><div><span>保存する要約</span><b><span id="kept">121</span> ビット</b></div><div><span>読み直すメモ</span><b id="reads">最悪180日分</b></div></div>
+<p class="small" id="combined"></p>
+<div class="squares" id="squares" aria-hidden="true"></div>
+<p class="small">1マスが一日分です．緑は読み直す量を表します．どの日を読むかは，質問と記録によって変わります．</p>
+<p class="result" id="effect"></p>
+</div>
+</div>
+<div class="fallback">
+<table><thead><tr><th>追加</th><th>要約の合計</th><th>読み直す量</th></tr></thead>
+<tbody><tr><td>なし</td><td>121ビット</td><td>最悪180日分</td></tr><tr><td>17ビット</td><td>138ビット</td><td>9日分以内</td></tr><tr><td>18ビット</td><td>139ビット</td><td>9日分以内</td></tr></tbody></table>
+</div>
+</div>
+<p>旅行の日のメモが読めれば，その一枚を開けば済みます．ところが，よりによってその一枚がなかったら．最初の要約だけでは，どんな順に探しても，最悪の場合は<strong>180日分</strong>も読み直すことになります．</p>
+<p>そこで，今のうちに手掛かりを17ビット足しておく．すると，どの一日がなくなっても，最近の何日間とそれより前のどの一日を選んでも，<strong>9日分以内</strong>の読み直しで，先ほどの誤差に収まります．</p>
+<p>元のメモも含めると，保存する量は486ビットから503ビットに増えました．それで，後から読み直す量をぐんと減らせる．ここが私には面白いところです．</p>
+</section>
+<section id="onebit" aria-labelledby="onebit-title">
+<h2 id="onebit-title" class="ser">「はい」か「いいえ」を一つ残すなら</h2>
+<p>一つ，私が前に書いた説明を訂正させてください．ここで残す印を「累計を3で割った余りが2か」と書きました．これではうまくいかない場合があります．</p>
+<p>例えば，最近39日間に痛かった日が，元の要約から1日，2日，3日のどれかに絞れたとします．正しくは，<strong>三つの数のうち，いちばん大きい値かどうか</strong>を記録します．この例なら「3日でしたか」です．</p>
+<div class="lab bit-lab">
+<h3>答えが「いいえ」なら，何日が候補に残る？</h3>
+<p>さらに，39日間より前の，メモを失くした一日を加えます．その日に痛みがあれば1を，なければ0を足します．</p>
+<div id="bit-controls" hidden>
+<fieldset><legend>記録しておいた問いを選ぶ</legend><div class="choices">
+<input type="radio" name="rule" id="remainder" value="mod" checked><label for="remainder">3で割った余りは2？</label>
+<input type="radio" name="rule" id="largest" value="max"><label for="largest">いちばん大きい3？</label>
+</div></fieldset>
+<div id="bit-result" aria-live="polite" aria-atomic="true">
+<p class="relation">39日間の候補<span id="options"></span></p>
+<p class="relation">もう一日を加えた候補<span id="sums"></span></p>
+<p id="conclusion" class="result"></p>
+</div></div>
+<div class="fallback"><p>「余りは2？」に「いいえ」なら，1日と3日が残ります．一日を加えた答えは1～4日．「3日でしたか」に「いいえ」なら1日と2日が残り，答えは1～3日です．2日と答えれば誤差は1日以内です．</p></div>
+</div>
+<p>「3日でしたか」に「はい」と残っていたら，もっと簡単です．もう一日を加えても，答えは3日か4日です．</p>
+<p>同じ1ビットを使っても，何を聞いておいたかで，後から確かめられることが違ってきます．</p>
+<details class="more" id="math">
+<summary>もう少し数学を．18ビットが17ビットになった理由</summary>
 <div>
-<p>今度は一日ごとに，ある出来事があれば1，なければ0と記録します．「最近何日間に何回あったか」に，その期間より古い一日の分を足すことにします．期間も，追加する日も，後から自由に決めます．答えは1回分までずれてもよいとします．</p>
-<p>365日分を，累計が3の倍数に届いたかどうかを使って，121個の「はい・いいえ」にまとめました．日ごとの原記録は別に残します．</p>
-<p>追加したい日が読めるなら，そこを一度確かめれば足ります．ところが，その一日だけが失われると，このまとめ方では，最も手間のかかる場合に<strong>ちょうど180日分</strong>の確認が必要になります．</p>
-<p>そこで，あらかじめ19日おきに，今日からそこまでの累計を3で割った余りが2かどうかも記録しておきます．20日目から343日目まで，合わせて18か所です．</p>
-<p>これで，一日分が失われても，確認は<strong>最大9日分</strong>で済みます．18か所が一番少ないかどうかは，まだ分かりません．この数字は，ここで決めた数学の問題についてのものです．</p>
+<h3>最初の121ビット</h3>
+<p>今日を1日目として，古い方に向かって痛かった日数を足していきます．最初の2日をひとまず置き，残る363日を3日ずつ，121組に分けます．</p>
+<p>各組について，直前の累計とその組の終わりの累計をそれぞれ3で割り，整数部分が増えたら1，同じなら0を残します．3日で増えるのは多くても3なので，整数部分の増加は最大1です．</p>
+<p>最初の2日には0を一つずつ，各組の3日にはその組の印を一つずつ並べます．この列をある日まで足した数を <var>R</var> とします．同じ日までの本当の累計は，<var>R</var>，<var>R</var>＋1，<var>R</var>＋2 の範囲に収まります．</p>
+<p>組の終わりには，本当の累計から <var>R</var> を引いた差は3で割った余りです．組の途中では，印が0なら差は増えるか同じ，1なら減るか同じです．だから途中でも差は0から2まで．ただし，組の途中では，この差と3で割った余りが一致しないことがあります．</p>
+<h3>第2版で日付を決めておいた場合</h3>
+<p>20日目から343日目まで19日おきに，「累計は <var>R</var>＋2 ですか」と記録します．一つの印があれば，そこから前後9日以内の区切りには，間のメモを最大9日分読み直せば届きます．真ん中を含めて19通りです．</p>
+<p>年の両端に近い区切りは別に処理できるので，残るのは11日目から352日目までの342通り．342÷19＝18です．この計算で分かるのは，18個で足りることまでです．</p>
+<p>第3版では，この同じ問いをあらかじめ決めた日付に一つずつ残す方法では，どの17か所を選んでも，9日分を読んだ段階で正解が3日分違う二つの履歴を区別できない場合があることも示しました．この方法に限れば18個が最小です．</p>
+<h3>第3版で残し方を変えた場合</h3>
+<p>先ほどの差が増える向きに進むとします．今の差が0でないと分かれば，向きが変わるまではずっと1か2です．一つの印で，お隣の区切りのことまで分かる場合があります．</p>
+<p>そこで，元の要約と，それまでに得た答えに合わせて，次にどこで何を聞くかを変えます．これは保存するときの工夫です．将来の質問も，なくなるメモの日付もまだ分かりません．</p>
+<p>最後に，答えの組合せに通し番号を付けて，その番号を保存します．元の要約ごとに必要な番号は，多くても131,031通り．17ビットで区別できるのは 2<sup>17</sup>＝131,072通りですから，収まります．</p>
+<p>残し方を自由にしても，追加が2ビット以下では足りません．最小値は今のところ<strong>3ビット以上，17ビット以下</strong>です．16ビットで済むかどうかも，まだ分かりません．</p>
 </div>
 </details>
 </section>
-<h2 class="ser">それで，土曜日だったのかなあ</h2>
+<h2 class="ser">それで，いつの写真を開きましょうか</h2>
 <p>さて，妄想の中の歯科医院に戻ります．</p>
-<p>「土日に痛かったことは分かります．ただ，どちらの日だったかは，この記録では分かりません」</p>
-<p>そう言われて，ふと，</p>
-<p>「あっ，そういえば，あの日，出掛けていたような……」</p>
-<p>今度は，私の方が，スマホのカレンダーを開き始めるかもしれません．</p>
-<p>予定が書いてあったところで，歯が痛かった証拠にはなりません．でも，その日のことを少し思い出すきっかけにはなるかもしれません．</p>
-<p>そんな話を，先生や歯科衛生士さんと一緒にできる時間が，少しでも増えたらいいなあと思います．</p>
+<p>「痛かったのは，全部で11日ほどですね」</p>
+<p>「そうでしたか．で，痛かったのは治療の前でしたっけ．後でしたっけ」</p>
+<p>自分で日数を聞いておきながら，今度は日付が気になります．治療の前に痛かったのか，後に痛かったのかで，一緒に見たい写真も違ってきます．</p>
+<p>今回，数学で確かめたのは，0と1のメモから日数を数えるところまでです．写真一枚と短いメモ一行ではデータ量が違います．9日分という結果から，実際に何バイト読めばよいか，診察時間が何分短くなるかまでは分かりません．</p>
+<p>医療AIが「その頃の写真と，当時のメモを一緒に開きましょうか」と，先生や歯科衛生士さんと私の前に並べてくれたら，ありがたいなあと思います．</p>
+<p>そのためには，写真を撮った今日，写真と一緒に何を残しておけばよいのでしょうね．</p>
+<p class="small">2027年1月1日改訂．研究ノート第3版（未査読）に基づき，印の付け方を訂正し，保存量と読み出し量の比較を加えました．架空の記録による数学実験です．</p>
 </div>
 <nav class="related" aria-label="関連する読み物">
 <a href="./medical-ai-and-memory.html">前の記事　医療AIの未来と記憶</a>
@@ -209,6 +306,55 @@ $('reset').onclick=()=>{
  $('reply').lastElementChild.textContent='痛かった一日は，金・土・日のどの日でもあり得ます．';
  panel.hidden=true;open.hidden=false;open.focus({preventScroll:true});
 };
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  const el=id=>document.getElementById(id);
+  const options=el('storage-controls'), rule=el('bit-controls');
+  const tiles=Array.from({length:365},()=>el('squares').appendChild(document.createElement('i')));
+  // Bounds in the one-erasure model. The tiles compare counts, not calendar positions.
+  function renderVolume(){
+    const n=Number(options.querySelector('input:checked').value);
+    const total=121+n, budget=n?9:180;
+    el('kept').textContent=total;
+    el('reads').textContent=n?'9日分以内':'最悪180日分';
+    el('combined').textContent='一日分が失われる前の保存量は，原記録365＋要約'+total+'＝'+(365+total)+'ビットです．';
+    tiles.forEach((cell,j)=>cell.classList.toggle('read',j<budget));
+    el('effect').textContent=({
+      0:'手掛かりを足さないと，読み直すメモが半年分近くになる場合があります．',
+      17:'要約の内容に合わせて，どこで何を記録するかを変えます．18ビットを足したときと同じく，読み直しは9日分以内です．',
+      18:'あらかじめ決めた18か所に，同じ種類の印を一つずつ残します．この方法では，一つでも減らすと9日分で済まない場合があります．'
+    })[n];
+  }
+  function chips(id,values){
+    const box=el(id);
+    box.replaceChildren();
+    for(const n of values){
+      const b=document.createElement('b');
+      b.textContent=n+'日';
+      box.appendChild(b);
+    }
+  }
+  function renderRule(){
+    const old=el('remainder').checked;
+    const possible=[1,2,3].filter(n=>old?n%3!==2:n!==3);
+    const sums=[...new Set(possible.flatMap(n=>[n,n+1]))].sort((a,b)=>a-b);
+    const low=sums[0],high=sums[sums.length-1],canAnswer=high-low<=2;
+    chips('options',possible);chips('sums',sums);
+    el('conclusion').textContent=canAnswer?
+     '「3日ですか」に「いいえ」なら，合計は'+low+'日から'+high+'日です．'+((low+high)/2)+'日と答えれば，どの場合も誤差は1日以内です．':
+     '1を3で割った余りは1，3を3で割った余りは0です．どちらも「いいえ」．合計が'+low+'日の場合と'+high+'日の場合の両方に，誤差1日以内で答えられる数はありません．';
+    el('conclusion').classList.toggle('unknown',!canAnswer);
+  }
+  for(const [container,render] of [[options,renderVolume],[rule,renderRule]]){
+    render();
+    container.addEventListener('change',render);
+    container.hidden=false;
+    container.parentElement.classList.add('ready');
+    window.addEventListener('pageshow',render);
+  }
 })();
 </script>
 <script src="../../js/modern-ui.js"></script>
