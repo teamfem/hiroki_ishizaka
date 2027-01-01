@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="どちらも20マスのうち7マスに色が付いています．ところで，何の35％を計算したのでしょうか．写真のマス目と曲面の広さを比べる三つの数学実験です．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第5回　どちらも7マス．広さも同じですか？","inLanguage":"ja","description":"どちらも20マスのうち7マスに色が付いています．ところで，何の35％を計算したのでしょうか．写真のマス目と曲面の広さを比べる三つの数学実験です．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-05.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第5回　どちらも7マス．広さも同じですか？","inLanguage":"ja","description":"どちらも20マスのうち7マスに色が付いています．ところで，何の35％を計算したのでしょうか．写真のマス目と曲面の広さを比べる三つの数学実験です．","datePublished":"2026-12-31","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-05.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
 </script>
 <style>
 .dental :is(h2,li,section){scroll-margin-top:92px}
@@ -97,6 +97,17 @@
 .lab .codebox .resultline{border-top:1px solid #c9dbe1;padding-top:.65em;margin-top:.8em;color:var(--ocean);font-weight:700;font-size:1rem;line-height:1.6}
 .dental .formula{font-variant-numeric:tabular-nums;padding:.6em .8em;border-radius:8px;background:#edf3f5;text-align:center}
 .dental .standpoint{font-weight:650;color:var(--navy)}
+.lab .move-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:314px;margin:.75rem auto}
+.lab .move-grid>*{display:grid;place-items:center;min-width:0;aspect-ratio:1;box-sizing:border-box;padding:0;border-radius:8px;font:600 1rem/1.1 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.lab .move-grid span{background:#eff4f7;color:#5a6978;border:1px solid #d1dce2}
+.lab .move-grid button{cursor:pointer;appearance:none;border:2px solid var(--berry);background:var(--berry);color:white;border-radius:50%}
+.lab .move-grid button[aria-pressed=true]{border:2px dashed var(--ocean);color:var(--ocean);background:white;border-radius:8px}
+.lab .move-grid button:focus-visible,.lab .restore:focus-visible{outline:3px solid #2868ae;outline-offset:2px}
+.lab .restore{background:white;color:var(--ocean);border:1px solid var(--ocean);border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.88rem;min-height:42px}
+.lab .move-caption{display:flex;justify-content:center;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:.7rem 0 1rem}
+.lab #shortWord .direction{color:white;background:var(--berry)}
+.lab #rawWord .moved{background:#ffedcc;box-shadow:inset 0 -2px #995020}
+.lab #shortWord .split{margin-left:5px}
 @media(max-width:540px){
  .dental{padding-top:20px}.dental .cover{padding-top:24px}.dental .byline{font-size:.8rem}.dental .article-prose{font-size:1rem}
  .lab .grid20{gap:3px}.lab .square.wide{box-shadow:inset 0 0 0 2px var(--ocean)}
@@ -222,27 +233,80 @@
 <section class="lab" aria-labelledby="record">
 <div class="label">数学実験　03</div>
 <h2 id="record">20マスを何桁で記録できるか</h2>
-<p>最初の実験の左側7マスに色が付いた図を，今日の図として使います．左上から一行ずつ，着色ありを1，なしを0と書きます．この一桁が1ビットです．</p>
+<p>初めは実験①の左の図です．左上から一行ずつ，赤を1，白を0と書きます．この一桁が1ビットです．マスの番号は0番から19番まで．</p>
 <div id="encoding" hidden>
 <fieldset><legend>面積の下限を1として，最大で何倍まで許しますか</legend>
 <div class="choices caps">
-<label><input type="radio" name="cap" value="103" checked><span>最大1.03倍</span></label>
-<label><input type="radio" name="cap" value="194"><span>最大1.94倍</span></label>
+<label><input type="radio" name="cap" value="103"><span>最大1.03倍</span></label>
+<label><input type="radio" name="cap" value="194" checked><span>最大1.94倍</span></label>
 <label><input type="radio" name="cap" value="195"><span>最大1.95倍</span></label>
 <label><input type="radio" name="cap" value="200"><span>最大2倍</span></label>
 </div></fieldset>
+<p class="caption" id="moveHint">まずは<strong>0番の赤い丸</strong>を押してみてください．丸が点線の所へ移ります．下の二つの記録は，それぞれどうなったでしょうか．</p>
+<div class="move-grid" id="moveGrid" role="group" aria-label="今日の20マス．赤い丸を選ぶと点線の空きマスへ移ります" aria-describedby="moveHint"></div>
+<div class="move-caption"><span class="caption" id="moveSummary"></span><button class="restore" type="button" id="restoreDots">初めの図に戻す</button></div>
 <div class="codebox">
-<div class="caption">今日の図をそのまま書くと</div><div class="word" id="rawWord" role="img"></div>
+<div class="caption">そのまま書くと20ビット（赤が1，白が0）</div><div class="word" id="rawWord" role="img"></div>
 <div role="status" aria-live="polite" aria-atomic="true">
 <b id="length"></b><div id="shortWord" class="word" role="img"></div>
 <p class="caption" id="method"></p><p class="resultline" id="minimum"></p>
 </div></div>
 </div>
-<noscript><p>最大1.03倍なら3ビットが最小です．最大1.94倍なら19ビットで足ります．最大1.95倍または2倍なら20ビットが必要です．</p></noscript>
+<noscript><p>上限が1.03倍，1.94倍，1.95倍，2倍のとき，最小の桁数は順に3，17，20，20です．最初の図で0番の赤を12番へ移すと，そのまま書いた20桁のうち2桁が変わります．1.94倍で使う17桁は，どちらの図も 101100111001 0000 0 です．</p></noscript>
 <p class="minor">各マスの倍率は1から選んだ上限まで，別々の値を取れます．ここで数えるのは，どの図にも同じ桁数を使うときの，この比較専用の情報量です．写真や診療録の容量を表していません．</p>
 </section>
-<p>1.94倍と1.95倍を行き来してみてください．1.94倍までなら，最初の3マスにいくつ色が付いていたかを覚えていれば，その3マスの並びは忘れてもよい．1.95倍まで許すと，この方法が使えません．ほかにどんな書き方を工夫しても，19ビットには収まりません．</p>
-<p>この境目を計算してみると，<strong>270 ÷ 139 ＝ 1.942446…</strong> になりました．ずいぶん半端な数です．20マス，見えない所は最大2マス，変化の幅は22ポイント．私がこう決めたために出てきた数です．</p>
+<h2 id="seventeen">あれ，赤い丸を動かしたのに</h2>
+<p>上限を1.94倍にして，0番の丸を12番へ移します．上の20桁は，初めの1が0になり，12番の0が1になりました．ところが下の17桁は，一つも変わりません．</p>
+<p>「では，前に左上に色が付いていたかどうか，もう分からないじゃないですか」</p>
+<p>そうなんです．その質問をされたら，困ります．</p>
+<p>ここで知りたかったのは，赤い所が全体として広くなったか，狭くなったか．しかも，22ポイント以上の変化は見逃さない，という約束でした．</p>
+<p>1.94倍までなら，今日の図が二枚あって，違いが<strong>赤い丸一つの移動</strong>だけの場合，次回に同じ写真を見て，一方では「22ポイント以上増えた」，もう一方では「増えていない」となることはありません．次回に2マス隠れていても，です．減った場合も同じです．</p>
+<p>例えば，初めの図と比べて22ポイント増える可能性が残ったとします．それなら，丸を動かした図が今日の図だったとしても，「増えた」と答えて大丈夫です．増え幅までは同じとは限りません．</p>
+<h2>一つ足して，四つ省く</h2>
+<p>点線の所にも，ちょっと赤い丸を置いてみます．</p>
+<p>初めの図なら12番に，丸を動かした後なら0番に置きます．どちらも，<strong>同じ八つの丸</strong>になりました．この八つのうち，どの一つを取り除いても，七つの丸が残ります．そうしてできる八通りの図のどの二枚も，丸を一つ移せば重なります．</p>
+<p>そこで，丸を一つ足した図を記録しておきます．そのままでは，まだ20桁です．</p>
+<p>ここで少し細工をします．最初の16マスは，ある決まりに従って丸を一つ足すか，取り除くかすると，<strong>4マス分は書かなくても，残りの12マスから分かる</strong>ようにできます．最後の4マスはそのまま．あとは，足したら0，取り除いたら1．その一桁を残します．</p>
+<p class="formula"><strong>12桁 ＋ 4桁 ＋ 1桁 ＝ 17桁</strong></p>
+<details><summary>どの4マスを省いたのか．1円，2円，4円，8円の硬貨があったら</summary>
+<p>架空の硬貨を一枚ずつ用意します．0円から15円まで，どの金額もちょうど一通りの出し方があります．例えば，5円は1円と4円．12円は4円と8円．0円なら何も出しません．</p>
+<p>0番から15番まで，赤い丸のあるマスの番号を金額だと思って，その都度，手持ちの硬貨で払っては戻してもらいます．各硬貨を何回使ったか，数えてみます．</p>
+<p>初めの図の赤は0，1，5，6，10，11，15番．1円と2円はそれぞれ4回，4円と8円はそれぞれ3回です．奇数回だったのは4円と8円．そこで，4＋8＝12番の色を変えます．これで，どの硬貨も使った回数が偶数になります．</p>
+<p>0番から12番へ丸を移した後の図なら，初めから全部偶数です．奇数回の硬貨は一枚もないので，今度は0番の色を変えます．同じ図ができました．</p>
+<p>さて，<strong>1，2，4，8番</strong>を隠します．例えば1円を使った回数が，見えている所で奇数なら，1番は赤．偶数なら白．隠したほかの三つでは1円を使いませんから，これで決まります．2円，4円，8円も同じです．</p>
+<p>どんな図でも，奇数回の硬貨の合計に当たるマスを一つ選び，白なら赤に，赤なら白にします．その硬貨だけが一回分増えるか減るので，全て偶数になります．残す順番は，省いた4マスを飛ばして番号の小さい順．最後の一桁は，丸を足したら0，取り除いたら1です．</p>
+<p>読み返すときに分かるのは，色を変えた後の図と，足したか取り除いたか．どこで変えたかは分かりません．元の図の候補のうち，どの二枚を比べても，違いは丸一つの移動だけです．</p>
+</details>
+<h2>では，もう一桁，削れませんかね</h2>
+<p>今度は，机の上に封筒を並べてみます．0と1で書ける16桁の番号を，先頭が0のものも含めて一つずつ振ると，封筒は全部で<strong>65,536枚</strong>．同じ記録にしても困らない図を，同じ封筒に入れます．</p>
+<p>赤が6個から14個までの図だけを集めても，1,005,176枚あります．一方，この範囲では，同じ封筒に入る違う二枚は，必ず丸一つの移動で重なります．この条件を守ると，一つの封筒に入るのは多くても15枚です．</p>
+<p>例えば赤が6個なら，5個を同じ場所に置いたまま，最後の1個をどこに置くか．空いている場所は，20から5を引いて15か所です．逆に，赤を7個置いて一つずつ取り除くまとめ方もあります．この場合は7枚．この二つのまとめ方に限られる理由は，下に書きました．</p>
+<p class="formula">65,536 × 15枚 ＝ 983,040枚</p>
+<p>あれ，まだ<strong>22,136枚</strong>，机の上に残っています．赤が5個以下の図も，15個以上の図も，まだ一枚も数えていないのに．</p>
+<p>16桁では足りない．17桁なら，先ほどの方法で足りる．これで，<strong>1.94倍のときの最小は17ビット</strong>と分かりました．</p>
+<details><summary>なぜ15枚までなのか．もう少し数えてみます</summary>
+<p>赤が6～14個の図に限ります．同じ封筒に入る違う二枚は，赤の個数が同じで，一つを移せば重なるものに限られます．この条件が必要な理由は，次の折り畳みに書きました．</p>
+<p>赤の個数を k とします．まず二枚を選ぶと，共通の赤が k−1 個あり，残りの赤は片方が A，もう片方が B にあります．</p>
+<ul><li>どの図も共通の k−1 個を含むなら，最後の一つを置く場所は 21−k 通りです．</li>
+<li>その共通部分から一つでも外す図があれば，その図は A と B の両方を赤にするしかありません．すると，共通部分に A，B 以外の一つを加えた図とは，二つ移さなければ重ならない．結局，どの図も最初の二枚を重ねた k＋1 か所から一つを外したものに限られます．</li></ul>
+<p>k が6から14なら，21−k も k＋1 も15以下です．図の総数は，20か所から k か所を選ぶ組合せの数を k＝6 から14まで足して，1,005,176枚です．</p>
+</details>
+<details><summary>数学に関心のある方へ　1.94倍で，一つの移動なら困らない理由と，それ以外の反例</summary>
+<p><strong>一つの移動で困ると仮定してみます．</strong>今日の二枚を X，Z とし，赤い所の面積をそれぞれ x，z とします．Z だけで赤いマスの広さを a，X だけで赤いマスの広さを b とすれば，z−x＝a−b です．</p>
+<p>次回の同じ見え方で，X からは22ポイント以上増え，Z からは増えないとします．隠れる所を2マスに増やし，X の側では両方赤，Z の側では両方白としても，この食い違いは残ります．隠れた面積を H，見える18マスの合計を 18＋E，そのうちの赤の面積を V とします．δ＝z−V は0以上．X の側では V＋H−x ≧ 0.22 × (18＋E＋H) ですから，</p>
+<p class="formula">0.78H ＋ a − b − δ − 0.22E ≧ 3.96．</p>
+<p>ところが，0.78 × 3.88 ＋ 1.94 − 1 ＝ 3.9664．余裕は0.0064しかありません．従って，δ ≦ 0.0064，E ＜ 0.03，a ≧ 1.9336，H ＞ 3.8717 です．広さ a のマスが見えていれば，それだけで E は0.9336以上になるので，ここは隠れています．</p>
+<p>Z で赤く，次回隠れる部分の面積は a か H．従って，見える18マスに限って次回の赤の面積から Z の赤の面積を引くと，a−δ か H−δ です．前者は1.9272から1.94まで，後者は3.865から3.88までの範囲．どちらも整数から少なくとも0.06離れています．</p>
+<p>一方，見える18マスでは，広さ1からの上乗せを全部足しても E ＜ 0.03．二つの赤の面積の差は，赤の個数の差という整数から0.03も離れられません．矛盾です．減少のときは赤白を入れ替えます．同じ一枚の場合は，隠れた2マスの面積だけでは22ポイントに届きません．</p>
+<p>従って，記録と合う経過の中に22ポイント以上の増加が一つでもあれば「増えた」，減少なら「減った」，どちらもなければ保留，と答えられます．</p>
+<p><strong>ほかの二枚ならどうか．</strong>ここからは赤が6～14個の図だけを考えます．Z だけの赤を p 個，X だけの赤を q 個とし，p ≧ q とします．以下，指定しないマスの広さは1です．次回に見える赤の面積がちょうど z になるように作ります．</p>
+<ul><li><b>p が3以上．</b> Z だけの赤3個を1.9，1.9，1.2にし，最初の2個を隠します．次回の見える赤は，Z の赤からその3個を除き，Z で白の5個を加えます．X からの増加割合は，隠れた所が両方赤なら少なくとも 5.8 ÷ 22 です．</li>
+<li><b>p が2．</b> Z だけの赤2個を各1.9にして隠します．両方で白の1個を1.8にします．次回の見える赤は，Z の赤から隠れた2個を除き，この1.8と，Z で白のほかの2個を加えます．同様に少なくとも 5.6 ÷ 22.6 増えます．</li>
+<li><b>p が1，q が0．</b> Z だけの赤と Z で白の1個を各1.9にして隠し，共通の赤1個を1.1にします．次回の見える赤は，Z の赤から1.9と1.1の2個を除き，見える所で Z の白3個を加えます．同様に 5.7 ÷ 21.9 増えます．</li></ul>
+<p>これらは全て22ポイント以上の増加です．同じ見え方でも，隠れた所が両方白なら Z からの変化はゼロ．同じ封筒には入れられません．違う二枚で残るのは p＝q＝1，つまり一つの移動だけです．</p>
+</details>
+<p>では，1.94倍を1.95倍に変えてみてください．今度は20桁．わずか0.01の違いで，丸一つの移動を忘れると困る例が出てきます．</p>
+<p>20ビットが必要になる境目を計算してみると，<strong>270 ÷ 139 ＝ 1.942446…</strong> になりました．ずいぶん半端な数です．20マス，見えない所は最大2マス，変化の幅は22ポイント．私がこう決めたために出てきた数です．</p>
 <details><summary>3ビットで足りる場合に，どんな計算をしたか</summary>
 <p>第4回と同じく，0から20までの着色数を三つずつ，七組に分けます．順に000，001，010，011，100，101，110と書けば，7マスは「6～8」の組なので010です．</p>
 <p>同じ組の二枚なら，マス数から出した割合の差は最大10ポイントです．倍率の上限が1.03なら，面積への換算で一枚につき最大0.75ポイントずれます．次回の2マスが隠れても，その面積は全体の 2.06 ÷ 20.06 以下です．</p>
@@ -256,7 +320,7 @@
 <p class="formula">(3K − 1) ÷ (20 ＋ K) ＝ 22 ÷ 100</p>
 <p>を満たすときです．整理すると 139K ＝ 270 です．</p>
 <p>この二例だけから20ビットが必要とは言えません．ほかの二枚も調べると，この境目以上，2未満では，着色が1マスだけの図どうしと，白が1マスだけの図どうしを，それぞれ一組にまとめられます．残りは区別が要ります．必要な記号は1,048,538通り．19ビットの524,288通りでは足りません．上限を2まで許すと，例外も消えます．</p>
-<p>逆に，境目より小さいときには，一つの着色を別の白いマスに移しただけの二枚をまとめても，約束に反する例は作れません．最初の3マスの着色数が同じなら，そこで違うのは多くても一つの着色の移動です．これが19ビットで足りる理由です．</p></details>
+<p>逆に，この境目より小さければ，丸を一つ移しただけの二枚をまとめても，約束に反する例は作れません．そこで，先ほどの17桁の書き方が使えます．さらに短く書けるかどうかは，倍率の上限によります．</p></details>
 
 <h2>写真をもっと細かく分けたら</h2>
 <p>20マスを400マス，さらに1万マスと細かく分けたら，記録もそれだけ長くなるでしょうか．</p>
@@ -272,7 +336,8 @@
 <p>ところが，「どちらも35％」というメモからは，左の7マスがどうなったのか，さっぱり分かりません．</p>
 <p class="minor">この実験は，診療記録の保存・廃棄や検査の要否を判断するためのものではありません．</p>
 <details><summary>数学に関心のある方へ　研究ノートと参考文献</summary>
-<p>この記事の計算は，研究ノート「写真を要約すると，何が消えるか」（第4版，2026年12月31日）のうち，曲面の構成（第3節），20マスの問題（第4～7節），細分化と記録量（第8～11節），換算が分からない例（第12節）に基づいています．波の図は，面積と高さの関係を説明するために用意しました．</p>
+<p>この記事のもとの計算は，研究ノート「写真を要約すると，何が消えるか」（第4版，2026年12月31日）のうち，曲面の構成（第3節），20マスの問題（第4～7節），細分化と記録量（第8～11節），換算が分からない例（第12節）に基づいています．波の図は，面積と高さの関係を説明するために用意しました．</p>
+<p>2027年1月1日追記．1.94倍については，当初，19ビットで足りる例を紹介しました．その後，17ビットが最小と分かりましたので，実験③を改め，記録の作り方と証明を加えました．</p>
 <p>区別しなければいけない二枚を線で結び，同じ記号にまとめられる図を調べる考え方には，次の文献があります．</p>
 <ol class="refs"><li>H. S. Witsenhausen (1976). <a href="https://doi.org/10.1109/TIT.1976.1055607">The zero-error side information problem and chromatic numbers</a>. IEEE Transactions on Information Theory, 22, 592–593.</li></ol>
 </details>
@@ -346,7 +411,36 @@
       n===1?'この一山を端から端までたどる長さを，覚えておいてください．':
       '一山をたどる長さは最初の1/'+n+'．それが'+n+'個あるので，全体の長さは最初の一山と同じです．');
   }
-  const raw = Array.from({length:20},(_,i)=>bits.includes(i)?'1':'0').join('');
+  // A four-bit label for each of the first 16 positions. Store the centre
+  // without its four check positions, then the untouched tail and the old colour.
+  const checks = [1,2,4,8];
+  function pack17(word){
+    let index=0;
+    for(let i=0;i<16;i++) if(word[i]==='1') index^=i;
+    const centre=word.split('');
+    centre[index]=word[index]==='1'?'0':'1';
+    return centre.slice(0,16).filter((v,i)=>!checks.includes(i)).join('')+
+      word.slice(16)+word[index];
+  }
+  const original=Array.from({length:20},(_,i)=>bits.includes(i)?'1':'0').join('');
+  // This example has eight possible originals, each with one of these places empty.
+  const slots=bits.concat(12);
+  let empty=12;
+  const squares=Array.from({length:20},(_,i)=>{
+    const enabled=slots.includes(i);
+    const tile=document.createElement(enabled?'button':'span');
+    tile.textContent=String(i);
+    if(enabled){
+      tile.type='button';
+      tile.addEventListener('click',()=>{empty=i;redraw();});
+    }else tile.setAttribute('aria-label',i+'番，白');
+    byId('moveGrid').append(tile);
+    return tile;
+  });
+  byId('restoreDots').addEventListener('click',()=>{empty=12;redraw();});
+  function redraw(){
+    encode(Number(document.querySelector('input[name="cap"]:checked').value));
+  }
   function showWord(key,word,prefix){
     const el=byId(key);
     el.replaceChildren();
@@ -354,35 +448,49 @@
     Array.from(word).forEach((digit,i)=>{
       const chip=document.createElement('span');
       chip.textContent=digit;
-      if(i<prefix) chip.className='packed';
+      if(i<prefix)chip.classList.add('packed');
+      if(word.length===17 && (i===12||i===16))chip.classList.add('split');
+      if(word.length===17 && i===16)chip.classList.add('direction');
+      if(key==='rawWord' && digit!==original[i])chip.classList.add('moved');
       el.append(chip);
     });
   }
   function encode(k){
+    const raw=squares.map((tile,i)=>{
+      if(!slots.includes(i))return '0';
+      const blank=i===empty;
+      tile.setAttribute('aria-pressed',String(blank));
+      tile.setAttribute('aria-label',i+'番，'+(blank?'点線の白いマス':'赤い丸を'+empty+'番へ移す'));
+      return blank?'0':'1';
+    }).join('');
+    put('moveSummary','赤は7個．点線の白は'+empty+'番です．');
+    showWord('rawWord',raw,0);
     let word=raw, prefix=0, explanation, result;
+    const changed=raw!==original;
     if(k===103){
       prefix=3;
-      word=Math.floor(bits.length/3).toString(2).padStart(3,'0');
-      explanation='着色したマスが6～8個なら，どの図も「010」と書きます．どの位置に色があったかは残りません．';
-      result='この条件では，最小は3ビットです．';
+      word=Math.floor(Array.from(raw,Number).reduce((n,v)=>n+v,0)/3).toString(2).padStart(3,'0');
+      explanation='赤が7個なので「6～8個」の組です．丸を移しても，個数は同じですから「010」のままです．';
+      result='最小は3ビットです．';
     }else if(k===194){
-      prefix=2;
-      word=bits.filter(i=>i<3).length.toString(2).padStart(2,'0')+raw.slice(3);
-      explanation='先頭の「110」は着色が2個．個数の2を二進法で「10」と書き，残り17マスはそのまま残します．';
-      result='19ビットで足ります．最小が何ビットかは未確定です．';
+      prefix=12;
+      word=pack17(raw);
+      explanation=(changed?'初めの図と比べて，'+empty+'番と12番の色が入れ替わりました．上の20桁は2か所変わりましたが，この17桁は同じです．':'赤い丸を一つ動かして，この17桁を見比べてみてください．')+
+        '緑が最初の16マスを縮めた12桁，灰色が残りの4桁です．最後の0は「丸を一つ足した」という印です．';
+      result='最小は17ビットです．16ビットでは足りません．';
     }else{
-      explanation=k===195?'一部の図どうしはまとめられますが，19ビットで表せる数を超えます．この例では元の並びをそのまま残します．':
-        '二つの違う並びを同じ記録にすると，どの二つを選んでも，区別が必要になる例を作れます．';
-      result='この条件では，最小は20ビットです．';
+      explanation=(changed?'今度は下の記録も2か所変わりました．':'')+
+        (k===195?'一部の図どうしはまとめられますが，19ビットに収まりません．ここでは元の並びをそのまま残します．':
+        'どの二枚を同じ記録にしても，区別が必要になる例を作れます．');
+      result='最小は20ビットです．';
     }
-    put('length','記録の一例　'+word.length+'ビット');
+    put('length','この方法で残す記録　'+word.length+'ビット');
     showWord('shortWord',word,prefix);
     put('method',explanation);
     put('minimum',result);
   }
   bind('area','areas',compare);
   bind('waves','profiles',changeWaves);
-  showWord('rawWord',raw,0);
   bind('cap','encoding',encode);
 })();
 </script>
