@@ -11,7 +11,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="水曜日のことは，覚えていません．">
+<meta property="og:title" content="医療AIの未来と記憶　第3回　水曜日のことは，覚えていません．">
 <meta property="og:description" content="五日分の記憶で，一日だけ思い出せない．一つは思い違いかもしれない．一日だけ記録を開くなら，何曜日にしよう．歯科を例にした小さな数学実験．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-wednesday.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="五日分の記憶で，一日だけ思い出せない．一つは思い違いかもしれない．一日だけ記録を開くなら，何曜日にしよう．歯科を例にした小さな数学実験．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"水曜日のことは，覚えていません．","inLanguage":"ja","description":"五日分の記憶で，一日だけ思い出せない．一つは思い違いかもしれない．一日だけ記録を開くなら，何曜日にしよう．歯科を例にした小さな数学実験．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-wednesday.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"医療AIの未来と記憶　第3回　水曜日のことは，覚えていません．","inLanguage":"ja","description":"五日分の記憶で，一日だけ思い出せない．一つは思い違いかもしれない．一日だけ記録を開くなら，何曜日にしよう．歯科を例にした小さな数学実験．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-wednesday.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
 </script>
 <style>
 *{box-sizing:border-box}body{background:#faf9f5}main{margin:0;color:#1f3741;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:2;line-break:strict;overflow-wrap:anywhere}
@@ -63,9 +63,9 @@ main .week input:checked+span small,main .week input:checked+span b{color:white}
 <article>
 <h1>水曜日のことは，<wbr>覚えていません．</h1>
 <aside aria-label="研究の目的と筆者の立場"><p><strong>研究の目的</strong>　患者さんと医療に携わる方が，一緒に過去を振り返るとき，残っている記録から何を確かめられるか．分からないことがあれば，次に何を一つ確かめたらよいか．それを数学で考えています．</p>
-<p>私は医学者ではありません．ここからは，数学者の立場で考えます．歯科医院での会話は，私が想像したものです．</p></aside>
+<p>歯科医院での会話は私の想像です．ここでは架空の数字を使って，記憶が曖昧なときの計算の誤差を調べます．</p></aside>
 <nav class="byline" aria-label="記事内の案内"><a href="#experiment">五日間の数学実験</a><a href="#offline">画面が開かない日</a><a href="#references">参考にした記事と論文</a></nav>
-<p><a href="./medical-ai-friday.html">前回</a>は金曜日の記録を開きました．今度は，水曜日です．</p>
+<p><a href="./medical-ai-friday.html">前回</a>は金曜日のメモを開きました．あのときは，メモに書いてあることは正しいと決めていました．では，私の記憶はどうだろう．</p>
 <p>歯科衛生士さんに，こう聞かれたとします．</p>
 <blockquote>「この前，一緒に練習した右下の奥，おうちで歯間ブラシを使えましたか」</blockquote>
 <p>「はい．使いましたよ」</p>
@@ -107,7 +107,7 @@ main .week input:checked+span small,main .week input:checked+span b{color:white}
 <h2>では，水曜日の資料もなかったら．</h2>
 <p>ここでAIに，もう一度，水曜日のことを聞かれたとします．</p>
 <p>いや，ですから，覚えていませんって．😌</p>
-<p>例えば，月曜日と木曜日の○を両方とも資料で確認できたら，残りの二つの×のうち，思い違いは多くても一つ．水曜日を足しても，全体は2～4回に絞れます．水曜日がどうだったかは，最後まで分からないままです．</p>
+<p>では，一日分という約束を，二日分に変えてみます．月曜日と木曜日を開いて，どちらも記憶どおり○なら，残りの二つの×のうち，思い違いは多くても一つ．水曜日を足しても，全体は2～4回に絞れます．水曜日がどうだったかは，最後まで分からないままです．</p>
 <p>ところで，歯科衛生士さんが最初に聞きたかったのは，何回使ったか，だったのでしょうか．</p>
 <blockquote>「右下の奥だけ，家でやるとうまくいかないんです．いつものブラシで，一緒にやってみてもいいですか」</blockquote>
 <p>ひょっとすると，私が最初に伝えたかったのは，この一言だったかもしれません．</p>
@@ -119,35 +119,30 @@ main .week input:checked+span small,main .week input:checked+span b{color:white}
 <p>私だったら，次に歯科医院に行ったとき，AIが前回の記録から，この一行を見つけてくれたら助かります．</p>
 <blockquote>「右下の奥．家で使うとき，どこが難しいか，次に一緒にやってみる」</blockquote>
 <p>前回，何の話をしていたか．そこから話を続けられるだけでも，ずいぶんありがたい気がします．</p>
-<h2>数学のことも，少しだけ．</h2>
-<p>AIで数学者の仕事はどうなるのか．近頃，私もそんなことを考えます．そのうち，AIを使い始めるのが遅れた大学や企業の方が，先に立ち行かなくなることもあるのだろうか．</p>
-<p>11か国の企業を調べたOECDの報告では，AIを使う企業の生産性を考える上で，働く人の技能や通信環境なども重要だとされています<sup><a href="#r5">[5]</a></sup>．大学や病院の将来まで，この調査からは分かりません．</p>
-<p>私が数学の証明をAIに手伝ってもらったとします．途中の一行がどうしても分からない．その一行に「ここはまだ分かっていません」と書いて，次の人と一緒に考えられるようにしておきたい．</p>
-<p>水曜日の「？」を，誰かが親切に×に書き換えてくれたら，もう水曜日の記録を探しに行かないかもしれませんね．</p>
+<h2>証明の途中にも「？」が一つ</h2>
+<p>私が数学の証明をAIに手伝ってもらったとします．途中の一行がどうしても分からない．そこに鉛筆で「？」を付けておけば，明日はその一行から始められます．</p>
+<p>ところが，誰かが親切に，水曜日の「？」を「×」に書き換えてくれたらどうでしょう．私はもう，水曜日の記録を探しに行かないかもしれませんね．</p>
 <h2 id="offline">その日，画面が開かなかったら．</h2>
-<p>ここまで書いて，肝心なことを一つ忘れていました．</p>
-<p>「前回の話をAIに出してもらいましょう」</p>
-<p>その日に限って，AIが使えない．それどころか，電子カルテも開かない．さて，私は何を覚えているでしょうか．</p>
-<p>もう一つ，数学の問題を考えてみます．月曜日から日曜日までの七日間．まだ記録を読めるうちに，右下の奥で使えた日数を確かめておきます．後で何も思い出せなくても，誤差一日以内で答えられるようにするには，紙に何を残しておけばよいでしょう．</p>
+<p>次の受診日．「前回，何の話をしていたかな」と思った日に限って，画面が開かない．</p>
+<p>さて，手帳に何を書いておけばよかったか．</p>
+<p>今度は土日も入れて，月曜日から日曜日までの七日間．まだ記録を読めるうちに，右下の奥で使えた日数を確かめておきます．後で何も思い出せなくても，誤差一日以内で答えられるようにするには，紙に何を残しておけばよいでしょう．</p>
 <details><summary>私はこう考えてみました．</summary>
 <p>「0～2日」「3～5日」「6～7日」のどれかに丸を付けておけば，後でそれぞれ1日，4日，6日と答えられます．二つの選択肢では足りません．0日，3日，6日のうち二つに同じ印を付けると，その二つは3日以上離れているからです．</p>
 <p>ただ，せっかく紙に書くのなら，私なら「4日」とそのまま書きそうです．😌　この実験で節約したいのは，鉛筆の芯ではありません．日数を知りたいと決めたからこそ，これだけで済んだのです．</p></details>
 <p>もう一つ，紙に「4」とだけ書いてあったらどうでしょう．</p>
 <p>4日使えたのか，4日使えなかったのか．そもそも，何を数えた4だったっけ．</p>
 <p>数字は消えていないのに，意味の方を忘れてしまう．私には，こちらの方が起こりそうです．</p>
-<p>それに，次の受診で私が伝えたいのは，あの一行かもしれません．</p>
-<blockquote>「右下の奥．家では難しい．次に一緒にやってみたい」</blockquote>
-<p>日付も書いておこう．それから，予約のカードに付箋を貼るのは……当日までに剥がれそうです．</p>
-<p>医療機関では，システムが止まった間の対応や復旧後の記録の扱いも，あらかじめ考えておく課題です<sup><a href="#r6">[6]</a></sup>．ここでの紙の話は，私が持つ相談用のメモのことです．</p>
-<p>AIが使えるうちに，AIがなくても話の続きを始められるようにしておきたい．</p>
+<p>あの一行は，私の手帳にも書いておこう．</p>
+<blockquote>「右下の奥．家で使うとき，どこが難しいか，次に一緒にやってみる」</blockquote>
+<p>日付も忘れずに．</p>
+<p class="last">医療機関では，システムが止まった間の対応や復旧後の記録の扱いも，あらかじめ考えておく課題です<sup><a href="#r5">[5]</a></sup>．ここでの紙の話は，私が持つ相談用のメモのことです．</p>
 <footer class="sources" id="references"><h2>参考にした記事と論文</h2>
 <ol>
 <li id="r1">McCracken G ほか（2005）．<a href="https://doi.org/10.1038/sj.bdj.4811954" lang="en">Assessing adherence with toothbrushing instructions using a data logger toothbrush</a>．British Dental Journal 198，29–32．<a href="https://www.nature.com/articles/4811967">同誌の解説</a>．</li>
 <li id="r2">厚生労働省．<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/shikakoukuuhoken/periodontal_disease.html">歯周病検診について</a>．<a href="https://www.pref.nara.lg.jp/documents/4039/manual2023.pdf">歯周病検診マニュアル2023</a>「問診」（奈良県掲載版）．</li>
 <li id="r3">松澤澄枝（2010）．<a href="https://doi.org/10.2329/perio.52.434">モチベーションをするために</a>．日本歯周病学会会誌 52，434–437．DOI 10.2329/perio.52.434．</li>
 <li id="r4">Hu Y-J ほか（2025）．<a href="https://www.jmir.org/2025/1/e78211/" lang="en">Effects of Mobile-Based AI-Enhanced Health Counseling on Protection Motivation, Self-Care Behaviors, and Periodontal Treatment Outcomes in Patients With Periodontitis: Randomized Controlled Trial</a>．Journal of Medical Internet Research 27，e78211．</li>
-<li id="r5">Calvino F，Fontanelli L（2023）．<a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/04/a-portrait-of-ai-adopters-across-countries_76004dec/0fb79bb9-en.pdf" lang="en">A portrait of AI adopters across countries: Firm characteristics, assets’ complementarities and productivity</a>．OECD Science, Technology and Industry Working Papers 2023/02（PDF）．DOI 10.1787/0fb79bb9-en．</li>
-<li id="r6">厚生労働省．<a href="https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html">医療情報システムの安全管理に関するガイドライン 第7.0版・事業継続計画関連資料</a>．米国ASTP/ONC．<a href="https://www.healthit.gov/wp-content/uploads/2025/06/SAFER-Guide-2.-Contingency-Planning-Final.pdf" lang="en">SAFER Guide: Contingency Planning</a>，2.3．</li>
+<li id="r5"><span id="r6">厚生労働省．</span><a href="https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html">医療情報システムの安全管理に関するガイドライン 第7.0版・事業継続計画関連資料</a>．米国ASTP/ONC．<a href="https://www.healthit.gov/wp-content/uploads/2025/06/SAFER-Guide-2.-Contingency-Planning-Final.pdf" lang="en">SAFER Guide: Contingency Planning</a>，2.3．</li>
 </ol><p class="last">数学実験は架空の記録を使います．個人の情報を入力する必要はありません．計算はお使いのブラウザの中で行います．</p>
 </footer>
 <nav class="postlinks" aria-label="関連する読み物"><a href="./medical-ai-pilot.html">次回　医師は飛行機の乗客なのか，操縦士なのか</a><a href="./medical-ai-friday.html">前回　土日のことを聞いたのに，なぜ金曜日？</a><a href="../#applications">ブログ一覧へ</a></nav>

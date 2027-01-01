@@ -11,7 +11,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="その疑問は，いつ生まれたのか">
+<meta property="og:title" content="医療AIの未来と記憶　第6回　その疑問は，いつ生まれたのか">
 <meta property="og:description" content="その場では言葉にできなかったのか，帰宅後に初めて気づいたのか．歯科と大学の講義を例に，記録から分かることを数学実験で考えます．結びは肱川と2027年の研究について．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-question-onset.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="その場では言葉にできなかったのか，帰宅後に初めて気づいたのか．歯科と大学の講義を例に，記録から分かることを数学実験で考えます．結びは肱川と2027年の研究について．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"その疑問は，いつ生まれたのか","inLanguage":"ja","description":"その場では言葉にできなかったのか，帰宅後に初めて気づいたのか．歯科と大学の講義を例に，記録から分かることを数学実験で考えます．結びは肱川と2027年の研究について．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-question-onset.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"医療AIの未来と記憶　第6回　その疑問は，いつ生まれたのか","inLanguage":"ja","description":"その場では言葉にできなかったのか，帰宅後に初めて気づいたのか．歯科と大学の講義を例に，記録から分かることを数学実験で考えます．結びは肱川と2027年の研究について．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-question-onset.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
 </script>
 <style>
 *{box-sizing:border-box}body{background:#faf9f5}main{margin:0;color:#1f3741;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:2;line-break:strict;overflow-wrap:anywhere}
@@ -69,16 +69,13 @@ main figcaption{font-size:.85rem;color:#4a626c}.sources{padding-bottom:8px}.sour
 <nav class="trail" aria-label="現在位置"><a href="../">Blog</a><a href="./medical-ai-and-memory.html">医療AIの未来と記憶</a><span>第6回</span><time datetime="2027-01-01">2027年1月1日</time></nav>
 <article>
 <h1>その疑問は，いつ生まれたのか</h1>
-<aside aria-label="研究の目的と筆者の立場"><p><strong>研究の目的</strong>　患者さんと医療者，学生と教員が，後から一緒に記録を振り返る．そのとき，すでに気になっていたけれど言葉にできなかった疑問と，帰宅後に初めて生まれた疑問を，どこまで区別できるでしょうか．何を残せば確かめられ，何がすでに失われているのか．その境界を数学で明らかにしたいと思います．</p>
-<p>私は医学者ではありません．<strong>あくまでも数学者の視点</strong>で書いています．以下の歯科医院と大学でのやりとりは，私の想像です．</p></aside>
+<aside aria-label="研究の目的と筆者の立場"><p><strong>研究の目的</strong>　その場で言葉にできなかった疑問と，家に帰って初めて生まれた疑問．後から二つを区別するには，いつ，何を記録しておけばよいのかを数学で考えます．</p>
+<p>数値解析の立場から書いています．歯科医院と大学の話は，どちらも私の想像です．</p></aside>
 <nav class="byline" aria-label="記事内の案内"><a href="#experiment">数学実験</a><a href="#references">参考記事・論文</a><a href="#year">2027年の研究について</a></nav>
-<h2>歯間ブラシを手にして，さて，どっちだろう</h2>
-<p>「何か質問はありますか」</p>
-<p>「いえ，大丈夫です」</p>
-<p>家に帰って，鏡を見ながら右下の奥に歯間ブラシを持っていく．</p>
+<p><a href="./medical-ai-questions.html">前回</a>，私と一緒に無事に帰宅した歯間ブラシ．家の洗面台で使おうとしたところで，手が止まります．</p>
 <blockquote>あれ．手を動かすのは，こっちでしたっけ．</blockquote>
-<p>教えていただいたときも，どうも，そこが引っかかっていたような気がする．いや，あのときは分かったつもりでいた．実際に自分でやってみて，初めて疑問に思ったのかもしれない．</p>
-<p>ところで，これは大学の講義でも起こりそうです．</p>
+<p>この「こっちでしたっけ」は，歯科医院にいたときから気になっていたのか，今，初めて気になったのか．</p>
+<p>大学の講義でも，似たようなことがありそうです．</p>
 <h2>先生，この A は消していいんですか</h2>
 <p>黒板に <i>AB</i> ＝ <i>AC</i> と書きます．<i>A</i> が逆行列を持つという条件のもとで，両辺に左から逆行列を掛けて，<i>B</i> ＝ <i>C</i>．</p>
 <p>講義中，質問はありませんでした．夜，レポートに取りかかった学生から，こんな質問が届いたとします．</p>
@@ -119,10 +116,9 @@ main figcaption{font-size:.85rem;color:#4a626c}.sources{padding-bottom:8px}.sour
 </figure>
 <p>14時に気づいて16分後に印を付け，時計が2分進んでいた．帰宅した14時20分に気づいてすぐに印を付け，時計が2分遅れていた．どちらも14時18分です．</p>
 <p>二つの経緯をいつでも分けられるのは，<strong>終了から帰宅までの時間が，「記録までの最大の遅れ＋時計の最大のずれの2倍」より長いとき</strong>です．等しいだけでは，ちょうど一点で重なります．そもそも記録までの遅れに上限を置けなければ，時刻だけでの保証はできません．</p>
-<h2>AIに覚えておいてほしいこと</h2>
-<p>私なら，ひとまず図の右下に丸を付ける．学生なら，3行目の <i>A</i> のところに「？」を付ける．それがいつの印か，AIが質問の候補を出す前か後かも残しておく．後で本人が書いた質問と，最初の印は，別々にしておきたい．</p>
-<p>同じ疑問だと分かれば「同じ」，違えば「別」，分からなければ「分からない」．そして，空欄は空欄のまま．書かなかったことを「疑問はなかった」と要約されると，少々困ります．</p>
-<p>AIが「逆行列がなかったらどうなりますか」と表示したので，初めてそう思ったのかもしれません．自分の疑問をうまく言い表してくれたので，それを選んだのかもしれません．選んだという記録だけでは，その前のことは分かりません．</p>
+<h2>14時18分は，何の時刻か</h2>
+<p>14時18分は，印を付けたときに時計が示していた時刻です．「14時18分に初めて疑問を持った」とAIに書かれると，ちょっと困ります．</p>
+<p>講義の例なら，学生がノートの <i>A</i> に「？」を付けたのは，AIが「逆行列がなかったらどうなりますか」と表示する前か，後か．何時何分かよりも，どちらが先だったかを知りたいこともあります．</p>
 <p>国立がん研究センターの解説には，何を尋ねればよいか分からないときの話が出てきます<sup><a href="#r1">[1]</a></sup>．外来で主治医に話すことへのためらいを扱った研究もあります<sup><a href="#r2">[2]</a></sup>．大学でも，授業中と授業後の質問行動や，大人数の授業での発言が調べられています<sup><a href="#r3">[3]</a></sup><sup><a href="#r4">[4]</a></sup>．その場での自己報告にも，記入漏れや質問の解釈の違いがあります<sup><a href="#r5">[5]</a></sup>．これらの研究が，個人の疑問の生まれた時刻まで突き止めたわけではありません．</p>
 <footer class="sources" id="references">
 <h2>参考にした記事・論文と地域の資料</h2>
@@ -144,9 +140,12 @@ main figcaption{font-size:.85rem;color:#4a626c}.sources{padding-bottom:8px}.sour
 <p>歯科医院でも，「右下の奥を，もう一度見せていただけますか」で，話の続きを始められそうです．</p>
 <p>ところで，私がこの講義をするとしたら，どこで逆行列のない例を出そうかな．</p>
 <p>こうなると，ノートのどの行に「？」が付いていたのか，私の方が気になります．</p>
-<p>ここで，愛媛県大洲市の肱川の話に戻ります．かつて計岩で水位を観測した記録が残っています<sup><a href="#r6">[6]</a></sup>．大洲第二観測所の資料を開くと，水位の目盛りのゼロに当たる高さにも，履歴が残っています<sup><a href="#r7">[7]</a></sup>．昔の数字を今と比べようとしたら，物差しの方にも歴史があったわけです．</p>
-<p>仮に，ある一時間の水位の記録が抜けていたとします．その間，水位はある高さを一度でも超えたのか．前後の記録から，どこまで分かるのでしょうか．計算の刻みをいくら細かくしても，観測が一つ増えるわけではありません．</p>
-<p>私の専門は数値解析です．計算を細かくすることで小さくできる誤差と，観測を補わなければ残る曖昧さ．この二つを，偏微分方程式や有限要素法を使って，どこまで分けられるか．今年，取り組んでみたい数学の問題の一つです．</p>
+<p>講義の終わりに質問がなかったからといって，途中で一度も引っかからなかったとは限りません．</p>
+<p>そういえば，川の水位も似ていますね．</p>
+<p>午後1時と2時に同じ水位を記録したとします．その間も，ずっと同じだったのだろうか．</p>
+<p><a href="./medical-ai-and-memory.html#rock">第1回</a>で，愛媛県大洲市を流れる肱川の話を書きました．かつて計岩で水位を測った記録が残っています<sup><a href="#r6">[6]</a></sup>．大洲第二観測所の資料を開くと，水位の目盛りのゼロに当たる高さにも，履歴が残っています<sup><a href="#r7">[7]</a></sup>．昔の数字を今と比べようとしたら，物差しの方にも歴史があったわけです．</p>
+<p>仮に，この一時間の途中の記録が抜けていたとします．その間に，ある高さを一度でも超えたか．前後の記録から，どこまで分かるでしょうか．一分刻みで計算しても，一分ごとに水位を測ったことにはなりません．</p>
+<p>計算を細かくすることで小さくできる誤差と，観測を補わなければ残る曖昧さ．この二つを，偏微分方程式や有限要素法を使って，どこまで分けられるか．今年，取り組んでみたい数学の問題の一つです．</p>
 <p>まずは，公開されている水位の記録を一部隠して計算し，後で元の記録と照らし合わせてみる．ただ，私が一時間の空白を気にしていても，地域の方が本当に知りたいのは，別の場所の，別の時間のことかもしれません．</p>
 <p>「どこの，いつの，何が分かればよかったですか」</p>
 <p>今年は，地域で暮らす方や現場で仕事をされている方にとって，どの時点で何が分かれば助かるのかを，私自身が知る必要があるのかもしれませんね．</p>

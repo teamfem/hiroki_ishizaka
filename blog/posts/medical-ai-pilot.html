@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>医師は飛行機の乗客なのか，操縦士なのか｜医療AIの未来と記憶 第4回</title>
-<meta name="description" content="昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，数学者の視点から医療AIと人の役割を考えます．">
+<meta name="description" content="昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，医療AIと人の役割を考えます．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="医師は飛行機の乗客なのか，操縦士なのか">
-<meta property="og:description" content="昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，数学者の視点から医療AIと人の役割を考えます．">
+<meta property="og:title" content="医療AIの未来と記憶　第4回　医師は飛行機の乗客なのか，操縦士なのか">
+<meta property="og:description" content="昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，医療AIと人の役割を考えます．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta property="article:published_time" content="2027-01-01">
-<meta name="twitter:description" content="昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，数学者の視点から医療AIと人の役割を考えます．">
+<meta name="twitter:description" content="昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，医療AIと人の役割を考えます．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"医師は飛行機の乗客なのか，操縦士なのか","inLanguage":"ja","description":"昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，数学者の視点から医療AIと人の役割を考えます．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"医療AIの未来と記憶　第4回　医師は飛行機の乗客なのか，操縦士なのか","inLanguage":"ja","description":"昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，医療AIと人の役割を考えます．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
 </script>
 <style>
 *{box-sizing:border-box}body{background:#faf9f5}main{margin:0;color:#1f3741;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:2;line-break:strict;overflow-wrap:anywhere}
@@ -79,8 +79,8 @@ main summary{line-height:1.7}
 <article>
 <h1><span>医師は飛行機の乗客なのか，</span><span>操縦士なのか</span></h1>
 <aside aria-label="研究の目的と筆者の立場">
-<p><strong>研究の目的</strong>　患者さんと医療に携わる方が，一緒に過去の記録を振り返るとき，何を確かめられ，何がすでに失われているのか．もう一つ確かめるとしたら，どの記録を開けばよいのか．その境目を数学で考えています．</p>
-<p>私は医学者ではありません．<strong>あくまでも数学者の視点</strong>から書いています．計算ノートの話も，歯科医院の場面も，私が想像したものです．</p>
+<p><strong>研究の目的</strong>　私とAIの答えが同じなら，確かめる手間を省けるだろうか．答えが違ったら，元の記録のどこまで戻ればよいのか．この二つを数学で考えます．</p>
+<p>私の専門は数値解析です．計算ノートも歯科医院の場面も，私が想像した話です．医学的な助言を目的とした記事ではありません．</p>
 </aside>
 <nav class="byline" aria-label="記事内の案内"><a href="#experiment">10日間の数学実験</a><a href="#future">どんな未来がいいか</a><a href="#references">参考にした記事と論文</a></nav>
 <p>2027年の元日．昨日の計算の続きをしようと，ノートを開いたとします．</p>
@@ -178,22 +178,22 @@ theorem days (x y z : Nat) (h : x ≤ 3)
   omega</code></pre>
 </details>
 <h2 id="future">どんな未来がいいのだろう</h2>
-<p>ここまで，歯間ブラシの○の数を，一生懸命計算してきました．</p>
-<p>ところが，私が歯科衛生士さんに伝えたかったのは，</p>
+<p>十枚の紙を全部めくれば，○の数は分かります．では，次の一言は，何枚目に書いてあったでしょう．</p>
 <blockquote>「右下の奥だけ，どうも手が届かないんです」</blockquote>
-<p>だったとします．この一言は，十枚の紙を全部開いても出てきません．そもそも，書いていませんから．</p>
+<p>どこにも書いていません．私が紙に書いたのは，○と×だけでした．</p>
 <p>そんなとき，私が帰りかけてから，ようやく「そういえば……」と言い出す．歯科衛生士さんが「ちょっと，いつものやり方を見せてもらえますか」と，もう一度，椅子の方を向いてくださる．</p>
 <p>こういう時間を大切にしたいと思う，現場の先生方の志が，出発点なのかもしれません．</p>
 <p>ただ，その一分を，毎回，誰かの昼休みから借りるわけにもいきません．</p>
 <p>米国の五つの医療機関で，診療中の会話から記録を作るAIの導入を調べた研究があります．導入は，外来の予約時間8時間当たりで記録作業が約16分短くなることと，週当たりの診療件数が平均で約0.5件増えることに関連していました<sup><a href="#r6">[6]</a></sup>．その16分のうち何分が，患者さんの「そういえば……」に使われたか．この数字からは分かりません．</p>
 <p>早く診てもらえるようになって，助かる人もいるでしょう．待っている側になれば，私もそう思います．先生方にも，ゆっくり昼食をとれる時間があってほしい．</p>
 <p>では，医師は乗客なのか，操縦士なのか．</p>
-<p>私なら，いざというときに操縦を引き継げる方に，そばにいてほしい．そのための練習も，引き継ぐための記録も，一緒に判断する仲間も必要でしょう．一人の志に，そこまで背負わせてよいのだろうか，とも思います．</p>
+<p>私なら，いざというときに操縦を引き継げる方に，そばにいてほしい．とはいえ，冒頭の私とAIも，答えは一致していました．あのマイナスを確かめたのは，結局，誰でしたっけ．</p>
+<p>先生が交代したとき，何をどこまで確かめたのか，次の先生にも分かるだろうか．必要なら，もう一行手前に戻れるだろうか．そこまで一人の先生の志に頼ってよいのか，とも思います．</p>
 <p>ところで，飛行機に乗るとき，行き先を決めたのは誰でしたっけ．</p>
 <p>患者の立場なら，私もどこへ行きたいかを自分の言葉で話したい．途中で，行き先を相談し直したくなるかもしれません．</p>
 <p>私の「そういえば……」の一分も，診察時間に入っていたらありがたいなあ．</p>
-<p>さて，2028年のある日．歯科医院に着くと，今日はAIが使えないとのこと．</p>
-<p>手帳を開くと，今日の日付に赤い丸が一つ．今度は，その横に一行，書いてあります．</p>
+<p>さて，2028年のある日．歯科医院の待合室で手帳を開くと，今日の日付に赤い丸が一つ．</p>
+<p>今度は，その横に一行，書いてあります．</p>
 <blockquote>右下の奥．いつものブラシを持っていって，やり方を見てもらう．</blockquote>
 <p>「今日は，いつものブラシを持ってきました．ちょっと，見てもらえますか」</p>
 <footer class="sources" id="references">

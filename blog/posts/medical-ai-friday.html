@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>土日のことを聞いたのに，なぜ金曜日？｜医療AIの未来と記憶 続編</title>
-<meta name="description" content="医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．数学者の視点で，金曜日のメモと365日分の記録を使って試します．">
+<title>土日のことを聞いたのに，なぜ金曜日？｜医療AIの未来と記憶 第2回</title>
+<meta name="description" content="医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．金曜日のメモと365日分の記録を使って試します．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="土日のことを聞いたのに，なぜ金曜日？">
-<meta property="og:description" content="医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．数学者の視点で，金曜日のメモと365日分の記録を使って試します．">
+<meta property="og:title" content="医療AIの未来と記憶　第2回　土日のことを聞いたのに，なぜ金曜日？">
+<meta property="og:description" content="医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．金曜日のメモと365日分の記録を使って試します．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta property="article:published_time" content="2027-01-01">
-<meta name="twitter:description" content="医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．数学者の視点で，金曜日のメモと365日分の記録を使って試します．">
+<meta name="twitter:description" content="医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．金曜日のメモと365日分の記録を使って試します．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"土日のことを聞いたのに，なぜ金曜日？","inLanguage":"ja","description":"医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．数学者の視点で，金曜日のメモと365日分の記録を使って試します．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"医療AIの未来と記憶　第2回　土日のことを聞いたのに，なぜ金曜日？","inLanguage":"ja","description":"医療AIが扱う膨大な記録．今日，何を残せば，後で読み直す量を減らせるだろうか．金曜日のメモと365日分の記録を使って試します．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-friday.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
 </script>
 <style>
 .memory{--sea:#105f62;--navy:#172f48;--quiet:#485f6d;--edge:#cfdee1;--rust:#934421;color:var(--navy);padding-top:32px;line-break:strict;overflow-wrap:anywhere;max-width:100%}
@@ -125,11 +125,11 @@
 <header class="cover">
 <h1 class="ser">土日のことを聞いたのに，<wbr>なぜ金曜日？</h1>
 <aside class="math-author" aria-label="研究の目的と筆者の立場">
-<strong>私は医学者ではありません．</strong>
-<p>患者さんと医療に携わる方が，将来，一緒に過去の記録を振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにすることが，この研究の目的です．</p>
-<p>今回は，医療AIが扱う膨大なデータの保存と読み出しを，数値解析を専門とする数学者の立場から考えます．</p>
+<strong>この研究の目的</strong>
+<p>何年分もの記録の中から，診察のときに一緒に確かめたい箇所を探す．そのために必要な保存量と読み出す量の関係を，数学で調べます．</p>
+<p>数値解析の立場から考えた架空の例です．実際の診療記録の保存や廃棄についての提案ではありません．</p>
 </aside>
-<div class="byline"><time datetime="2027-01-01">2027年1月1日</time><a href="./medical-ai-and-memory.html">「医療AIの未来と記憶」続編</a><a href="#experiment">金曜日のメモ</a><a href="#year">365日分の実験</a><a href="#onebit">一つの印の働き</a></div>
+<div class="byline"><time datetime="2027-01-01">2027年1月1日</time><a href="./medical-ai-and-memory.html">医療AIの未来と記憶</a><span>第2回</span><a href="#experiment">金曜日のメモ</a><a href="#year">365日分の実験</a><a href="#onebit">一つの印の働き</a></div>
 </header>
 <div class="article-prose">
 <p>歯科医院で撮っていただいた写真に，治療の記録．一人分でも，何年もたてば，かなりの量になりそうです．</p>
@@ -178,11 +178,12 @@
 </section>
 <section id="year" aria-labelledby="yeartitle">
 <h2 id="yeartitle" class="ser">残す量を少し増やすと，読み直す量はどうなる？</h2>
-<p>今度は一年分です．写真のことはいったん脇に置いて，痛かった日は1，痛くなかった日は0と書きます．0か1かを一つ書くのに必要な量を，1ビットと呼びます．</p>
+<p>先ほどは，「痛かったのは1日だけ」と分かっていたので，土日のメモが二枚ともなくても，金曜日の一枚で間に合いました．では，一年分のうち，なくしたのがたった一日分なら，もっと楽でしょうか．</p>
+<p>今度は，その一日がいつであっても困らないようにしておきたい．そこで，痛かった日は1，痛くなかった日は0と書きます．0か1かを一つ書くのに必要な量を，1ビットと呼びます．</p>
 <p>毎日のメモは365ビット．これはそのまま取っておきます．別に，最近の何日間で痛かった日が何日あったかを，おおよそ知るための要約を121ビットで作ります．</p>
 <p>後から，こんなことが気になったとします．</p>
 <p class="quote">「最近の30日間に，その前に旅行したあの日も加えたら，歯が痛かったのは全部で何日だろう」</p>
-<p>30日を何日にするかも，それより前のどの一日を加えるかも，後から自由に決めます．今回は，どこか一日分のメモがなくなり，その日付は分かっているとします．要約と，これから付け足す情報は残っています．</p>
+<p>何日分をさかのぼるか，それより前のどの一日を加えるかは，後から自由に決めます．なくしたメモの日付は分かっているとします．要約と，これから付け足す情報は残っています．</p>
 <p>この数学実験では，<strong>答えは1日分までずれてもよい</strong>ことにします．例えば，正しい日数が10日，11日，12日のどれかなら，「11日」と答えれば，どの場合も誤差は1日以内です．</p>
 <div class="lab archive-lab" id="storage">
 <h3>要約に手掛かりを付け足してみる</h3>

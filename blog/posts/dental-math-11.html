@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>写真では右へ．実際には左へ？｜歯科と数学 第11回</title>
-<meta name="description" content="私は医学者ではありません．数値解析を専門とする数学者の視点から，口腔内写真の撮り方と実際の変化を考えます．二つの数学実験で，写真の目印から熱方程式の逆問題，観測可能性へと進みます．">
+<meta name="description" content="見たかった所が写っていない5月の写真が，4月と7月を比べる手がかりになる．写真の目印から熱方程式の逆問題へ．二つの数学実験で考えます．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-11.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="数学者の視点から｜写真では右へ．実際には左へ？">
-<meta property="og:description" content="私は医学者ではありません．数値解析を専門とする数学者の視点から，口腔内写真の撮り方と実際の変化を考えます．二つの数学実験で，写真の目印から熱方程式の逆問題，観測可能性へと進みます．">
+<meta property="og:title" content="歯科と数学　第11回　写真では右へ．実際には左へ？">
+<meta property="og:description" content="見たかった所が写っていない5月の写真が，4月と7月を比べる手がかりになる．写真の目印から熱方程式の逆問題へ．二つの数学実験で考えます．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-11.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
-<meta name="twitter:description" content="私は医学者ではありません．数値解析を専門とする数学者の視点から，口腔内写真の撮り方と実際の変化を考えます．二つの数学実験で，写真の目印から熱方程式の逆問題，観測可能性へと進みます．">
+<meta name="twitter:description" content="見たかった所が写っていない5月の写真が，4月と7月を比べる手がかりになる．写真の目印から熱方程式の逆問題へ．二つの数学実験で考えます．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第11回　写真では右へ．実際には左へ？","inLanguage":"ja","description":"私は医学者ではありません．数値解析を専門とする数学者の視点から，口腔内写真の撮り方と実際の変化を考えます．二つの数学実験で，写真の目印から熱方程式の逆問題，観測可能性へと進みます．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-11.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第11回　写真では右へ．実際には左へ？","inLanguage":"ja","description":"見たかった所が写っていない5月の写真が，4月と7月を比べる手がかりになる．写真の目印から熱方程式の逆問題へ．二つの数学実験で考えます．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-11.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
 </script>
 <style>
 .dental :is(h2,li,section){scroll-margin-top:92px}
@@ -123,21 +123,20 @@
 <header class="cover">
 <div class="tagline">歯科と数学　第11回</div>
 <h1 class="ser"><span>写真では右へ．</span><span>実際には左へ？</span></h1>
-<div class="purpose"><b>この研究の目的</b><p>患者さんと医療従事者が，将来，過去の記録を一緒に振り返るとき，何を確かめられ，何が既に失われているのか．その境界を数学によって明らかにする．</p></div>
-<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong>
-<p>あくまでも，数値解析を専門とする数学者の視点から書いています．ここで使うのは，私が数学実験のために作った図です．実際の患者さんの写真は使っていません．病状の改善や悪化を判断するものでもありません．</p></aside>
+<div class="purpose"><b>この研究の目的</b><p>二枚の写真を一緒に見返したとき，撮り方の違いでそう見えるのか，実際に動いたのか．あと何が一つ写っていれば，区別できるでしょうか．</p></div>
+<aside class="math-author" aria-label="筆者の立場"><strong>数値解析の立場から</strong><p>ここに出てくる写真や温度計は，数学実験のために私が描いたものです．実際の患者さんの写真は使っていません．病状の改善や悪化を判断するものでもありません．</p></aside>
 <div class="byline"><time datetime="2026-12-31">2026年12月31日</time><a href="#photo">写真の実験へ ↓</a><a href="#heat">温度計の実験へ ↓</a><a href="#pde">数学の話へ ↓</a><a href="#closing">締めくくりへ ↓</a></div>
 </header>
 <div class="article-prose">
-<p class="intro"><a href="./dental-math-10.html">前回</a>，予約カードに貼る付箋に，こんなことを書いておこうか，という話をしました．</p>
-<p class="slip ser">「4月と7月の間にも，写真，あったかな」</p>
-<p>仮に，5月の写真が一枚，見つかったとします．</p>
-<p>ところが，私が見たかった所が，ちょうど写っていない．</p>
+<p class="intro"><a href="./dental-math-10.html">例の付箋</a>のおかげで，4月と7月の間に撮った写真が一枚，見つかったとします．5月の写真です．</p>
+<p>色がずっと付いていたかどうかも気になりますが，せっかくなので，もう一つ．</p>
+<p>「歯と歯ぐきの境目，前はどの辺りでしたっけ」</p>
+<p>ところが，5月の写真には，その境目がちょうど写っていない．</p>
 <p>「ああ，これは使えないなあ」</p>
 <p>と思いそうです．でも，この写真，ちょっと取っておいてください．あとで使います．</p>
 
 <h2>写真を二枚，並べてみる</h2>
-<p>例えば，歯と歯ぐきの境目が，前と比べて動いたかどうか，歯科衛生士さんと一緒に写真を見ているとします．</p>
+<p>ひとまず，境目の写っている4月と7月の写真を，歯科衛生士さんと一緒に見てみます．</p>
 <p>歯の形をそのまま扱うのは難しいので，まず，同じ歯の同じ場所に一本の線を引いたつもりで，その線と境目が交わる所だけを見ます．線の両端を，どちらの写真でも0と100にそろえました．</p>
 
 <section class="lab" id="photo" aria-labelledby="photo-title">
@@ -283,8 +282,7 @@
 <p>数学の言葉でいえば，<strong>逆問題の解が一意に決まらないとき，どのような目的量なら一意に決まるのか</strong>，という問題です．</p>
 <p>二人の答えが一致しただけでは，まだ気になります．私なら，今度は「いいえ」と答えることになる絵を，メモに書いてあることを守りながら，一枚でも描けないかと考えます．</p>
 <p>丸が動かず，左右の向きも同じで，メモが正しければ，そんな絵は描けません．では，丸の位置の読み取りに少し誤差があったら，どこまで同じことが言えるでしょうか．</p>
-<p>手元の計算でまだ答えが出ないとき，有限要素法で区切った小さな三角形を，もっと小さくすれば分かるのか．写真の撮り方を確かめれば分かるのか．温度計を左端に移したように，別の場所をあと一か所だけ測れば分かるのか．それとも，今から何を測っても，もう確かめられないのか．</p>
-<p>患者さんと歯科医師や歯科衛生士さんが，一緒に確かめたいことがある．そのために，今ある記録でどこまで分かるか．足りないとすれば，あと何が分かればよいか．そこを数学で明らかにしたいと思っています．</p>
+<p>患者さんと歯科医師や歯科衛生士さんが，後で一緒に確かめたいことがある．そのために，今日の一枚に何を残せばよいのか．ここを，もう少し研究してみたいと思っています．</p>
 <p>日々，歯科医療の現場で患者さんと向き合っておられる皆さんに，あらためて感謝いたします．</p>
 <p>2026年も，私の数学の話にお付き合いいただき，ありがとうございました．</p>
 <p>2027年も，どうぞよろしくお願いいたします．</p>

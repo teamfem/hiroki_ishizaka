@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>「何か質問はありますか」「いえ，大丈夫です」｜医療AIの未来と記憶 第5回</title>
-<meta name="description" content="言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，数学者の視点で考えます．">
+<meta name="description" content="言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，小さな数学実験で考えます．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-questions.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="「何か質問はありますか」「いえ，大丈夫です」">
-<meta property="og:description" content="言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，数学者の視点で考えます．">
+<meta property="og:title" content="医療AIの未来と記憶　第5回　「何か質問はありますか」「いえ，大丈夫です」">
+<meta property="og:description" content="言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，小さな数学実験で考えます．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-questions.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta property="article:published_time" content="2027-01-01">
-<meta name="twitter:description" content="言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，数学者の視点で考えます．">
+<meta name="twitter:description" content="言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，小さな数学実験で考えます．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"「何か質問はありますか」「いえ，大丈夫です」","inLanguage":"ja","description":"言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，数学者の視点で考えます．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-questions.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"医療AIの未来と記憶　第5回　「何か質問はありますか」「いえ，大丈夫です」","inLanguage":"ja","description":"言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，小さな数学実験で考えます．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-questions.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
 </script>
 <style>
 *{box-sizing:border-box}body{background:#faf9f5}main{margin:0;color:#1f3741;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:2;line-break:strict;overflow-wrap:anywhere}
@@ -91,8 +91,8 @@ main .opts label>span{align-content:center;line-height:1.5;min-height:46px;paddi
 <article>
 <h1><span>「何か質問はありますか」</span><span>「いえ，大丈夫です」</span></h1>
 <aside aria-label="研究の目的と筆者の立場">
-<p><strong>研究の目的</strong>　患者さんと医療に携わる方が，後で一緒に記録を読み返すとき，何を確かめられ，何がすでに失われているのか．その境界を数学で明らかにしたいと考えています．今回は，そもそも言葉にならず，記録に残らなかったことを考えます．</p>
-<p>私は医学者ではありません．<strong>あくまでも数学者の視点</strong>で書いています．歯科医院でのやりとりは，私が想像したものです．</p>
+<p><strong>研究の目的</strong>　診察室での返事は同じでも，次にしてほしいことが同じとは限りません．本人が話したことや書いたことから，どこまで希望が分かるのか．小さな数学実験で考えます．</p>
+<p>歯科医院でのやりとりは，私の想像です．ここで確かめるのは，私が作った例での計算です．実際の患者さんの気持ちを調べたものではありません．</p>
 </aside>
 <nav class="byline" aria-label="記事内の案内"><a href="#experiment">小さな数学実験</a><a href="#memo">AIに頼みたいこと</a><a href="#references">参考にした記事と論文</a></nav>
 <p><a href="./medical-ai-pilot.html">前回</a>の最後に，私はこう書きました．</p>

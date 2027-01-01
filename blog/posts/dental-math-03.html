@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>前回より，よくなりましたか？｜数学者の視点から考える歯科の記録｜石坂宏樹</title>
-<meta name="description" content="私は医学者ではありません．数値解析を専門とする数学者として，口腔内写真に写らなかった部分が比較に及ぼす影響を，架空の図で考えます．診療上の助言を目的とする記事ではありません．">
+<title>前回より，よくなりましたか？｜歯科と数学 第3回｜石坂宏樹</title>
+<meta name="description" content="前の写真と今日の写真．どちらも一部が写っていないとき，着色した割合の変化をどこまで確かめられるでしょうか．架空の図を使った数学実験です．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="数学者の視点から｜前回より，よくなりましたか？">
-<meta property="og:description" content="私は医学者ではありません．数値解析を専門とする数学者として，口腔内写真に写らなかった部分が比較に及ぼす影響を，架空の図で考えます．診療上の助言を目的とする記事ではありません．">
+<meta property="og:title" content="歯科と数学　第3回　前回より，よくなりましたか？">
+<meta property="og:description" content="前の写真と今日の写真．どちらも一部が写っていないとき，着色した割合の変化をどこまで確かめられるでしょうか．架空の図を使った数学実験です．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
-<meta name="twitter:description" content="私は医学者ではありません．数値解析を専門とする数学者として，口腔内写真に写らなかった部分が比較に及ぼす影響を，架空の図で考えます．診療上の助言を目的とする記事ではありません．">
+<meta name="twitter:description" content="前の写真と今日の写真．どちらも一部が写っていないとき，着色した割合の変化をどこまで確かめられるでしょうか．架空の図を使った数学実験です．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"前回より，よくなりましたか？　数学者の視点から考える歯科の記録","inLanguage":"ja","description":"私は医学者ではありません．数値解析を専門とする数学者として，口腔内写真に写らなかった部分が比較に及ぼす影響を，架空の図で考えます．診療上の助言を目的とする記事ではありません．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　第3回　前回より，よくなりましたか？","inLanguage":"ja","description":"前の写真と今日の写真．どちらも一部が写っていないとき，着色した割合の変化をどこまで確かめられるでしょうか．架空の図を使った数学実験です．","datePublished":"2026-12-31","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-03.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
 </script>
 <style>
 .dental :is(h2,li,section){scroll-margin-top:92px}
@@ -93,15 +93,17 @@
 <header class="cover">
 <div class="tagline">歯科と数学　第3回</div>
 <h1 class="ser">前回より，よくなりましたか？</h1>
-<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong><p>数学者として，数値解析を研究しています．この記事では，歯科を例に，限られた情報から数学的に何が言えるかを考えます．医師・歯科医師としての見解や，診断・検査・治療に関する助言を述べるものではありません．</p></aside>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong><p>数値解析を研究している数学者です．ここでは，口の中の写真を例に，写っていない所があると何が分からなくなるのかを考えます．診断や治療についての助言はありません．</p></aside>
 <p class="deck">口腔内写真に写っていない部分をどう考えるか</p>
 <div class="byline"><span>石坂宏樹</span><time datetime="2026-12-31">2026年12月31日</time><span>数学実験付き</span></div>
 </header>
 <div class="article-prose">
-<p class="intro">歯科医院で，前回と今回の口腔内写真を並べて，歯科医師や歯科衛生士と一緒に見る．「ここは随分きれいになりましたね」と言われると，患者の立場ではやはりうれしい．</p>
+<p class="intro"><a href="./dental-math-02.html">前回</a>は，治療の履歴から虫歯や歯周病の進み方を予測できるか，という話を書きました．</p>
+<p>半年先のことを考えていて，ふと気になりました．</p>
+<p>では，この半年で何が変わったのか，私には分かるのだろうか．</p>
+<p>例えば，歯科医院で，前回と今回の口腔内写真を並べて見せていただいたとします．「ここは随分きれいになりましたね」と言われると，やはりうれしい．</p>
 <p>ところで，その「ここ」とは，どこまでのことだろうか．</p>
-<p><a href="./dental-math-02.html">前回の記事</a>では，治療履歴から将来を予測できるかを考えました．今回は，少し手前に戻ります．そもそも，前回から今日までに何が変わったのか．私が数値解析の立場から気になるのは，この点です．</p>
-<p class="minor">以下は架空の数値による数学の話です．個人の診断や治療の判断，必要な検査を省くための基準には使えません．</p>
+<p class="minor">以下は架空の数値を使った数学実験です．必要な検査を省くための基準には使えません．</p>
 <section class="lab" aria-labelledby="experiment">
 <div class="label">数学実験　01</div>
 <h2 id="experiment">見えている所では，60％から40％へ</h2>
@@ -153,7 +155,6 @@
 <p>治療後に変化があったこと，その治療が変化の原因であったこと，患者がよくなったと感じること．この三つを一緒にしないで，それぞれを大切にしたいと思います．</p>
 <h2>次の受診のために，何を記録しておくか</h2>
 <p>写真をもう一枚残すなら，どの部分が写っていると，半年後の自分にとって役に立つでしょうか．あるいは，写真を増やすよりも，どこを，どの条件で測ったかという一行の方が役に立つ場合もあるのではないでしょうか．</p>
-<p><strong>限られた情報から，どこまで確かなことが言えるか．</strong>私が数学者として考えているのは，この問いです．患者さんや歯科医師，歯科衛生士の皆さんが，前回の写真と今日の写真を並べて話すときの，何かのきっかけになればと思います．</p>
 <p class="minor">個別の診療相談を受け付ける記事ではありません．患者さんの写真や診療記録を送らないでください．この実験は架空のデータだけを使い，入力内容を外部に送信しません．</p>
 <h2>参考文献</h2>
 <ol class="refs">

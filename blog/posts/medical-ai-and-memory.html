@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>医療AIの未来と記憶｜数学者の視点から</title>
-<meta name="description" content="私は医学者ではありません．肱川の計岩と，診療記録から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を数学者の視点から考えます．">
+<title>肱川の計岩と「今は」の二文字｜医療AIの未来と記憶 第1回</title>
+<meta name="description" content="肱川の計岩と，診療記録の要約から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を考えます．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-and-memory.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="医療AIの未来と記憶">
-<meta property="og:description" content="私は医学者ではありません．肱川の計岩と，診療記録から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を数学者の視点から考えます．">
+<meta property="og:title" content="医療AIの未来と記憶　第1回　肱川の計岩と「今は」の二文字">
+<meta property="og:description" content="肱川の計岩と，診療記録の要約から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を考えます．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-and-memory.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta property="article:published_time" content="2027-01-01">
-<meta name="twitter:description" content="私は医学者ではありません．肱川の計岩と，診療記録から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を数学者の視点から考えます．">
+<meta name="twitter:description" content="肱川の計岩と，診療記録の要約から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を考えます．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"医療AIの未来と記憶","inLanguage":"ja","description":"私は医学者ではありません．肱川の計岩と，診療記録から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を数学者の視点から考えます．","datePublished":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-and-memory.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"医療AIの未来と記憶　第1回　肱川の計岩と「今は」の二文字","inLanguage":"ja","description":"肱川の計岩と，診療記録の要約から消えた「今は」の二文字．コップを使った小さな実験を交え，記憶と非線形，測定の誤差を考えます．","datePublished":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-and-memory.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
 </script>
 <style>
 .memory{--sea:#105f62;--navy:#172f48;--quiet:#485f6d;--edge:#cfdee1;--rust:#934421;color:var(--navy);padding-top:32px;line-break:strict;overflow-wrap:anywhere;max-width:100%}
@@ -104,9 +104,8 @@
 <nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span>医療と数学</nav>
 <header class="cover">
 <h1 class="ser">医療AIの未来と記憶</h1>
-<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong>
-<p>ここでは，あくまでも数値解析を専門とする数学者の視点から，医療AIにどんな手伝いをしてもらえたらうれしいか，考えてみます．</p></aside>
-<div class="byline"><time datetime="2027-01-01">2027年1月1日</time><a href="#rock">肱川の計岩</a><a href="#cup">コップの実験</a><a href="#together">診察室に戻って</a></div>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は医学者ではありません．</strong><p>数値解析を専門とする数学者です．患者さんと医療に携わる方が一緒に記録を振り返るとき，何を確かめられ，何がすでに失われているのか．そのとき，医療AIに何を手伝ってもらえたらうれしいだろうか．</p></aside>
+<div class="byline"><time datetime="2027-01-01">2027年1月1日</time><span>第1回　肱川の計岩と「今は」の二文字</span><a href="#rock">肱川の計岩</a><a href="#cup">コップの実験</a><a href="#together">診察室に戻って</a></div>
 </header>
 <div class="article-prose">
 <p>まずは，私が想像した歯科医院でのやりとりから．</p>
@@ -114,7 +113,8 @@
 <p>歯科医院で，こう聞かれたとします．</p>
 <p>「ええと，前回，ここに来た日の晩だったかなあ．いや，痛かったから予約を入れたんだっけ……」</p>
 <p>家で歯を磨いているときには，今度こそ聞いてみようと思っていたのに，いざ椅子に座ると，何を聞くつもりだったか，それすら怪しい．</p>
-<p>以前，<a href="./dental-math-09.html">「記憶の証人」</a>という記事で，予約カードに付箋を貼っておこうかと書きました．今回は，その付箋が，めでたく剥がれずに残っていたとしましょう．</p>
+<p>以前，<a href="./dental-math-09.html">「記憶の証人」</a>で，写真のことを聞き忘れないように，予約カードに付箋を貼っておこうかと書きました．</p>
+<p>今度は，痛みのことを別の付箋に書きました．こちらは，めでたく剥がれずに残っていたとしましょう．</p>
 <p class="paper ser">歯が痛かったことを聞く</p>
 <p>……いつの話だろう．日付も書いておけばよかった．</p>
 <p>AIが私の字を一字一句，間違えずに読んでくれても，これでは困ります．でも，当時の別の記録が一つ見つかれば，話は変わるかもしれません．</p>
@@ -184,8 +184,7 @@
 <p class="quote ser">「そういえば，ここに来る前の晩は，どうでしたか」</p>
 <p>と聞いてもらえたら，思い出すことがあるかもしれません．思い出せなければ，「ちょっと覚えていません」と答えてもいい．</p>
 <p>私が将来の医療AIに期待するのは，こんなやり取りをする時間を，少しでも増やしてくれることです．</p>
-<p>患者さんと医療に携わる方が，一緒に過去の記録を振り返るとき，何を確かめられ，何が既に失われているのか．その境目を，数学者として，もう少し考えていきたいと思います．</p>
-<p>さて，最初の付箋．さっきの例なら，こう書いておこうかな．</p>
+<p>さて，痛みのことを書いた付箋．さっきの例なら，こう書いておこうかな．</p>
 <p class="paper ser"><span>4月12日　朝</span>昨夜は痛かった．今は大丈夫．</p>
 
 <section class="sources" aria-labelledby="sources-title">
@@ -197,7 +196,7 @@
 </ol>
 </section>
 </div>
-<nav class="related" aria-label="関連する読み物"><a href="./medical-ai-friday.html">続編　土日のことを聞いたのに，なぜ金曜日？</a><a href="./dental-math-09.html">歯科と数学　第9回　記憶の証人</a><a href="./dental-math-11.html">歯科と数学　第11回　写真では右へ．実際には左へ？</a><a href="../#applications">ブログの応用研究一覧へ</a></nav>
+<nav class="related" aria-label="関連する読み物"><a href="./medical-ai-friday.html">第2回　土日のことを聞いたのに，なぜ金曜日？</a><a href="./dental-math-09.html">歯科と数学　第9回　記憶の証人</a><a href="./dental-math-11.html">歯科と数学　第11回　写真では右へ．実際には左へ？</a><a href="../#applications">ブログの応用研究一覧へ</a></nav>
 <a class="return" href="#main">記事の先頭へ戻る ↑</a>
 </article>
 </main>
