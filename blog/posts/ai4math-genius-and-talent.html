@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ギュられる時代に，天才・秀才の定義を見直す | Hiroki Ishizaka</title>
+<title>ギュられる時代に，好奇心はどうなるのか | Hiroki Ishizaka</title>
 <meta name="author" content="石坂宏樹">
-<meta name="description" content="とてつもない記憶力があって，計算がとてつもなく速い．これが天才なのかな？　ナンバーワンとオンリーワンの話から，AIに反例を探してもらう私が，なぜ「数学を学ぼう」と言うのかを考えました．">
+<meta name="description" content="天才と秀才の違いについて書くつもりが，いつの間にか，カードに書かれた数字のことばかり考えていました．AIに反例を一つ探してもらうと，その先にどんな疑問が湧いてくるでしょうか．">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="ギュられる時代に，天才・秀才の定義を見直す">
+<meta property="og:title" content="ギュられる時代に，好奇心はどうなるのか">
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-genius-and-talent.html">
 <link rel="icon" href="../../favicon.ico">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-genius-and-talent.html">
-<meta property="og:description" content="とてつもない記憶力があって，計算がとてつもなく速い．これが天才なのかな？　ナンバーワンとオンリーワンの話から，AIに反例を探してもらう私が，なぜ「数学を学ぼう」と言うのかを考えました．">
+<meta property="og:description" content="天才と秀才の違いについて書くつもりが，いつの間にか，カードに書かれた数字のことばかり考えていました．AIに反例を一つ探してもらうと，その先にどんな疑問が湧いてくるでしょうか．">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta property="article:published_time" content="2027-01-01">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,8 +22,8 @@
   "@type": "BlogPosting",
   "@id": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-genius-and-talent.html#article",
   "url": "https://teamfem.github.io/hiroki_ishizaka/blog/posts/ai4math-genius-and-talent.html",
-  "headline": "ギュられる時代に，天才・秀才の定義を見直す",
-  "description": "とてつもない記憶力があって，計算がとてつもなく速い．これが天才なのかな？　ナンバーワンとオンリーワンの話から，AIに反例を探してもらう私が，なぜ「数学を学ぼう」と言うのかを考えました．",
+  "headline": "ギュられる時代に，好奇心はどうなるのか",
+  "description": "天才と秀才の違いについて書くつもりが，いつの間にか，カードに書かれた数字のことばかり考えていました．AIに反例を一つ探してもらうと，その先にどんな疑問が湧いてくるでしょうか．",
   "author": {
     "@id": "https://teamfem.github.io/hiroki_ishizaka/#person",
     "@type": "Person",
@@ -39,10 +39,8 @@
   "dateModified": "2027-01-01",
   "articleSection": "Mathematics education and AI",
   "citation": [
-    "https://dictionary.sanseido-publ.co.jp/shingo/2026/best10/",
-    "https://www.kanjipedia.jp/kotoba/0005039400",
-    "https://www.kanjipedia.jp/kotoba/0003101500"
-],
+    "https://dictionary.sanseido-publ.co.jp/shingo/2026/best10/"
+  ],
   "image": "https://teamfem.github.io/hiroki_ishizaka/og-card.png"
 }</script>
 <style>:root{--ink:#142438;--accent:#245b8a;--muted:#516780;--line:#d9e3ec;--light:#f3f7fb}
@@ -101,7 +99,11 @@ blockquote p[lang=en]{font-size:1.2rem}}
 h1 span{display:inline-block}
 blockquote p:last-child{margin:0}
 h2,li[id]{scroll-margin-top:1.25rem}
-.numbers{text-align:center;font-family:"Noto Sans Mono CJK JP","Hiragino Kaku Gothic ProN",monospace;font-variant-numeric:tabular-nums;line-height:1.8}
+.triples{width:min(100%,15rem);margin:1.5em auto 1.8em;padding:.55rem 0;border-block:1px solid var(--line);font-variant-numeric:tabular-nums;break-inside:avoid}
+.triples p{display:grid;grid-template-columns:repeat(3,1fr);margin:0;text-align:center;font-size:1.18rem;font-weight:550;letter-spacing:0;line-height:1.9}
+.triples p+p{color:var(--accent)}
+.formula{text-align:center;font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+@media(max-width:420px){.formula{font-size:clamp(.86rem,4.25vw,1.05rem)}}
 .afterthought{margin-top:2.5em;padding-top:2em;border-top:1px solid var(--line)}
 .exercise{background:#f6f9fc;border-block:1px solid var(--line);margin:1.8rem 0 2rem;padding:0 clamp(.9rem,3.6vw,1.65rem)}
 .exercise summary{cursor:pointer;color:var(--accent);font-weight:650;line-height:1.85;padding:1rem 0}
@@ -119,68 +121,94 @@ h2,li[id]{scroll-margin-top:1.25rem}
 <main><article id="article">
 <div class="hero"><div class="head">
 <div class="series"><a href="../#ai-education">AI4Math · Mathematics education</a></div>
-<h1>ギュられる時代に，<span>天才・秀才の定義を見直す</span></h1>
+<h1>ギュられる時代に，<span>好奇心はどうなるのか</span></h1>
 <div class="meta"><b>石坂宏樹</b><time datetime="2027-01-01">2027年1月1日</time></div>
 </div></div>
 <div class="reading">
-<p>とてつもない記憶力があって，計算がとてつもなく速い．これが天才なのかな？</p>
+<p id="talent">とてつもない記憶力があって，計算がとてつもなく速い．これが天才なのかな？</p>
 <p>それなら，AIがそれに当たるよね．そして，ギュられる．</p>
-<p>三省堂の辞書を編む人が選ぶ「今年の新語2026」の大賞が，<a href="#ref-sanseido">「ギュられる」</a>だったそうです．「シンギュラリティー」の「ギュ」を取って，AIに仕事を奪われることを「ギュられる」というらしい．この言葉を知って，天才とか秀才とか，そろそろ定義を見直してもいいのではないかと思いました．</p>
-<p>もっとも，私自身，数学の研究にAIを利用しています．</p>
+<p>三省堂の辞書を編む人が選ぶ「今年の新語2026」の大賞が，<a href="#ref-sanseido">「ギュられる」</a>だったそうです．シンギュラリティーの「ギュ」を取って，AIに仕事を奪われることを「ギュられる」というらしい．</p>
+<p>この言葉を知って，天才と秀才の違いについて，ブログに何か書いてみようと思いました．ナンバーワンとオンリーワンの違いにも似た話なのかなと，いろいろ考えてみたのですが，どうも話がまとまりません．</p>
+<p>ところで，私が数学の研究でChatGPTを利用する際に，よく書き込む文章があります．</p>
 <p>「反例の可能性も含めて深掘りしてみましょう．」</p>
-<p>私がChatGPTによく書き込む文章です．考えてみると，私が数学の研究をしていて面白いと思っているところを，わざわざ自分からAIにお願いしていますね．</p>
+<p>「みましょう」と書いていますが，取りあえず反例を探すのは，ChatGPTの方です．</p>
+<p>考えてみると，私が数学の研究をしていて面白いと思っているところを，わざわざ自分からAIにお願いしていますね．</p>
 
-<h2 id="talent">ナンバーワンとオンリーワン</h2>
-<p>天才と秀才の違いを考えていたら，何となく，ナンバーワンとオンリーワンの話に似ているような気がしてきました．</p>
-<p>皆で同じ問題を一斉に解き始めれば，誰が一番早く解いたかは分かります．ところが，数学の研究をしていると，そもそも，こんな問題を考えている人が，世界中にほかにいるのだろうかと思うことがあります．</p>
-<p>仮に私一人だったら，ナンバーワンであり，オンリーワンでもあります．最下位でもありますね．</p>
-<p>そのうちに，同じ問題を考えている人の論文を見つけたとします．私だったら，オンリーワンでなくなったことを残念に思うどころか，どこまで分かったのか，早くその論文を読んでみたいです．</p>
-<p>自分の論文を書くときも，ほかの人に分かってもらおうと，かなりの時間をかけて証明を書き直します．世界で最初に証明したという事実は，後から何人が証明しても変わりません．一方，自分にしか証明できないという状況は，自分で何とか解消しようとしているわけです．</p>
-<p>難しい問題をすらすらと解いてしまう人を見ると，秀才だなあと思います．では，私が何年もかけてようやく証明したことを，ある人が全く違う観点から眺めて，大学生が線形代数の演習問題として解けるようにしてしまったらどうか．私でしたら，その人を天才だと思うかもしれません．</p>
-<p>まあ，悔しいでしょうけどね．</p>
-
-<h2 id="education">AI時代だからこそ，数学を学ぼう．</h2>
-<p id="answer">私の<a href="../../suppl/#education-motto">ホームページ</a>に，このように書いています．AIに反例を探してもらっている本人が，なぜこんなことを書いているのか．</p>
-<p id="cards">例えば，1から100までの整数を，100枚のカードに一つずつ書いたつもりです．全部足したら5050になりました．1から100までの数が全部そろっているといえるでしょうか．</p>
-<p>1と4の代わりに2と3と書いても，合計は5050です．では，それぞれの数を2乗して足したものも，正しい値と一致したらどうでしょうか．</p>
-<p>例えば，AIに反例を一つ挙げてもらい，次のような答えが返ってきたとします．</p>
-<table aria-label="3枚のカードの数を書き換えても和と2乗の和が変わらない例">
+<h2 id="cards">1，5，6と2，3，7</h2>
+<p>例えば，1から100までの整数を，100枚のカードに一つずつ書いたつもりです．全部足してみると5050になりました．これで全部そろっているといえるでしょうか．</p>
+<p>1と4の代わりに2と3と書いてしまっても，合計は変わりません．それなら，ついでに一枚一枚の数を2乗して，その和も調べてみたらどうか．</p>
+<p>AIに反例を探してもらったところ，次のような答えが返ってきたとします．</p>
+<table aria-label="書き換える前後で和と2乗の和が一致する3枚のカード">
 <thead><tr><th scope="col">3枚のカード</th><th scope="col">和</th><th scope="col">2乗の和</th></tr></thead>
 <tbody><tr><th scope="row">1，5，6</th><td>12</td><td>1 ＋ 25 ＋ 36 ＝ 62</td></tr>
 <tr><th scope="row">2，3，7</th><td>12</td><td>4 ＋ 9 ＋ 49 ＝ 62</td></tr></tbody>
 </table>
-<p>確かに，1，5，6の代わりに2，3，7と書いてしまうと，二つの和を調べても分かりません．</p>
-<p>ところで，1，5，6と2，3，7という数字は，いったいどこから出てきたのでしょうか．私はこちらの方が気になります．</p>
-<p>どちらも平均は4ですから，それぞれの数から4を引いてみます．</p>
-<p class="numbers">−3，　1，　2<br>−2，−1，　3</p>
+<p>確かに，1，5，6の代わりに2，3，7と書いても，二つの和は変わりません．残りの97枚はそのままです．反例が一つあれば十分ですから，これで問題は解決しました．</p>
+<p>で，この1，5，6と2，3，7は，どこから出てきたのだろうか．</p>
+<p>どちらも平均は4です．試しに全部の数から4を引いてみます．</p>
+<div class="triples" role="group" aria-label="それぞれの数から4を引いた結果">
+<p><span>−3</span> <span>1</span> <span>2</span></p>
+<p><span>−2</span> <span>−1</span> <span>3</span></p>
+</div>
 <p>下の段を右から読んでみてください．</p>
 <p>何だ，符号を変えただけか．</p>
-<p>それなら，和が0になる三つの整数を適当に選び，それぞれの符号を変えてもう一組作る．あとは六つの数に同じ数を足してやればよい．例えば，−4，1，3を選んで，最後に5を足すと，1，6，8と2，4，9が得られます．</p>
-<p>と書いたところで，−1，0，1を選ぶと，どうなるでしょうか．</p>
-<p>私が講義で「適当に選んで」と言ってしまったら，ここは学生に指摘してもらいたいところです．</p>
-<details class="exercise">
-<summary>少し補足しておきます．そもそも，なぜ3枚なのでしょうか．</summary>
-<p>書き間違いが高々2枚なら，和と2乗の和が正しい値と一致すれば，1から100までの数は全部そろっています．カードの順序は問いません．</p>
-<p>正しく書けた98枚の分を両方の和から引いて考えます．残りの2枚の数を <i>a</i>，<i>b</i> とすると，和と2乗の和が分かれば，</p>
-<p class="formula">2<i>ab</i> ＝ (<i>a</i> ＋ <i>b</i>)² − (<i>a</i>² ＋ <i>b</i>²)</p>
-<p>から積も分かります．和と積が決まれば，二次方程式の解と係数の関係から，二つの数は順序を除いて決まります．</p>
-<p>3枚の場合，和が0の三つの数の符号を全部変えても，和も2乗の和も変わりません．さらに各数に同じ数を足しても，二組の間で両方の和がそれぞれ一致することは，2乗を展開すると分かります．</p>
-<p>ただし，−1，0，1では，符号を変えても順序が変わっただけです．反例を作るには，例えば，和が0で，0を含まない相異なる三つの整数を選び，移動後の六つの数がすべて1から100の範囲に入るようにすればよいです．</p>
-</details>
-<p>私自身がAIに反例を探してもらっておいて，学生が同じことをしたら，けしからん，というのも変な話です．</p>
-<p>ただ，翌週，同じ問題を出して，1，5，6と2，3，7と即座に答えた学生がいたら，感心する前に，もう一問，出してみたいと思います．</p>
-<p>「今の六つの数を一つも使わずに，別の例を作ってください．どうやって作ったのかも教えてください．」</p>
-<p>先週の答えをすっかり忘れていても，これができればよいと私は思います．</p>
+<p>和が0ですから，全部の符号を変えても和は0です．2乗すれば，もちろん符号は関係ありません．あとは，どの数にも4を足せば，先ほどの例ができ上がります．4の代わりに5を足しても，6を足しても，二組の和は等しく，2乗の和も等しくなります．</p>
+<p>ここで，いつもの癖が出てきます．</p>
+<p>3枚の数を書き換えて，和も2乗の和も変わらない例は，全部このようにして作れるのだろうか．つまり，どの場合も，平均を引いて並べ直せば，符号を変えただけになっているのだろうか．</p>
 
-<p class="afterthought">ところで，天才と秀才の定義を見直すとタイトルに書いておきながら，<a href="#ref-dictionary">辞書</a>に載せられるほど，きちんと区別できたわけでもありません．</p>
-<p>先ほど，私が何年もかけて証明したことを，線形代数の演習問題にしてしまう人がいたら，天才だと思うかもしれないと書きました．</p>
-<p>それをやってのけたのが，AIだったらどうするのか．</p>
-<p>おそらく，その演習問題を自分で解いてみると思います．</p>
+<h2 id="another-example">反例の作り方に対する反例</h2>
+<p>ところが，そうでもないようです．三つの整数の組を計算機で調べてみると，例えば，次の二組が見つかります．</p>
+<div class="triples" role="group" aria-label="和が24，2乗の和が290となる二組">
+<p><span>1</span> <span>8</span> <span>15</span></p>
+<p><span>3</span> <span>5</span> <span>16</span></p>
+</div>
+<p>どちらも和は24，2乗の和は290です．今度は平均の8を引きます．</p>
+<div class="triples" role="group" aria-label="それぞれの数から8を引いた結果">
+<p><span>−7</span> <span>0</span> <span>7</span></p>
+<p><span>−5</span> <span>−3</span> <span>8</span></p>
+</div>
+<p>上の段の符号をいくら変えても，0は0ですから，下の段は出てきません．</p>
+<p>2乗の和を計算していて，また気になりました．</p>
+<p class="formula">7² ＋ 7² ＝ 5² ＋ 3² ＋ 8²</p>
+<p>上の段を −6，0，6 にしても，こんな例が作れるのだろうか．5ではどうか．そもそも，この形の例を作るには7が最小なのかな．</p>
+<details class="exercise">
+<summary>7より小さくできるかどうか，調べてみました．</summary>
+<p>平均を引いた後の上の段を −<i>n</i>，0，<i>n</i> とします．<i>n</i> は正の整数です．和と2乗の和が同じで，並べ替えただけでは得られない三つの整数を探します．</p>
+<p>下の段に0があると，残りの二数は和が0で，2乗の和が2<i>n</i>²ですから，結局，元の三つの数と同じになります．</p>
+<p>そこで，必要なら下の段の符号を全部変えて，−<i>a</i>，−<i>b</i>，<i>a</i> ＋ <i>b</i> と書きます．ここで，<i>a</i>，<i>b</i> は正の整数で，<i>a</i> ≦ <i>b</i> とします．2乗の和が等しいので，</p>
+<p class="formula"><i>n</i>² ＝ <i>a</i>² ＋ <i>ab</i> ＋ <i>b</i>²</p>
+<p>となります．<i>n</i> が6以下なら，<i>b</i> は5以下です．右辺が36以下になるものを書き出してみます．</p>
+<table aria-label="右辺が36以下となる値を大きい方の整数ごとに列挙">
+<thead><tr><th scope="col"><i>b</i></th><th scope="col"><i>a</i>² ＋ <i>ab</i> ＋ <i>b</i>²</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>3</td></tr>
+<tr><th scope="row">2</th><td>7，12</td></tr>
+<tr><th scope="row">3</th><td>13，19，27</td></tr>
+<tr><th scope="row">4</th><td>21，28</td></tr>
+<tr><th scope="row">5</th><td>31</td></tr>
+</tbody></table>
+<p>一つも平方数がありません．<i>a</i> ＝ 3，<i>b</i> ＝ 5 とすると，9 ＋ 15 ＋ 25 ＝ 49．やはり，この形では7が最小でした．</p>
+</details>
+
+<h2 id="education">AI時代だからこそ，数学を学ぼう．</h2>
+<p id="answer">私の<a href="../../suppl/#education-motto">ホームページ</a>に，このように書いています．</p>
+<p>「次の三つの数の平均を求めなさい」という問題でしたら，皆さん，何度も解いたことがあると思います．ところが，今のカードの問題には，どこにも平均を求めなさいとは書いてありません．私は，数学の面白さがこういうところにもあると思っています．</p>
+<p>学生がAIを利用して反例を見つけてきても，私自身が同じことをしていますので，学生にだけ，けしからんとは言えません．</p>
+<p>ただ，AIが反例を教えてくれた後，ご丁寧に「ここで，それぞれの数から平均の4を引いてみましょう」と続けたら，どうでしょうか．</p>
+<p>ちょっと待ってくれ．そこは自分で考えたかったのに．</p>
+<p>と，ここまで書いて，私もこのブログを読んでくださっている方に，さっさと4を引いて見せてしまったことに気付きました．</p>
+<p>講義でも同じようなことをやってしまいそうです．学生が今まさに何かに気付きかけているときに，こちらがうれしくなって，先にしゃべってしまう．</p>
+<p>私なら，どこで話をやめるだろうか．とりあえず，7が最小かどうかについては，気になった方だけが読めるようにしておきました．</p>
+
+<p class="afterthought">AIに「この先，どのような研究課題が考えられますか」と尋ねると，私が思い付きもしなかったような問題を提案してくれることがあります．</p>
+<p>それを読みながら，私の方は，まだ先ほどの7が気になっている．</p>
+<p>「7が最小でしょうか」という問いを先に思い付いたのが，私であっても，AIであっても，私がその答えを知りたいということに，何の変わりもないですね．</p>
+<p>そもそも，天才と秀才の違いについて書くつもりだったのに，いつの間にか，カードに書かれた数字のことばかり考えていました．</p>
+<p>どうやら，今のところ，私の好奇心まではギュられていないようです．</p>
 
 <h2 id="references">参考資料・関連記事</h2>
 <ul class="related">
 <li id="ref-sanseido">三省堂，<a href="https://dictionary.sanseido-publ.co.jp/shingo/2026/best10/">辞書を編む人が選ぶ「今年の新語2026」ベスト10</a>（大賞「ギュられる」）．</li>
-<li id="ref-dictionary">日本漢字能力検定協会，漢字ペディア「<a href="https://www.kanjipedia.jp/kotoba/0005039400">天才</a>」「<a href="https://www.kanjipedia.jp/kotoba/0003101500">秀才</a>」．</li>
 <li><a href="./ai-mathematics-education.html">AI時代に数学を学ぶということ――答えを得ることから，問いを立てることへ</a></li>
 <li><a href="./ai4math-after-the-proof.html">AIが定理を証明したあとに，数学者は何をするのか</a></li>
 <li><a href="./ai4math-proof-as-input.html">証明が数学研究の出発点になる時代</a></li>
