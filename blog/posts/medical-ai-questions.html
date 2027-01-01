@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>「何か質問はありますか」「いえ，大丈夫です」｜医療AIの未来と記憶 第5回</title>
+<meta name="description" content="言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，数学者の視点で考えます．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-questions.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="「何か質問はありますか」「いえ，大丈夫です」">
+<meta property="og:description" content="言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，数学者の視点で考えます．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-questions.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:description" content="言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，数学者の視点で考えます．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"「何か質問はありますか」「いえ，大丈夫です」","inLanguage":"ja","description":"言葉にできなかったのか，聞きにくかったのか，それとも家に帰って初めて疑問が生まれたのか．同じ返事から何が分かるかを，数学者の視点で考えます．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-questions.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+</script>
+<style>
+*{box-sizing:border-box}body{background:#faf9f5}main{margin:0;color:#1f3741;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:2;line-break:strict;overflow-wrap:anywhere}
+main{max-width:770px;padding:30px 25px 70px;margin:auto}.trail,.sources{font-size:.87rem;color:#445e68}.trail{border-top:3px solid #246663;padding-top:14px;display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:space-between}
+main a{text-decoration:underline;color:#086361;text-underline-offset:.19em}h1,h2,blockquote,.ser{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP",serif}
+h1{font-size:clamp(1.68rem,5.45vw,2.62rem);line-height:1.52;letter-spacing:-.04em;margin:.55em 0}
+h2{font-size:clamp(1.26rem,3.84vw,1.62rem);margin:2.1em 0 .55em;line-height:1.6}p{margin:1.05em 0}
+aside{border-left:3px solid #2b6d68;padding:10px 16px;background:#edf3ef;font-size:.95rem;margin:20px 0 32px}aside p{margin:.35em 0}
+blockquote{font-size:1.14rem;margin:1.35em 0 1.35em 1em;color:#135b59;font-weight:650}
+.lab{background:#fff;border:1px solid #cfdeda;border-radius:14px;padding:clamp(12px,4vw,26px);margin:1.9em 0}
+.lab h2{margin:.12em 0 .5em}.lab p{margin:.7em 0} .labtag{font-size:.8rem;font-weight:700;color:#326a68;letter-spacing:.07em}
+fieldset{padding:0;border:0;margin:16px 0;min-width:0}legend{font-weight:650;font-size:.94rem;padding:0;margin-bottom:7px}
+.opts label{position:relative;cursor:pointer;min-width:0}
+input{position:absolute;clip-path:inset(50%);height:1px;width:1px}.opts span{display:block;text-align:center;border:1px solid #91a9a6;border-radius:8px;min-height:46px;background:#fbfbf8;padding:5px 2px;font-size:.97rem}
+input:checked+span{background:#155e5b;color:#fff;border-color:#155e5b}input:checked+span b,input:checked+span small{color:#fff!important}
+:focus-visible,input:focus-visible+span{outline:3px solid #bc5f27;outline-offset:3px}.opts{display:flex;gap:7px;flex-wrap:wrap}.opts label{flex:1 1 105px}.opts span{font-size:.91rem}
+details{margin-top:1.35em;font-size:.92rem}summary{cursor:pointer;color:#095f5d;font-weight:650}main button{font:inherit;background:#fff;border:1px solid #9cb7af;border-radius:7px;font-size:.87rem;color:#115953;padding:6px 14px;cursor:pointer}
+.sources{border-top:1px solid #bdcdcc;margin-top:2.3em}.sources h2{margin-top:1.2em}ol{padding-left:1.55em}li{margin:.62em 0}.last{font-size:.91rem;color:#4c626d}sup{font-size:.75em;line-height:0}
+@media(max-width:500px){main{padding:22px 15px 45px}.opts{gap:5px}.opts label{flex-basis:72px}.opts span{font-size:.83rem;padding:8px 1px}aside{padding:7px 12px}blockquote{margin-left:.48em}}
+@media print{body{background:white;font-size:10pt}main{padding:0}.lab,blockquote{break-inside:avoid}main button{display:none}h2{break-after:avoid}input:checked+span{border:2px solid black;color:black;background:white}input:checked+span b,input:checked+span small{color:black!important}}
+
+main :is(h2,li,section,footer){scroll-margin-top:96px}
+.trail{align-items:baseline;justify-content:flex-start;line-height:1.65}
+.trail time{margin-left:auto}
+.byline,.postlinks{font-size:.9rem;display:flex;gap:6px 18px;flex-wrap:wrap;line-height:1.8}
+.byline{margin:-9px 0 24px}
+.postlinks{padding-top:15px;border-top:1px solid #bdcdcc}
+main :is(h2,h1){letter-spacing:-.02em}
+@media(max-width:540px){.trail time{margin-left:0}.site-toplink{width:36px!important;height:36px!important;right:6px!important;bottom:6px!important}}
+@media print{.topbar,.byline,.postlinks,.site-toplink,.footer{display:none!important}}
+h1{font-size:clamp(1.3rem,6.9vw,2.4rem)}
+h1>span{display:block;margin-left:-.45em}h1>span+span{margin-left:.55em}
+.scenes{margin:1.3em 0 1.4em}
+.scenes div{display:grid;grid-template-columns:2.45em minmax(0,1fr);padding:10px 0;border-bottom:1px solid #d7e1dc}
+.scenes div:first-child{border-top:1px solid #d7e1dc}
+.scenes dt{font-size:1rem;line-height:1.96em;color:#125852;font-weight:bold}
+.scenes dd{margin:0}
+main .lab{padding:clamp(13px,3.6vw,27px)}
+main .lab .hint{line-height:1.72;font-size:.86rem;color:#485d63}
+main .lab button{min-height:44px;padding:6px 12px}
+main #extra{background:#105953;color:#fff;border-color:#105953}
+main #extra[aria-pressed=true]{color:#105953;background:#edf5f3;border-color:#9cb7af}
+main .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:1em}
+main #fifth{font-size:.96rem;background:#fff8ed;border-left:3px solid #a7652b;padding:8px 12px;line-height:1.76}
+#fifth b{margin-right:.22em;color:#844717}
+#result{margin:16px 0 12px;padding:15px;border-radius:9px;background:#eaf4f0;line-height:1.7}
+#result.unknown{background:#f0f3f5}
+#count{font-size:.86rem;color:#42595e}
+#candidates{margin:.2em 0;font-size:1.3rem;color:#115953;font-weight:bold;letter-spacing:.05em}
+#conclusion{font-weight:bold;color:#102e34;margin:.28em 0}
+#why{font-size:.92rem;margin:.32em 0 0}
+main .lab table{table-layout:fixed;width:100%;border-collapse:collapse;background:white;font-size:clamp(.72rem,2.9vw,.92rem);margin:1em 0}
+main .lab caption{text-align:left;margin-bottom:.6em;color:#355f60}main .lab :is(th,td){text-align:center;border-bottom:1px solid #d0dcd7;padding:.45em .05em;line-height:1.6;vertical-align:middle}main .lab th:first-child{width:14%}
+main .lab thead{background:#edf3ef}
+main .lab tbody tr:last-child{background:#fff7ed}
+.options{border-left:3px solid #9ebeb8;padding:7px 8px 7px 2.3em;background:#f0f5f0;list-style:circle}
+.options li{margin:.4em 0;line-height:1.8}
+.proof pre{border-radius:6px;color:#233d47;background:#eff3ef;padding:12px;font: .84rem/1.6 ui-monospace,monospace;overflow:auto}
+main summary{line-height:1.7}
+main .opts label>span{align-content:center;line-height:1.5;min-height:46px;padding:8px 2px}
+@media(max-width:530px){main .opts label{flex-basis:0}main .opts span{font-size:clamp(.72rem,3.36vw,.9rem)}main .lab button{font-size:.8rem;padding:6px 9px}main .lab legend{font-size:.9rem}#result{padding:12px}.lab form{font-size:.94rem}}
+@media print{#trial,.controls{display:none!important}.lab{break-inside:auto}.proof pre{white-space:pre-wrap}main .lab details>*{display:block}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main">
+<nav class="trail" aria-label="現在位置"><a href="../">Blog</a><a href="./medical-ai-and-memory.html">医療AIの未来と記憶</a><span>第5回</span><time datetime="2027-01-01">2027年1月1日</time></nav>
+<article>
+<h1><span>「何か質問はありますか」</span><span>「いえ，大丈夫です」</span></h1>
+<aside aria-label="研究の目的と筆者の立場">
+<p><strong>研究の目的</strong>　患者さんと医療に携わる方が，後で一緒に記録を読み返すとき，何を確かめられ，何がすでに失われているのか．その境界を数学で明らかにしたいと考えています．今回は，そもそも言葉にならず，記録に残らなかったことを考えます．</p>
+<p>私は医学者ではありません．<strong>あくまでも数学者の視点</strong>で書いています．歯科医院でのやりとりは，私が想像したものです．</p>
+</aside>
+<nav class="byline" aria-label="記事内の案内"><a href="#experiment">小さな数学実験</a><a href="#memo">AIに頼みたいこと</a><a href="#references">参考にした記事と論文</a></nav>
+<p><a href="./medical-ai-pilot.html">前回</a>の最後に，私はこう書きました．</p>
+<blockquote>「今日は，いつものブラシを持ってきました．ちょっと，見てもらえますか」</blockquote>
+<p>書いておいて，こんなことを言うのも何ですが，私，これを本当に言えるだろうか．</p>
+<p>歯間ブラシは持ってきました．手帳にも書いてあります．</p>
+<p>「何か質問はありますか」</p>
+<p>「いえ，大丈夫です」</p>
+<p>ブラシは，かばんに入ったまま，無事に帰宅しました．</p>
+<h2>質問するには，まず質問を作らないといけない</h2>
+<p>家の洗面台で，右下の奥にブラシを持っていくと，どうも，教わったときと違う．</p>
+<p>何が違うのかと聞かれましても，それが分かれば，もう少しましな質問ができそうです．鏡の中のブラシを，少し右へ．あれ，左か．</p>
+<p>別の日の私なら，聞きたいことは，はっきりしています．</p>
+<blockquote>「前回と同じところを，もう一度，教えてもらえますか」</blockquote>
+<p>ところが，前回，ずいぶん丁寧に教えていただいた．そのとき私は「分かりました」と，何度もうなずいたような気がする．今さら，もう一度というのもなあ．</p>
+<p>どちらの私も，帰り際の返事は「いえ，大丈夫です」．もちろん，本当に聞きたいことがない日だってあります．</p>
+<p>国立がん研究センターの患者さん向けの記事にも，何を尋ねればよいか分からないときや，聞き返すのをためらうときの話が出てきます<sup><a href="#r1">[1]</a></sup>．歯科の患者さん47人が参加した研究では，事実を確かめる質問に比べて，相手の対応に疑問を投げかける質問はしにくいという傾向がありました．ただ，歯科のスタッフから質問を促された場合には，そうした質問も尋ねやすいと答える傾向がありました<sup><a href="#r2">[2]</a></sup>．</p>
+<h2>録音を百回聞き直してみる</h2>
+<p>録音に残っているのは，冒頭の二言だけ．声の調子も，返事をするまでの間も，まったく同じだったとします．</p>
+<p>さて，AIがこの録音を百回聞き直せば，百一回目には，私が何を言いそびれたか分かるでしょうか．</p>
+<p>少しずるい問題でした．そもそも，<strong>何かを言いそびれたかどうか</strong>も分かりません．</p>
+<p>そこで，四通りの私を用意してみました．どの私も，診察室では同じ返事をしています．</p>
+<dl class="scenes">
+<div><dt>A</dt><dd>その場で納得．家でもうまくいった．夜，手帳に質問は書かなかった．</dd></div>
+<div><dt>B</dt><dd>その場で何か気になった．夜になっても言葉にできず，手帳には「右下の奥　？」とだけ書いた．</dd></div>
+<div><dt>C</dt><dd>その場で聞きたかったけれど，遠慮した．夜，手帳に質問を一文書いた．</dd></div>
+<div><dt>D</dt><dd>その場では本当に大丈夫だった．家で初めて手が止まり，夜，手帳に質問を一文書いた．</dd></div>
+</dl>
+<p>ここで，知りたいことを一つに絞ります．</p>
+<blockquote>次回，私がブラシを使うところを，歯科衛生士さんに見てもらいたいか．</blockquote>
+<p>このお話では，Aは希望せず，B，C，Dは希望していることにします．この組み合わせは私が決めました．実際の患者さんを調べて得た結果ではありません．</p>
+<section class="lab" id="experiment" aria-labelledby="labtitle">
+<div class="labtag">小さな数学実験　／　同じ返事の続き</div>
+<h2 id="labtitle">希望は分かるでしょうか</h2>
+<p>本人が教えてくれたことだけを使います．まずは①を「気になった」，②を「書かなかった」に．その後で，もう一人，私を増やしてみてください．</p>
+<form id="trial" hidden autocomplete="off">
+<fieldset><legend>① 診察室を出るとき，気になることは？</legend>
+<div class="opts">
+<label><input type="radio" name="then" value="?" checked><span>未確認</span></label>
+<label><input type="radio" name="then" value="1"><span>気になった</span></label>
+<label><input type="radio" name="then" value="0"><span>特になし</span></label>
+</div></fieldset>
+<fieldset><legend>② その晩，手帳に質問を一文書いた？</legend>
+<div class="opts">
+<label><input type="radio" name="wrote" value="?" checked><span>未確認</span></label>
+<label><input type="radio" name="wrote" value="1"><span>書いた</span></label>
+<label><input type="radio" name="wrote" value="0"><span>書かなかった</span></label>
+</div></fieldset>
+<p class="hint">「右下の奥　？」だけなら，この実験では「書かなかった」に数えます．空欄を見ただけなら「未確認」のままです．</p>
+<div class="controls"><button type="button" id="extra" aria-pressed="false" aria-controls="fifth result">もう一人，Eを加える</button><button type="reset">最初に戻す</button></div>
+<p id="fifth" hidden><b>E</b>　気になった．質問を一文にはできなかった．次は，自分でやるのを見てもらうのは気が進まない．まず，お手本をもう一度見たい．</p>
+<div id="result" role="status" aria-live="polite" aria-atomic="true">
+<div id="count"></div><div id="candidates"></div><p id="conclusion"></p><p id="why"></p>
+</div>
+</form>
+<noscript><p>紙と鉛筆でも試せます．①が「気になった」ならBとC，そのうち②が「書かなかった」ならBです．ここに，二つの答えはBと同じで，希望だけが逆のEを加えてみます．BとEは区別できません．</p></noscript>
+<details><summary>五つの場面を表で見比べる</summary>
+<p>選んだ答えと合わない行を消します．「未確認」の項目では，どの行も消しません．残った行の最後の欄がすべて同じなら，この表の範囲で希望が決まります．</p>
+<table>
+<caption>実験用に私が作った五つの場面</caption>
+<thead><tr><th scope="col">場面</th><th scope="col">① 気がかり</th><th scope="col">② 質問文</th><th scope="col">見てもらう</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>なし</td><td>なし</td><td>希望しない</td></tr>
+<tr><th scope="row">B</th><td>あり</td><td>なし</td><td>希望する</td></tr>
+<tr><th scope="row">C</th><td>あり</td><td>あり</td><td>希望する</td></tr>
+<tr><th scope="row">D</th><td>なし</td><td>あり</td><td>希望する</td></tr>
+<tr><th scope="row">E</th><td>あり</td><td>なし</td><td>希望しない</td></tr>
+</tbody>
+</table>
+<p>行の数は，可能性の高さを表すものではありません．例えば「4通り中3通りが希望する」から「希望する確率が75％」とは言えません．</p>
+</details>
+</section>
+<h2>五人目の私を，誰が忘れたのか</h2>
+<p>①で「気になった」を選ぶと，BとCが残ります．②で「書かなかった」を選ぶと，Bだけ．次回は，私がやっているところを見てもらいたい．</p>
+<p>ところが，ここにEを加えます．</p>
+<blockquote>「私がやっているところを見られるのは，ちょっと恥ずかしい．先に，もう一度，お手本を見せてほしいなあ」</blockquote>
+<p>手がかりはBとまったく同じです．「見てもらいたい」と答えればEで外れ，「希望しない」と答えればBで外れます．</p>
+<p>さて，Eを最初の表に入れ忘れたのは誰か．</p>
+<p>私です．😌</p>
+<p>四通りに限れば，たしかに数学で証明できます．困ったことに，<strong>私が思いついた四通りで，話が尽きているかどうか</strong>は，その証明を何度読み返しても分かりません．</p>
+<details class="proof"><summary>数学の話をもう少し　同じ手がかりから違う答えが出るとき</summary>
+<p>数学では，手元の情報で，知りたいことが一つに決まるかを「識別可能性」の問題として考えられます．今回は①と②が両方とも分かっているとします．</p>
+<p>AからDでは，①か②の少なくとも一方が「あり」なら「希望する」という規則が成り立ちます．ところがBとEでは，入力はどちらも（あり，なし）．答えは逆です．二つの入力だけを使って，必ず「希望する」「希望しない」のどちらかを返す規則は，BとEの少なくとも一方で間違えます．「まだ分からない」と答えてよいなら，決めつけずに済みます．</p>
+<p>この表についての二つの主張を Lean 4.19.0 と mathlib v4.19.0 で確認しました．人の気持ちに関する仮定の妥当性は，検証の対象に含まれません．同じ版の mathlib プロジェクトで，以下を <code>Reply.lean</code> に保存し，<code>lake env lean Reply.lean</code> で確認できます．</p>
+<pre lang="en" tabindex="0" aria-label="Lean 4 の検証コード"><code>import Mathlib.Init
+
+namespace Reply
+
+inductive Case | a | b | c | d | e
+open Case
+
+def clues : Case → Bool × Bool
+  | a =&gt; (false, false)
+  | b =&gt; (true, false)
+  | c =&gt; (true, true)
+  | d =&gt; (false, true)
+  | e =&gt; (true, false)
+
+def wish : Case → Bool
+  | a | e =&gt; false
+  | _ =&gt; true
+
+theorem four (s : Case) (h : s ≠ e) :
+    ((clues s).1 || (clues s).2) = wish s := by
+  cases s &lt;;&gt; simp_all [clues, wish]
+
+theorem conflict (f : Bool × Bool → Bool) :
+    f (clues b) ≠ wish b ∨
+    f (clues e) ≠ wish e := by
+  cases h : f (true, false) &lt;;&gt; simp [clues, wish, h]
+
+end Reply</code></pre>
+</details>
+<h2 id="memo">「右下の奥　？」のまま，残しておけますか</h2>
+<p>そもそも，ブラシの使い方を見てもらいたいかどうかを知りたいのなら，私が遠慮した理由まで，AIに当ててもらう必要があるのでしょうか．</p>
+<p>例えば，家に帰って手帳に「右下の奥　？」と書いたとします．この短いメモをもとに，AIが次のような候補を出してくれたら，どうでしょう．</p>
+<ul class="options">
+<li>自分でやっているところを見てもらいたい．</li>
+<li>もう一度，やって見せてほしい．</li>
+<li>どちらも，ちょっと違う．</li>
+</ul>
+<p>自分の気持ちに近いものがあれば，それに丸を付けておく．言い出しにくければ，次回，自分で選んだ一行だけを，そのまま見せることもできます．もちろん，何も選ばずに閉じてもいい．</p>
+<p>ここまで書いて，また一つ，勝手に仮定していました．私が手帳に「？」ぐらいは書ける，ということです．</p>
+<p>それすら難しい日には，ブラシを持って，手が止まったところを指さす．そこから話を始められたら，私は助かります．</p>
+<p>質問の例をまとめたリストについては，質問が増えた研究がある一方，患者さんの満足度や不安への影響は，研究によってまちまちでした<sup><a href="#r3">[3]</a></sup>．電子カルテの検査結果などから，生成AIに質問の候補を作らせた研究もあります．元の記録からは確かめられない病気を，すでにあるものとして尋ねる例も報告されています<sup><a href="#r4">[4]</a></sup>．</p>
+<p>私が書いたのは，「右下の奥　？」だけです．AIが「右下の奥が痛むのですか」と候補を出し，いつの間にか「右下の奥に痛みあり」と記録されたら，それは困ります．</p>
+<p><strong>私が書いたこと，AIが考えたこと，私が相手に伝えたいと選んだこと．</strong>後から一緒に読み返すときに，この三つを区別できるようにしておきたい．</p>
+<h2>その晩，初めて疑問が生まれたとしたら</h2>
+<p>もう一人，Dの私のことが気になります．</p>
+<p>診察室で「いえ，大丈夫です」と答えたときには，実際，大丈夫でした．夜，家の洗面台で自分でやってみて，初めて分からないところが出てきました．</p>
+<p>昼間の録音のどこを探しても，夜になって初めて生まれた質問は，出てきません．</p>
+<p>そう考えると，私が医療AIに一つ頼んでみたいのは，帰宅後，手帳に「右下の奥　？」とだけ書いたときに，前回のどの話の続きか，後で一緒にたどれるようにしておくことです．</p>
+<p>次の予約の日．かばんの中には，例の歯間ブラシ．</p>
+<p>今度こそ，私は質問できたでしょうか．</p>
+<p>……そこまで書いてしまうと，また，私が勝手に話を決めてしまいますね．</p>
+<p>日々，言葉になるまでの時間も含めて，患者さんの話に耳を傾けてくださっている皆さんに，改めて感謝いたします．</p>
+<footer class="sources" id="references">
+<h2>参考にした記事と論文</h2>
+<ol>
+<li id="r1">国立がん研究センター「がん情報サービス」．<a href="https://ganjoho.jp/public/dia_tre/dia_tre_diagnosis/moshimogan02.html">医療者と話し合うときのヒント</a>．診察中に話しにくいときのことや，気がかりを整理する方法を紹介した記事です．</li>
+<li id="r2">Obadan-Udoh E ほか（2024）．<a href="https://link.springer.com/article/10.1186/s12903-024-04030-1" lang="en">Dental patients as partners in promoting quality and safety: a qualitative exploratory study</a>．BMC Oral Health 24，438．<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11005277/">公開全文</a>（特に表2）．</li>
+<li id="r3">Sansoni JE，Grootemaat P，Duncan C（2015）．<a href="https://pubmed.ncbi.nlm.nih.gov/26104993/" lang="en">Question Prompt Lists in health consultations: A review</a>．Patient Education and Counseling．DOI 10.1016/j.pec.2015.05.015．</li>
+<li id="r4">He Z ほか（2026）．<a href="https://www.jmir.org/2026/1/e87280/" lang="en">Generating Question Prompt Lists From Electronic Health Record Data Using Large Language Models: Iterative Evaluation Study</a>．Journal of Medical Internet Research 28，e87280．DOI 10.2196/87280．<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13349228/">公開全文</a>．</li>
+</ol>
+<p class="last">数学実験には架空の例だけを使っています．選択内容はこのページ内で計算し，外部には送信しません．</p>
+</footer>
+<nav class="postlinks" aria-label="関連する読み物"><a href="./medical-ai-pilot.html">前回　医師は飛行機の乗客なのか，操縦士なのか</a><a href="../#applications">ブログ一覧へ</a></nav>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2027 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function(){
+  'use strict';
+  const form=document.getElementById('trial');
+  const extra=document.getElementById('extra');
+  const fifth=document.getElementById('fifth');
+  const put=(id,value)=>{document.getElementById(id).textContent=value;};
+  const cases=[
+    ['A','0','0',false],
+    ['B','1','0',true],
+    ['C','1','1',true],
+    ['D','0','1',true],
+    ['E','1','0',false]
+  ];
+  let includeE=false;
+  function draw(){
+    const s=form.elements.namedItem('then').value;
+    const t=form.elements.namedItem('wrote').value;
+    const pool=cases.slice(0,includeE?5:4);
+    const rows=pool.filter(([,u,v])=>(s==='?'||s===u)&&(t==='?'||t===v));
+    const yes=rows.filter(a=>a[3]), no=rows.filter(a=>!a[3]);
+    const names=xs=>xs.map(a=>a[0]).join('・');
+    const split=!!(yes.length&&no.length);
+    extra.setAttribute('aria-pressed',String(includeE));
+    extra.textContent=includeE?'Eを外して四人に戻す':'もう一人，Eを加える';
+    fifth.hidden=!includeE;
+    put('count',pool.length+'通りのうち，残ったのは'+rows.length+'通り');
+    put('candidates',names(rows));
+    put('conclusion',split?'希望は決まりません．':(yes.length?'この表では，見てもらいたい．':'この表では，見てもらう希望はありません．'));
+    let detail=split?names(yes)+'は希望し，'+names(no)+'は希望していません．':'残った場面では，希望が一致しています．';
+    if(!split&&rows.length===1)detail='条件に合う場面は'+names(rows)+'だけです．';
+    if(includeE&&s==='1'&&t==='0')detail='BとEは①も②も同じです．Bは見てもらいたい．Eはお手本を見たい．';
+    if(!includeE&&s==='1'&&t==='0')detail='Bだけが残りました．二つの答えを変えずに，Eを加えてみましょう．';
+    put('why',detail);
+    document.getElementById('result').classList.toggle('unknown',split);
+  }
+  extra.addEventListener('click',()=>{includeE=!includeE;draw();});
+  form.addEventListener('change',draw);
+  form.addEventListener('reset',()=>{includeE=false;setTimeout(draw,0);});
+  draw();
+  form.hidden=false;
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
