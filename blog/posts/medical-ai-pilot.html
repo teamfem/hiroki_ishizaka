@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>医師は飛行機の乗客なのか，操縦士なのか｜医療AIの未来と記憶 第4回</title>
-<meta name="description" content="生成AIの答えを信じたら間違えた．疑ったら，やっぱり間違えた．歯間ブラシの10日分の記録で，何を確かめればよいかを考えます．数学者の視点から．">
+<meta name="description" content="昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，数学者の視点から医療AIと人の役割を考えます．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="医師は飛行機の乗客なのか，操縦士なのか">
-<meta property="og:description" content="生成AIの答えを信じたら間違えた．疑ったら，やっぱり間違えた．歯間ブラシの10日分の記録で，何を確かめればよいかを考えます．数学者の視点から．">
+<meta property="og:description" content="昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，数学者の視点から医療AIと人の役割を考えます．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta property="article:published_time" content="2027-01-01">
-<meta name="twitter:description" content="生成AIの答えを信じたら間違えた．疑ったら，やっぱり間違えた．歯間ブラシの10日分の記録で，何を確かめればよいかを考えます．数学者の視点から．">
+<meta name="twitter:description" content="昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，数学者の視点から医療AIと人の役割を考えます．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"医師は飛行機の乗客なのか，操縦士なのか","inLanguage":"ja","description":"生成AIの答えを信じたら間違えた．疑ったら，やっぱり間違えた．歯間ブラシの10日分の記録で，何を確かめればよいかを考えます．数学者の視点から．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"医師は飛行機の乗客なのか，操縦士なのか","inLanguage":"ja","description":"昨日の計算ノートに赤い丸が一つ．ここまで確かめたのか，ここから確かめるのか．歯間ブラシの10日分の記録を使って，数学者の視点から医療AIと人の役割を考えます．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
 </script>
 <style>
 *{box-sizing:border-box}body{background:#faf9f5}main{margin:0;color:#1f3741;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:2;line-break:strict;overflow-wrap:anywhere}
@@ -50,8 +50,6 @@ main :is(h2,li,section,footer){scroll-margin-top:96px}
 main :is(h2,h1){letter-spacing:-.02em}
 @media(max-width:540px){.trail time{margin-left:0}.site-toplink{width:36px!important;height:36px!important;right:6px!important;bottom:6px!important}}
 @media print{.topbar,.byline,.postlinks,.site-toplink,.footer{display:none!important}}
-.years p{margin:1.25em 0;padding-left:1em;border-left:2px solid #8bb4aa}
-.years b{display:block;color:#155e5b;font-size:.92em;font-variant-numeric:tabular-nums}
 h1{font-size:clamp(1.3rem,6.65vw,2.62rem)}h1>span{display:inline-block}h2{line-break:strict}
 #cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 main button.day{padding:6px 0 0;color:#29444c;line-height:1.58;background:#fafbf9;font-variant-numeric:tabular-nums;overflow:hidden;font-size:.94rem}
@@ -82,23 +80,31 @@ main summary{line-height:1.7}
 <h1><span>医師は飛行機の乗客なのか，</span><span>操縦士なのか</span></h1>
 <aside aria-label="研究の目的と筆者の立場">
 <p><strong>研究の目的</strong>　患者さんと医療に携わる方が，一緒に過去の記録を振り返るとき，何を確かめられ，何がすでに失われているのか．もう一つ確かめるとしたら，どの記録を開けばよいのか．その境目を数学で考えています．</p>
-<p>私は医学者ではありません．<strong>あくまでも数学者の視点</strong>から書いています．年ごとのせりふも，歯科医院の場面も，私が想像したものです．</p>
+<p>私は医学者ではありません．<strong>あくまでも数学者の視点</strong>から書いています．計算ノートの話も，歯科医院の場面も，私が想像したものです．</p>
 </aside>
 <nav class="byline" aria-label="記事内の案内"><a href="#experiment">10日間の数学実験</a><a href="#future">どんな未来がいいか</a><a href="#references">参考にした記事と論文</a></nav>
-<p>同じ人が，こんなことを言い出したらどうでしょう．</p>
-<div class="years">
-<p><b>2026年</b>「困ったものです．生成AIの答えを，そのまま信じてしまう先生がいる．そのうち，自分で判断する力が落ちてしまいませんか」</p>
-<p><b>2027年</b>「困ったものです．生成AIの答えをいちいち疑って，時間がかかった上に，せっかく合っていた答えまで間違いに変えてしまう先生がいる」</p>
-</div>
-<p>去年と言っていることが違うじゃないですか．</p>
-<p>……と書いてみたものの，私も数学の計算で，両方やりそうです．</p>
-<div class="years"><p><b>2028年</b>「あれ，今日はAIが使えない．ところで，前回，どこまで話しましたっけ」</p></div>
+<p>2027年の元日．昨日の計算の続きをしようと，ノートを開いたとします．</p>
+<p>日付は，2026年12月31日．途中の式で，マイナスの符号が一つ，赤鉛筆で丸く囲んであります．</p>
+<p>さて，この丸は，</p>
+<blockquote>「ここはマイナスでよし」</blockquote>
+<p>の丸だったか．それとも，</p>
+<blockquote>「ここのマイナス，どうも怪しい」</blockquote>
+<p>の丸だったか．</p>
+<p>去年のことですからねえ．</p>
+<p>……といっても，まだ一晩しかたっていません．</p>
+<p>そこで，生成AIにも計算してもらいました．私と同じ答えです．やれやれ，これで先に進めます．</p>
+<p>念のため，画面を少し上に戻して，私が何と頼んだかを読み返してみました．</p>
+<blockquote>「次の式から，計算を続けてください」</blockquote>
+<p>ところが，その「次の式」には，すでに例のマイナスが入っていました．</p>
+<p>どうして，ここにマイナスが付くのか．それを確かめたかったのに．</p>
+<p><strong>もう一行，手前から頼めばよかった．</strong></p>
+<p>診察室にも，こんな「もう一行」があるのでしょうか．</p>
 <h2>私が座っているのは，どの席だろう</h2>
 <p>飛行機に乗るたびに，この機体に働く揚力を自分で計算して，これなら飛ぶ，と納得してから乗る人がどれくらいいるでしょう．</p>
 <p>私が計算していたら，おそらく乗り遅れます．😌</p>
 <p>では，操縦席に座る人には，何ができていてほしいか．自動操縦中に，思っていた方向と違う方へ飛び始めたら，気づいてほしい．必要なときには，操縦を引き継いでほしい．米国連邦航空局の手引きには，手動操縦，自動化された機器の扱い，実際の飛行経路を見守ることに，それぞれ一章が割かれています<sup><a href="#r1">[1]</a></sup>．</p>
 <p>医師はどうでしょう．AIが書き起こした記録を最初から全部書き直していたら，何のためのAIか，と思います．かといって，「間違っているところだけ，先生が見つけてください」と言われても，<strong>それがどこか，先に分かるのでしょうか．</strong></p>
-<h2>去年と今年の話は，同時に起こりうる</h2>
+<h2>医師とAIの答えが違ったとき</h2>
 <p>AIの使い方を学んだ医師44人が，架空の6症例を検討した実験があります．生成AIの提案の一部に，研究者がわざと誤りを入れたグループは，正しい提案を受けたグループより，診断に至る考え方の評価点が低くなりました<sup><a href="#r2">[2]</a></sup>．</p>
 <p>一方，125人が頭部CTの画像を読む別の実験では，誤った助言と同じ答えを選んだ件数より，正しい助言と違う答えを選んで間違えた件数の方が，全体では多かったそうです<sup><a href="#r3">[3]</a></sup>．</p>
 <p>ただし，ここは少し注意が要ります．後者は「AIの助言」として，実験用に正解を8割，誤りを2割用意しています．そもそも正しい助言に出会う機会が4倍あります．ボタンの押し間違いもありました．この結果から，医師が疑いすぎたとか，確認を減らせば速く正確になるとまでは言えません．</p>
@@ -186,8 +192,10 @@ theorem days (x y z : Nat) (h : x ≤ 3)
 <p>ところで，飛行機に乗るとき，行き先を決めたのは誰でしたっけ．</p>
 <p>患者の立場なら，私もどこへ行きたいかを自分の言葉で話したい．途中で，行き先を相談し直したくなるかもしれません．</p>
 <p>私が望むのは，その相談の時間を，初めから診療の予定に入れておける未来です．</p>
-<p>2028年．あの日，AIが止まってしまった歯科医院で，こんなふうに話が続いたらいいなと思います．</p>
-<blockquote>「前回，どこまで話しましたっけ」<br>「右下の奥です．今日は，いつものブラシを持ってきました」</blockquote>
+<p>さて，2028年のある日．歯科医院に着くと，今日はAIが使えないとのこと．</p>
+<p>手帳を開くと，今日の日付に赤い丸が一つ．今度は，その横に一行，書いてあります．</p>
+<blockquote>右下の奥．いつものブラシを持っていって，やり方を見てもらう．</blockquote>
+<p>「今日は，いつものブラシを持ってきました．ちょっと，見てもらえますか」</p>
 <p>毎日，患者さんの言葉に耳を傾けてくださっている皆さんに，改めて感謝いたします．</p>
 <footer class="sources" id="references">
 <h2>参考にした記事と論文</h2>
