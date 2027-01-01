@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医師は飛行機の乗客なのか，操縦士なのか｜医療AIの未来と記憶 第4回</title>
+<meta name="description" content="生成AIの答えを信じたら間違えた．疑ったら，やっぱり間違えた．歯間ブラシの10日分の記録で，何を確かめればよいかを考えます．数学者の視点から．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="医師は飛行機の乗客なのか，操縦士なのか">
+<meta property="og:description" content="生成AIの答えを信じたら間違えた．疑ったら，やっぱり間違えた．歯間ブラシの10日分の記録で，何を確かめればよいかを考えます．数学者の視点から．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="twitter:description" content="生成AIの答えを信じたら間違えた．疑ったら，やっぱり間違えた．歯間ブラシの10日分の記録で，何を確かめればよいかを考えます．数学者の視点から．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"医師は飛行機の乗客なのか，操縦士なのか","inLanguage":"ja","description":"生成AIの答えを信じたら間違えた．疑ったら，やっぱり間違えた．歯間ブラシの10日分の記録で，何を確かめればよいかを考えます．数学者の視点から．","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/medical-ai-pilot.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"医療AIの未来と記憶"}}
+</script>
+<style>
+*{box-sizing:border-box}body{background:#faf9f5}main{margin:0;color:#1f3741;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:2;line-break:strict;overflow-wrap:anywhere}
+main{max-width:770px;padding:30px 25px 70px;margin:auto}.trail,.sources{font-size:.87rem;color:#445e68}.trail{border-top:3px solid #246663;padding-top:14px;display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:space-between}
+main a{text-decoration:underline;color:#086361;text-underline-offset:.19em}h1,h2,blockquote,.ser{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP",serif}
+h1{font-size:clamp(1.68rem,5.45vw,2.62rem);line-height:1.52;letter-spacing:-.04em;margin:.55em 0}
+h2{font-size:clamp(1.26rem,3.84vw,1.62rem);margin:2.1em 0 .55em;line-height:1.6}p{margin:1.05em 0}
+aside{border-left:3px solid #2b6d68;padding:10px 16px;background:#edf3ef;font-size:.95rem;margin:20px 0 32px}aside p{margin:.35em 0}
+blockquote{font-size:1.14rem;margin:1.35em 0 1.35em 1em;color:#135b59;font-weight:650}
+.lab{background:#fff;border:1px solid #cfdeda;border-radius:14px;padding:clamp(12px,4vw,26px);margin:1.9em 0}
+.lab h2{margin:.12em 0 .5em}.lab p{margin:.7em 0} .labtag{font-size:.8rem;font-weight:700;color:#326a68;letter-spacing:.07em}
+fieldset{padding:0;border:0;margin:16px 0;min-width:0}legend{font-weight:650;font-size:.94rem;padding:0;margin-bottom:7px}
+.opts label{position:relative;cursor:pointer;min-width:0}
+input{position:absolute;clip-path:inset(50%);height:1px;width:1px}.opts span{display:block;text-align:center;border:1px solid #91a9a6;border-radius:8px;min-height:46px;background:#fbfbf8;padding:5px 2px;font-size:.97rem}
+input:checked+span{background:#155e5b;color:#fff;border-color:#155e5b}input:checked+span b,input:checked+span small{color:#fff!important}
+:focus-visible,input:focus-visible+span{outline:3px solid #bc5f27;outline-offset:3px}.opts{display:flex;gap:7px;flex-wrap:wrap}.opts label{flex:1 1 105px}.opts span{font-size:.91rem}
+details{margin-top:1.35em;font-size:.92rem}summary{cursor:pointer;color:#095f5d;font-weight:650}main button{font:inherit;background:#fff;border:1px solid #9cb7af;border-radius:7px;font-size:.87rem;color:#115953;padding:6px 14px;cursor:pointer}
+.sources{border-top:1px solid #bdcdcc;margin-top:2.3em}.sources h2{margin-top:1.2em}ol{padding-left:1.55em}li{margin:.62em 0}.last{font-size:.91rem;color:#4c626d}sup{font-size:.75em;line-height:0}
+@media(max-width:500px){main{padding:22px 15px 45px}.opts{gap:5px}.opts label{flex-basis:72px}.opts span{font-size:.83rem;padding:8px 1px}aside{padding:7px 12px}blockquote{margin-left:.48em}}
+@media print{body{background:white;font-size:10pt}main{padding:0}.lab,blockquote{break-inside:avoid}main button{display:none}h2{break-after:avoid}input:checked+span{border:2px solid black;color:black;background:white}input:checked+span b,input:checked+span small{color:black!important}}
+
+main :is(h2,li,section,footer){scroll-margin-top:96px}
+.trail{align-items:baseline;justify-content:flex-start;line-height:1.65}
+.trail time{margin-left:auto}
+.byline,.postlinks{font-size:.9rem;display:flex;gap:6px 18px;flex-wrap:wrap;line-height:1.8}
+.byline{margin:-9px 0 24px}
+.postlinks{padding-top:15px;border-top:1px solid #bdcdcc}
+main :is(h2,h1){letter-spacing:-.02em}
+@media(max-width:540px){.trail time{margin-left:0}.site-toplink{width:36px!important;height:36px!important;right:6px!important;bottom:6px!important}}
+@media print{.topbar,.byline,.postlinks,.site-toplink,.footer{display:none!important}}
+.years p{margin:1.25em 0;padding-left:1em;border-left:2px solid #8bb4aa}
+.years b{display:block;color:#155e5b;font-size:.92em;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(1.3rem,6.65vw,2.62rem)}h1>span{display:inline-block}h2{line-break:strict}
+#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+main button.day{padding:6px 0 0;color:#29444c;line-height:1.58;background:#fafbf9;font-variant-numeric:tabular-nums;overflow:hidden;font-size:.94rem}
+.day b,.day span,.day strong{display:block}
+.day b{margin-bottom:3px;font-size:.85rem}
+main button.diff{border-color:#bb7751;background:#fff7ed}
+.day.diff b{color:#853e1a}
+.day strong{font-size:.84rem;line-height:1.5;margin-top:5px;padding:7px 0;background:#e6efec;color:#104d49}
+.day[aria-pressed="true"] strong{color:#fff;background:#11615c}
+.day:hover{box-shadow:0 0 0 1px #1e6960}
+#result{margin:16px 0 12px;padding:12px 16px;border-radius:8px;background:#edf5f3;line-height:1.75}
+#count{font-size:.85rem;color:#355c5b}
+#total{font-weight:bold;font-size:1.26rem;color:#12584e}
+#clue{font-size:.95rem}
+.controls{display:flex;gap:7px;flex-wrap:wrap}
+.equation{font-size:1.1em;padding-left:1em}
+.proof pre{border-radius:6px;color:#233d47;background:#eff3ef;padding:12px;font: .84rem/1.6 ui-monospace,monospace;overflow:auto}
+main summary{line-height:1.7}
+@media(max-width:520px){#cards{gap:4px}.day b,.day strong{font-size:clamp(.65rem,3vw,.84rem)}main button.day{font-size:.84rem}#result{padding:10px 9px}#count{font-size:.78rem}.opts span{font-size:.9rem}}
+@media print{#cards button.day{display:block}.controls{display:none}.day strong{color:#14343a!important}.proof pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main">
+<nav class="trail" aria-label="現在位置"><a href="../">Blog</a><a href="./medical-ai-and-memory.html">医療AIの未来と記憶</a><span>第4回</span><time datetime="2027-01-01">2027年1月1日</time></nav>
+<article>
+<h1><span>医師は飛行機の乗客なのか，</span><span>操縦士なのか</span></h1>
+<aside aria-label="研究の目的と筆者の立場">
+<p><strong>研究の目的</strong>　患者さんと医療に携わる方が，一緒に過去の記録を振り返るとき，何を確かめられ，何がすでに失われているのか．もう一つ確かめるとしたら，どの記録を開けばよいのか．その境目を数学で考えています．</p>
+<p>私は医学者ではありません．<strong>あくまでも数学者の視点</strong>から書いています．年ごとのせりふも，歯科医院の場面も，私の妄想です．</p>
+</aside>
+<nav class="byline" aria-label="記事内の案内"><a href="#experiment">10日間の数学実験</a><a href="#future">どんな未来がいいか</a><a href="#references">参考にした記事と論文</a></nav>
+<p>同じ人が，こんなことを言い出したらどうでしょう．</p>
+<div class="years">
+<p><b>2026年</b>「困ったものです．生成AIの答えを，そのまま信じてしまう先生がいる．そのうち，自分で判断する力が落ちてしまいませんか」</p>
+<p><b>2027年</b>「困ったものです．生成AIの答えをいちいち疑って，時間がかかった上に，せっかく合っていた答えまで間違いに変えてしまう先生がいる」</p>
+</div>
+<p>去年と言っていることが違うじゃないですか．</p>
+<p>……と書いてみたものの，私も数学の計算で，両方やりそうです．</p>
+<div class="years"><p><b>2028年</b>「あれ，今日はAIが使えない．ところで，前回，どこまで話しましたっけ」</p></div>
+<h2>私が座っているのは，どの席だろう</h2>
+<p>飛行機に乗るたびに，この機体に働く揚力を自分で計算して，これなら飛ぶ，と納得してから乗る人がどれくらいいるでしょう．</p>
+<p>私が計算していたら，おそらく乗り遅れます．😌</p>
+<p>では，操縦席に座る人には，何ができていてほしいか．自動操縦中に，思っていた方向と違う方へ飛び始めたら，気づいてほしい．必要なときには，操縦を引き継いでほしい．米国連邦航空局の手引きには，手動操縦，自動化された機器の扱い，実際の飛行経路を見守ることに，それぞれ一章が割かれています<sup><a href="#r1">[1]</a></sup>．</p>
+<p>医師はどうでしょう．AIが書き起こした記録を最初から全部書き直していたら，何のためのAIか，と思います．かといって，「間違っているところだけ，先生が見つけてください」と言われても，<strong>それがどこか，先に分かるのでしょうか．</strong></p>
+<h2>去年と今年の話は，同時に起こりうる</h2>
+<p>AIの使い方を学んだ医師44人が，架空の6症例を検討した実験があります．生成AIの提案の一部に，研究者がわざと誤りを入れたグループは，正しい提案を受けたグループより，診断に至る考え方の評価点が低くなりました<sup><a href="#r2">[2]</a></sup>．</p>
+<p>一方，125人が頭部CTの画像を読む別の実験では，誤った助言と同じ答えを選んだ件数より，正しい助言と違う答えを選んで間違えた件数の方が，全体では多かったそうです<sup><a href="#r3">[3]</a></sup>．</p>
+<p>ただし，ここは少し注意が要ります．後者は「AIの助言」として，実験用に正解を8割，誤りを2割用意しています．そもそも正しい助言に出会う機会が4倍あります．ボタンの押し間違いもありました．この結果から，医師が疑いすぎたとか，確認を減らせば速く正確になるとまでは言えません．</p>
+<details>
+<summary>では，使い続けると腕が落ちるのか</summary>
+<p>一度誤った助言につられることと，後日，AIを外したときに自分の力で見つけられなくなることは，別々に調べる必要があります．後者が，ここで気になる「デスキリング」です．</p>
+<p>大腸内視鏡の検査で，AIの導入前後に，AIを使わずに行った検査を比べた観察研究では，腺腫が見つかった割合が28.4％から22.4％に下がりました<sup><a href="#r4">[4]</a></sup>．一方，別の研究では，AIを使う前と外した後で，5ミリ以上のポリープが見つかった割合に統計的に有意な変化はありませんでした<sup><a href="#r5">[5]</a></sup>．</p>
+<p>何を数えたかも，研究の方法も違います．腕が落ちたと決めつけることも，心配ないと言い切ることも，私にはできません．</p>
+</details>
+<h2>歯間ブラシを使ったのは，何日？</h2>
+<p><a href="./medical-ai-wednesday.html">前回</a>の歯間ブラシの話に戻ります．今度は月曜日から10日間，右下の奥で使えた日に○，使えなかった日に×を，紙に書いておいたとします．</p>
+<p>私は記憶を頼りに，AIは少しぼやけた写真を頼りに，紙に何と書いてあるかを当てます．私の答えは○が7日．AIは4日．食い違ったのは，1日目，3日目，5日目の三つです．</p>
+<p>ここで，原本を持っている出題者が，妙に親切なことを教えてくれます．</p>
+<blockquote>「10問中，あなたは8問正解．AIは9問正解です」</blockquote>
+<p>さて，原本の○は全部でいくつでしょう．紙は一日一枚．めくれば，そこに書かれた印がはっきり読めます．何枚めくりますか．</p>
+<section class="lab" id="experiment" aria-labelledby="labtitle">
+<div class="labtag">小さな数学実験　／　私とAIの10日間</div>
+<h2 id="labtitle">原本を，何枚めくりますか</h2>
+<p>1・3・5日目で，私とAIの答えが違います．</p>
+<form id="trial" hidden autocomplete="off">
+<p>下のカードを押すと，その日の原本が見えます．もう一度押すと，見なかったことにできます．</p>
+<fieldset>
+<legend>私が8点，AIが9点だったのは？</legend>
+<div class="opts">
+<label><input type="radio" name="period" value="now" checked><span>この10日間</span></label>
+<label><input type="radio" name="period" value="past"><span>前の10日間</span></label>
+</div>
+</fieldset>
+<div id="cards" role="group" aria-label="一日分ずつ原本を開く"></div>
+<div id="result" role="status" aria-live="polite" aria-atomic="true">
+<div id="count"></div>
+<div id="total"></div>
+<div id="clue"></div>
+</div>
+<div class="controls"><button type="button" id="closeall">全部閉じる</button><button type="reset">最初に戻す</button></div>
+</form>
+<noscript><p>紙と鉛筆でも試せます．左から1日目，2日目，……，10日目です．</p>
+<p>私　 ○ ○ ○ × ○ ○ × ○ ○ ×<br>AI　 × ○ × × × ○ × ○ ○ ×</p>
+<details><summary>原本を見る</summary><p>× ○ ○ × × ○ × ○ ○ ×</p></details></noscript>
+<details><summary>何を計算しているのか</summary>
+<p>○と×が10日分で，原本の候補は2を10回掛けた1,024通り．開いた紙と違うものを除きます．「この10日間」なら，私がちょうど8点，AIがちょうど9点になる候補だけを残します．「前の10日間」では，今回の点数には条件を付けません．</p>
+<p>残った候補の○を数えて，最小と最大を表示します．実際に使った日数と，紙に○を書いた日数が同じかどうかは，この紙だけでは分かりません．8点，9点も，この遊びのために決めた数字です．</p></details>
+</section>
+<h2>一枚もめくらなくてよかった</h2>
+<p>私の間違いが二つ．AIの間違いが一つ．合わせて三つです．</p>
+<p>二人の答えが違う日は，必ずどちらか一方が間違っています．それが三日あります．あれ，もう三つの間違いを全部使ってしまいました．</p>
+<p>というわけで，答えの一致した七日分は，この問題では全部合っています．そのうち○が四つ．食い違った三日間は，AIが三つとも×と答えて一つだけ間違えたのですから，○は一つ．合わせて<strong>五日</strong>です．</p>
+<p>では，その一つは何日目だったのか．</p>
+<p><a href="#experiment">実験</a>で「最初に戻す」を押して，1日目と5日目を順に開いてみてください．二つとも×です．残った3日目，つまり水曜日が○です．水曜日の紙は開いていません．</p>
+<p>逆に，最初の一枚が×だったら，残る二日のどちらが○かは決まりません．食い違った三日のどれから開けても，そうなる可能性があります．ですから，食い違った日から選べば，運がよければ一枚，<strong>どの場合でも二枚あれば十分</strong>です．</p>
+<h2>ところで，その9点は，いつの9点ですか</h2>
+<p>「あ，すみません．8点と9点というのは，前回の成績です」</p>
+<p>おいおい．</p>
+<p>今度は「全部閉じる」を押して，<a href="#experiment">実験</a>の「前の10日間」に切り替えてみてください．何も開いていなければ，○の数は0日から10日まで，全部あり得ます．例えば，2日目は私もAIも○です．それでも原本が×だったとして，前回の成績とは矛盾しません．</p>
+<p>今回の誤り方に何の条件も置かなければ，最後の一枚が○か×かで合計が変わります．合計をぴたりと当てるには，結局，十枚全部が必要になります．</p>
+<p>一方，<strong>水曜日に何と書いたかだけ</strong>なら，水曜日の一枚を開けば済みます．何を知りたいのかで，必要になる記録はずいぶん違います．</p>
+<details class="proof"><summary>数学に興味のある方へ　五日と決まる理由を式で確かめる</summary>
+<p>食い違った三日のうち原本が○の日を <var>x</var> 日，二人とも○と答えて外した日を <var>y</var> 日，二人とも×と答えて外した日を <var>z</var> 日とします．私とAIの間違いをそれぞれ数えると，</p>
+<p class="equation">3 − x ＋ y ＋ z ＝ 2<br>x ＋ y ＋ z ＝ 1</p>
+<p>二つを足すと <var>y</var> ＋ <var>z</var> ＝ 0．いずれも負にならないので，両方とも0です．すると <var>x</var> ＝ 1．原本の○は 4 − <var>y</var> ＋ <var>z</var> ＋ <var>x</var> ＝ 5 です．</p>
+<p>下の短い証明を Lean 4.19.0 と mathlib v4.19.0 で実行しました．この二式からの日数の計算が対象です．同じ版の mathlib プロジェクトで <code>Days.lean</code> に保存し，<code>lake env lean Days.lean</code> で確認できます．</p>
+<pre lang="en" tabindex="0" aria-label="Lean 4 の検証コード"><code>import Mathlib.Init
+
+-- x = circles among disagreements
+-- y = both said circle, original was a cross
+-- z = both said cross, original was a circle
+theorem days (x y z : Nat) (h : x ≤ 3)
+    (me : 3 - x + y + z = 2)
+    (ai : x + y + z = 1) :
+    x = 1 ∧ y = 0 ∧ z = 0 ∧ 4 - y + z + x = 5 := by
+  omega</code></pre>
+</details>
+<h2 id="future">どんな未来がいいのだろう</h2>
+<p>ここまで，歯間ブラシの○の数を，一生懸命計算してきました．</p>
+<p>ところが，私が歯科衛生士さんに伝えたかったのは，</p>
+<blockquote>「右下の奥だけ，どうも手が届かないんです」</blockquote>
+<p>だったとします．この一言は，十枚の紙を全部開いても出てきません．そもそも，書いていませんから．</p>
+<p>そんなとき，私が帰りかけてから，ようやく「そういえば……」と言い出す．歯科衛生士さんが「ちょっと，いつものやり方を見せてもらえますか」と，もう一度，椅子の方を向いてくださる．</p>
+<p>こういう時間を大切にしたいと思う，現場の先生方の志が，出発点なのかもしれません．</p>
+<p>ただ，その一分を，毎回，誰かの昼休みから借りるわけにもいきません．</p>
+<p>米国の五つの医療機関で，診療中の会話から記録を作るAIの導入を調べた研究があります．導入は，外来の予約時間8時間当たりで記録作業が約16分短くなることと，週当たりの診療件数が平均で約0.5件増えることに関連していました<sup><a href="#r6">[6]</a></sup>．その16分のうち何分が，患者さんの「そういえば……」に使われたか．この数字からは分かりません．</p>
+<p>早く診てもらえるようになって，助かる人もいるでしょう．待っている側になれば，私もそう思います．先生方にも，ゆっくり昼食をとれる時間があってほしい．</p>
+<p>では，医師は乗客なのか，操縦士なのか．</p>
+<p>私なら，いざというときに操縦を引き継げる方に，そばにいてほしい．そのための練習も，引き継ぐための記録も，一緒に判断する仲間も必要でしょう．一人の志に，そこまで背負わせてよいのだろうか，とも思います．</p>
+<p>ところで，飛行機に乗るとき，行き先を決めたのは誰でしたっけ．</p>
+<p>患者の立場なら，私もどこへ行きたいかを自分の言葉で話したい．途中で，行き先を相談し直したくなるかもしれません．</p>
+<p>私が望むのは，その相談の時間を，初めから診療の予定に入れておける未来です．</p>
+<p>2028年．あの日，AIが止まってしまった歯科医院で，こんなふうに話が続いたらいいなと思います．</p>
+<blockquote>「前回，どこまで話しましたっけ」<br>「右下の奥です．今日は，いつものブラシを持ってきました」</blockquote>
+<p>毎日，患者さんの言葉に耳を傾けてくださっている皆さんに，改めて感謝いたします．</p>
+<footer class="sources" id="references">
+<h2>参考にした記事と論文</h2>
+<ol>
+<li id="r1">米国連邦航空局（FAA，2022）．<a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-123.pdf" lang="en">Flightpath Management</a>（PDF）．AC 120-123，第3～5章．手動操縦，自動化システムの管理，飛行経路の監視について．</li>
+<li id="r2">Qazi IA ほか（2026）．<a href="https://doi.org/10.1056/AIoa2501001" lang="en">Automation Bias in Large Language Model–Assisted Diagnostic Reasoning among Physicians Trained in AI Literacy — A Randomized Clinical Trial</a>．NEJM AI 3（5）．<a href="https://pubmed.ncbi.nlm.nih.gov/42932681/">PubMed</a>．Abdulnour RE（2026）の解説記事 <a href="https://clinician.nejm.org/when-ai-steers-clinicians-wrong-CLINjwNA60155" lang="en">When AI Steers Clinicians Wrong</a>．</li>
+<li id="r3">Gaube S ほか（2026）．<a href="https://www.sciencedirect.com/science/article/pii/S2589750026000737" lang="en">Examining reliance patterns on AI advice in medical imaging: a mixed-methods, randomised, crossover experiment</a>．The Lancet Digital Health 8，101050．DOI 10.1016/j.landig.2026.101050．<a href="https://pubmed.ncbi.nlm.nih.gov/42919730/">PubMed</a>．</li>
+<li id="r4">Budzyń K ほか（2025）．<a href="https://pubmed.ncbi.nlm.nih.gov/40816301/" lang="en">Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study</a>．The Lancet Gastroenterology &amp; Hepatology 10，896–903．DOI 10.1016/S2468-1253(25)00133-5．</li>
+<li id="r5">Pedersen TA ほか（2026）．<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13552228/" lang="en">Learning and deskilling effects of artificial intelligence in colonoscopy among endoscopists with different levels of experience: a pragmatic, prospective trial</a>．Endoscopy 58，1003–1014．DOI 10.1055/a-2858-7084．</li>
+<li id="r6">Rotenstein LS ほか（2026）．<a href="https://jamanetwork.com/journals/jama/fullarticle/2847319" lang="en">Changes in Clinician Time Expenditure and Visit Quantity With Adoption of Artificial Intelligence–Powered Scribes: A Multisite Study</a>．JAMA 335，1408–1417．DOI 10.1001/jama.2026.2253．<a href="https://pubmed.ncbi.nlm.nih.gov/41920565/">PubMed</a>．</li>
+</ol>
+<p class="last">実験に使うのは架空の記録です．計算はブラウザの中だけで行います．</p>
+</footer>
+<nav class="postlinks" aria-label="関連する読み物"><a href="./medical-ai-wednesday.html">前回　水曜日のことは，覚えていません．</a><a href="../#applications">ブログ一覧へ</a></nav>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2027 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function(){
+'use strict';
+const form = document.getElementById('trial');
+const grid = document.getElementById('cards');
+const me = [1,1,1,0,1,1,0,1,1,0];
+const ai = [0,1,0,0,0,1,0,1,1,0];
+const sheet = [0,1,1,0,0,1,0,1,1,0];
+const mark = n => n ? '○' : '×';
+const sum = xs => xs.reduce((total,x) => total + x,0);
+const score = (xs,ys) => sum(xs.map((x,i) => Number(ys[i]===x)));
+const all = Array.from({length:1024},(_,k)=>me.map((_,i)=>(k>>i)&1));
+const scored = all.filter(x => score(x,me)===8 && score(x,ai)===9);
+const visible = new Set();
+const cards = me.map((v,i)=>{
+  const b=document.createElement('button');
+  b.type='button';
+  b.dataset.index=i;
+  b.className=v===ai[i] ? 'day' : 'day diff';
+  const title=document.createElement('b');
+  title.textContent=(i+1)+'日目';
+  const mine=document.createElement('span');
+  mine.textContent='私 '+mark(v);
+  const theirs=document.createElement('span');
+  theirs.textContent='AI '+mark(ai[i]);
+  const fact=document.createElement('strong');
+  b.append(title,mine,theirs,fact);
+  b.addEventListener('click',()=>{
+    if(visible.has(i)) visible.delete(i);
+    else visible.add(i);
+    show();
+  });
+  grid.append(b);
+  return b;
+});
+function show(){
+  const now=form.elements.period.value==='now';
+  const options=(now?scored:all).filter(x=>Array.from(visible).every(i=>x[i]===sheet[i]));
+  const n=options.length, counts=options.map(sum);
+  const lo=Math.min(...counts), hi=Math.max(...counts);
+  cards.forEach((b,i)=>{
+    const on=visible.has(i);
+    b.setAttribute('aria-pressed',String(on));
+    b.lastElementChild.textContent=on?'原本 '+mark(sheet[i]):'開く';
+    b.setAttribute('aria-label',(i+1)+'日目，私 '+mark(me[i])+'，AI '+mark(ai[i])+
+      (on?'，原本 '+mark(sheet[i])+'，閉じる':'，開く'));
+  });
+  const count=document.getElementById('count');
+  count.textContent='開いた紙 '+visible.size+'枚　／　原本の候補 '+n.toLocaleString('ja-JP')+'通り';
+  const total=document.getElementById('total');
+  total.textContent='○の数は '+(lo===hi?lo+'日':lo+'～'+hi+'日')+'．';
+  const where=xs=>xs.map(i=>(i+1)+'日目').join('・');
+  const others=[0,2,4].filter(i=>options.some(x=>x[i]===1));
+  let note;
+  if(n===1){
+    note='○は '+where(me.map((_,i)=>i).filter(i=>options[0][i]))+'．';
+    if(visible.size<10)note+='残りの紙を開かなくても，すべて決まりました．';
+  }else if(now){
+    note='食い違った三日のうち，○は一つ．'+where(others)+'のどれかです．';
+    if(others.length===2)note='食い違った三日で唯一の○は，'+where(others)+'のどちらかです．';
+  }else{
+    note='前の点数だけでは，まだ見ていない'+(10-visible.size)+'日分は，どれも○と×の両方があり得ます．';
+  }
+  document.getElementById('clue').textContent=note;
+}
+form.addEventListener('change',show);
+document.getElementById('closeall').addEventListener('click',()=>{visible.clear();show();});
+form.addEventListener('reset',()=>{visible.clear();setTimeout(show,0);});
+show();
+form.hidden=false;
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
