@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一人五分ずつなら，公平ですか？｜現場の声から数学を考える 第3回</title>
+<meta name="description" content="六分あれば話が済む私は，「五分で結構です」と言い，希望時間の欄には十四分と書きました．二人で十分間．公平に分けるとはどういうことか，最適化とナッシュ均衡を三つの数学実験で考えます．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/field-notes-03.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="現場の声から数学を考える　第3回　一人五分ずつなら，公平ですか？">
+<meta property="og:description" content="六分あれば話が済む私は，「五分で結構です」と言い，希望時間の欄には十四分と書きました．二人で十分間．公平に分けるとはどういうことか，最適化とナッシュ均衡を三つの数学実験で考えます．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/field-notes-03.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2027-01-02">
+<meta name="twitter:description" content="六分あれば話が済む私は，「五分で結構です」と言い，希望時間の欄には十四分と書きました．二人で十分間．公平に分けるとはどういうことか，最適化とナッシュ均衡を三つの数学実験で考えます．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"現場の声から数学を考える　第3回　一人五分ずつなら，公平ですか？","inLanguage":"ja","description":"六分あれば話が済む私は，「五分で結構です」と言い，希望時間の欄には十四分と書きました．二人で十分間．公平に分けるとはどういうことか，最適化とナッシュ均衡を三つの数学実験で考えます．","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/field-notes-03.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"現場の声から数学を考える"}}
+</script>
+<style>
+body{background:#faf9f5}
+main{max-width:776px;margin:auto;padding:34px 24px 64px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:2;color:#223840;font-size:1.02rem;line-break:strict;overflow-wrap:anywhere}
+main a{color:#07605c;text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:1px}
+main :is(h1,h2,h3,.ser,.question){font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP",serif;line-height:1.64;text-wrap:pretty}
+main h1{font-size:clamp(1.4rem,5.7vw,2.3rem);letter-spacing:-.035em;line-height:1.5;text-wrap:balance;margin:.63em 0 .5em}
+main h1 span{display:inline-block;max-width:100%}main h2{font-size:clamp(1.27rem,4vw,1.63rem);margin:2em 0 .7em;letter-spacing:-.02em}
+main h3{font-size:clamp(1.15rem,3.6vw,1.42rem);line-height:1.52;margin:.2em 0 .6em;letter-spacing:-.02em}
+main p{margin:1.1em 0}main .question,main .ser{font-size:1.12em;margin:1.35em 0 1.35em .85em;color:#0c5855;font-weight:650;line-height:1.94}
+main .ser{font-family:Georgia,"Times New Roman",serif;font-size:1.26em;font-style:italic;font-weight:500}
+main :is(h2,section,details,footer),main{scroll-margin-top:98px}
+.trail,.byline,.postlinks{font-size:.9rem;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;line-height:1.8}
+.trail{border-top:3px solid #246663;color:#3b565c;padding-top:14px}.trail time{margin-left:auto}
+.byline{margin-bottom:1.95rem}.postlinks{padding-top:16px;border-top:1px solid #bdd1cd;margin-top:2rem}
+.sources,.tiny{font-size:.87rem;color:#405c63;line-height:1.88}
+.sources{border-top:1px solid #bdd1cd;margin-top:2.4rem}.sources h2{font-size:1.05rem;margin-top:1.4em}
+main details{background:#edf3ef;padding:14px 20px;margin:1.7em 0;border-radius:8px;font-size:.93rem}
+main summary{cursor:pointer;color:#0b5853;font-weight:700;line-height:1.8}
+main details p:last-child,.lab p:last-child{margin-bottom:0}
+.equation{font:1.47rem Georgia,serif;text-align:center}
+.lab{margin:2rem 0;background:white;padding:clamp(14px,3.8vw,28px);border:1px solid #c9dbd6;border-radius:15px;box-shadow:0 6px 18px rgba(5,65,51,.045);line-height:1.78;font-size:.96rem}
+.lab p{margin:.7em 0}.labtag{font-size:.82rem;font-weight:750;letter-spacing:.045em;color:#13635f}
+.lab button{font:inherit;font-size:.94rem;font-weight:650;border:1px solid #86a7a2;min-height:44px;line-height:1.45;padding:8px 13px;border-radius:8px;cursor:pointer;color:#115550;background:#fff;touch-action:manipulation}
+.lab button:enabled:hover{box-shadow:0 0 0 2px #387a71}.lab button:disabled{cursor:default;opacity:1}
+main :focus-visible{outline:3px solid #bc541e;outline-offset:3px}
+.lab{--a:#a44a22;--b:#116760;--dim:#425f62;font-variant-numeric:tabular-nums}
+.lab h3{color:#123c40}
+.lab button:not(.envelope){font-weight:600;font-size:.88rem;padding:.45em .86em}
+.sliders{margin:1em 0 .8em}
+.sliders label{display:flex;gap:6px;align-items:center;justify-content:space-between;font-weight:600;line-height:1.55}
+.sliders output{flex:none;color:#085b51;background:#eef6f2;border-radius:6px;padding:1px 10px;text-align:right;min-width:4.6em}
+.lab input[type=range]{display:block;inline-size:100%;block-size:32px;margin:0 0 .52em;cursor:pointer;accent-color:var(--b)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:.9rem 0}
+.lab button[aria-pressed=true]{background:#116760;color:white;border-color:#116760}
+.split{display:flex;background:var(--b);height:12px;overflow:hidden;border-radius:4px;margin:9px 0 12px}
+.split span{display:block;background:var(--a);box-shadow:1px 0 white}
+.lab table{width:100%;line-height:1.55;font-size:.94rem;text-align:center;border-collapse:collapse;table-layout:fixed;margin:.6rem 0 1rem}
+.lab th,.lab td{padding:9px 2px;border:0;border-bottom:1px solid #d3e0dc;text-align:center}
+.lab thead th{font-size:.86em;background:#f0f5f3;color:#3b565c}
+.lab tbody th{font-weight:650}
+#fair tbody tr:first-child th,#nash tbody tr:first-child th,#first{color:var(--a)}
+#fair tbody tr:last-child th,#nash tbody tr:last-child th,#second{color:var(--b)}
+#unknown th:first-child{width:28%}
+#unknown td:last-child{font-weight:bold}
+.lab .answer{background:#edf5f2;border-left:3px solid var(--b);padding:.85em 1em;margin-top:1.2em}
+.lab .answer strong{color:#075550}
+.lab .answer p{font-size:.91rem;margin:.32em 0 0}
+.lab .tiny{line-height:1.72}
+.sources ol{padding-inline-start:1.6em}
+.sources li{margin:.6em 0}.sources details{font-size:.87rem}
+@media(max-width:560px){
+main{padding:22px 15px 42px;font-size:1rem}
+.trail time{margin-left:0}
+.trail,.byline{gap:5px 12px;font-size:.84rem}
+.byline{align-items:flex-start;flex-direction:column}
+.lab table{font-size:clamp(.74rem,3.45vw,.9rem)}
+.lab th,.lab td{padding:8px 1px}
+.lab thead th{font-size:.93em}
+.lab .answer{padding:.74em}
+main details{padding:12px 14px}
+main .question{margin-left:.42em}
+.equation{font-size:1.16rem}
+}
+@media print{.choices,.sliders input,.topbar,.byline,.postlinks{display:none}.lab{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main">
+<nav class="trail" aria-label="現在位置"><a href="../">Blog</a><a href="../#field-notes">現場の声から数学を考える</a><span>第3回</span><time datetime="2027-01-02">2027年1月2日</time></nav>
+<article>
+<h1><span>一人五分ずつなら，</span><wbr><span>公平ですか？</span></h1>
+<nav class="byline" aria-label="記事内の案内"><a href="#fair">数学実験 1　何をそろえるか</a><a href="#unknown">数学実験 2　名前の消えた紙</a><a href="#nash">数学実験 3　希望時間の欄</a></nav>
+<p><a href="./field-notes-02.html#minutes">前回</a>，午後四時に病院を出なければならない家族の一人として，私が登場しました．そのあと，四時から先生を待っている患者として，もう一度，私が登場しました．</p>
+<p>この二人，なかなか意見が合いません．</p>
+<p>仕方がないので，今回は二人とも患者ということにして，待合室で隣り合わせに座ってもらいます．</p>
+<p class="question">「お二人で十分間です．何分ずつにしましょうか」</p>
+<p>「私は五分で結構です」</p>
+<p>と，私なら言いそうです．</p>
+<p>ところで，五分で結構だとお答えした私は，五分で話が済むのでしょうか．</p>
+<h2>五分あれば，十分ですか</h2>
+<p>大学の講義が終わって，学生が質問に来たとします．</p>
+<p>「先生，今，ちょっといいですか」</p>
+<p>「いいですよ．何分ぐらいかかりますか」</p>
+<p>こう聞かれた学生も，困るでしょうね．</p>
+<p>私の方は，この式の二行目から三行目へ移るところを説明すれば，すぐに分かってもらえるだろうと思っています．ところが，よくよく話を聞いてみると，学生が分からなかったのは，先週，私が黒板に書いた式の方だった．</p>
+<p>先週の私を連れてこないといけません．</p>
+<p>そんなことを書いておきながら，これから私は，話が済むまでに何分かかるか，あらかじめ分かっていると仮定します．</p>
+<p>待合室の二人に，A さん，B さんと名前を付けましょう．「五分で結構です」と言った方が，A さんです．</p>
+<p class="question">A さんは六分．B さんは十四分．</p>
+<p>前回は，十分間の中に記録を書く時間も入っていました．今回は，ほかの仕事に必要な時間を除いて，お二人とお話しできる時間が，合わせて十分間あるとします．</p>
+<p>お二人の違いは，話が済むまでにかかる時間だけとします．病状や診療の優先順位を決める話は，私にはできません．以下は，私が作った数学の問題です．</p>
+<h2>不足している時間を，なるべく短くしよう</h2>
+<p>まず，一人五分ずつ．A さんにはあと一分，B さんにはあと九分足りません．合わせて十分足りない．</p>
+<p>そこで，A さんから一分お借りして，B さんにお渡しします．</p>
+<p>A さんにはあと二分，B さんにはあと八分．</p>
+<p>あれ．</p>
+<section id="fair" class="lab" aria-labelledby="fair-title">
+<span class="labtag">数学実験 1</span>
+<h3 id="fair-title">何をそろえましょうか</h3>
+<p>A さんが一分長く話すと，B さんの時間が一分短くなります．まず，ご自分ならどう分けるか，決めてみてください．</p>
+<div class="sliders"><label for="x">A さんの持ち時間 <output for="x" id="xOut">5分</output></label>
+<input type="range" min="0" max="6" step="0.5" id="x" value="5" disabled></div>
+<div class="split" aria-hidden="true"><span id="xBar" style="width:50%"></span></div>
+<table><thead><tr><th scope="col">必要な時間</th><th scope="col">持ち時間</th><th scope="col">不足</th><th scope="col">割合</th></tr></thead>
+<tbody><tr><th scope="row">A　6分</th><td id="ax">5分</td><td id="al">1分</td><td id="ar">83.3％</td></tr>
+<tr><th scope="row">B　14分</th><td id="bx">5分</td><td id="bl">9分</td><td id="br">35.7％</td></tr></tbody></table>
+<p class="tiny">最後の列は，必要な時間のうち，持ち時間が占める割合です．A さんは六分あれば話が済むので，ここでは六分を上限にしています．</p>
+<div class="choices"><button type="button" id="equal" disabled>持ち時間を同じに</button><button type="button" id="loss" disabled>不足を同じに</button><button type="button" id="rate" disabled>割合を同じに</button><button type="button" id="zero" disabled>全部 B さんに</button></div>
+<p class="answer" aria-live="polite" aria-atomic="true">不足の合計は <strong id="sum">10分</strong>．大きい方の不足は <strong id="maxLoss">9分</strong>．<br><span id="method">二人の持ち時間が同じです．</span></p>
+<noscript><p>三つの実験を動かすには JavaScript を有効にしてください．配分と計算の結果は本文でも読めます．</p></noscript>
+</section>
+<p>二人合わせて二十分必要なところに，十分しかありません．どちらも必要な時間を超えないように，十分間を使い切れば，どう分けても，合わせて十分足りない．</p>
+<p>では，A さんに〇分，B さんに十分．</p>
+<p>これも，「足りない時間の合計を最小にしなさい」という問題の，立派な最適解です．</p>
+<p>待合室の A さんが，そろそろ立ち上がりそうです．</p>
+<p class="question">「あのう，私，何のためにここまで来たのでしょうか」</p>
+<p>私が書いた式の中には，A さんに一分もお渡ししなかったら困る，とはどこにも書いてありませんでした．</p>
+<h2>何を，同じにしたらよいでしょう</h2>
+<p>お渡しする時間を同じにする．これなら五分ずつです．</p>
+<p>それぞれに足りない時間を同じにする．合わせて十分足りないのですから，五分ずつ我慢していただく．六分から五分を引いて，A さんは一分．十四分から五分を引いて，B さんは九分．</p>
+<p>同じ五分を引いたのに，A さんの方は，ほとんどなくなってしまいました．</p>
+<p>それなら，必要な時間の半分ずつにしてはどうか．A さんは三分，B さんは七分．</p>
+<p>どの案も，私なりに，お二人を同じように扱ったつもりです．</p>
+<details><summary>三つの最適化問題を，式に書いてみます</summary>
+<p>A さんの持ち時間を <i>x</i> 分とします．B さんは 10 − <i>x</i> 分です．ここでは 0 ≦ <i>x</i> ≦ 6 とします．不足の合計は</p>
+<p class="equation">(6 − <i>x</i>) + (4 + <i>x</i>) = 10．</p>
+<p>足し算をしたところで，私が求めたかった <i>x</i> が消えてしまいました．そこで，前回の言葉を使えば，目的関数を取り替えます．</p>
+<p><b>持ち時間の差を最小にする．</b>　|<i>x</i> − (10 − <i>x</i>)| は，<i>x</i> = 5 のときに限り 0 です．</p>
+<p><b>大きい方の不足を最小にする．</b>　max{6 − <i>x</i>，4 + <i>x</i>} は，二つの数の平均の 5 以上です．5 になるのは，両方とも 5 のとき，つまり <i>x</i> = 1 のときだけです．</p>
+<p><b>小さい方の割合を最大にする．</b>　min{<i>x</i>/6，(10 − <i>x</i>)/14} を考えます．二人とも半分は確保しようとすると，A さんに少なくとも三分，B さんに少なくとも七分．これで十分間を使い切ります．従って，最大値は 1/2 で，<i>x</i> = 3 のときに限ります．</p>
+</details>
+<h2>六分は，どちらの方でしたっけ</h2>
+<p>紙に「六分，十四分」と書きました．</p>
+<p>肝心の，どちらがどちらかを書き忘れました．</p>
+<p>どちらかお一人がひどく時間不足になるのを避けたい．ここは変えません．お二人の不足のうち，大きい方をなるべく小さくします．ただし，どちらに何分必要かが分かる前に予約の枠を決めて，あとから入れ替えることはできないとします．</p>
+<p>先ほどの一分と九分を，そのままお渡ししてみましょう．</p>
+<section id="unknown" class="lab" aria-labelledby="unknown-title">
+<span class="labtag">数学実験 2</span>
+<h3 id="unknown-title">名前の消えた紙</h3>
+<p>先に二枚の予約票を作ります．余った時間は，もう一人の方に回せません．下の表で，順番を入れ替えると不足がどう変わるか，見てください．</p>
+<div class="sliders"><label for="slot">一枚目の予約票 <output for="slot" id="slotOut">1分</output></label>
+<input type="range" min="0" max="10" step="0.5" id="slot" value="1" disabled></div>
+<div class="split" aria-hidden="true"><span id="slotBar" style="width:10%"></span></div>
+<table><thead><tr><th scope="col">必要な時間</th><th scope="col">一枚目<br><span id="first">1分</span></th><th scope="col">二枚目<br><span id="second">9分</span></th><th scope="col">大きい方の<br>不足</th></tr></thead>
+<tbody><tr><th scope="row">6分，14分の順</th><td id="d11">5分不足</td><td id="d12">5分不足</td><td id="worst1">5分</td></tr>
+<tr><th scope="row">14分，6分の順</th><td id="d21">13分不足</td><td id="d22">3分余り</td><td id="worst2">13分</td></tr></tbody></table>
+<div class="choices"><button type="button" id="left" disabled>1分と9分</button><button type="button" id="middle" disabled>5分ずつ</button><button type="button" id="right" disabled>9分と1分</button></div>
+<p class="answer" aria-live="polite" aria-atomic="true">どちらの順か分からないと，最大で <strong id="hidden">13分</strong> 足りません．<br><span id="order">十四分必要な方が一枚目を受け取った場合です．</span></p>
+</section>
+<p>よりによって，十四分必要な方に，一分の予約票をお渡ししてしまった．十三分足りません．もう一人の方の九分のうち，三分は余っています．</p>
+<p>二人で十分ですから，短い方の枠は，長くても五分です．十四分必要な方がそこに入ると，少なくとも九分足りない．五分ずつにしておけば，どちらの方がいらしても，最大の不足は九分で済みます．</p>
+<p class="question">一人五分ずつに戻ってきました．</p>
+<p>最初は，同じ時間をお渡しするのが公平だろうと思って，五分ずつにしました．今度は，私が名前を書き忘れたものですから，五分ずつになりました．</p>
+<p>名前を書いておけば，いちばん足りない方の不足を，九分から五分にまで減らせたのに．</p>
+<p>もっとも，A さんにしてみれば，私が名前を書き忘れたおかげで，四分長く話せたことになりますね．</p>
+<h2>ところで，ナッシュ均衡の話ですか</h2>
+<p>ここまでは，私が紙と鉛筆を持って，二人の時間を勝手に決めていました．</p>
+<p>今度は，鉛筆をお二人にお渡しします．</p>
+<p class="question">「こちらに，希望する時間をお書きください」</p>
+<p>書いていただいた分数の比で，十分間を分けることにします．六分と十四分と書けば，三分と七分です．</p>
+<p>私は A さんの席に座って，六分と書きました．六分あれば話が済むのですが，私にいただけるのは三分です．</p>
+<p>隣の方が十四分と書いたままで，私が，書いたばかりの 6 の左に 1 を付けたらどうなるだろう．</p>
+<p>おっと，十六分．この用紙には，六分から十四分までと書いてありました．</p>
+<p>ここで，一つ，都合のよい仮定を置きます．お二人とも，自分の話が済むまでは，一秒でも長く話せた方がよい．話が済めば，それ以上時間をいただいても同じです．多めに書いても，おとがめはありません．隣の方のことも，今だけは気にしないことにします．</p>
+<section id="nash" class="lab" aria-labelledby="nash-title">
+<span class="labtag">数学実験 3</span>
+<h3 id="nash-title">希望時間の欄に，何と書きますか</h3>
+<p>各自，六分から十四分までの整数を一つ書きます．二人の書いた時間の比で十分間を分けます．余った時間は相手に移せません．</p>
+<div class="sliders"><label for="a">A さんが書く時間 <output for="a" id="aOut">6分</output></label>
+<input type="range" min="6" max="14" step="1" id="a" value="6" disabled>
+<label for="b">B さんが書く時間 <output for="b" id="bOut">14分</output></label>
+<input type="range" min="6" max="14" step="1" id="b" value="14" disabled></div>
+<div class="split" aria-hidden="true"><span id="reportBar" style="width:30%"></span></div>
+<table><thead><tr><th scope="col">必要な時間</th><th scope="col">持ち時間</th><th scope="col">実際に話す時間</th></tr></thead>
+<tbody><tr><th scope="row">A　6分</th><td id="ma">3分</td><td id="ua">3分</td></tr>
+<tr><th scope="row">B　14分</th><td id="mb">7分</td><td id="ub">7分</td></tr></tbody></table>
+<p class="tiny">表示は小数第2位まで．判定には丸める前の値を使います．相手が書いた時間をそのままにして，自分だけ十四分に書き直してみてください．</p>
+<div class="choices"><button type="button" id="truth" disabled>必要な時間を書く</button><button type="button" id="upA" disabled>A だけ14分に</button><button type="button" id="upB" disabled>B だけ14分に</button></div>
+<div class="answer" aria-live="polite" aria-atomic="true"><strong id="status">A さんには，書き直すと得をする余地があります．</strong>
+<p id="gainA">A さんが十四分と書けば，話せる時間は3分から5分に増えます．</p>
+<p id="gainB">B さんは，もう十四分と書いています．</p></div>
+</section>
+<p>私も十四分と書けば，五分いただけます．これでも，私の話が済むまでには，あと一分足りません．</p>
+<p>二人とも十四分と書いたところで，隣の方の紙には手を触れず，自分の紙だけ書き直して，今より得をすることは，どちらにもできません．これが，このゲームでのナッシュ均衡です．</p>
+<p>前回は，「そもそも，何を最小化したかったんだっけ」と書きました．今回は，その前に，<strong>そもそも，誰が最適化しているのか</strong>，と聞いておかないといけませんでした．</p>
+<p>先ほどまで，二人の時間の配分を考えていたのは，私一人です．鉛筆をお渡しした途端に，A さんは A さんの，B さんは B さんの時間を，それぞれ少しでも長くしようとしています．お二人とも，この配分を公平だと思っているかどうかは，分かりません．</p>
+<p>もし受付で，「お二人とも十四分必要なのですね」と聞かれたら，六分あればよかった私は，何とお答えすればよいでしょう．</p>
+<details><summary>ほかにもナッシュ均衡はあるのでしょうか</summary>
+<p>A さん，B さんが書いた時間をそれぞれ <i>a</i> 分，<i>b</i> 分とします．例えば，A さんの持ち時間は 10<i>a</i>/(<i>a</i> + <i>b</i>) 分．実際に話せるのは，これと六分のうち短い方です．B さんについても同様です．この実際に話せる時間を，それぞれの「利得」とします．</p>
+<p>相手の書いた数字を固定すると，自分が大きい数字を書くほど，自分の持ち時間は長くなります．ただし，話が済んでしまえば，利得は増えません．</p>
+<p>B さんは十四分必要です．十分間を全部いただいても足りません．従って，B さんが十四分より小さい数字を書いていれば，必ず自分だけ書き直して得をします．</p>
+<p>そこで，B さんの用紙には十四分と書いてある．すると，A さんがどんなに大きい数字を書いても，いただけるのは五分までです．六分には届きませんから，A さんも十四分と書くのが一番よい．この組合せでは，どちらも自分だけ書き直して得をすることができません．</p>
+<p>従って，この約束の下で，各自が一つの数字を選ぶ場合のナッシュ均衡（純粋戦略ナッシュ均衡）は，二人とも十四分と書く場合に限ります．上限も，何を得と考えるかも，私が決めました．隣の方をお待たせしたくない，という気持ちは，この計算のどこにも入っていません．</p>
+</details>
+<h2 id="close">待合室に，もう一度</h2>
+<p>最後に，今日の記録を見せていただきました．</p>
+<p class="question">A さん　五分<br>B さん　五分</p>
+<p>初めから，同じ時間をお渡ししようと思ったのか．六分と十四分の紙に名前がなかったのか．それとも，二人とも十四分と書いたのか．</p>
+<p>どうも，この記録だけを見て，公平だったかどうかを調べてほしいと頼まれても，私には分かりません．</p>
+<p>ところで，最初に私が「五分で結構です」と答えた理由を，まだ書いていませんでした．</p>
+<p>隣の方が，私よりずっと前から，そこで待っておられたからです．</p>
+<p>……ということにしましょう．何しろ，待合室の二人とも私ですから．</p>
+<p>六分あれば話が済む．五分で結構です．十四分と書く．</p>
+<p>三つとも，同じ私の返事です．</p>
+<p class="question">さて，数学の問題の一行目に書いた「A さんには六分必要である」という六分を，私は，どうやって知ったのでしょうね．</p>
+<footer class="sources" id="notes">
+<h2>もう少し数学の話を読みたい方へ</h2>
+<p>ここに登場する待合室も，六分，十四分という数字も，私の想像です．実際の診療時間の決め方を提案するものではありません．</p>
+<p>不足するものをどう分けるか．数学実験 1 の三つの配分は，この例では，それぞれ constrained equal awards，constrained equal losses，proportional と呼ばれる配分規則で得られます．</p>
+<ol>
+<li>J.-M. Giménez-Gómez and J. E. Peris，<a href="https://link.springer.com/article/10.1007/s13209-014-0110-1" lang="en">Mediation in claims problems</a>，<i>SERIEs</i> 5，357–375（2014），第 2.1 節．</li>
+<li>J. F. Nash, Jr.，<a href="https://doi.org/10.1073/pnas.36.1.48" lang="en">Equilibrium Points in N-Person Games</a>，<i>Proc. Natl. Acad. Sci. USA</i> 36，48–49（1950）．</li>
+</ol>
+<details><summary>数学実験の検算とプログラム</summary>
+<p><a href="../../tests/FieldNotes03.lean" download>Lean 4 と mathlib による検証</a>．不足の合計，三つの最適解，どちらに何分必要か分からない場合の最適解，申告の均衡と配分を実数の範囲で確認しました．Lean 4.37.1 と対応する mathlib のプロジェクトで <code>lake env lean FieldNotes03.lean</code> を実行します．均衡の証明で使う書き直し先は十四分だけですので，整数で申告する場合にも同じ議論が使えます．</p>
+<p><a href="../../tests/field-notes-03.test.js" download>画面の計算の検算用コード</a>．このページのプログラムを取り出し，二つの配分実験は三十秒刻みで，申告は 9 × 9 通りのすべてについて調べます．<a href="https://github.com/teamfem/hiroki_ishizaka">サイトのソース</a>の最上位で <code>node tests/field-notes-03.test.js</code> を実行してください（Node.js 24，追加パッケージ不要）．</p>
+</details>
+</footer>
+<nav class="postlinks" aria-label="関連する読み物"><a href="./field-notes-02.html">第2回　そもそも，何を最小化したかったんだっけ</a><a href="../#field-notes">「現場の声から数学を考える」の一覧へ</a><a href="#main">記事の先頭へ戻る</a></nav>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2027 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const put = (id,value) => { el(id).textContent = value; };
+  const mins = v => Number(v.toFixed(2)) + '分';
+  const pct = v => Number((100*v).toFixed(1)) + '％';
+  const input = id => {
+    const v = Number(el(id).value);
+    put(id+'Out',mins(v));
+    el(id).setAttribute('aria-valuetext',mins(v));
+    return v;
+  };
+  const bar = (id,v) => { el(id).style.width = 10*v + '%'; };
+  const presets = (pairs,x) => {
+    for (const [key,value] of pairs) el(key).setAttribute('aria-pressed',String(value===x));
+  };
+  const rules = [['equal',5],['loss',1],['rate',3],['zero',0]];
+  const slots = [['left',1],['middle',5],['right',9]];
+  function known() {
+    const x = input('x'), y = 10-x;
+    const u = 6-x, v = 14-y;
+    bar('xBar',x);
+    put('ax',mins(x)); put('bx',mins(y));
+    put('al',mins(u)); put('bl',mins(v));
+    put('ar',pct(x/6)); put('br',pct(y/14));
+    put('sum',mins(u+v)); put('maxLoss',mins(Math.max(u,v)));
+    put('method', x===y ? '二人の持ち時間が同じです．' :
+      u===v ? '二人とも，あと五分ずつ足りません．' :
+      14*x===6*y ? '二人とも，必要な時間の半分ずつ話せます．' :
+      x===0 ? 'A さんは一言も話せません．それでも不足の合計は最小です．' :
+      (u>v?'A':'B')+' さんの方が，足りない時間が長くなりました．');
+    presets(rules,x);
+  }
+  function unknown() {
+    const x = input('slot'), y = 10-x;
+    bar('slotBar',x);
+    put('first',mins(x)); put('second',mins(y));
+    function row(i,u,v) {
+      const diff = d => d===0 ? '過不足なし' : mins(Math.abs(d))+(d>0?'不足':'余り');
+      put('d'+i+'1',diff(u)); put('d'+i+'2',diff(v));
+      const m = Math.max(0,u,v);
+      put('worst'+i,mins(m));
+      return m;
+    }
+    const m = row(1,6-x,14-y), n = row(2,14-x,6-y);
+    put('hidden',mins(Math.max(m,n)));
+    put('order',m===n?'どちらの順でも同じです．これが最小です．':
+      '十四分必要な方が'+(m>n?'二':'一')+'枚目を受け取った場合です．');
+    presets(slots,x);
+  }
+  function game() {
+    const a = input('a'), b = input('b');
+    bar('reportBar',10*a/(a+b));
+    // A higher report strictly raises the share. It raises useful time
+    // exactly when the old share was below the cap. Compare integers.
+    function player(k,x,y,need) {
+      const name = k.toUpperCase(), t = 10*x/(x+y);
+      const gain = x<14 && 10*x<need*(x+y);
+      put('m'+k,mins(t)); put('u'+k,mins(Math.min(need,t)));
+      const after = Math.min(need,140/(14+y));
+      put('gain'+name,name+' さん'+(gain?
+        'が十四分と書けば，話せる時間は'+mins(t)+'から'+mins(after)+'に増えます．':
+        x===14?'は，もう十四分と書いています．':'は，すでに必要な時間だけ話せます．'));
+      return gain;
+    }
+    const ga = player('a',a,b,6), gb = player('b',b,a,14);
+    put('status',ga && gb ? 'どちらも，自分の紙だけ書き直して得をします．' :
+      ga || gb ? (ga?'A':'B')+' さんには，書き直すと得をする余地があります．' :
+      'ナッシュ均衡です．自分の紙だけ書き直して得をする人はいません．');
+  }
+  function install(id,fn,pairs) {
+    el(id).addEventListener('input',fn);
+    for (const [key,value] of pairs) {
+      el(key).addEventListener('click',()=>{el(id).value=value; fn();});
+    }
+    fn();
+  }
+  install('x',known,rules);
+  install('slot',unknown,slots);
+  install('a',game,[['upA',14]]);
+  install('b',game,[['upB',14]]);
+  el('truth').addEventListener('click',()=>{el('a').value=6; el('b').value=14; game();});
+  document.querySelectorAll('.lab input,.lab button').forEach(node=>{node.disabled=false;});
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
