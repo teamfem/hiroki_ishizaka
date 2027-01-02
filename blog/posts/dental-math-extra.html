@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>この前と，同じ所ですか？｜歯科と数学 番外編</title>
+<meta name="description" content="同じ所を測ったつもりが，少しずれていた．それでも，前回からの変化は分かるでしょうか．歯ぐきの中の骨のことが気になって，方眼紙の上で三つの数学実験をしてみました．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-extra.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="歯科と数学　番外編　この前と，同じ所ですか？">
+<meta property="og:description" content="同じ所を測ったつもりが，少しずれていた．それでも，前回からの変化は分かるでしょうか．歯ぐきの中の骨のことが気になって，方眼紙の上で三つの数学実験をしてみました．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-extra.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta name="twitter:description" content="同じ所を測ったつもりが，少しずれていた．それでも，前回からの変化は分かるでしょうか．歯ぐきの中の骨のことが気になって，方眼紙の上で三つの数学実験をしてみました．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"歯科と数学　番外編　この前と，同じ所ですか？","inLanguage":"ja","description":"同じ所を測ったつもりが，少しずれていた．それでも，前回からの変化は分かるでしょうか．歯ぐきの中の骨のことが気になって，方眼紙の上で三つの数学実験をしてみました．","datePublished":"2027-01-02","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/dental-math-extra.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png"}
+</script>
+<style>
+.dental :is(h2,li,section,details){scroll-margin-top:92px}
+.dental{--ocean:#105f62;--berry:#963f53;--navy:#172f48;--quiet:#475e6b;--edge:#d2e1e3;padding-top:34px;max-width:100%;color:var(--navy);font-feature-settings:"palt" 0;line-break:strict;overflow-wrap:anywhere}
+.dental .trail{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;letter-spacing:.025em;color:var(--quiet);font-size:.86rem}
+.dental .trail a{color:var(--ocean);font-weight:750}
+.dental .cover{padding:23px 0 10px}
+.dental .ser{font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.dental .byline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;font-weight:600;color:var(--quiet);padding:0 0 20px;border-bottom:1px solid var(--edge)}
+.dental .tagline,.dental .label{color:var(--ocean);font-size:.78rem;font-weight:800;letter-spacing:.09em}
+.dental .article-prose{line-height:1.95}
+.dental h2{font-size:clamp(1.28rem,3vw,1.64rem);line-height:1.5;margin:2.1em 0 .85em;text-wrap:pretty}
+.dental p{margin:0 0 1em}
+.dental .intro{margin-top:16px;font-size:1.08rem}
+.dental h1{font-size:clamp(1.55rem,5.8vw,2.7rem);letter-spacing:-.042em;line-height:1.44;margin:12px 0 21px}
+.dental .ser span{display:inline-block}
+.dental .byline a{color:var(--ocean);text-decoration:underline;text-underline-offset:.22em}
+.dental .math-author{margin:17px 0 16px;line-height:1.7;padding:15px 20px;border-left:4px solid #995020;background:#faf1e5;color:#342a24;border-radius:0 10px 10px 0;font-size:.96rem}
+.dental .math-author strong{display:block;color:#763317;font-size:clamp(1.04rem,3.5vw,1.2rem);line-height:1.6;font-weight:800}
+.dental .math-author p{margin:6px 0 0}
+.dental .purpose{color:var(--navy);line-height:1.8;margin-bottom:14px}
+.dental .purpose b{display:block;color:var(--ocean);font-weight:800;letter-spacing:.05em;font-size:.94rem;margin-bottom:3px}
+.dental .purpose p{font-size:clamp(1.05rem,2.75vw,1.21rem);font-weight:680;margin:0}
+.dental .quote{font-size:clamp(1.12rem,3vw,1.37rem);line-height:1.82;color:var(--ocean);font-weight:700;margin:1.15em 0}
+.dental{--ink:#163844;--teal:#07695e;--rust:#a04421;--rule:#cadad4;--soft:#e9f3ef}
+.dental .small,.dental figcaption{font-size:.9rem;line-height:1.8;color:#415b62}
+.dental .experiment{background:white;border:1px solid var(--edge);border-radius:17px;margin:1.65em 0;padding:clamp(14px,3.2vw,26px);font-size:1rem;line-height:1.8;box-shadow:0 10px 25px rgba(20,32,51,.045)}
+.dental .experiment h3{text-wrap:balance;font-size:clamp(1.16rem,3.1vw,1.45rem);margin:.23em 0 .65em;line-height:1.5}
+.dental .experiment h4{text-wrap:balance;font-size:1.04rem;line-height:1.65;margin:1.1em 0 .4em;padding-top:1em;border-top:1px solid var(--edge);color:var(--navy)}
+.dental .experiment p{margin:.7em 0}
+.dental .buttons{display:flex;flex-wrap:wrap;gap:8px;margin:.8em 0}
+.dental button{border:1px solid #8da9a6;border-radius:8px;background:white;font:inherit;font-weight:650;font-size:.94rem;line-height:1.4;min-height:44px;color:var(--ink);padding:.6em 1em;cursor:pointer}
+.dental button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.dental :focus-visible{outline:3px solid #c96927;outline-offset:3px}
+.dental figure{margin:1em 0}
+.dental svg{display:block;width:100%;height:auto;color:var(--ink);font-family:system-ui,"Noto Sans CJK JP",sans-serif}
+.dental .panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}
+.dental svg text{fill:currentColor}
+.dental .profile{stroke:var(--rust);stroke-width:3;fill:none}
+.dental .ray{stroke:var(--teal);stroke-width:3;fill:none}
+.dental .result{font-size:1rem;padding:12px 16px;background:var(--soft);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;margin:1em 0 0;line-height:1.8}
+.dental output{font-variant-numeric:tabular-nums;font-weight:750;color:var(--teal)}
+.dental input[type=range]{width:100%;accent-color:var(--teal);min-height:40px;margin:0;display:block}
+.dental details{padding:.8em 0;border-block:1px solid var(--edge);margin:1.4em 0;font-size:.94em}
+.dental summary{cursor:pointer;font-size:.98rem;color:var(--teal);font-weight:700}
+.dental details[open] summary{margin-bottom:.8em}
+.dental .refs{font-size:.9rem;line-height:1.8;padding-left:1.5em}
+.dental .refs li{margin:.72em 0}
+.dental .return{display:none;font-size:.92rem;margin-top:18px}
+.dental .byline{align-items:center}
+.dental .byline a{padding:5px 0}
+.dental .byline b{color:var(--ocean)}
+@media(max-width:955px){body .site-toplink{display:none!important}.dental .return{display:inline-block}}
+@media(max-width:540px){
+ .dental{padding-top:16px}.dental .cover{padding:16px 0 3px}.dental .byline{font-size:.86rem;gap:3px 14px;padding-bottom:10px}.dental .article-prose{font-size:1rem}
+ .dental .math-author{font-size:.92rem;padding:12px 13px;margin:12px 0 13px}.dental .purpose p{line-height:1.78}
+ .dental .panels{grid-template-columns:1fr}.dental .panels svg{max-width:320px;margin:auto}
+ .dental button{padding:.55em .65em;font-size:.91rem}.dental .experiment{font-size:.96rem}.dental .result{padding:11px 12px}
+ .dental .byline time{flex:1 0 100%}.dental .byline b{flex-basis:100%}
+ .dental #rays .buttons,.dental #shift-lab .buttons{display:grid;grid-template-columns:1fr 1fr}
+ .dental #rays button{padding-inline:4px}
+}
+@media(max-width:365px){.dental .experiment{padding:10px}.dental .byline{gap:3px 10px}}
+@media print{.topbar,.dental .trail,.footer,.dental .byline a,.dental .byline b,.dental .return,.dental .buttons,.dental input,.dental .related,.site-toplink{display:none}.dental .experiment{box-shadow:none;break-inside:avoid}.dental .panels{grid-template-columns:1fr 1fr}.dental{padding:0}.dental *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<noscript><style>.dental .buttons,.dental input[type=range]{display:none}</style></noscript>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main" class="article-shell dental">
+<article>
+<nav aria-label="現在位置" class="trail"><a href="../">Blog</a><span aria-hidden="true">/</span><a href="../#applications">Applications</a><span aria-hidden="true">/</span><a href="../#dental-math">歯科と数学</a></nav>
+<header class="cover">
+<div class="tagline">歯科と数学　番外編</div>
+<h1 class="ser"><span>この前と，</span><span>同じ所ですか？</span></h1>
+<div class="purpose"><b>今回の問い</b><p>次に歯科医院に伺うとき，歯ぐきの中のどこが気になるか．今日の私には，まだ分かりません．さて，どこを測って，何を残しておきましょうか．</p></div>
+<aside class="math-author" aria-label="筆者の立場"><strong>私は歯科については素人です．</strong><p>普段は数値解析を研究しています．ここでは，測り方や誤差のことを，数学者の立場から考えてみます．会話は私の想像です．図も数字も，数学実験のために私が作ったもので，患者さんの画像や測定値は使っていません．</p></aside>
+<div class="byline"><time datetime="2027-01-02">2027年1月2日</time><b>数学実験</b><a href="#rays">1　ものさし ↓</a><a href="#shift-lab">2　位置のずれ ↓</a><a href="#timing">3　測る時刻 ↓</a></div>
+</header>
+<div class="article-prose">
+<noscript><p>三つの数学実験は初めの図を表示しています．図を動かすには JavaScript を有効にしてください．ほかの例と計算は本文でも読めます．</p></noscript>
+<p class="intro">「歯科と数学」を<a href="./dental-math-11.html">第11回</a>で締めくくったつもりでいたのですが，年が明けて，早くも一つ，気になることが出てきました．</p>
+<p>歯を磨くときに，鏡で歯と歯ぐきの境目を見ることはできます．その歯を支えている骨の方は，いくら口を開けて鏡に近づいても，私には見えません．</p>
+<p>歯周病の進行を何とか防ぎたい．そのために自分で気をつけて磨いてきた所が，その後どうなったのかも気になる．</p>
+<p>調べてみると，<a href="#ultrasound">超音波で歯ぐきの中の骨の縁を調べる研究</a>があるようです．そこで，前回と今回の画像を歯科衛生士さんと一緒に見ているところを想像してみました．</p>
+<p class="quote ser">「すみません．今，指で示していただいた所は，前の画像ではどこになりますか？」</p>
+<p>あれ．写真のときも，似たようなことを考えていましたね．</p>
+<p>ただ，今，指で示していただいた所を，前回は測っていなかったとしたら，どうなるのでしょう．</p>
+<h2>ものさしを斜めにしてみる</h2>
+<p>紙に一本，線を引きます．歯槽骨と呼ばれる，歯を支えている骨の縁のつもりです．紙の上の方に印を付け，そこから下に，線までの距離を測ってみます．</p>
+<p>前回は真下に測って3．今回は同じ印から，斜めに測って5．ところで，斜めに測った5のうち，横に進んだ分は3でした．</p>
+<p>三平方の定理を思い出すと，縦は4です．おなじみの3，4，5の直角三角形です．</p>
+<p>これで向きの違いは直せました．前回は3，今回は4．では，骨の縁に見立てた線は，1だけ下がったのでしょうか．</p>
+<section class="experiment lab" id="rays" aria-labelledby="one">
+<div class="label">数学実験 1　／　方眼紙の上で</div>
+<h3 id="one">同じ3と5で，二通りの絵を描く</h3>
+<p class="small">A と B を交互に押すと，緑のものさしの両端はどうなるでしょう．</p>
+<div class="buttons"><button id="slope" aria-pressed="true">A　もともと斜面</button><button id="flat" aria-pressed="false">B　線が下がった</button></div>
+<figure><div class="panels" id="panels"><svg role="img" aria-label="前回の真下の深さは3，測った長さは3" viewBox="0 0 296 257"><text x="18" y="21" font-size="15" font-weight="600">前回</text><text x="99" y="27" font-size="13" text-anchor="middle">印</text><g stroke="#dee7e3" fill="none"><path d="M18 40v200"></path><path d="M58 40v200"></path><path d="M98 40v200"></path><path d="M138 40v200"></path><path d="M178 40v200"></path><path d="M218 40v200"></path><path d="M258 40v200"></path><path d="M18 40h260"></path><path d="M18 80h260"></path><path d="M18 120h260"></path><path d="M18 160h260"></path><path d="M18 200h260"></path><path d="M18 240h260"></path></g><path d="M98 40V239" stroke="#526a78" stroke-dasharray="4 4"></path><path d="M18 133.333333L278 220" class="profile"></path><path class="ray" d="M98 40L98 160"></path><circle cx="98" cy="40" r="5" fill="#163844"></circle><circle cx="98" cy="160" r="6" fill="#fff" stroke="#07695e" stroke-width="3"></circle><text x="112" y="109" font-size="19" font-weight="bold" style="fill:#07695e">3</text><text x="99" y="253" font-size="14" text-anchor="middle">真下は 3</text></svg><svg role="img" aria-label="今回の真下の深さは3，測った長さは5" viewBox="0 0 296 257"><text x="18" y="21" font-size="15" font-weight="600">今回</text><text x="99" y="27" font-size="13" text-anchor="middle">印</text><g stroke="#dee7e3" fill="none"><path d="M18 40v200"></path><path d="M58 40v200"></path><path d="M98 40v200"></path><path d="M138 40v200"></path><path d="M178 40v200"></path><path d="M218 40v200"></path><path d="M258 40v200"></path><path d="M18 40h260"></path><path d="M18 80h260"></path><path d="M18 120h260"></path><path d="M18 160h260"></path><path d="M18 200h260"></path><path d="M18 240h260"></path></g><path d="M98 40V239" stroke="#526a78" stroke-dasharray="4 4"></path><path d="M18 133.333333L278 220" class="profile"></path><path class="ray" d="M98 40L218 200"></path><circle cx="98" cy="40" r="5" fill="#163844"></circle><circle cx="218" cy="200" r="6" fill="#fff" stroke="#07695e" stroke-width="3"></circle><path d="M98 40H218V200" stroke="#608591" stroke-dasharray="4 3" fill="none"></path><g font-size="15"><text x="153" y="32">3</text><text x="228" y="124">4</text></g><circle cx="98" cy="160" r="4" fill="#a04421"></circle><text x="171" y="112" font-size="19" font-weight="bold" style="fill:#07695e">5</text><text x="99" y="253" font-size="14" text-anchor="middle">真下は 3</text></svg></div>
+<figcaption>方眼一つが1です．緑の線はものさし，茶色の線は測りたい縁です．点線は最初の印の真下を示します．単位は付けません．</figcaption></figure>
+<div class="result" role="status" id="firstResult">A　茶色の線は動いていません．最初の印の真下で測れば，今回も3です．</div>
+
+</section>
+<p>A では，もともと右へ3進むと，1だけ下がる坂になっています．前回と今回で，坂を描き直す必要がありません．</p>
+<p>B では，水平な線を，3の所から4の所へ描き直しました．ものさしの長さも，当てた向きも，A と B とで全く同じです．</p>
+<p>あれ．角度を直す計算をして，すっかり同じ所を比べたつもりでいました．<strong>ものさしの上の端は同じ所にありますが，下の端は違う所にあります．</strong></p>
+<p>もちろん，画像に坂の様子まで写っていれば，この二つの絵は見分けられます．私が今，手元に残したのは，ものさしをどこから，どちらへ当て，いくつと読んだかだけです．超音波の画像がこのようにできる，という話でもありません．</p>
+<h2>同じ所に当たらないと，もう比べられない？</h2>
+<p>今度は，先ほどの A の坂を，この紙の上で許すいちばん急な坂にしてみます．右へも左へも，横に進んだ長さの3分の1までしか，縦には変わらないとします．どの二点の間でもこの約束を守れば，途中で曲がったり，折れたりしても構いません．</p>
+<p>前回は印の真下を測り，今回は少し横にずれた．どちらも縦の深さに直して，記録にはやはり3と4が残っているとします．今度は，それぞれの読み取りに最大0.1の誤差も認めます．</p>
+<p>随分，私に都合のよい約束をしました．さて，この約束を守って，何も変わらなかった絵をまだ描けるでしょうか．</p>
+<section class="experiment lab" id="shift-lab" aria-labelledby="two">
+<div class="label">数学実験 2　／　ずれの上限を変える</div>
+<h3 id="two">記録に1の差．本当の差も1？</h3>
+<p class="small">今度は斜めの長さを固定しません．横にずれてもよい幅を変えて，二つの問いを比べてみます．</p>
+<label for="shift">今回，横にずれたのは最大 <output id="bound" for="shift">1.2</output></label>
+<input type="range" min="0" max="30" step="1" value="12" id="shift" aria-valuetext="1.2">
+<div class="buttons"><button data-n="30">3まで</button><button data-n="24">2.4まで</button><button data-n="12">1.2まで</button><button data-n="0">ずれなし</button></div>
+<h4>測った後　3と4の記録から分かること</h4>
+<svg viewBox="0 0 340 108" role="img" aria-label="印の真下の変化としてあり得る範囲" id="ruler">
+<path d="M14 69 H326" stroke="#829b9e" stroke-width="1.2"/><path d="M50 34 V78" stroke="#a04421" stroke-dasharray="3 3"/><path d="M170 34 V76 M290 59 V76" stroke="#829b9e"/>
+<g font-size="12" text-anchor="middle"><text x="50" y="94">0</text><text x="170" y="94">＋1</text><text x="290" y="94">＋2</text></g>
+<path id="band" d="M98 52H242" stroke="#07695e" stroke-width="9" stroke-linecap="round"/>
+<g text-anchor="middle" font-size="12" font-weight="600"><text id="left" x="98" y="27">＋0.4</text><text id="right" x="242" y="27">＋1.6</text></g>
+</svg>
+<p class="small">横軸は，今回の深さから前回の深さを引いた値です．右へ行くほど深くなります．緑の太線が計算で残った範囲です．</p>
+<div class="result" id="result" role="status">＋0.4 から ＋1.6 まで．印の真下は，必ず深くなっています．</div>
+<p id="math" class="small">差の最小値　1 − 0.2 − 1.2 ÷ 3 ＝ ＋0.4</p>
+<h4>測る前　真下が本当に1だけ深くなったら，必ず気づける？</h4>
+<p class="small">今度は，どんな数字が記録に残るか，まだ分かりません．深さが変わらなかった場合と，必ず見分けたいとします．</p>
+<label for="future-shift">横のずれは最大 <output id="future-bound" for="future-shift">1.2</output> <span class="small">（上の図と連動）</span></label>
+<input type="range" min="0" max="30" step="1" value="12" id="future-shift" aria-valuetext="1.2">
+<div class="result" id="advance" role="status">変わらなければ，記録の差は最大＋0.6．1だけ深くなったら，最小＋0.4．これでは見分けられない場合があります．</div>
+<p class="small">左端の0から少しずつ動かしてみてください．二つの値が同じになるのは，どこでしょうか．</p>
+</section>
+<p>「1.2まで」を選びます．場所の違いで説明できるのは，多くても 1.2 ÷ 3 ＝ 0.4 です．二度の読み違いが，どちらも差を大きく見せる方に働いたとして，合わせて0.2．</p>
+<p>1から0.4と0.2を引いても，まだ0.4残ります．どんな線を描いても，この約束を守る限り，印の真下は少なくとも0.4深くなっています．</p>
+<p>では「2.4まで」はどうでしょう．ちょうど0が残ります．</p>
+<p>実際に，印の真下の深さが3.1で，右へ2.4進んだ所が3.9になる坂を描きます．前回は3.1を3と読み，今回は3.9を4と読んだ．一本の坂で間に合いました．</p>
+<p><strong>「変わっていない絵も描ける」と，「変わっていない」は，やはり違います．</strong></p>
+<p>ところで，もう一度「1.2まで」に戻して，下の答えも見てください．今度は，見分けられない場合がある，と出てきます．</p>
+<p>先ほどは，<strong>記録に1の差が出た</strong>．今度は，<strong>本当に1だけ深くなった</strong>．</p>
+<p>同じ1なのですが，今度は，実際の変化が，場所のずれと読み違いのために，記録の上では0.4にまで小さくなるかもしれません．一方で，何も変わっていなくても，記録には0.6までの差が出ます．</p>
+<p>測り終えてから「今回は分かりました」と言えるのと，測る前に「これだけの変化は見過ごしません」と言えるのとでは，随分違いますね．</p>
+<details><summary>横のずれが0.9で，何が起こるか</summary>
+<p>0.9 ÷ 3 ＋ 0.2 ＝ 0.5．変わらなかった場合と，1だけ深くなった場合の，記録の差がちょうど0.5で重なります．試しに，「前回3，今回3.5」というメモを二通りの絵で作ってみます．</p>
+<ul>
+<li>一本の坂のまま．印の真下は3.1．右へ0.9進んだ所は3.4．前回は3.1を3，今回は3.4を3.5と読みました．</li>
+<li>反対向きの坂を1だけ下げます．印の真下は2.9から3.9へ．今回は右へ0.9進んだ所で3.6．前回は2.9を3，今回は3.6を3.5と読みました．</li>
+</ul>
+<p>横のずれを0.9未満に抑えれば，変わらないときの記録の差は0.5より小さく，1だけ深くなったときは0.5より大きくなります．0.9以上のずれを許すと，今描いた二枚が残ります．この紙の上で，この二つの場合を必ず区別するための境目です．</p>
+</details>
+<details><summary>計算が気になる方へ　この範囲は，もう少し狭くできるか</summary>
+<p>横のずれの上限を b とします．前回，印の真下の深さは2.9から3.1．今回，測った所では3.9から4.1です．印の真下に引き戻すと，今回は 3.9 − b/3 から 4.1 ＋ b/3 までが残ります．差は 0.8 − b/3 から 1.2 ＋ b/3 です．</p>
+<p>下端では前回を3.1，今回を3.9とし，今回は右へ b 進むと b/3 だけ深くなる直線を引きます．上端では前回を2.9，今回を4.1とし，坂を逆向きにします．両端が作れます．二つの絵を同じ割合で混ぜれば，間の値も作れます．</p>
+<p>坂の傾きの上限を取り去ると，いくらわずかなずれでも，そこに急な坂を描けます．紙の上でさえ，横のずれを小さくしただけでは足りません．</p>
+</details>
+<h2>今日の続きを，次はいつ測ればよいのだろう</h2>
+<p>ここで，時間を入れていなかったことに気がつきました．</p>
+<p>前回と今日の二枚を並べて，ある場所の深さが，どちらの日も同じだったと分かったとします．仮に私が知りたかったのが，「その間にも，一度も変わらなかったのですか」ということだったらどうでしょう．</p>
+<p>ここからは骨の絵をいったん離れて，方眼紙の上に，ある場所での変化の大きさを時間に沿って描きます．歯槽骨がこのように変化して元に戻ると考えたわけではありません．測らなかった間のことを，どこまで言えるかを調べるためです．</p>
+<p>時刻15に，調べたい所で山の高さが1になりました．この大きさの変化は見過ごしたくない．横に少し離れた所で測ったため，そこでは山の高さが0.3だけ低く，0.7でした．時刻15から前後に一つ離れるごとに，高さは0.1ずつ小さくなり，0になったらその先は0とします．</p>
+<section class="experiment lab" id="timing" aria-labelledby="three">
+<div class="label">数学実験 3　／　測る間隔を変える</div>
+<h3 id="three">山に気づくのは，いつ？</h3>
+<p class="small">横軸は時間です．茶色の破線は知りたい場所，緑の線は少し離れた場所です．時刻0から始めて，緑の丸の時刻だけ測ります．時間に単位は付けていません．</p>
+<div class="buttons"><button data-step="6" aria-pressed="true">6おき</button><button data-step="4" aria-pressed="false">4おき</button><button data-step="2" aria-pressed="false">2おき</button></div>
+<svg id="peak" viewBox="0 0 344 195" role="img" aria-label="時刻15に頂点がある山と，実際に測る時刻">
+<path d="M28 21V150H329" stroke="#799497" fill="none"/>
+<path d="M28 102H328" stroke="#758695" stroke-dasharray="3 3"/>
+<path d="M28 150H90.5L215.5 30 328 138" stroke="#a04421" stroke-dasharray="5 4" stroke-width="2" fill="none"/>
+<path d="M28 150H128L215.5 66 303 150H328" stroke="#07695e" fill="none" stroke-width="2.5"/>
+<g font-size="12"><text x="215.5" y="20" text-anchor="middle">時刻15</text><text x="6" y="34">1</text><text x="3" y="106">0.4</text><text x="85" y="94">境目</text></g>
+<g id="samples"><circle r="4.2" cx="28" cy="150" stroke="#fff" stroke-width="1.2" fill="#07695e"></circle><text x="28" y="173" font-size="11" text-anchor="middle">0</text><circle r="4.2" cx="103" cy="150" stroke="#fff" stroke-width="1.2" fill="#07695e"></circle><text x="103" y="173" font-size="11" text-anchor="middle">6</text><circle r="4.2" cx="178" cy="102" stroke="#fff" stroke-width="1.2" fill="#07695e"></circle><text x="178" y="173" font-size="11" text-anchor="middle">12</text><circle r="4.2" cx="253" cy="102" stroke="#fff" stroke-width="1.2" fill="#07695e"></circle><text x="253" y="173" font-size="11" text-anchor="middle">18</text><circle r="4.2" cx="328" cy="150" stroke="#fff" stroke-width="1.2" fill="#07695e"></circle><text x="328" y="173" font-size="11" text-anchor="middle">24</text></g></svg>
+<p class="small">図は誤差を加える前の値です．変化の読み取りには，最大で上下0.2の誤差があるとします．</p>
+<div class="result" id="when" role="status">時刻12と18で0.4．山がなかった場合と，全部の記録が同じになることがあります．</div>
+</section>
+<p>なぜ，図に0.4の線を引いたのか．変化が0でも，0.2と読み違えるかもしれません．反対に，0.4の変化があっても，0.2と読むかもしれません．同じ0.2が記録に残ります．そこで，変化がなかった場合と必ず区別するには，測った所での本当の変化が0.4を超えてほしいのです．</p>
+<p>「6おき」では，山の両側を測っています．時刻12と18で，ちょうど0.4です．その二つを含め，どの記録も，初めから山のなかった絵と同じにできてしまいます．</p>
+<p>「4おき」では，時刻16で必ず区別できます．ただ，山の頂上は時刻15でした．あとから振り返れば分かる．でも，私が予防のことを考えていたのなら，時刻16でよかったのだろうか．</p>
+<p>「2おき」にすると，時刻14で区別できます．この山の例での話です．実際の検査の間隔を示す数字ではありません．</p>
+<details><summary>この山を描いたときの約束</summary>
+<p>時刻 t に，知りたい所から横に x 離れた所の高さを，1 − |x|/3 − |t − 15|/10 と0のうち大きい方としました．緑の線は x ＝ 0.9 です．測定値が0.2を超えたら，その所で正の変化があったと言えます．それで「高さが1まで達した」と確定したことにはなりません．</p>
+</details>
+<h2>私がしまい込んでしまったもの</h2>
+<p>初めの絵では，せっかく坂まで描いておきながら，私はものさしの記録だけを残して，絵の方をしまい込んでしまいました．</p>
+<p>次に伺うのがいつになるか，どんなことが気になるか，今日の私にはまだ分からない．もし次に測る所が少し横にずれていたら．そのときに欲しくなるのは，前に測った所の，ほんの少し隣がどうなっていたか，かもしれません．</p>
+<p>試しに，方眼紙の裏にメモを残してみます．「4月，深さ3」．あれ，これでは次に困ります．印の位置と，ものさしを当てた向きと，線に当たった所．それから，どのくらい読み違えるか．私なら，読み取れなかった所にも印を付けて，方眼紙ごと取っておきたくなります．</p>
+<p>ただ，前の画像に近くの二点が写っていても，その間にもっと急な坂がなかったとは言えません．しかも，前回の坂の傾きが分かったとして，今回も同じ約束をしてよいのでしょうか．これは私には分かりません．</p>
+<p>実際の超音波では，向きを変えたときに同じ骨の縁が読み取れるのか，紙の奥行きに当たる方向にどれくらいずれるのか，というところから確かめる必要があります．この紙の上で深さの差が残ったことから，歯周病が進行したとは言えません．</p>
+<p>ここまで書いて，私が考えてみたいことが，ようやく少しはっきりしてきました．</p>
+<p class="quote ser">歯周組織の内部をすべて観測できるわけではない．それでも，将来，見過ごしてはならない変化に気づくために，いつ，どこを，どの程度の精度で測り，何を記録しておけばよいのか．</p>
+<p>測った値から，もとの線を求めようとするのは，数学でいう逆問題です．ところが，私が今，頭を悩ませているのは，まだ何も測っていない，方眼紙が真っ白なときのことです．</p>
+<p>もし，歯科医師の先生や歯科衛生士さんとお話しする機会があれば，今度はこう伺ってみたいと思います．</p>
+<p class="quote ser">「次に，ここと同じ所を見つけるときには，何を目印にされているのですか？」</p>
+<p><a href="./dental-math-11.html#closing">前回</a>，「境目は，丸の少し左」と書き残したところで，私は話を締めくくってしまいました．</p>
+<p>さて，その丸，次はどうやって見つけましょうか．</p>
+<details open><summary>参考にしたものと，この数学実験の範囲</summary>
+<ol class="refs">
+<li><a href="https://kennet.mhlw.go.jp/information/teeth/h-03-002.html">厚生労働省「歯周病の検査」</a>．一般に行われる検査について．</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/38383689/">Figueredo ほか（2024）</a>．口腔内超音波による歯周組織の測定を繰り返したときのばらつきについて．</li>
+<li><a href="https://doi.org/10.1111/jcpe.14152">欧州歯周病学ワークショップの合意報告（2025）</a>，第5.4.5節．超音波による歯周組織の評価で残る課題について．</li>
+<li id="ultrasound"><a href="https://pubmed.ncbi.nlm.nih.gov/40285954/">Fu ほか（2025）</a>．口腔内超音波で骨の縁などを調べた研究．</li>
+</ol>
+<p class="small">この実験の数値，傾き，読み取り誤差は，計算のために私が選んだものです．機器の精度や診断の基準を表すものではありません．数学実験と原稿の作成に ChatGPT（OpenAI）を使用しました．</p></details>
+</div>
+<nav class="related" aria-label="関連する読み物"><a href="./dental-math-11.html">第11回　写真では右へ．実際には左へ？</a><a href="../#dental-math">「歯科と数学」の一覧へ</a></nav>
+<a class="return" href="#main">記事の先頭へ戻る ↑</a>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2027 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function(){
+'use strict';
+const el=id=>document.getElementById(id);
+function panel(now,flat){
+ let x=now?218:98,z=now?200:160,y=flat?z:160;
+ let hill=flat?'M18 '+z+'H278':'M18 133.333333L278 220';
+ let grid='';
+ for(let i=0;i<7;i++)grid+='<path d="M'+(18+i*40)+' 40v200"/>';
+ for(let i=0;i<6;i++)grid+='<path d="M18 '+(40+i*40)+'h260"/>';
+ let name=now?'今回':'前回';
+ return '<svg role="img" aria-label="'+name+'の真下の深さは'+((y-40)/40)+'，測った長さは'+(now?5:3)+'" viewBox="0 0 296 257">'+
+ '<text x="18" y="21" font-size="15" font-weight="600">'+name+'</text><text x="99" y="27" font-size="13" text-anchor="middle">印</text>'+
+ '<g stroke="#dee7e3" fill="none">'+grid+'</g><path d="M98 40V239" stroke="#526a78" stroke-dasharray="4 4"/>'+
+ '<path d="'+hill+'" class="profile"/><path class="ray" d="M98 40L'+x+' '+z+'"/>'+
+ '<circle cx="98" cy="40" r="5" fill="#163844"/><circle cx="'+x+'" cy="'+z+'" r="6" fill="#fff" stroke="#07695e" stroke-width="3"/>'+
+ (now?'<path d="M98 40H218V200" stroke="#608591" stroke-dasharray="4 3" fill="none"/><g font-size="15"><text x="153" y="32">3</text><text x="228" y="124">4</text></g><circle cx="98" cy="'+y+'" r="4" fill="#a04421"/>':'')+
+ '<text x="'+(now?171:112)+'" y="'+(now?112:109)+'" font-size="19" font-weight="bold" style="fill:#07695e">'+(now?5:3)+'</text>'+
+ '<text x="99" y="253" font-size="14" text-anchor="middle">真下は '+((y-40)/40)+'</text></svg>';
+}
+function draw(flat){
+ el('panels').innerHTML=panel(false,flat)+panel(true,flat);
+ el('flat').setAttribute('aria-pressed',String(flat));el('slope').setAttribute('aria-pressed',String(!flat));
+ el('firstResult').textContent=flat?'B　真下の深さは3から4へ．水平な線が1だけ下がりました．':'A　茶色の線は動いていません．最初の印の真下で測れば，今回も3です．';
+}
+el('flat').onclick=()=>draw(true);el('slope').onclick=()=>draw(false);draw(false);
+function format(n){return (n<0?'−':'')+(Math.abs(n)/10).toFixed(1)}
+const mark=n=>n>0?'＋'+format(n):format(n);
+function refresh(){
+ const n=Number(el('shift').value),b=format(n);
+ el('future-bound').textContent=b;el('future-shift').value=n;el('future-shift').setAttribute('aria-valuetext',b);
+ el('bound').textContent=b;el('shift').setAttribute('aria-valuetext',b);
+ const low=24-n,high=36+n;
+ // The slider has 31 integer steps. The interval endpoints in thirtieths are exact.
+ const val=i=>i%3===0?mark(i/3):(i<0?'−':'＋')+Math.abs(i)+'/30';
+ const l=50+4*low,r=50+4*high;
+ el('band').setAttribute('d','M'+l+' 52H'+r);
+ for(const [id,v,x] of [['left',low,l],['right',high,r]]){
+ const t=el(id);t.textContent=val(v);t.setAttribute('x',Math.min(315,Math.max(24,x)))}
+ el('result').textContent=val(low)+' から '+val(high)+' まで．'+(low>0?'印の真下は，必ず深くなっています．':low===0?'ちょうど0も残ります．変わらなかった絵が描けます．':'深くなった絵も，変わらない絵も，浅くなった絵も描けます．');
+ // Different questions: a recorded difference of one, or a true change of one.
+ const radius=6+n; // in thirtieths
+ el('advance').textContent='変わらなければ，記録の差は最大'+val(radius)+'．1だけ深くなったら，最小'+val(30-radius)+'．'+(radius<15?'この二つの場合は必ず見分けられます．':radius===15?'同じ0.5が記録に残ることがあります．':'これでは見分けられない場合があります．');
+ el('math').textContent='差の最小値　1 − 0.2 − '+b+' ÷ 3 ＝ '+val(low);
+ document.querySelectorAll('[data-n]').forEach(bt=>bt.setAttribute('aria-pressed',String(+bt.dataset.n===n)));
+}
+el('shift').oninput=refresh;
+el('future-shift').oninput=()=>{el('shift').value=el('future-shift').value;refresh()};
+document.querySelectorAll('[data-n]').forEach(bt=>bt.onclick=()=>{el('shift').value=bt.dataset.n;refresh()});
+refresh();
+function timing(h){
+ let points='',first=null,top=-1;
+ const times=[];
+ for(let t=0;t<=24;t+=h){
+ // Heights in tenths. The two closed error intervals still meet at height 4/10.
+ const v=Math.max(0,7-Math.abs(t-15));
+ if(v>top){top=v;times.length=0}
+ if(v===top) times.push(t);
+ if(v>4 && first===null) first={t,v};
+ const x=28+12.5*t,y=150-12*v;
+ points+='<circle r="4.2" cx="'+x+'" cy="'+y+'" stroke="'+(first && first.t===t?'#163844':'#fff')+'" stroke-width="1.2" fill="#07695e"/><text x="'+x+'" y="173" font-size="11" text-anchor="middle">'+t+'</text>';
+ }
+ el('samples').innerHTML=points;
+ document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===h)));
+ if(first===null){
+   el('when').textContent='時刻'+times.join('と')+'で'+format(top)+'．山がなかった場合と，全部の記録が同じになることがあります．';
+ }else{
+   el('when').textContent='時刻'+first.t+'で'+format(first.v)+'．読み違いを入れても，少なくとも'+format(first.v-2)+'と記録されます．'+(first.t<15?'山の頂上に達する前に，正の変化に気づけます．':'正の変化を確かめられますが，山の頂上は過ぎています．');
+ }
+}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>timing(+b.dataset.step));
+timing(6);
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
