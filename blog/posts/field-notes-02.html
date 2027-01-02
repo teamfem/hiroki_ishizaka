@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>そもそも，何を最小化したかったんだっけ｜現場の声から数学を考える 第2回</title>
-<meta name="description" content="封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒を使った三つの数学実験です．">
+<meta name="description" content="封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒と一人の先生の十分間を，四つの数学実験で考えます．">
 <link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/field-notes-02.html">
 <link rel="stylesheet" href="../../css/modern.css">
 <link rel="icon" href="../../favicon.ico">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Hiroki Ishizaka">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="現場の声から数学を考える　第2回　そもそも，何を最小化したかったんだっけ">
-<meta property="og:description" content="封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒を使った三つの数学実験です．">
+<meta property="og:description" content="封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒と一人の先生の十分間を，四つの数学実験で考えます．">
 <meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/field-notes-02.html">
 <meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
 <meta property="article:published_time" content="2027-01-02">
-<meta name="twitter:description" content="封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒を使った三つの数学実験です．">
+<meta name="twitter:description" content="封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒と一人の先生の十分間を，四つの数学実験で考えます．">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"現場の声から数学を考える　第2回　そもそも，何を最小化したかったんだっけ","inLanguage":"ja","description":"封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒を使った三つの数学実験です．","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/field-notes-02.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"現場の声から数学を考える"}}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"現場の声から数学を考える　第2回　そもそも，何を最小化したかったんだっけ","inLanguage":"ja","description":"封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒と一人の先生の十分間を，四つの数学実験で考えます．","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/field-notes-02.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"現場の声から数学を考える"}}
 </script>
 <style>
 body{background:#faf9f5}
@@ -82,6 +82,7 @@ main .equation{font:1.16rem/1.72 Georgia,"Yu Mincho",serif;color:#123f43;overflo
 .bill{border-block:1px solid #c6d6d1;padding:12px 0;margin:1.2em 0}
 .bill>div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}.bill b{color:#075852}
 .bill p{margin:0;font-size:.93rem;font-weight:650;color:#803917}
+.switches{display:flex;flex-wrap:wrap;gap:8px;margin:1.1em 0}.switches button{flex:1 1 auto}.switches button[aria-pressed=true]{background:#115e57;color:white;border-color:#115e57}#minutes .track{height:22px}#minutes .barname{font-size:.93rem}
 .sources details{font-size:.87rem}
 @media(max-width:560px){main{padding:20px 16px 42px;font-size:1rem}.trail time{margin-left:0}.byline,.trail,.postlinks{gap:5px 13px;font-size:.85rem}main .question{margin-left:.38em}.lab{font-size:.94rem;margin:1.7em -4px}.choices,.letters{gap:6px 4px}.lab .envelope{font-size:.8rem}.lab .answer{padding:.65em .75em}.clocks>div{font-size:.79rem}.clocks span:last-child{font-size:.76rem}.lab .envelope b{letter-spacing:0}.sliders label{font-size:.88rem}.lab .tiny{font-size:.85rem}main details{padding:12px 14px}.site-toplink{height:34px!important;width:34px!important;bottom:5px!important;right:6px!important}}
 @media(max-width:365px){main h1{font-size:1.26rem}.clocks>div{font-size:.76rem}.lab .envelope{font-size:.74rem}.lab .envelope span{font-size:.68rem}.lab .choices button:not(.envelope){font-size:.8rem}}
@@ -94,7 +95,7 @@ main .equation{font:1.16rem/1.72 Georgia,"Yu Mincho",serif;color:#123f43;overflo
 <nav class="trail" aria-label="現在位置"><a href="../">Blog</a><a href="../#field-notes">現場の声から数学を考える</a><span>第2回</span><time datetime="2027-01-02">2027年1月2日</time></nav>
 <article>
 <h1><span>そもそも，</span><wbr><span>何を最小化したかったんだっけ</span></h1>
-<nav class="byline" aria-label="記事内の案内"><a href="#total">数学実験 1　消えた百秒</a><a href="#envelopes">数学実験 2　十通の封筒</a><a href="#advance">数学実験 3　前日の電話</a></nav>
+<nav class="byline" aria-label="記事内の案内"><a href="#total">数学実験 1　消えた百秒</a><a href="#envelopes">数学実験 2　十通の封筒</a><a href="#advance">数学実験 3　前日の電話</a><a href="#minutes">数学実験 4　午後四時</a></nav>
 <p><a href="./field-notes-01.html#back">前回</a>，アルゼンチンの集中治療医のお話を伺って，最後に私は，こんなことを書きました．</p>
 <p class="question">「先生，カルテを書き終えたら，ついでに，こちらに一文字だけお願いします」</p>
 <p>自分で書いておいて，どうも，この「ついでに」が気になります．</p>
@@ -249,27 +250,60 @@ main .equation{font:1.16rem/1.72 Georgia,"Yu Mincho",serif;color:#123f43;overflo
 <p>先方の30秒を足すと，135秒．</p>
 <p class="question">15秒短くなったはずが，15秒長くなりました．</p>
 <p>それでも，電話をかけたおかげで，七時の測定には間に合いました．</p>
+<h2>あれ．先生の時間は，どこから出てきたのだろう</h2>
+<p>ここで，アルゼンチンの集中治療医のお話に戻ります．</p>
+<p>患者さんのそばに行って，手を握ったり，ご家族とお話ししたりする時間を取りたい．</p>
+<p>そのために，先生に一仕事増やしていただく．</p>
+<p>増やせば，その分，先生の時間が減る．</p>
+<p class="question">私の話，矛盾していませんか．</p>
+<p>先ほどの電話では，いつの間にか，もう一人，私の手伝いをしてくださる方が登場していました．分かったのは，七時に間に合うということでした．</p>
+<p>今度は，初めから終わりまで，先生はお一人です．ほかの方に仕事を頼むことも，勤務時間を延ばすことも，休憩を削ることもできません．</p>
+<p>例えば，私が入院している家族に会いに来ていて，午後四時に病院を出なければならないとします．今，三時五十五分．先生は四時から，別の患者さんのところへ行かれます．</p>
+<p>前後五分ずつ，合わせて十分間だけ，時計を見てみます．この間は，記録をするか，患者さんやご家族と過ごすかのどちらかで，同時にはできない，という約束です．</p>
+<section class="lab" id="minutes" aria-labelledby="minutes-title">
+<span class="labtag">数学実験 4　／　一人の先生の十分間</span>
+<h3 id="minutes-title">午後四時の前と後</h3>
+<p>最初は，四時前の五分のうち三分，四時を過ぎてからの五分のうち一分を，記録に使います．残りは患者さんやご家族と過ごす時間です．</p>
+<div class="switches" role="group" aria-label="記録の仕方">
+<button id="before" type="button" aria-pressed="true" disabled>最初の配分</button>
+<button id="later" type="button" aria-pressed="false" disabled>記録を二分，後半へ</button>
+<button id="memo" type="button" aria-pressed="false" disabled>さらに前半にメモ一分</button>
+</div>
+<div class="ledger">
+<div class="legend"><span>記録・メモ</span><span>患者さんやご家族と</span></div>
+<div class="barname">四時前の五分<strong id="earlyCount">ご家族と 2分</strong></div>
+<div class="track" aria-hidden="true"><span class="eve" id="earlyWork" style="width:60%"></span><span class="today" id="earlyTalk" style="width:40%"></span></div>
+<div class="breakdown" id="earlyNote">記録 3分</div>
+<div class="barname">四時からの五分<strong id="lateCount">次の患者さんと 4分</strong></div>
+<div class="track" aria-hidden="true"><span class="eve" id="lateWork" style="width:20%"></span><span class="today" id="lateTalk" style="width:80%"></span></div>
+<div class="breakdown" id="lateNote">記録 1分</div>
+</div>
+<p class="answer" id="minuteTotal" role="status">記録は計4分．ご家族と2分，次の患者さんと4分．合わせて6分です．</p>
+<p class="tiny">棒の長さは作業の内訳を表します．それぞれの五分間に，どの順で仕事をするかは決めていません．</p>
+</section>
+<p>記録を二分，後に回すと，先生は私と四分，お話ができます．記録にかかる時間は，一秒も短くなっていません．</p>
+<p>それでも，四時に帰る私には，ありがたい二分間です．</p>
+<p>ところで，あとで書くために忘れないように，先に一分だけメモを取っておくとしましょう．このメモを取っても，四時を過ぎてから記録にかかる時間は，ひとまず同じとします．</p>
+<p>私と話せる時間は，最初の二分から三分に増えました．</p>
+<p>四時からの患者さんと過ごせる時間は，四分から二分に減りました．</p>
+<p>合わせて六分あった時間が，五分になっています．</p>
+<p class="question">私が喜んでいた一分間を，どなたが用意してくださったのだろう．</p>
+<p>この十分間を二つの仕事で使い切る限り，記録の仕事が差し引きで一分増えれば，患者さんやご家族と過ごせる時間の合計は，必ず一分減ります．</p>
+<p>仮に，一分かけてメモを残したおかげで，あとで記録を探す手間が二分省けたのなら，話は変わります．この場合には，差し引き一分，先生の時間が空きます．それを何に使えるかは，また別に伺わなければ分かりません．</p>
 <h2 id="back">そもそも，何を最小化したかったんだっけ</h2>
 <p>合図の種類でしたか．温度計の本数でしたか．昨日と今朝の作業時間の合計でしたか．</p>
-<p>アルゼンチンの先生のお話を，もう一度，思い出してみます．</p>
-<p>患者さんのそばに行って，手を握ったり，ご家族とお話ししたりする時間を取りたい．</p>
-<p>例えば，記録の一部をあとで書けるようになったおかげで，ご家族が帰られる前に，先生が少しお話しできたとします．その日の記録にかかった時間を全部足してみると，昨日と同じだった．</p>
-<p>記録にかかる時間を，一日で何秒短くできたか．</p>
-<p class="question">0秒．</p>
-<p>私がそのご家族の一人だったら，その0秒という計算結果を，どう受け取るだろう．</p>
-<p>数学で最小化の問題を考えるとき，最小にしたい量を表す関数を，目的関数と呼びます．私でしたら，まず，昨日の時間と今朝の時間を足して，その式に，何のためらいもなく，<i>J</i> と名前を付けていたかもしれません．</p>
-<p>どうやら今回は，その式を書く少し手前で，もう一度，先生のお話を伺う必要がありそうです．</p>
-<p class="question">「先生，あと何分，時間が取れたらよかったですか」</p>
-<p>いや，これでは，また，昨日の一分と今朝の一分を足してしまいそうですね．</p>
-<p class="question">「先生，何時から何時まで，空いていたらよかったのでしょうか」</p>
+<p>数学で最小化の問題を考えるとき，最小にしたい量を表す関数を，目的関数と呼びます．私でしたら，昨日の時間と今朝の時間を足して，その式に，何のためらいもなく，<i>J</i> と名前を付けていたかもしれません．</p>
+<p>三時五十五分に面会に来た私に，どんな式を書いてほしいかと尋ねれば，四時までに先生と話せる時間が，少しでも長くなるように，と答えるでしょう．</p>
+<p>では，私が，四時から先生を待っている患者だったらどうだろう．</p>
+<p>たった五分，私の登場する時刻をずらしたら，先ほど自分で書いた式に，自分で文句を言いたくなってきました．</p>
 <footer class="sources" id="notes">
 <h2>数学実験について</h2>
-<p>講演については<a href="./field-notes-01.html">第1回</a>に書きました．査読，ベランダ，電話，ご家族との場面は，私の想像です．時間は数学実験用に決めた数字で，医療現場で測ったものではありません．</p>
-<p>どの方法にも共通の作業時間は省きました．鉢の番号の書き間違いや読み違いはなく，ほかの組の記録から番号を推測することもできないとします．各実験は独立しています．すべてこのページ内で計算します．</p>
+<p>講演については<a href="./field-notes-01.html">第1回</a>に書きました．査読，ベランダ，電話，面会の場面は，私の想像です．時間は数学実験用に決めた数字で，医療現場で測ったものではありません．</p>
+<p>最後の十分間は，時間の配分だけを考えるための例です．診療記録をいつ書くかについての提案ではありません．実験1～3では，どの方法にも共通の作業時間は省きました．鉢の番号の書き間違いや読み違いはなく，ほかの組の記録から番号を推測することもできないとします．各実験は独立しています．すべてこのページ内で計算します．</p>
 <details><summary>計算の確かめ方と検証用のファイル</summary>
-<p>十通のどれに記入するかは 2 の10乗で1,024通り．今朝の四通の選び方は210通り．この二つを組み合わせた215,040通りを調べ，最長時間の式と，実験2が示す選び方を照合しました．実験1の3,300通り，実験3の244通りも検算しました．</p>
+<p>十通のどれに記入するかは 2 の10乗で1,024通り．今朝の四通の選び方は210通り．この二つを組み合わせた215,040通りを調べ，最長時間の式と，実験2が示す選び方を照合しました．実験1の3,300通り，実験3の244通り，実験4の三つの時間配分も検算しました．</p>
 <p><a href="../../tests/field-notes-02.test.js" download>検算用プログラム</a>をサイトのソース一式とともに使います．最上位のフォルダで <code>node tests/field-notes-02.test.js</code> を実行してください．Node.js 24 で確認しました．</p>
-<p><a href="../../tests/FieldNotes02.lean" download>Lean 4 の検証用コード</a>では，実験1で中を調べる時間が30秒の場合の比較，実験2の通数の制約から導く最長時間と一分ずつでは足りないこと，実験3で三組の予定が変わらないときの時間条件を確認しました．Lean 4.37.1 と mathlib を使いました．同じ版の mathlib プロジェクトに保存し，<code>lake env lean FieldNotes02.lean</code> で再現できます．時間の仮定や現場での有用性は検証の対象に含みません．</p></details>
+<p><a href="../../tests/FieldNotes02.lean" download>Lean 4 の検証用コード</a>では，実験1で中を調べる時間が30秒の場合の比較，実験2の通数の制約から導く最長時間と一分ずつでは足りないこと，実験3で三組の予定が変わらないときの時間条件，実験4で一人の持ち時間を固定したときの関係を確認しました．Lean 4.37.1 と mathlib を使いました．同じ版の mathlib プロジェクトに保存し，<code>lake env lean FieldNotes02.lean</code> で再現できます．時間の仮定や現場での有用性は検証の対象に含みません．</p></details>
 </footer>
 <nav class="postlinks" aria-label="関連する読み物"><a href="./field-notes-01.html">第1回　アルゼンチンの集中治療医の話を聞いて</a><a href="../#field-notes">「現場の声から数学を考える」の一覧へ</a><a href="#main">記事の先頭へ戻る</a></nav>
 </article>
@@ -391,6 +425,27 @@ main .equation{font:1.16rem/1.72 Georgia,"Yu Mincho",serif;color:#123f43;overflo
     byId('include').checked=false;
     phone();
   });
+  // Each five-minute slot is filled by record work and contact time.
+  const cases = ['before','later','memo'];
+  function schedule(mode) {
+    const moved = mode === 'before' ? 0 : 2;
+    const extra = mode === 'memo' ? 1 : 0;
+    const first = 3 - moved + extra, last = 1 + moved;
+    for (const key of cases) byId(key).setAttribute('aria-pressed',String(key === mode));
+    for (const [name,work] of [['early',first],['late',last]]) {
+      byId(name+'Work').style.width = (20*work) + '%';
+      byId(name+'Talk').style.width = (20*(5-work)) + '%';
+    }
+    put('earlyNote',extra ? '記録 1分 ＋ メモ 1分' : '記録 ' + first + '分');
+    put('lateNote','記録 ' + last + '分');
+    put('earlyCount','ご家族と ' + (5-first) + '分');
+    put('lateCount','次の患者さんと ' + (5-last) + '分');
+    put('minuteTotal',(extra ? '記録とメモ' : '記録')+'は計'+(first+last)+
+      '分．ご家族と'+(5-first)+'分，次の患者さんと'+(5-last)+
+      '分．合わせて'+(10-first-last)+'分です．');
+  }
+  cases.forEach(mode=>press(mode,()=>schedule(mode)));
+  schedule('before');
   total();
   preset(6);
   phone();

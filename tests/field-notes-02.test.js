@@ -114,3 +114,16 @@ assert.equal(el('changed').checked,false);
 assert.equal(el('include').checked,false);
 time('person',105);
 console.log('PASS. Comparisons:',n1,' / plan-request pairs:',n2,' / telephone cases:',n3);
+
+for(const [mode,earlier,later] of [['later',4,2],['memo',3,2],['before',2,4]]){
+  click(mode);
+  assert.equal(el(mode).attrs['aria-pressed'],'true');
+  assert.equal(txt('earlyCount'),'ご家族と '+earlier+'分');
+  assert.equal(txt('lateCount'),'次の患者さんと '+later+'分');
+  assert.equal(el('earlyTalk').style.width,earlier*20+'%');
+  assert.equal(el('lateTalk').style.width,later*20+'%');
+  assert.equal(el('earlyWork').style.width,(5-earlier)*20+'%');
+  assert.equal(el('lateWork').style.width,(5-later)*20+'%');
+  assert(txt('minuteTotal').endsWith('合わせて'+(earlier+later)+'分です．'));
+}
+console.log('PASS. All three allocations of ten minutes.');

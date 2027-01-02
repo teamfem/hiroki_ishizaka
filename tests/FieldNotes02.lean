@@ -70,6 +70,22 @@ theorem advance (d : Nat) :
       unfold morning
       omega
 
+-- Two schedules of the same length for one person. R includes
+-- record preparation, P is contact time, O covers all other time.
+theorem budget (r p o r' p' o' : Nat)
+    (fixed : r + p + o = r' + p' + o') (other : o = o') :
+    (p' > p ↔ r' < r) ∧ (r' > r → p' < p) := by
+  omega
+
+-- Move two minutes of recording to the second slot. A new memo
+-- occupies m minutes of the first. Both slots last five minutes.
+theorem memo (m : Nat) (hm : m <= 2) :
+    (4-m) + 2 + m = 6 ∧ (4-m) + (1+m) = 5 ∧
+    ((4-m > 2 ∧ (4-m)+2 < 6) ↔ m = 1) := by
+  omega
+
+#print axioms budget
+#print axioms memo
 #print axioms least_hits
 #print axioms worst
 #print axioms morning_limit
