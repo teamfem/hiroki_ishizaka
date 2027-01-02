@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>そもそも，何を最小化したかったんだっけ｜現場の声から数学を考える 第2回</title>
+<meta name="description" content="封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒を使った三つの数学実験です．">
+<link rel="canonical" href="https://teamfem.github.io/hiroki_ishizaka/blog/posts/field-notes-02.html">
+<link rel="stylesheet" href="../../css/modern.css">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hiroki Ishizaka">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="現場の声から数学を考える　第2回　そもそも，何を最小化したかったんだっけ">
+<meta property="og:description" content="封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒を使った三つの数学実験です．">
+<meta property="og:url" content="https://teamfem.github.io/hiroki_ishizaka/blog/posts/field-notes-02.html">
+<meta property="og:image" content="https://teamfem.github.io/hiroki_ishizaka/og-card.png">
+<meta property="article:published_time" content="2027-01-02">
+<meta name="twitter:description" content="封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒を使った三つの数学実験です．">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"現場の声から数学を考える　第2回　そもそも，何を最小化したかったんだっけ","inLanguage":"ja","description":"封筒の表に一文字書いておけば，今朝の仕事が百秒短くなる．ところで，昨日その一文字を書いたのは誰だったか．十通の封筒を使った三つの数学実験です．","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Person","name":"Hiroki Ishizaka","url":"https://teamfem.github.io/hiroki_ishizaka/"},"mainEntityOfPage":"https://teamfem.github.io/hiroki_ishizaka/blog/posts/field-notes-02.html","image":"https://teamfem.github.io/hiroki_ishizaka/og-card.png","isPartOf":{"@type":"CreativeWorkSeries","name":"現場の声から数学を考える"}}
+</script>
+<style>
+body{background:#faf9f5}
+main{max-width:776px;margin:auto;padding:34px 24px 64px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:2;color:#223840;font-size:1.02rem;line-break:strict;overflow-wrap:anywhere}
+main a{color:#07605c;text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:1px}
+main :is(h1,h2,h3,.ser,.question){font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif CJK JP",serif;line-height:1.64;text-wrap:pretty}
+main h1{font-size:clamp(1.4rem,5.7vw,2.3rem);letter-spacing:-.035em;line-height:1.5;text-wrap:balance;margin:.63em 0 .5em}
+main h1 span{display:inline-block;max-width:100%}main h2{font-size:clamp(1.27rem,4vw,1.63rem);margin:2em 0 .7em;letter-spacing:-.02em}
+main h3{font-size:clamp(1.15rem,3.6vw,1.42rem);line-height:1.52;margin:.2em 0 .6em;letter-spacing:-.02em}
+main p{margin:1.1em 0}main .question,main .ser{font-size:1.12em;margin:1.35em 0 1.35em .85em;color:#0c5855;font-weight:650;line-height:1.94}
+main .ser{font-family:Georgia,"Times New Roman",serif;font-size:1.26em;font-style:italic;font-weight:500}
+main :is(h2,section,details,footer),main{scroll-margin-top:98px}
+.trail,.byline,.postlinks{font-size:.9rem;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;line-height:1.8}
+.trail{border-top:3px solid #246663;color:#3b565c;padding-top:14px}.trail time{margin-left:auto}
+.byline{margin-bottom:1.95rem}.postlinks{padding-top:16px;border-top:1px solid #bdd1cd;margin-top:2rem}
+.sources,.tiny{font-size:.87rem;color:#405c63;line-height:1.88}
+.sources{border-top:1px solid #bdd1cd;margin-top:2.4rem}.sources h2{font-size:1.05rem;margin-top:1.4em}
+main details{background:#edf3ef;padding:14px 20px;margin:1.7em 0;border-radius:8px;font-size:.93rem}
+main summary{cursor:pointer;color:#0b5853;font-weight:700;line-height:1.8}
+main details p:last-child,.lab p:last-child{margin-bottom:0}
+.equation{font:1.47rem Georgia,serif;text-align:center}
+.lab{margin:2rem 0;background:white;padding:clamp(14px,3.8vw,28px);border:1px solid #c9dbd6;border-radius:15px;box-shadow:0 6px 18px rgba(5,65,51,.045);line-height:1.78;font-size:.96rem}
+.lab p{margin:.7em 0}.labtag{font-size:.82rem;font-weight:750;letter-spacing:.045em;color:#13635f}
+.lab button{font:inherit;font-size:.94rem;font-weight:650;border:1px solid #86a7a2;min-height:44px;line-height:1.45;padding:8px 13px;border-radius:8px;cursor:pointer;color:#115550;background:#fff;touch-action:manipulation}
+.lab button:enabled:hover{box-shadow:0 0 0 2px #387a71}.lab button:disabled{cursor:default;opacity:1}
+main :focus-visible{outline:3px solid #bc541e;outline-offset:3px}
+.lab{--a:#a44a22;--b:#116760;--dim:#425f62;font-variant-numeric:tabular-nums}
+.lab h3{color:#123c40}
+.lab button:not(.envelope){font-weight:600;font-size:.88rem;padding:.45em .86em}
+.sliders{margin:1em 0 .8em}
+.sliders label{display:flex;gap:6px;align-items:center;justify-content:space-between;font-weight:600;line-height:1.55}
+.sliders output{flex:none;color:#085b51;background:#eef6f2;border-radius:6px;padding:1px 10px;text-align:right;min-width:4.6em}
+.lab input[type=range]{display:block;inline-size:100%;block-size:32px;margin:0 0 .52em;cursor:pointer;accent-color:var(--b)}
+.ledger{border-bottom:1px solid #cedfdc;border-top:1px solid #cedfdc;padding:12px 0 16px;margin:1.1em 0}
+.legend,.breakdown{font-size:.87rem;color:var(--dim)}.legend,.barname{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25em 1.05em}
+.legend span::before{content:"";display:inline-block;background:var(--a);width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}.legend span+span::before{background:var(--b)}
+.barname{justify-content:space-between;font-weight:650;margin-top:.72em}
+.track{display:flex;overflow:hidden;background:#e6efec;border-radius:4px;height:17px;margin:.3em 0}
+.track span{display:block}.eve{background:var(--a)}.today{background:var(--b)}
+.answer{font-weight:650;color:#193e43;line-height:1.78}
+.lab .answer{padding:.76em .9em;background:#eef4ef;border-left:3px solid var(--b);margin:1em 0}
+.choices,.letters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:1em 0}
+.lab .choices button:not(.envelope){padding:6px 1px;background:#eff6f4}
+.lab .envelope{position:relative;line-height:1.3;display:flex;align-items:center;justify-content:center;flex-direction:column;border:1px solid #d2bf9b;background:#fff8e9;padding:9px 0 4px;gap:5px;color:#63482c;font-size:.87rem;font-weight:600}
+.envelope span{font-size:.8rem}
+.envelope b{font-weight:600;letter-spacing:.04em}
+.lab .envelope[aria-pressed=true]{background:#e0f1ea;border-color:#8ab8a9;color:#16584d}
+.envelope small{font-size:.76rem;line-height:1.4;color:#863613;font-weight:750}
+.envelope.wanted::after{content:"";position:absolute;left:4%;right:4%;height:4px;background:#ac4b21;bottom:-1px;border-radius:4px}
+.lab .envelope.wanted small{background:#fff5df;border-radius:3px;padding:0 4px}
+.clocks{display:grid;grid-template-columns:1fr 1fr;border-radius:8px;background:#f3f5f5;padding:14px 2px;margin-top:1em;text-align:center}
+.clocks>div{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:.87rem;font-weight:600;padding:0 5px;line-height:1.6}
+.clocks>div+div{border-left:1px solid #bfd4d1}
+.clocks strong{font-size:clamp(1.55rem,5vw,2rem);font-weight:720;line-height:1.45;color:var(--b)}
+.clocks strong.over{color:var(--a)}
+.clocks span:last-child{font-size:.82rem;font-weight:450;color:#42565e;text-wrap:balance}
+.tick{display:flex;align-items:center;gap:11px;cursor:pointer;line-height:1.6;min-height:44px}
+.tick input{width:20px;height:20px;accent-color:var(--b);flex-shrink:0;margin:0}
+main .equation{font:1.16rem/1.72 Georgia,"Yu Mincho",serif;color:#123f43;overflow-wrap:normal}
+.bill{border-block:1px solid #c6d6d1;padding:12px 0;margin:1.2em 0}
+.bill>div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}.bill b{color:#075852}
+.bill p{margin:0;font-size:.93rem;font-weight:650;color:#803917}
+.sources details{font-size:.87rem}
+@media(max-width:560px){main{padding:20px 16px 42px;font-size:1rem}.trail time{margin-left:0}.byline,.trail,.postlinks{gap:5px 13px;font-size:.85rem}main .question{margin-left:.38em}.lab{font-size:.94rem;margin:1.7em -4px}.choices,.letters{gap:6px 4px}.lab .envelope{font-size:.8rem}.lab .answer{padding:.65em .75em}.clocks>div{font-size:.79rem}.clocks span:last-child{font-size:.76rem}.lab .envelope b{letter-spacing:0}.sliders label{font-size:.88rem}.lab .tiny{font-size:.85rem}main details{padding:12px 14px}.site-toplink{height:34px!important;width:34px!important;bottom:5px!important;right:6px!important}}
+@media(max-width:365px){main h1{font-size:1.26rem}.clocks>div{font-size:.76rem}.lab .envelope{font-size:.74rem}.lab .envelope span{font-size:.68rem}.lab .choices button:not(.envelope){font-size:.8rem}}
+@media print{body{background:white}main{font-size:10.5pt;padding:0;max-width:none}.lab{break-inside:avoid;box-shadow:none;print-color-adjust:exact}.topbar,.footer,.byline,.postlinks,.site-toplink,.choices,.lab input[type=range],.lab button:not(.envelope){display:none!important}main :is(h2,h3){break-after:avoid}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="../../">Hiroki Ishizaka<small>Numerical Analysis · PDEs · FEM</small></a><nav class="navlinks" aria-label="Primary navigation"><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../fem/">Visions</a><a href="../../suppl/">Supplementary</a><a href="../" aria-current="page">Blog</a><a href="../../geo/">Geometry</a><a href="../../links/">Links</a><a href="../../contact/">Contact</a></nav></div></header>
+<main id="main">
+<nav class="trail" aria-label="現在位置"><a href="../">Blog</a><a href="../#field-notes">現場の声から数学を考える</a><span>第2回</span><time datetime="2027-01-02">2027年1月2日</time></nav>
+<article>
+<h1><span>そもそも，</span><wbr><span>何を最小化したかったんだっけ</span></h1>
+<nav class="byline" aria-label="記事内の案内"><a href="#total">数学実験 1　消えた百秒</a><a href="#envelopes">数学実験 2　十通の封筒</a><a href="#advance">数学実験 3　前日の電話</a></nav>
+<p><a href="./field-notes-01.html#back">前回</a>，アルゼンチンの集中治療医のお話を伺って，最後に私は，こんなことを書きました．</p>
+<p class="question">「先生，カルテを書き終えたら，ついでに，こちらに一文字だけお願いします」</p>
+<p>自分で書いておいて，どうも，この「ついでに」が気になります．</p>
+<p>例えば，投稿した論文の査読報告書の最後の方に，こんなことが書いてあったとします．</p>
+<p>「ちょっとした計算例を一つ加えていただければ，読者の理解の助けになると思います」</p>
+<p>そうですね．私もそう思います．</p>
+<p>さて，そのちょっとした計算例を作るのに，何日かかるかなあ．</p>
+<p>人にお願いするときには，私も随分気軽に「ついでに」と書いてしまうものです．</p>
+<h2>一文字には違いないのですが</h2>
+<p>前回のベランダに戻ります．六つの植木鉢のうち，昨日，土の温度を測ったのは4番の鉢でした．今日も朝七時に，同じ鉢の温度を測りたい．</p>
+<p>昨日の鉢は3番か4番のどちらか．そこまで分かれば，温度計を二本用意して，両方の鉢で測っておくことができます．そこで，1番と2番は A，3番と4番は B，5番と6番は C と決めて，昨日の記録を入れた封筒の表に，B と書いておきました．</p>
+<p>ちょっと待ってください．</p>
+<p class="question">4と書くのも，一文字ですね．</p>
+<p>4と書けば，温度計も一本で済みます．それに，4番は B だったか，C だったかと，組分けの表を見に行かなくてもよい．</p>
+<p>温度計を二本使えるとき，合図は何通りあれば足りるか．前回の答えは，最小で三通りでした．</p>
+<p>三通りに減らしたら，私の仕事も減るのでしょうか．</p>
+<h2>百秒も短くなりました</h2>
+<p>今度は，六つの鉢を一組にして，十組用意します．</p>
+<p>六十鉢．</p>
+<p>私の家のベランダに並ぶかどうか，早くも心配になってきました．幸い，紙の上です．</p>
+<p>昨日は，それぞれの組で一鉢ずつ測り，組ごとに記録を封筒に入れました．封筒は，合わせて十通．今朝は，このうち四組を指定されて，それぞれ昨日と同じ鉢を測ることになりました．どの四組か，昨日のうちには分かりません．</p>
+<p>前回は，封筒を開けられるのは七時を過ぎてから，としました．今回は，七時前に開けてもよいことにします．その代わり，温度計は一組に一本ずつ．七時前に鉢を一つに絞っておきます．</p>
+<p>封筒を開けて，中の記録から鉢の番号を探して確かめるのに，一通につき30秒．四通で120秒です．</p>
+<p>ところが，封筒の表に鉢の番号が書いてあれば，一通5秒で確認できるとします．四通で20秒．</p>
+<p class="question">二分かかっていた仕事が，わずか二十秒に．</p>
+<p>論文なら，このあたりで表を一つ作って，計算時間が6分の1になりました，と書きたくなります．</p>
+<p>そこへ，昨日の私から一言．</p>
+<p class="question">「あのう，私が十通とも書いておいたのですが……」</p>
+<p>昨日，記録を封筒に入れる際，鉢の番号を表に書き写して，間違いがないか確かめる．これに一通10秒かかっていたとします．</p>
+<section class="lab" id="total" aria-labelledby="total-title">
+<span class="labtag">数学実験 1　／　時計を二つ並べる</span>
+<h3 id="total-title">消えた百秒は，どこへ行った？</h3>
+<p>今朝使う封筒を，四通から三通，五通と変えてみてください．昨日，書いておく方は十通です．</p>
+<div class="sliders">
+<label for="used">今朝使う封筒 <output id="nUsed" for="used">4通</output></label>
+<input id="used" type="range" min="1" max="10" value="4" disabled>
+<label for="write">昨日，一通に番号を書いて確かめる <output id="nWrite" for="write">10秒</output></label>
+<input id="write" type="range" min="1" max="30" value="10" disabled>
+<label for="find">今朝，封筒を一通開けて調べる <output id="nFind" for="find">30秒</output></label>
+<input id="find" type="range" min="10" max="60" step="5" value="30" disabled>
+</div>
+<p class="tiny">表の番号を読む時間は，一通5秒に固定．</p>
+<div class="ledger">
+<div class="legend"><span>昨日の手間</span><span>今朝の手間</span></div>
+<div class="barname">表には書かない <strong id="plainSum">合計 120秒</strong></div>
+<div class="track" aria-hidden="true"><span class="today" id="plainBar" style="width:100%"></span></div>
+<div class="breakdown" id="plainCost">昨日 0秒 ＋ 今朝 120秒</div>
+<div class="barname">十通とも表に書く <strong id="fullSum">合計 120秒</strong></div>
+<div class="track" aria-hidden="true"><span class="eve" id="writingBar" style="width:83.3333%"></span><span class="today" id="readingBar" style="width:16.6667%"></span></div>
+<div class="breakdown" id="fullCost">昨日 100秒 ＋ 今朝 20秒</div>
+</div>
+<p class="answer" id="balance" role="status">今朝は100秒短縮．昨日は100秒増加．合わせると，どちらも120秒です．</p>
+<button id="reset-cost" type="button" disabled>最初の数字に戻す</button>
+<noscript><p>このページの操作には JavaScript が必要です．最初の設定での計算は，本文でも確かめられます．</p></noscript>
+</section>
+<p>最初の数字に戻してみます．今朝，私が得をした百秒が，そっくり昨日の私のところに出てきました．</p>
+<p>同じ私ですので，まあ，二人でよく相談してもらいましょう．</p>
+<p>昨日，書いてくださった方と，今朝，読む私が，別の人だったらどうでしょう．私の方だけで時計を見ていたら，随分便利になったと思うでしょうね．</p>
+<h2>昨日も一分，今朝も一分</h2>
+<p>それでも，昨日のうちに済ませられる仕事なら，済ませておいた方がよいこともあります．今朝，七時の測定に間に合わなければ困ります．</p>
+<p>そこで，番号を書き写すために昨日使えた時間は一分．今朝，測る鉢を決めるために使える時間も一分とします．温度計を用意する時間は，別に取ってあります．</p>
+<p>合わせて二分．先ほど計算した仕事も，ちょうど二分でした．</p>
+<p>昨日は，封筒の表に書くか，書かずにおくかのどちらかです．一通の作業を途中で切り上げることはできないとします．昨日の私は，一分間に六通書けます．残りは今朝の私が引き受ければ，めでたく解決しそうです．</p>
+<section class="lab" id="envelopes" aria-labelledby="env-title">
+<span class="labtag">数学実験 2　／　昨日と今朝に各60秒</span>
+<h3 id="env-title">どの四通が来ても，間に合いますか</h3>
+<p>封筒を押して，表に鉢の番号を書いたり，消したりしてください．封筒には通し番号が付いています．<strong>今朝いちばん時間のかかる四通</strong>の一例に，下線と「今朝」の印が付きます．</p>
+<p class="tiny">今朝は四通．昨日書くのに10秒，今朝読むのに5秒，書いていない封筒を開けて調べるのに30秒．すべて一通当たりです．</p>
+<div class="choices" role="group" aria-label="まとめて準備する通数">
+<button id="set-0" type="button" disabled>0通</button>
+<button id="set-6" type="button" disabled>6通</button>
+<button id="set-8" type="button" disabled>8通</button>
+<button id="set-9" type="button" disabled>9通</button>
+<button id="set-10" type="button" disabled>10通</button>
+</div>
+<div class="letters" role="group" aria-label="個別に鉢番号の記入を切り替える">
+<button id="env-1" class="envelope" type="button" aria-pressed="true" disabled><span>1通目</span><b>記入済</b><small>　</small></button>
+<button id="env-2" class="envelope" type="button" aria-pressed="true" disabled><span>2通目</span><b>記入済</b><small>　</small></button>
+<button id="env-3" class="envelope" type="button" aria-pressed="true" disabled><span>3通目</span><b>記入済</b><small>　</small></button>
+<button id="env-4" class="envelope" type="button" aria-pressed="true" disabled><span>4通目</span><b>記入済</b><small>　</small></button>
+<button id="env-5" class="envelope" type="button" aria-pressed="true" disabled><span>5通目</span><b>記入済</b><small>　</small></button>
+<button id="env-6" class="envelope" type="button" aria-pressed="true" disabled><span>6通目</span><b>記入済</b><small>　</small></button>
+<button id="env-7" class="envelope wanted" type="button" aria-pressed="false" disabled><span>7通目</span><b>空欄</b><small>今朝</small></button>
+<button id="env-8" class="envelope wanted" type="button" aria-pressed="false" disabled><span>8通目</span><b>空欄</b><small>今朝</small></button>
+<button id="env-9" class="envelope wanted" type="button" aria-pressed="false" disabled><span>9通目</span><b>空欄</b><small>今朝</small></button>
+<button id="env-10" class="envelope wanted" type="button" aria-pressed="false" disabled><span>10通目</span><b>空欄</b><small>今朝</small></button>
+</div>
+<div class="ledgers" role="status" aria-atomic="true">
+<p id="example">今朝は7・8・9・10通目．四通とも空欄です．</p>
+<div class="clocks">
+<div><span>昨日の準備</span><strong id="yday">60秒</strong><span id="yFormula">6通 × 10秒</span></div>
+<div><span>今朝の確認（最長）</span><strong class="over" id="tday">120秒</strong><span id="tFormula">4通 × 30秒</span></div>
+</div>
+<p class="answer" id="timecheck">合計180秒．今朝は60秒足りません．</p>
+</div>
+</section>
+<p>1番から6番までの封筒に書いておいたとします．</p>
+<p class="question">「おはようございます．今朝は，7番，8番，9番，10番をお願いします」</p>
+<p>……昨日の一分間は，何だったんだろう．</p>
+<p>では，昨日，少々無理をして八通まで書いておいたらどうでしょう．書いていない二通が今朝の四通に入ると，30秒が二回，5秒が二回．合わせて70秒．あと10秒足りません．</p>
+<p>九通まで書けば，書いていないものは一通だけ．どの四通が来ても，長くて30＋5＋5＋5＝45秒です．</p>
+<p>今朝の一分を必ず守ろうとすると，昨日の私には少なくとも90秒必要でした．昨日の一分では足りません．</p>
+<p>ところで，九通書いたとき，今朝は長くても45秒で済むのですから，少なくとも15秒余ります．</p>
+<p class="question">この15秒，昨日の私に返せないかなあ．</p>
+<details id="proof">
+<summary>もう少し数学を　どの四通を頼まれるか分からないときの合計時間</summary>
+<p>実験1で，昨日一通に書くのに <i>a</i> 秒，今朝一通を開けて調べるのに <i>b</i> 秒，今朝使うのが <i>m</i> 通とします．全部に書くと，昨日と今朝の合計は 10<i>a</i> ＋ 5<i>m</i> 秒です．何も書かないと <i>bm</i> 秒．したがって，全部に書いた方が合計時間が短くなる条件は，</p>
+<p class="equation">10<i>a</i> ＜ (<i>b</i> − 5)<i>m</i></p>
+<p>です．最初の設定では，ちょうど両辺が等しくなります．</p>
+<p>さて，実験2では <i>a</i> ＝ 10，<i>b</i> ＝ 30，<i>m</i> ＝ 4 です．十通のうち <i>r</i> 通に書き，今朝使う四通の中に記入済みのものが <i>h</i> 通あるとします．今朝の作業時間は，</p>
+<p class="equation">5<i>h</i> ＋ 30(4 − <i>h</i>) ＝ 120 − 25<i>h</i>．</p>
+<p>空欄は 10 − <i>r</i> 通あります．これを先に選んで，四通に足りない分だけ記入済みのものを選ぶと，<i>h</i> は最小で max{0，<i>r</i> − 6} です．この選び方が実際にできますから，昨日と今朝の合計時間の最大値は，</p>
+<p class="equation"><i>T</i>(<i>r</i>) ＝ 10<i>r</i> ＋ 120 − 25 max{0，<i>r</i> − 6}．</p>
+<p>六通までは書くたびに10秒増え，その先は一通書くたびに15秒減ります．最も長くなるのは，昨日の一分をちょうど使い切った六通のときで，180秒．最短は両端の0通と10通で，ともに120秒です．どの四通も選ばれ得るとして，いちばん時間のかかる場合を比べています．平均の話ではありません．</p>
+<p>一方，各日に60秒という条件では，昨日のために <i>r</i> ≤ 6，今朝のために <i>r</i> ≥ 9 が必要です．この二つを同時に満たす <i>r</i> はありません．</p>
+</details>
+<h2>電話を一本かけてみる</h2>
+<p>どの四組かは，今朝になるまで分からない．この条件を少し緩めてみます．昨日のうちに，予定を決める方に電話をかけてみましょう．</p>
+<p>「明日の朝は，どの四組を測るのですか」</p>
+<p>「三組までは決まっています．あと一組は，明日の朝にならないと分かりません」</p>
+<p>それはありがたい．その三組の封筒にだけ，番号を書いておきましょう．昨日の記入に30秒，今朝の確認に45秒．どちらも一分以内に収まります．</p>
+<p>これで，ようやく原稿を閉じられそうです．</p>
+<p>と，ここまで読まれた方の中には，もう，お気付きの方もいらっしゃるでしょうね．</p>
+<p class="question">電話をかけて，三組を教えてもらうのに，何秒かかったのですか．</p>
+<section class="lab" id="advance" aria-labelledby="call-title">
+<span class="labtag">数学実験 3　／　前日の電話</span>
+<h3 id="call-title">三組だけ，先に教えてもらえたら</h3>
+<p>昨日の一分のうち，電話に何秒使いましょうか．電話を切ってから三通に書きます．電話の相手は通話中だけ，この仕事に時間を使うとします．</p>
+<div class="sliders">
+<label for="call">電話にかかる時間 <output for="call" id="nCall">30秒</output></label>
+<input id="call" type="range" min="0" max="60" value="30" disabled>
+</div>
+<label class="tick"><input type="checkbox" id="changed" disabled><span>今朝，聞いていた三組のうち一組が外れた</span></label>
+<div role="status" aria-atomic="true">
+<div class="clocks">
+<div><span>昨日の私</span><strong id="callYesterday">60秒</strong><span id="callFormula">電話30秒 ＋ 記入30秒</span></div>
+<div><span>今朝の私</span><strong id="callToday">45秒</strong><span id="lookupFormula">3通 × 5秒 ＋ 1通 × 30秒</span></div>
+</div>
+<p class="answer" id="called">昨日も今朝も一分以内．今朝は15秒余ります．</p>
+</div>
+<div class="bill">
+<div>昨日と今朝の私の作業 <b id="person">105秒</b></div>
+<label class="tick"><input type="checkbox" id="include" disabled><span>電話の相手の時間も足す</span></label>
+<p id="charge" role="status">私だけなら，合計105秒です．</p>
+</div>
+<button type="button" id="reset-call" disabled>最初の設定に戻す</button>
+</section>
+<p>一組だけ予定が変わると，今朝はまた70秒です．三組の見込みを聞いたのか，三組は必ず測ると聞いたのか．ここは，随分違いますね．</p>
+<p>ところで，もう一人，私が時間を数え忘れていた人がいました．電話の向こうで，私のために予定を調べてくださった方です．</p>
+<p>予定の変更はなし．電話を30秒に戻して，先方の通話時間も足してみます．私の時計で30秒．先方の時計でも30秒．電話を切るまでに一分かかったわけではありません．ただ，二人が仕事に使った時間を足すと，一分です．</p>
+<p>私の仕事は，昨日と今朝を合わせて105秒．やれやれ，今度こそ，最初の二分より15秒短くなりました．</p>
+<p>先方の30秒を足すと，135秒．</p>
+<p class="question">15秒短くなったはずが，15秒長くなりました．</p>
+<p>それでも，電話をかけたおかげで，七時の測定には間に合いました．</p>
+<h2 id="back">そもそも，何を最小化したかったんだっけ</h2>
+<p>合図の種類でしたか．温度計の本数でしたか．昨日と今朝の作業時間の合計でしたか．</p>
+<p>アルゼンチンの先生のお話を，もう一度，思い出してみます．</p>
+<p>患者さんのそばに行って，手を握ったり，ご家族とお話ししたりする時間を取りたい．</p>
+<p>例えば，記録の一部をあとで書けるようになったおかげで，ご家族が帰られる前に，先生が少しお話しできたとします．その日の記録にかかった時間を全部足してみると，昨日と同じだった．</p>
+<p>記録にかかる時間を，一日で何秒短くできたか．</p>
+<p class="question">0秒．</p>
+<p>私がそのご家族の一人だったら，その0秒という計算結果を，どう受け取るだろう．</p>
+<p>数学で最小化の問題を考えるとき，最小にしたい量を表す関数を，目的関数と呼びます．私でしたら，まず，昨日の時間と今朝の時間を足して，その式に，何のためらいもなく，<i>J</i> と名前を付けていたかもしれません．</p>
+<p>どうやら今回は，その式を書く少し手前で，もう一度，先生のお話を伺う必要がありそうです．</p>
+<p class="question">「先生，あと何分，時間が取れたらよかったですか」</p>
+<p>いや，これでは，また，昨日の一分と今朝の一分を足してしまいそうですね．</p>
+<p class="question">「先生，何時から何時まで，空いていたらよかったのでしょうか」</p>
+<footer class="sources" id="notes">
+<h2>数学実験について</h2>
+<p>講演については<a href="./field-notes-01.html">第1回</a>に書きました．査読，ベランダ，電話，ご家族との場面は，私の想像です．時間は数学実験用に決めた数字で，医療現場で測ったものではありません．</p>
+<p>どの方法にも共通の作業時間は省きました．鉢の番号の書き間違いや読み違いはなく，ほかの組の記録から番号を推測することもできないとします．各実験は独立しています．すべてこのページ内で計算します．</p>
+<details><summary>計算の確かめ方と検証用のファイル</summary>
+<p>十通のどれに記入するかは 2 の10乗で1,024通り．今朝の四通の選び方は210通り．この二つを組み合わせた215,040通りを調べ，最長時間の式と，実験2が示す選び方を照合しました．実験1の3,300通り，実験3の244通りも検算しました．</p>
+<p><a href="../../tests/field-notes-02.test.js" download>検算用プログラム</a>をサイトのソース一式とともに使います．最上位のフォルダで <code>node tests/field-notes-02.test.js</code> を実行してください．Node.js 24 で確認しました．</p>
+<p><a href="../../tests/FieldNotes02.lean" download>Lean 4 の検証用コード</a>では，実験1で中を調べる時間が30秒の場合の比較，実験2の通数の制約から導く最長時間と一分ずつでは足りないこと，実験3で三組の予定が変わらないときの時間条件を確認しました．Lean 4.37.1 と mathlib を使いました．同じ版の mathlib プロジェクトに保存し，<code>lake env lean FieldNotes02.lean</code> で再現できます．時間の仮定や現場での有用性は検証の対象に含みません．</p></details>
+</footer>
+<nav class="postlinks" aria-label="関連する読み物"><a href="./field-notes-01.html">第1回　アルゼンチンの集中治療医の話を聞いて</a><a href="../#field-notes">「現場の声から数学を考える」の一覧へ</a><a href="#main">記事の先頭へ戻る</a></nav>
+</article>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>© 2027 Hiroki Ishizaka</span><span>Mathematics for an Uncertain World</span></div></footer>
+<script>
+(function () {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  function put(id, s) { byId(id).textContent = s; }
+  const press = (id, fn) => byId(id).addEventListener('click', fn);
+  const value = id => Number(byId(id).value);
+  function input(id, output, unit) {
+    const name = value(id) + unit;
+    put(output, name);
+    byId(id).setAttribute('aria-valuetext', name);
+    return value(id);
+  }
+  function clock(id, seconds) {
+    put(id, seconds + '秒');
+    byId(id).classList.toggle('over', seconds > 60);
+  }
+  function shortfalls(y, t) {
+    const failures = [];
+    if (y > 60) failures.push('昨日は' + (y-60) + '秒');
+    if (t > 60) failures.push('今朝は' + (t-60) + '秒');
+    return failures.length ? failures.join('，') + '足りません．' :
+      '昨日も今朝も一分以内．今朝は' + (60-t) + '秒余ります．';
+  }
+  function calculation(h) {
+    return [h && h + '通 × 5秒', (4-h) && (4-h) + '通 × 30秒'].filter(Boolean).join(' ＋ ');
+  }
+
+  // Experiment 1. One common scale for the two bars at each setting.
+  function total() {
+    const m = input('used','nUsed','通');
+    const a = input('write','nWrite','秒');
+    const b = input('find','nFind','秒');
+    const morning = m*b, copied = 10*a, reading = m*5;
+    const both = copied + reading;
+    const longest = Math.max(morning,both);
+    for (const [id,s] of [['plainBar',morning],['writingBar',copied],['readingBar',reading]]) {
+      byId(id).style.width = (100*s/longest) + '%';
+    }
+    put('plainSum','合計 ' + morning + '秒');
+    put('plainCost','昨日 0秒 ＋ 今朝 ' + morning + '秒');
+    put('fullSum','合計 ' + both + '秒');
+    put('fullCost','昨日 ' + copied + '秒 ＋ 今朝 ' + reading + '秒');
+    const delta = both-morning;
+    const result = delta === 0 ? '合わせると，どちらも' + both + '秒です．' :
+      '合計では，' + (delta>0 ? '書かない' : '十通とも書く') + '方が' + Math.abs(delta) + '秒短くなります．';
+    put('balance','表に書くと，今朝は' + (morning-reading) + '秒短縮．昨日は' + copied + '秒増加．' + result);
+  }
+  for (const id of ['used','write','find']) byId(id).addEventListener('input', total);
+  press('reset-cost', () => {
+    byId('used').value = 4;
+    byId('write').value = 10;
+    byId('find').value = 30;
+    total();
+  });
+
+  // Experiment 2. Exhibit one actual worst set. Blank entries come first.
+  const marks = Array(10).fill(false);
+  const env = marks.map((_,i) => byId('env-'+(i+1)));
+  const counts = [0,6,8,9,10];
+  function envelopes() {
+    const r = marks.filter(Boolean).length;
+    const ids = marks.map((_,i)=>i);
+    const chosen = ids.filter(i=>!marks[i]).concat(ids.filter(i=>marks[i])).slice(0,4);
+    const h = chosen.filter(i=>marks[i]).length;
+    const y = 10*r, t = 5*h + 30*(4-h);
+    for (const [i,btn] of env.entries()) {
+      const use = chosen.includes(i);
+      btn.setAttribute('aria-pressed', String(marks[i]));
+      btn.classList.toggle('wanted', use);
+      btn.querySelector('b').textContent = marks[i] ? '記入済' : '空欄';
+      btn.querySelector('small').textContent = use ? '今朝' : '　';
+    }
+    put('example', '昨日は' + r + '通に記入．今朝は' +
+      chosen.slice().sort((a,b)=>a-b).map(i=>i+1).join('・') +
+      '通目で，記入済み' + h + '通，空欄' + (4-h) + '通です．');
+    put('yFormula', r + '通 × 10秒');
+    put('tFormula', calculation(h));
+    clock('yday',y);
+    clock('tday',t);
+    put('timecheck', '合計' + (y+t) + '秒．' + shortfalls(y,t));
+  }
+  function preset(n) {
+    marks.forEach((_,i)=>{marks[i]=i<n;});
+    envelopes();
+  }
+  counts.forEach(n => press('set-'+n, () => preset(n)));
+  env.forEach((btn,i) => btn.addEventListener('click', () => {
+    marks[i] = !marks[i];
+    envelopes();
+  }));
+
+  // Experiment 3. Three announced items marked, no other items marked.
+  function phone() {
+    const d = input('call','nCall','秒');
+    const h = byId('changed').checked ? 2 : 3;
+    const y = d+30, t = 5*h + 30*(4-h);
+    clock('callYesterday',y);
+    clock('callToday',t);
+    put('callFormula','電話' + d + '秒 ＋ 記入30秒');
+    put('lookupFormula',calculation(h));
+    put('called',shortfalls(y,t));
+    put('person',(y+t) + '秒');
+    put('charge',byId('include').checked ?
+      '私の' + (y+t) + '秒 ＋ 相手の通話' + d + '秒 ＝ 延べ' + (y+t+d) + '秒．' :
+      '私だけなら，合計' + (y+t) + '秒です．');
+  }
+  byId('call').addEventListener('input',phone);
+  byId('changed').addEventListener('change',phone);
+  byId('include').addEventListener('change',phone);
+  press('reset-call', () => {
+    byId('call').value=30;
+    byId('changed').checked=false;
+    byId('include').checked=false;
+    phone();
+  });
+  total();
+  preset(6);
+  phone();
+  document.querySelectorAll('.lab input, .lab button').forEach(control => {control.disabled=false;});
+})();
+</script>
+<script src="../../js/modern-ui.js"></script>
+</body>
+</html>
